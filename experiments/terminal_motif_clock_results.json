@@ -1,0 +1,75 @@
+{
+  "motifs": 347,
+  "blocks": 3470,
+  "runs": 69905,
+  "oneCopy": 347,
+  "denominatorCounterexamples": 99,
+  "smallGrids": 120,
+  "allocations": 1844,
+  "evaluations": 536,
+  "thresholds": [
+    {
+      "d": 0,
+      "twice": 706,
+      "thrice": 706,
+      "long": 706,
+      "constant": 706
+    },
+    {
+      "d": 1,
+      "twice": 706,
+      "thrice": 706,
+      "long": 706,
+      "constant": 706
+    },
+    {
+      "d": 2,
+      "twice": 680,
+      "thrice": 700,
+      "long": 706,
+      "constant": 700
+    },
+    {
+      "d": 5,
+      "twice": 601,
+      "thrice": 652,
+      "long": 676,
+      "constant": 652
+    },
+    {
+      "d": 10,
+      "twice": 470,
+      "thrice": 572,
+      "long": 620,
+      "constant": 572
+    },
+    {
+      "d": 15,
+      "twice": 340,
+      "thrice": 492,
+      "long": 565,
+      "constant": 492
+    },
+    {
+      "d": 20,
+      "twice": 209,
+      "thrice": 412,
+      "long": 509,
+      "constant": 412
+    },
+    {
+      "d": 30,
+      "twice": 137,
+      "thrice": 252,
+      "long": 397,
+      "constant": 252
+    },
+    {
+      "d": 40,
+      "twice": 134,
+      "thrice": 140,
+      "long": 286,
+      "constant": 139
+    }
+  ]
+}
