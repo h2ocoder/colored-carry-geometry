@@ -111,25 +111,25 @@ theorem adjusted_pos (K : ℕ) (w : ℕ → Bool) (n : ℕ) :
   rw [adjusted_eq]
   positivity
 
-/-- A single large-height step: absorb the bounded correction by K+1. -/
-theorem step_large {K x y m : ℕ} (hm : 1 ≤ m) (hK : K ≤ x)
-    (h : 2*y ≤ m*x+1) :
+/-- A single large-height step: absorb the bounded correction by a relative factor (K+1)/K. -/
+theorem step_large {K x y m B : ℕ} (hm : 1 ≤ m) (hK : K*B ≤ x)
+    (h : 2*y ≤ m*x+B) :
     (2*K)*y ≤ ((K+1)*m)*x := by
   have hmul : x ≤ m*x := by
     simpa using Nat.mul_le_mul_right x hm
-  have hk : K ≤ m*x := hK.trans hmul
+  have hk : K*B ≤ m*x := hK.trans hmul
   calc
     (2*K)*y = K*(2*y) := by ring
-    _ ≤ K*(m*x+1) := Nat.mul_le_mul_left K h
-    _ = K*m*x+K := by ring
+    _ ≤ K*(m*x+B) := Nat.mul_le_mul_left K h
+    _ = K*m*x+K*B := by ring
     _ ≤ K*m*x+m*x := Nat.add_le_add_left hk _
     _ = ((K+1)*m)*x := by ring
 
 /-- Shifted finite product inequality, with no division or real-valued logs. -/
 theorem tail_product_bound (w : ℕ → Bool) (h : ℕ → ℕ)
-    (K N : ℕ)
-    (hstep : ∀ i, 2*h (i+1) ≤ multiplier (w i)*h i+1)
-    (hlarge : ∀ i, N ≤ i → K ≤ h i) (t : ℕ) :
+    (K N B : ℕ)
+    (hstep : ∀ i, 2*h (i+1) ≤ multiplier (w i)*h i+B)
+    (hlarge : ∀ i, N ≤ i → K*B ≤ h i) (t : ℕ) :
     (2*K)^(N+t)*h (N+t)*adjusted K w N ≤
       (2*K)^N*h N*adjusted K w (N+t) := by
   induction t with
@@ -160,22 +160,23 @@ def Subcritical (w : ℕ → Bool) : Prop :=
   ∃ K : ℕ, 0 < K ∧ ∀ C N : ℕ, ∃ n : ℕ, N ≤ n ∧
     C * adjusted K w n < (2*K)^n
 
-theorem subcritical_returns (w : ℕ → Bool) (h : ℕ → ℕ)
-    (hstep : ∀ i, 2*h (i+1) ≤ multiplier (w i)*h i+1)
+theorem bounded_error_returns (B : ℕ) (hB : 0 < B) (w : ℕ → Bool) (h : ℕ → ℕ)
+    (hstep : ∀ i, 2*h (i+1) ≤ multiplier (w i)*h i+B)
     (hsub : Subcritical w) :
     ∃ K : ℕ, 0 < K ∧ ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ h n < K := by
   obtain ⟨K,hK,hdef⟩ := hsub
-  refine ⟨K,hK,?_⟩
+  have hKB := Nat.mul_pos hK hB
+  refine ⟨K*B,hKB,?_⟩
   intro N
   by_contra hn
-  have hlarge : ∀ i, N ≤ i → K ≤ h i := by
+  have hlarge : ∀ i, N ≤ i → K*B ≤ h i := by
     intro i hi
     by_contra hh
     exact hn ⟨i,hi,by omega⟩
   obtain ⟨n,hnN,hsmall⟩ := hdef ((2*K)^N*h N) N
   obtain ⟨t,ht⟩ := Nat.exists_eq_add_of_le hnN
   subst n
-  have hb := tail_product_bound w h K N hstep hlarge t
+  have hb := tail_product_bound w h K N B hstep hlarge t
   have hh : 1 ≤ h (N+t) := by
     have hp := hlarge (N+t) (by omega)
     omega
@@ -191,6 +192,12 @@ theorem subcritical_returns (w : ℕ → Bool) (h : ℕ → ℕ)
       _ ≤ (2*K)^(N+t)*h (N+t)*adjusted K w N :=
         Nat.mul_le_mul_left _ ha
   exact (not_lt_of_ge (hleft.trans hb)) hsmall
+
+theorem subcritical_returns (w : ℕ → Bool) (h : ℕ → ℕ)
+    (hstep : ∀ i, 2*h (i+1) ≤ multiplier (w i)*h i+1)
+    (hsub : Subcritical w) :
+    ∃ K : ℕ, 0 < K ∧ ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ h n < K :=
+  bounded_error_returns 1 (by decide) w h hstep hsub
 
 /-- A repeated integer state is the finite witness for eventual periodicity. -/
 def EventuallyPeriodic (z : Point) : Prop :=
@@ -216,23 +223,28 @@ theorem finite_height_box (K : ℕ) : {z : Point | height z < K}.Finite := by
   rcases Int.natAbs_eq z.1 with ha' | ha' <;>
     rcases Int.natAbs_eq z.2 with hb' | hb' <;> omega
 
-theorem periodic_of_returns (z : Point) (K : ℕ)
-    (hr : ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ height (orbit z n) < K) :
-    EventuallyPeriodic z := by
+theorem repeat_of_returns (f : ℕ → Point) (K : ℕ)
+    (hr : ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ height (f n) < K) :
+    ∃ i j : ℕ, i < j ∧ f i = f j := by
   classical
   by_contra hn
-  have hinj : Function.Injective (orbit z) := by
+  have hinj : Function.Injective f := by
     intro i j he
     rcases lt_trichotomy i j with h | h | h
     · exact False.elim (hn ⟨i,j,h,he⟩)
     · exact h
     · exact False.elim (hn ⟨j,i,h,he.symm⟩)
-  have hf : ((orbit z) ⁻¹' {p : Point | height p < K}).Finite :=
+  have hf : (f ⁻¹' {p : Point | height p < K}).Finite :=
     Set.Finite.preimage hinj.injOn (finite_height_box K)
   obtain ⟨N,hN⟩ := hf.bddAbove
   obtain ⟨n,hnN,hnK⟩ := hr (N+1)
-  have hle : n ≤ N := hN (show n ∈ (orbit z) ⁻¹' {p : Point | height p < K} from hnK)
+  have hle : n ≤ N := hN (show n ∈ f ⁻¹' {p : Point | height p < K} from hnK)
   omega
+
+theorem periodic_of_returns (z : Point) (K : ℕ)
+    (hr : ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ height (orbit z n) < K) :
+    EventuallyPeriodic z :=
+  repeat_of_returns (orbit z) K hr
 
 /-- The integer-power version of the critical fiber dimension theorem. -/
 theorem subcritical_eventuallyPeriodic (z : Point)
