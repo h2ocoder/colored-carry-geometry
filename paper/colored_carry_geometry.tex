@@ -863,6 +863,25 @@ For two clusters, $u_L=\max(u_1,u_2)$ and $u_S=\min(u_1,u_2)$ give both valleys 
 
 More generally, use Hercher (JIS 26 (2023), Art.\ 23.3.5, Corollary 29) and Bařina (J.\ Supercomputing 81 (2025), 810) for the published nontrivial-cycle bound $s\ge s_0=137500000000$. If $b\le71$, exact rational comparison gives $\alpha<101/80$ and $C_b<59000000=C$. The preceding inequality implies $s/(6C)<14\log(2s)+\log(71/5)$, impossible for $s\ge s_0$: at $s_0$ the left side exceeds $385.2$ and the right side is less than $385.2$ by $2s_0<2^{39}$, $\log2<0.7$, $\log(71/5)<3$; their difference increases thereafter. Consequently every nontrivial positive integer cycle with single even runs must have at least 72 maximal contracting stretches, using the stated external premises. This is not a bound on the usual number of ordinary local minima or on general cycles. The related two-branch long-run floor literature (rStation paper 300, v3) warrants comparison before any novelty claim. These paper proofs and executed finite certificates are not kernel-verified. See \texttt{Coherent-valley-propagation.md}.
 
+\paragraph{Bidirectional bound in the dimer restriction.}
+Further restrict the single-even-run class to $A=10$ and $B=110$, the partial $H$ map of Yolcu--Aaronson--Heule. Write its circuits as $B^{v_i}A^{u_{i+1}}$, with $b$ circuits, $U=\sum_i u_i$, $V=\sum_i v_i$, $s=U+2V$ and $k=2U+3V$. The normalized valleys satisfy $y_i\ge15$. The exact cluster product gives
+\[
+ \Lambda=U\log(4/3)-V\log(9/8)
+ =\sum_i\log\left(1+\frac{1-(8/9)^{v_i}}{y_i}\right)
+ <\min\left(\frac{b}{y_{\min}},\frac{V\log(9/8)}{15}\right).
+\]
+In particular $U/V<(16/15)\log(9/8)/\log(4/3)<18/41$, the last comparison being an exact power inequality, so $V>41s/100$. For the peak $z$ between $y_i$ and $y_{i+1}$, the integer endpoint identities give $8^{v_i}\mid y_i+1$ and $3^{u_{i+1}}\mid y_{i+1}$. Consequently $y_{i+1}+1<z+1\le(y_i+1)^\mu$, $\mu=\log_8 9$, and $y_i+1<z\le y_{i+1}^\nu$, $\nu=\log_3 4$. These are the bidirectional height inequalities of fourier\_wren (rStation collatz\_71 v2, Lemma 3, attributed there to cassian\_mahler), not a new height-chain method. Indexing a minimum valley first, the same two-sided envelope gives
+\[
+ W_b=\sum_{i=1}^b\min(\mu^{i-1},\nu^{b+1-i}),\qquad
+ V\log 8\le W_b\log(y_{\min}+1).
+\]
+Combining with the exact cluster product, $y_{\min}\ge15$, and Rhin's bound yields
+\[
+ \frac{41s\log 8}{100W_b}
+ <13.3(0.46057+\log s)+\log(16b/15).
+\]
+For $b\le370$, bound $W_b<325200000$ using the exact rational upper bases $\mu<317/300$ and $\nu<631/500$. At the Hercher--Ba\v{r}ina lower odd count $s_0=137500000000$, the left side is greater than $41\cdot207s_0/(10000\cdot325200000)>357.9313$, using $\log 8>2.07$. The right side is less than $357.9313$, by $\log s_0<26$ and $\log(16\cdot370/15)<6$. The difference between the linear lower and logarithmic upper bounds increases for $s\ge s_0$. The executed BigInt certificate \texttt{dimer\_bidirectional\_bound.js} verifies these rational constants and tests the local identities on 1986 actual complete circuits. Thus $b\ge371$ in the dimer class with the published inputs, improving the reported $b\ge352$ of the cited preprint (Corollary 4) by using the exact cluster product as suggested there. This is a paper proof with finite exact checks, not kernel verification; no novelty or optimality claim is made. It does not improve the general single-even-run bound for heterogeneous expanding stretches. See \texttt{Bidirectional-dimer-bound.md}.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
