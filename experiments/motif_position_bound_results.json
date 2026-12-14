@@ -1,0 +1,78 @@
+{
+  "motifs": 331,
+  "blocks": 2979,
+  "steps": 66474,
+  "long": 993,
+  "oldClockFailures": 0,
+  "oldHeightFailures": 0,
+  "firstClockFailure": null,
+  "firstHeightFailure": null,
+  "smallGrids": 120,
+  "allocations": 1844,
+  "evaluations": 532,
+  "thresholds": [
+    {
+      "d": 0,
+      "twice": 706,
+      "thrice_or_constant": 706,
+      "long": 706,
+      "singleton": 706
+    },
+    {
+      "d": 1,
+      "twice": 706,
+      "thrice_or_constant": 706,
+      "long": 706,
+      "singleton": 706
+    },
+    {
+      "d": 2,
+      "twice": 680,
+      "thrice_or_constant": 700,
+      "long": 706,
+      "singleton": 706
+    },
+    {
+      "d": 5,
+      "twice": 601,
+      "thrice_or_constant": 652,
+      "long": 676,
+      "singleton": 684
+    },
+    {
+      "d": 10,
+      "twice": 470,
+      "thrice_or_constant": 572,
+      "long": 620,
+      "singleton": 637
+    },
+    {
+      "d": 15,
+      "twice": 340,
+      "thrice_or_constant": 492,
+      "long": 565,
+      "singleton": 589
+    },
+    {
+      "d": 20,
+      "twice": 209,
+      "thrice_or_constant": 412,
+      "long": 509,
+      "singleton": 541
+    },
+    {
+      "d": 30,
+      "twice": 132,
+      "thrice_or_constant": 252,
+      "long": 397,
+      "singleton": 446
+    },
+    {
+      "d": 40,
+      "twice": 128,
+      "thrice_or_constant": 138,
+      "long": 286,
+      "singleton": 351
+    }
+  ]
+}
