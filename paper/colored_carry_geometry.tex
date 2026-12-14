@@ -1592,6 +1592,24 @@ In particular for an expansion $M_i^{v_i}$ from valley $y_i$ to peak $z_i$, prec
 \]
 They charge both adjacent blocks to the same height. They are ineffective, so do not establish a new explicit cycle-count exclusion. The finite dictionary is essential to this proof. The leading exponent is optimal for local integral segments: the two congruences define one class modulo $UV$, with least positive representative $y\le UV$. The shifted endpoint equations reconstruct integral endpoints since $N_I=D_I\bmod q_I$ and $N_J=D_J\bmod q_J$, with positive left endpoint for sufficiently large $t$. Prefix denominators divide the full denominator and suffix multipliers are odd, so intermediate complete runs are integral. Thus as both exponents grow, $\log y/\log(UV)\to1$ by the theorem. This does not construct cycles. Related nonlocal dimer anchor results are in \cite{marked}; no novelty is claimed. The exact experiment \texttt{joint\_shift\_anchors.js} checked 20,736 genuine integral segments and found 56 distinct-shift exceptions to $(UV)^4\le y^5$. See \texttt{Joint-shift-anchors.md}. The result is not kernel-verified.
 
+\paragraph{Effective pooled anchor packing.}
+Fix the two anchor forms, and take distinct endpoints in a half-open interval of length $L>0$. Write $P_y=U_yV_y$ and $U_*=\max U_y$, $V_*=\max V_y$. The common modulus $\min(U_y,U_z)\min(V_y,V_z)$ divides $|y-z|$ for distinct endpoints. Thus the points with $P_y>L$ form a strict antichain; ordered by increasing $U_i$, they have decreasing $V_i$. For $h>0$ such points,
+\[
+ \prod_{i=1}^h U_iV_i=U_hV_1\prod_{i=1}^{h-1}U_iV_{i+1}
+ \le U_*V_*L^{h-1}.
+\]
+Consequently $\prod_y\max(1,P_y/L)\le\max(1,U_*V_*/L)$, and for $r>0$ endpoints, $\prod_y P_y\le L^{r-1}U_*V_*$. On $H\le y<2H$, this charges the total excess $\sum_y\log^+(P_y/y)$ to at most $\log^+(U_*V_*/H)$, with $\log^+t=\max(0,\log t)$. For maximal dimer valleys or peaks separately, the contracting cofactor is at least five, so $U_*V_*<4H^2/5$ and at most three endpoints in either orientation violate $P_y^4\le y^5$.
+
+For a combined count, reflect peaks $z$ to $-z-1$ and leave valleys $y$ unchanged. Both orientations now have $U\mid w$, $V\mid w+1$, and signed coordinates in $[-2H,2H)$. Since $U,V\le2H$, five distinct typed violations would give $H^{25/4}<4^5 H^6$, impossible for $H\ge2^{40}$. For $H=2^j$, $0\le j<40$, the exact CRT certificate in \texttt{reflected\_anchor\_packing.js} enumerates all candidate power pairs bounded by $2H$ with $(UV)^4>H^5$ and tests the unique possible representative. It found at most one violation per shell. Thus there are at most four typed violations per dyadic shell for the dimer dictionary, even for nonmaximal open segments. This is an effective local count, not a bound on the last exceptional height, and does not improve the nonlocal results of \cite{marked}.
+
+If a primitive dimer cycle has $b$ valleys and peaks, let $M_y=\max y_i$, $L_y=1+M_y-\min y_i$ and similarly $M_z,L_z$. Summing the actual anchor charges gives $s\log3+k\log2$, so the product bound yields
+\[
+ s\log3+k\log2\le (b-1)\log(L_yL_z)
+  +\log\!\frac{M_y(M_y+1)M_z(M_z+1)}{25}.
+\]
+No uniform range estimate sufficient for a new numerical cycle-count exclusion is proved. The supplementary \texttt{pooled\_anchor\_packing.js} experiment checked 1,539 distinct open endpoints, 45,299 complete runs and 65,532 independently scanned values. The reflected experiment found seven exceptions through shell $j=96$; the observed maximum of one per shell is not asserted outside the checked range. See \texttt{Pooled-anchor-packing.md}. These arguments and certificates are not kernel-verified; novelty is unestablished.
+
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
