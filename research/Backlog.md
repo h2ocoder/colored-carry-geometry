@@ -1,6 +1,6 @@
 # Research log and backlog — 14 December 2026
 
-Base commit `8f52c41` on research/su3-weight-lattice. Work isolated on
+Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee was integrated locally in 8d4347a. Work isolated on
 research/complement-audit-20261214. Earlier notes describe the state
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
@@ -29,6 +29,27 @@ settled for global letter permutations. No literature priority claimed.
    equations take B equal to the absolute odd denominator. The formal
    conclusion is a repeated numerator state, sufficient by determinism.
 
+5. **Sparse visits and uniform distortion.** The finite shift and parity
+   estimates, reciprocal tail bound, uniform complementary contraction,
+   multiplier divergence and expanding-line application passed local
+   kernel replay. On a nonrepeating scalar orbit, the multiplier tends
+   to infinity even at critical lower frequency.
+6. **Combined checkpoint.** Integrated the hourly snapshot into this
+   local branch only. Reused its complementary periodicity and parity
+   coding lemmas. Both branches had obtained the same global label
+   classification. All 17 modules including the import root passed
+   kernel replay. A module-based audit checked 477 declarations.
+7. **Rational period locking.** The verified coordinate congruence
+   predicts the full block period for a reduced common denominator.
+   The local divisor law on paper accounts exactly for the (16,10)
+   repeated-word cell. It cannot explain the primitive (19,12) excess.
+8. **Threshold and counterexample.** On paper, an intermediate height
+   restriction strengthens the inverse series to convergence at the
+   entropy exponent. A critical word with sparse insertions passes
+   this test, yet parity collisions force irrationality. See the
+   [proof and evidence guide](Shift-counts-and-periods.md) for scope,
+   experiments and commands. No independent priority check is claimed.
+
 ### Checks and failed strengthenings
 
 Run from the repository root, with Python assertions enabled.
@@ -39,6 +60,7 @@ diff -u experiments/complement_prefix_results.json /tmp/prefix.json
 cd lean
 lake build
 lake env leanchecker -v ColoredCarry
+lake env lean Audit.lean
 ~~~
 
 The four pre-existing experiments were rerun in full. Parsed JSON
@@ -73,6 +95,26 @@ bounds, not evidence of irrationality on either specified side.
 
 ## Next investigations
 
+- [ ] **Entropy proof.** Formalize the finite recurrence for counts
+  below $q2^j$, including the last $j$ missing endpoints. Audit the
+  first-exit estimate, the conditional endpoint count and the Stirling
+  constants independently. They remain outside Lean.
+- [ ] **One-sided code tests.** Look for repeated blocks whose lengths
+  exceed the log of the predicted scalar numerator heights in a
+  specific expanding-line stream. The sparse insertion example works
+  by construction and provides no such guarantee on U.
+- [ ] **Cycles.** Test how small the log gaps of candidate cycles can
+  be in disjoint period ranges before interpreting summability as a
+  route to finiteness. A convergent positive series can have infinitely
+  many terms.
+- [x] **Weyl comparison.** Tested free-orbit alignment, multiplicities
+  and first-subset conditioning. Predicted and checked the local count
+  in a second factorization by rational period locking.
+- [ ] **Primitive correlations.** Measure how joint acceptance changes
+  after fixing one color and the cyclic spacings of the others. Check
+  another primitive coprime-factor cell with appreciable expected counts.
+  The observed 19-step excess is still unexplained.
+
 - [ ] **One-sided irrationality.** Try to bound the upper frequency of
   ones in the U stream starting at 1 strictly below log base 3 of 2.
   That would exclude rationality of that side by subcriticality and
@@ -86,10 +128,6 @@ bounds, not evidence of irrationality on either specified side.
 - [ ] **Formalization.** Prove the sorted signed-odd correction bound
   and the binomial estimate in Lean. Separately formalize the cylinder
   measure argument and the logarithmic equivalence with Subcritical.
-- [ ] **Weyl sectors.** Revisit the (19,12) excess using the joint
-  torsion character sum. Separate the diagonal Weyl action from the
-  product of local actions before treating the factor near three as
-  structural. Require a prediction in another coprime-factor cell.
 
 ## Logical limits
 

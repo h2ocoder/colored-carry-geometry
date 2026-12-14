@@ -22,7 +22,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We also prove period locking, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. Complementary scalar trajectories give an independent product-descent obstruction and explicit integral-pair bounds. Neither the cycle problem nor the divergence problem is settled here.
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. Neither the cycle problem nor the divergence problem is settled here.
 \end{abstract}
 \noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
 
@@ -202,6 +202,75 @@ If two states follow the same binary branch, a strict ordering of their correspo
 \end{proof}
 In particular repeating a primitive binary word introduces no new integral colored periodic points. Moreover a Weyl permutation cannot induce a nontrivial time shift on an off-axis orbit: the signs of $a,b,a-b$ are invariant by Theorem~\ref{thm:pol}, so the relative order of $2a-b,2b-a,-a-b$ is preserved. Permuting these values can preserve that order only by fixing the triple. Every off-axis cycle therefore has six distinct Weyl-conjugate cycles, even when starting points are forgotten.
 
+\subsection{Rational periods and local color counts}
+The integer hypothesis in Theorem~\ref{thm:periodlock} matters.
+The colors $1,\omega$ repeated give the rational point
+$-(3+2\omega)/5$ of period two, with constant binary word. The exact
+correction to period locking is an order in a finite group.
+
+\begin{theorem}[Rational block returns]\label{thm:order}
+Suppose a periodic rational state $z$ has binary word $w$ repeated,
+where $w$ has length $k$ and $s$ ones. Write $A=3^s$, $B=2^k$, and
+let $q$ be the least positive integer such that $qz\in\E$.
+For every $e\ge1$,
+\[
+ F^{ek}z=z\quad\Longleftrightarrow\quad q\mid B^e-A^e.
+\]
+If $w$ is the least binary period, the least full period is
+$k\,\operatorname{ord}_q(AB^{-1})$, with order one for $q=1$.
+\end{theorem}
+\begin{proof}
+The block identity gives $B^e(F^{ek}z-z)=(A^e-B^e)z+C$ with $C\in\E$.
+The denominators remain divisors of the odd integer $q$. Thus
+$F^{ek}z-z\in\E$ precisely when $q\mid B^e-A^e$, by minimality of $q$.
+Such an integral difference persists under common binary branches:
+twice the next difference is integral, and its denominator is odd.
+If a difference coordinate is nonzero, it retains its strict sign
+by the integer gap argument of Theorem~\ref{thm:periodlock}. Comparing
+the two shifted trajectories at multiples of $ek$ would then give a
+strictly monotone coordinate on a periodic sequence. Hence the
+difference vanishes. Periodicity supplies a returning multiple of $k$,
+so $A$ as well as $B$ is invertible modulo $q$. Any full return shifts
+the binary word to itself, proving the least-period assertion.
+\end{proof}
+
+Let $R_v(m)$ count colorings of a marked binary word $v$ whose carry
+belongs to $m\E$. For $M_j=|B^j-A^j|$, $m\mid M_d$, put
+$Q=M_d/m$ and $e=\operatorname{ord}_Q(AB^{-1})$. Then
+\begin{equation}\label{eq:local}
+ R_{w^d}(m)=R_{w^e}(M_e/Q).
+\end{equation}
+Indeed $e\mid d$, and the left test says exactly that the reduced
+denominator divides $Q$. Theorem~\ref{thm:order} forces a return
+after $e$ blocks, so the colored word is a repetition of its first $e$
+blocks. Conversely, repetition leaves the rational candidate unchanged.
+The two tests therefore identify the same marked points, even if
+$m$ and $Q$ share primes. In particular
+\[
+ R_{w^d}(M_d/M_1)=3^s .
+\]
+Every surviving coloring repeats one block. For $s>0$ this gives
+exactly one three-element orbit of monochromatic words and
+$(3^s-3)/6$ free orbits of the Weyl group $S_3$ acting on the three
+defining weights of $SU(3)$. The basis of accepted colorings thus
+affords one three-point permutation representation plus that many
+copies of the regular representation.
+
+\paragraph{A check on local correlations.}
+For $(k,s)=(8,5)$ one has $B-A=13$ and $B+A=499$.
+Among the $56$ doubled binary words of type $(16,10)$, formula
+\eqref{eq:local} predicts $56\cdot3^5=13608$ local hits modulo $499$
+and exactly the $96$ shorter integral hits modulo $13\cdot499$.
+The independent subset enumeration confirms both counts and finds
+no joint hits among the other $7952$ words.
+At prime length $19$ with $12$ ones this repetition mechanism is
+absent. There are $1482$ joint hits modulo $23\cdot311$, compared
+with $510.98$ predicted by conditional independence given the binary
+word. Conditioning also on the sorted color multiplicities gives
+$510.89$. These are deterministic comparisons to models. The
+remaining discrepancy is unexplained.
+
+
 \begin{theorem}[Binary fiber dimension]\label{thm:fiberdim}
 Let $w$ be an infinite binary word and $s_k$ its number of ones before time $k$. The set $X_w\subset\E_2$ of states with this binary itinerary has Hausdorff dimension
 \[
@@ -268,8 +337,255 @@ For any nonperiodic positive integer orbit and $0\le\beta<8/9$, the indices with
 \begin{proof}
 The scalar product is $x_i=x_0M_i\prod_{j<i,\ x_j\ {\rm odd}}(1+1/(3x_j))$. After the first odd step all states are units modulo three. Sort the remaining distinct odd three-units $u_j\ge3j-2$. For $j\ge3$, Bernoulli's inequality applied to $(1-1/(3u_j+1))^9$ and then inversion give $(1+1/(3u_j))^9\le(3u_j+1)/(3u_j-8)\le(j-1)/(j-2)$. The factors telescope, and the at most three omitted factors are each bounded by $4/3$. This proves the norm bounds. Distinct positive integers have maximum at least $N+1$; at most $\lfloor Cx_0 A(N+1)^{1/9}\rfloor$ of them can be below that latter threshold. Taking $A=(N+1)^\beta$ proves the density statement.
 \end{proof}
-The scarcity result is a logarithmic refinement of the critical-frequency obstruction, not a proof that a divergent itinerary cannot exist. A critical nonperiodic scalar itinerary must exceed critical odd count by a logarithmic surplus at density-one times, but could still have zero lower exponential growth rate. Exact finite comparisons and counterexamples are recorded in \texttt{critical\_growth\_distortion.js} and \texttt{critical\_prefix\_scarcity.js}; the proofs are not kernel-verified.
+This finite estimate is a logarithmic refinement of the critical-frequency obstruction, not a proof that a divergent itinerary cannot exist. A critical nonperiodic scalar itinerary must exceed critical odd count by a logarithmic surplus at density-one times, but could still have zero lower exponential growth rate. Exact finite comparisons and counterexamples are recorded in \texttt{critical\_growth\_distortion.js} and \texttt{critical\_prefix\_scarcity.js}; the proofs are not kernel-verified.
 
+
+\subsection{Scalar visits to bounded intervals}
+
+For a positive odd denominator $q$ let $T_q$ act on the signed integer
+numerator by $x/2$ for even $x$ and $(3x+q)/2$ for odd $x$. We now
+obtain a bound independent of the length of a distinct segment. The
+constant is large, so Corollary~\ref{cor:criticalscarcity} can give
+better finite estimates.
+
+\begin{theorem}[Counting by shifted endpoints]\label{thm:sparse}
+Let $Q\ge q$ be an integer, $h\ge0$, and $S$ a set of integers with
+$|x|<Q32^h$ on which $T_q^{5h}$ is injective. Then
+\[
+ |S|\le4Q27^h+2Q29^h.
+\]
+For the set of inputs of any finite segment without repeated inputs,
+or any finite set of periodic points, one consequently has
+\begin{equation}\label{eq:tail}
+ \sum_{\substack{x\in S\\ |x|\ge Q}}\frac1{|x|}\le1824,
+\end{equation}
+where the latter sets need no size cutoff.
+\end{theorem}
+\begin{proof}
+Put $k=5h$. A given parity prefix of length $k$ fixes a residue
+modulo $2^k$, so there are at most $2Q$ starts per word in the box.
+For $s$ odd steps the affine rule gives
+\[
+ 2^k |T_q^k x|+q\le 3^s(|x|+2^k q).
+\]
+This follows by induction, using $2|T_q x|\le3|x|+q$ on odd steps.
+When $s\le3h$ the outputs have magnitude less than $2Q27^h$.
+Injectivity bounds this part by $4Q27^h$.
+Give each word weight $3^s2^{k-s}$. The total over all words is
+$5^k$, and a word with $s>3h$ weighs at least $108^h$. Thus there
+are at most $2Q(3125/108)^h\le2Q29^h$ remaining starts.
+
+On a segment without repeated inputs, dropping the last $k$ inputs
+(or all of them if shorter) ensures injectivity of the $k$-step shift.
+On the union of cycles every shift is injective. For the shell
+$Q32^h\le|x|<Q32^{h+1}$ use the count at $h+1$, allowing $5(h+1)$
+extra points. Since $h+1\le29^h$, its contribution is at most
+$171(29/32)^h$. The geometric sum is $1824$.
+\end{proof}
+
+\begin{corollary}[Uniform scalar distortion]\label{cor:uniform}
+Write $x_i=T_q^i x$, $M_n=3^{s_n}/2^n$ and
+$W_q(x)=\max(q,|x|)$. If $x_0,\ldots,x_{n-1}$ are distinct, then
+\[
+ W_q(x_n)\le 2^{3652q+1} W_q(x) M_n.
+\]
+For every nonrepeating orbit $M_n\to\infty$ and $|x_n|/M_n$
+converges to a finite strictly positive limit.
+\end{corollary}
+\begin{proof}
+With $m_i=1$ or $3$ according to parity,
+$2W_q(x_{i+1})\le m_iW_q(x_i)+q$. Thus the distortion is at most
+$\prod_{i<n}(1+t_i)$ with $t_i=q/W_q(x_i)$. At most $2q$ inputs
+have $|x_i|<q$, so \eqref{eq:tail} gives $\sum t_i\le1826q$.
+The claimed constant follows from $1+t\le 2^{2t}$ for $t\ge0$.
+In the discrete formalization one can keep a partial product below
+$2^j(1+r)$, $0\le r\le1$, $j+r\le2\sum t_i$. On appending $t$,
+replace $r$ by $u=r+2t$ if $u\le1$, otherwise increment $j$ and
+use $(u-1)/2$.
+
+On a nonrepeating orbit $|x_n|\to\infty$ by discreteness, forcing
+$M_n\to\infty$. Beyond a finite prefix, the absolute logarithmic
+error at each odd step is
+$|\log(1+q/(3x_i))|\le q/(2|x_i|)$, and even steps have zero error.
+Equation~\eqref{eq:tail} bounds all partial sums of the absolute errors.
+No input is zero, so exponentiating gives the limit.
+\end{proof}
+
+\paragraph{A sharper exponent for the visit count.}
+Let $\rho=\log_3 2$ and $\alpha=-\rho\log_2\rho-(1-\rho)\log_2(1-\rho)
+\simeq0.949956$. For a distinct segment, a nonrepeating orbit, or
+the union of all periodic points at fixed $q$, let $N_j$ count
+its distinct inputs of magnitude below $q2^j$. Then
+\begin{equation}\label{eq:entropycount}
+ N_j=O\left(q\,2^{\alpha j}/\sqrt{j+1}\right)
+\end{equation}
+with an absolute constant. Indeed shift by $j$ steps. If the first
+$j$ steps have at most $\lfloor\rho(j-2)\rfloor$ ones, the affine
+bound puts the endpoint below $q2^{j-1}$ in magnitude. Dropping
+up to $j$ terminal inputs for a finite segment gives, for $j\ge2$,
+\[
+ N_j\le N_{j-1}+j+2q
+ \sum_{s>\lfloor\rho(j-2)\rfloor}^{j}\binom js .
+\]
+For large $j$ the ratios of consecutive terms in the tail are bounded
+above by a fixed number less than one since $\rho>1/2$.
+Stirling's bounds at the first term, whose index is $\rho j+O(1)$,
+give $O(2^{\alpha j}/\sqrt j)$. Summing the recurrence gives
+\eqref{eq:entropycount}, since the successive majorants grow geometrically
+for large $j$ and $N_1\le4q$.
+
+\paragraph{Intermediate drops and the endpoint exponent.}
+In fact,
+\begin{equation}\label{eq:bridge}
+ N_j=O\left(q\,2^{\alpha j}\frac{(1+\log j)^2}{j^{3/2}}\right)
+ \qquad(j\ge2).
+\end{equation}
+We give the additional argument since the power $3/2$ allows summation
+at the endpoint. Work with large $j$, set $D=\lceil4\log_2 j\rceil<j$,
+and again drop at most $j$ terminal inputs. Of the remaining starts,
+at most $N_{j-1}$ have $s_j\le\rho(j-2)$. Among the rest, at most
+$jN_{j-D}$ visit the smaller box of radius $q2^{j-D}$ in steps
+$1,\ldots,j$, by injectivity at each fixed shift. This costs
+$O(q2^{\alpha j}j^{1-4\alpha})$ by \eqref{eq:entropycount}.
+Crucially, the remaining words satisfy \emph{both}
+\[
+ s_j-\rho j>-2\rho,\qquad
+ s_t-\rho t\ge-H\quad(1\le t\le j),\qquad H=\rho(D+1).
+\]
+Indeed $|x_t|<2q\,2^{j-t}3^{s_t}$ by the affine bound. The deeper
+box is only used to impose the path restriction, leaving the terminal
+threshold unchanged.
+
+Count these words using independent bits of parameter $\rho$. This
+is a counting measure on words, with no randomness assumption about
+orbits. Write $Z_t=s_t-\rho t$ and $v=\rho(1-\rho)$. For either
+$Z$ or $-Z$ and $b\ge0$, the probability of staying above or at
+$-b$ through time $l\ge1$ is $O((b+1)/\sqrt l)$. To see this, stop
+at the first exit from $[-b,\sqrt l]$ or time $l$, whichever comes
+first. For this bounded stopping time $\tau$ the mean of the stopped
+walk $Y$ is zero and $\mathbb E Y^2=v\mathbb E\tau$, by summing the
+mean and second-moment increments. Overshoots are at most one.
+Taking expectations of $(Y+b+1)(\sqrt l+1-Y)\ge0$ bounds
+$\mathbb E\tau$ by $(b+1)(\sqrt l+1)/v$. The chance of an upper exit
+is at most $(b+1)/(\sqrt l+b+1)$ by the mean identity, and the chance
+of no exit is at most $\mathbb E\tau/l$. Their sum suffices.
+
+Now fix $Z_j=z>-2\rho$. The first $l=\lfloor j/3\rfloor$ increments
+must stay above or at $-H$ in partial sum. Read the final $l$
+increments in reverse order with signs changed. Their partial sums
+are $Z_{j-t}-z\ge-H-z$ for $t\le l$. These two conditions involve
+disjoint sets of bits. For every choice of the outer thirds satisfying
+them, the middle block must have one prescribed count, of probability
+$O(j^{-1/2})$ by the binomial mode bound from Stirling's formula.
+Thus the probability of the joint restrictions and this endpoint is
+at most
+\[
+ O\big((H+1)(H+z+1)j^{-3/2}\big).
+\]
+Each such word has probability
+$2^{-\alpha j}(\rho/(1-\rho))^z$. Dividing and summing over
+the possible $z$ in steps of one contributes only a geometric tail
+and its first moment, since $\rho>1/2$. There are therefore
+$O(2^{\alpha j}(H+1)^2j^{-3/2})$ words. Multiply by $2q$,
+add the discarded and shifted counts, and sum the recurrence for
+$N_j-N_{j-1}$ to obtain \eqref{eq:bridge}.
+
+\begin{corollary}[Summability at the entropy exponent]
+For any nonrepeating scalar orbit of fixed odd denominator,
+\[
+ \sum_{n\ge0} M_n^{-\alpha}<\infty.
+\]
+For fixed $q$, over all distinct positive primitive cycles $C$ of
+$T_q$ on integer numerators, writing $k_C,s_C$ for their lengths
+and odd counts,
+\[
+ \sum_C (k_C\log2-s_C\log3)^\alpha<\infty.
+\]
+\end{corollary}
+\begin{proof}
+In either set the sum of $|x|^{-\alpha}$ over nonzero numerators
+converges, since the dyadic shells in \eqref{eq:bridge} give a tail
+bounded by a constant times $\sum_j(1+\log j)^2j^{-3/2}$.
+For an orbit, use Corollary~\ref{cor:uniform}. For a positive cycle,
+the log gap equals $\sum_{x\in C,\ x\ {\rm odd}}\log(1+q/(3x))$.
+Use $\log(1+t)\le t$ and subadditivity of the $\alpha$ power,
+then disjointness of cycles.
+\end{proof}
+In particular, for any nonrepeating scalar orbit
+\[
+ \#\{n<N:M_n\le(n+1)^{1/\alpha}\}
+ =O_{x,q}\left(\frac{N(1+\log\log N)^2}{(\log N)^{3/2}}\right)
+ \qquad(N\ge3).
+\]
+All these distinct inputs have magnitude at most a constant times
+$N^{1/\alpha}$ by Corollary~\ref{cor:uniform}. Applying
+\eqref{eq:bridge} proves the estimate. Thus the logarithmic surplus
+coefficient at density-one times improves from any $\beta<8/9$ to
+$1/\alpha>1.052$. This still allows zero lower exponential growth.
+On the positive integer axis convergence of the inverse multiplier
+series at $\alpha$ is equivalent to nonrepetition, since every
+positive cycle has multiplier strictly below one. The new constraint
+on the union of cycles permits infinitely many sufficiently small
+gaps. Neither conclusion solves the scalar problem.
+
+\subsection{A critical code that passes the growth tests}
+
+The growth restrictions leave a separate arithmetic question about
+repeated parity blocks. For any nonrepeating rational scalar orbit
+with $M_i=O((i+1)^\gamma)$, the number $p(L)$ of different length-$L$
+blocks in its parity sequence satisfies
+\[
+ \liminf_{L\to\infty} \frac{\log_2 p(L)}{L}\ge1/\gamma
+ \qquad(\gamma>0).
+\]
+Indeed the first $N$ numerators have magnitude $O(N^\gamma)$ by
+Corollary~\ref{cor:uniform}. Agreement of $L$ bits makes their
+difference divisible by $2^L$. Taking $N=\lfloor c2^{L/\gamma}\rfloor$
+with a sufficiently small fixed $c>0$ forces all these blocks to differ.
+
+Here is an explicit boundary case. Start with
+$b_i=\lfloor(i+1)\rho\rfloor-\lfloor i\rho\rfloor$ for $i\ge0$.
+Insert two ones immediately before each base digit with index
+$1,2,4,8,\ldots$, without renumbering the base digits. The resulting
+word has frequency $\rho$, hence ambient binary-fiber dimension one.
+If a prefix of length $n$ consumes $u$ base digits and $v$ inserted
+digits, then
+\[
+ M_n=\frac{3^{\lfloor u\rho\rfloor}}{2^u}(3/2)^v .
+\]
+For $2^t\le u<2^{t+1}$ we have $2t\le v\le2t+2$, so $M_n$
+is bounded above and below by positive multiples of $(n+1)^\gamma$
+with $\gamma=\log_2(9/4)$. In particular $\alpha\gamma>1$:
+$\rho<2/3$ gives $\alpha>H_2(2/3)=\log_2 3-2/3>8/9$ and
+$\gamma>9/8$. Thus even the endpoint inverse series converges.
+
+Nevertheless the unique scalar $2$-adic realization is irrational.
+The irrational frequency excludes eventual repetition of the states.
+Take $t\ge2$ and $L=2^{t-1}-1$. The $2^t$ base digits starting at
+index $2^t$ are uninterrupted after the insertion there. Their first
+$L+2$ starting positions fit length-$L$ windows, yet at most $L+1$
+different blocks occur. Indeed the successive floor differences are
+determined by the fractional part of $i\rho$, cut at the $L$ thresholds
+$1-\{j\rho\}$ for $1\le j\le L$. Thus two positions $i<j$ in the
+modified word agree for $L$ digits. Their numerators would differ by at
+least $2^L$, impossible at polynomial height and $j=O(L)$.
+This excludes the scalar realization only. Other colorings of the
+same binary itinerary are a different question.
+
+For an explicit finite certificate, retain enough subsequent digits to
+see the two windows first disagree. Any matching rational start $x/q$
+then has different numerators at $i,j$. The affine formula gives
+\[
+ |x_n|\le M_n\left(|x|+\frac q3\sum_{\ell<n}M_\ell^{-1}\right).
+\]
+The full sum of reciprocals is at most
+$1+3\sum_{t\ge0}(2^t+2)(4/9)^t<39$, grouping by consumed base digits.
+Hence $2^L\le28(9/4)^{t+1}\max(|x|,q)$.
+For example, positions $11262$ and $12316$ (zero based) agree for
+$4096$ bits and then disagree. With $t=13$ the first $16413$ bits
+force $\max(|x|,q)\ge2^{4073}$, as checked in
+\texttt{critical\_word.py}. This construction gives no positive
+integer trajectory with the specified code.
 
 \section{Complementary trajectories and limits of symbolic symmetry}
 \label{sec:complement}
@@ -552,7 +868,7 @@ The carry triangle places scalar periodic candidates at distinguished extreme po
 
 A possible further direction is to bound zero-sum subset counts or the geometry of extremal integral candidates uniformly as $k$ grows, in a way that incorporates real height and not just modular data. For the scalar no-cycle problem the required vertex exclusion remains $D\nmid H$ for every relevant nontrivial positive word. The nonexistence of divergent scalar orbits is a separate unresolved problem. The critical dimension gives a necessary condition for divergence; actual growth distortion and logarithmic surplus scarcity refine that condition but do not establish a subcritical itinerary or an independent scarcity contradiction for every positive integer. The complementary rationality criterion remains conditional on the scalar axis, and its global extension is disproved by Theorem~\ref{thm:s4}. The companion-denominator bound \eqref{eq:complementdenom}, strengthened by the finite sieve to $r>10000$ and by the multi-step capacity bound with external inputs to $r>272405660377$, does not exclude primitive positive scalar cycles. Neither open problem is settled here.
 
-\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The original census accompanies draft 0.1; the complementary-product experiment was executed for draft 0.2. The proofs in the manuscript are mathematical arguments; the Lean project targets the discrete height and product cores, with kernel verification status recorded in the research backlog. The full 2-adic, Hausdorff, and rationality-preservation statements are not yet formalized. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
+\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The original census accompanies draft 0.1; the complementary-product experiment was executed for draft 0.2. Lean kernel replay checks the discrete subcritical return proof, scalar parity and complementary results, rational block congruence in numerator coordinates, the finite counting and reciprocal estimates, and uniform distortion and contraction. The entropy estimates \eqref{eq:entropycount} and \eqref{eq:bridge}, their summability consequences, the critical code example and the local projector counts are paper arguments. The full 2-adic, Hausdorff, and rationality-preservation statements are not yet formalized. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
 
 \begin{thebibliography}{99}\small
 \bibitem{terras} R.~Terras, A stopping time problem on the positive integers, \emph{Acta Arithmetica} 30 (1976), 241--252. \href{https://doi.org/10.4064/aa-30-3-241-252}{doi:10.4064/aa-30-3-241-252}.

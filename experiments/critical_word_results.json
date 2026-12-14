@@ -1,0 +1,82 @@
+[
+  {
+    "t": 6,
+    "L": 31,
+    "i": 91,
+    "j": 110,
+    "match": 34,
+    "precision": 145,
+    "lower_height_power_of_two": 18,
+    "integral_height_bits": 144
+  },
+  {
+    "t": 7,
+    "L": 63,
+    "i": 185,
+    "j": 204,
+    "match": 63,
+    "precision": 268,
+    "lower_height_power_of_two": 48,
+    "integral_height_bits": 267
+  },
+  {
+    "t": 8,
+    "L": 127,
+    "i": 318,
+    "j": 402,
+    "match": 128,
+    "precision": 531,
+    "lower_height_power_of_two": 111,
+    "integral_height_bits": 530
+  },
+  {
+    "t": 9,
+    "L": 255,
+    "i": 704,
+    "j": 788,
+    "match": 256,
+    "precision": 1045,
+    "lower_height_power_of_two": 238,
+    "integral_height_bits": 1044
+  },
+  {
+    "t": 10,
+    "L": 511,
+    "i": 1049,
+    "j": 1133,
+    "match": 511,
+    "precision": 1645,
+    "lower_height_power_of_two": 493,
+    "integral_height_bits": 1641
+  },
+  {
+    "t": 11,
+    "L": 1023,
+    "i": 2162,
+    "j": 2647,
+    "match": 1023,
+    "precision": 3671,
+    "lower_height_power_of_two": 1004,
+    "integral_height_bits": 3670
+  },
+  {
+    "t": 12,
+    "L": 2047,
+    "i": 5116,
+    "j": 6170,
+    "match": 2049,
+    "precision": 8220,
+    "lower_height_power_of_two": 2026,
+    "integral_height_bits": 8217
+  },
+  {
+    "t": 13,
+    "L": 4095,
+    "i": 11262,
+    "j": 12316,
+    "match": 4096,
+    "precision": 16413,
+    "lower_height_power_of_two": 4073,
+    "integral_height_bits": 16411
+  }
+]

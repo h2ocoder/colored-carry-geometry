@@ -45,6 +45,8 @@ These are marked periodic points for the specific word, not counts of primitive 
 
 Sections 7 and 8 connect the Hausdorff dimension of a binary fiber with rational periodicity. Only the six Weyl permutations fixing zero preserve rationality globally among the 24 individual letter permutations. The simultaneous height estimate quantifies how closely two rational scalar starts can follow complementary codes from the expanding line. It leaves open which of the two infinite codes has irrational scalar realization.
 
+The [latest research note](research/Shift-counts-and-periods.md) gives the scalar counting argument and rational period criterion. A nonrepeating scalar trajectory must have $3^{s_n}/2^n$ tending to infinity, where $s_n$ counts odd steps. The manuscript strengthens this to inverse-power summability on paper and constructs a critical binary code satisfying that test whose scalar realization is irrational. These conditions do not settle Collatz.
+
 ## Reproduce
 
 The core experiments use only the Python 3 standard library (Python 3.8+):
@@ -67,8 +69,8 @@ The share figure is generated from exact word data; regenerate it with `python3 
 
 ## Status and scope
 
-- Draft 0.2 (December 14, 2026); mathematical review welcome.
-- Lean kernel replay covers the discrete subcritical return theorem for fixed odd denominators, the expanding line, complementary scalar periodicity and the finite no-repeat lemma. See the [research log and backlog](research/Backlog.md) for commands, remaining paper proofs and counterexamples.
+- Draft 0.3 (December 14, 2026); mathematical review welcome.
+- Lean kernel replay covers the discrete subcritical return theorem for fixed odd denominators, the expanding line, complementary scalar periodicity, rational block returns, finite visit counts, uniform distortion and the divergence of the multiplier under nonrepetition. See the [research log and backlog](research/Backlog.md) for commands, remaining paper proofs and counterexamples.
 - No claim of priority for the generalized map, affine certificates, or the classical cycle formula. The face classification and edge-count formula are the focus of this note.
 - Neither exclusion of nontrivial positive scalar cycles nor exclusion of divergent scalar orbits has been established.
 - The manuscript acknowledges AI assistance. Author attribution and licensing should be confirmed by the project owner before formal publication; this package does not select a license on their behalf.
