@@ -228,6 +228,42 @@ Here $u_i=0$ on even steps and a unit correction otherwise, with coordinate norm
 \end{proof}
 The equality between the odd multiplier and the number of odd colors is responsible for the critical dimension one. For Haar-typical points of $\E_2$ the odd frequency is $3/4$ and the dimension is $(3/4)\log_2 3>1$; on a scalar axis the corresponding Haar frequency is $1/2$ and the ambient fiber dimension is $(1/2)\log_2 3<1$. These measure statements do not apply automatically to the countable, Haar-null rational points. The scalar odd-frequency obstruction itself is classical \cite{monks}; here it is identified with the dimension of the higher-rank color fiber.
 
+\begin{theorem}[Actual growth on distinct rational lattice trajectories]\label{thm:growthdistortion}
+Let $z_i=(a_i+b_i\omega)/q$ be a rational trajectory with fixed positive odd denominator $q$. Write $R_i=\max(|a_i|,|b_i|)$ and $M_N=3^{s_N}/2^N$. Suppose the first $N$ input states are distinct and all $N+1$ states are nonzero. If $B$ counts the inputs of radius less than $q$, then
+\[
+ \left|\log(R_N/R_0)-\log M_N\right|
+ \le 2\sqrt{2}\,q\sqrt N+B\log(3q),
+ \qquad B\le(2q-1)^2-1.
+\]
+In particular every non-eventually-periodic rational trajectory satisfies
+\[
+ \liminf_{N\to\infty}\frac{\log\|z_N\|_\infty}{N}
+   =(d_w-1)\log2,
+\]
+and the analogous upper limit uses the upper odd-frequency exponent.
+\end{theorem}
+\begin{proof}
+An even step satisfies $2R_{i+1}=R_i$; a nonzero color satisfies $3R_i-q\le2R_{i+1}\le3R_i+q$ by the max-norm triangle inequalities. If $R_i\ge q$, the absolute log discrepancy from the homogeneous factor is at most $-\log(1-q/(3R_i))\le q/(2R_i)$. Otherwise the positive integer output radius gives discrepancy at most $\log(3q)$. For the sorted input radii $r_j$, distinct nonzero lattice pairs imply $j\le (2r_j+1)^2-1\le8r_j^2$. Thus $\sum_i1/R_i\le4\sqrt{2N}$. Summing the local discrepancies proves the bound. A nonperiodic rational trajectory has distinct states and never hits zero, so $B$ is bounded independently of $N$. Divide by $N$ and apply Theorem~\ref{thm:fiberdim}.
+\end{proof}
+This is a statement about the full real norm, not just the homogeneous multiplier. Supercritical nonperiodic rational orbits have positive lower exponential growth rate; at critical dimension the lower rate is zero even though local finiteness forces escape. The nonperiodicity restriction matters (the scalar fixed point $-1$ is a counterexample otherwise). The qualitative asymptotic also follows directly by averaging local discrepancies tending to zero; the packing proof gives a finite $O_q(\sqrt N)$ error.
+
+\begin{corollary}[Scarcity of low-surplus scalar prefixes]\label{cor:criticalscarcity}
+Let $x_0,\ldots,x_N$ be distinct positive integer scalar states, $s_i$ the original odd count, $M_i=3^{s_i}/2^i$, and $C=64/27$. For all $0\le i\le N$,
+\[
+ x_0M_i\le x_i\le Cx_0M_i(i+1)^{1/9}.
+\]
+Consequently $\max_{i\le N}M_i\ge (N+1)^{8/9}/(Cx_0)$, and for every $A>0$,
+\[
+ \#\{0\le i\le N:M_i\le A\}\le Cx_0 A(N+1)^{1/9}.
+\]
+For any nonperiodic positive integer orbit and $0\le\beta<8/9$, the indices with $s_i\log_2 3-i\le\beta\log_2(i+1)$ have asymptotic density zero.
+\end{corollary}
+\begin{proof}
+The scalar product is $x_i=x_0M_i\prod_{j<i,\ x_j\ {\rm odd}}(1+1/(3x_j))$. After the first odd step all states are units modulo three. Sort the remaining distinct odd three-units $u_j\ge3j-2$. For $j\ge3$, Bernoulli's inequality applied to $(1-1/(3u_j+1))^9$ and then inversion give $(1+1/(3u_j))^9\le(3u_j+1)/(3u_j-8)\le(j-1)/(j-2)$. The factors telescope, and the at most three omitted factors are each bounded by $4/3$. This proves the norm bounds. Distinct positive integers have maximum at least $N+1$; at most $\lfloor Cx_0 A(N+1)^{1/9}\rfloor$ of them can be below that latter threshold. Taking $A=(N+1)^\beta$ proves the density statement.
+\end{proof}
+The scarcity result is a logarithmic refinement of the critical-frequency obstruction, not a proof that a divergent itinerary cannot exist. A critical nonperiodic scalar itinerary must exceed critical odd count by a logarithmic surplus at density-one times, but could still have zero lower exponential growth rate. Exact finite comparisons and counterexamples are recorded in \texttt{critical\_growth\_distortion.js} and \texttt{critical\_prefix\_scarcity.js}; the proofs are not kernel-verified.
+
+
 \section{Complementary trajectories and limits of symbolic symmetry}
 \label{sec:complement}
 The four-symbol code admits every label permutation in $S_4$ as an autoconjugacy via $Q$. We distinguish these particular symbol permutations from arbitrary shift automorphisms. The geometric $S_3$ fixes zero and permutes the three other labels. The rationality of the remaining autoconjugacies is more delicate.
@@ -387,7 +423,7 @@ For a positive primitive companion cycle of period $k$, odd count $t$, and reduc
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
-A possible further direction is to bound zero-sum subset counts or the geometry of extremal integral candidates uniformly as $k$ grows, in a way that incorporates real height and not just modular data. For the scalar no-cycle problem the required vertex exclusion remains $D\nmid H$ for every relevant nontrivial positive word. The nonexistence of divergent scalar orbits is a separate unresolved problem. The critical dimension gives a necessary condition for divergence but does not establish a subcritical itinerary for every positive integer. The complementary rationality criterion remains conditional on the scalar axis, and its global extension is disproved by Theorem~\ref{thm:s4}. The companion-denominator bound \eqref{eq:complementdenom}, strengthened by the finite sieve to $r>10000$ and by the multi-step capacity bound with external inputs to $r>272405660377$, does not exclude primitive positive scalar cycles. Neither open problem is settled here.
+A possible further direction is to bound zero-sum subset counts or the geometry of extremal integral candidates uniformly as $k$ grows, in a way that incorporates real height and not just modular data. For the scalar no-cycle problem the required vertex exclusion remains $D\nmid H$ for every relevant nontrivial positive word. The nonexistence of divergent scalar orbits is a separate unresolved problem. The critical dimension gives a necessary condition for divergence; actual growth distortion and logarithmic surplus scarcity refine that condition but do not establish a subcritical itinerary or an independent scarcity contradiction for every positive integer. The complementary rationality criterion remains conditional on the scalar axis, and its global extension is disproved by Theorem~\ref{thm:s4}. The companion-denominator bound \eqref{eq:complementdenom}, strengthened by the finite sieve to $r>10000$ and by the multi-step capacity bound with external inputs to $r>272405660377$, does not exclude primitive positive scalar cycles. Neither open problem is settled here.
 
 \paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The original census accompanies draft 0.1; the complementary-product experiment was executed for draft 0.2. The proofs in the manuscript are mathematical arguments; the Lean project targets the discrete height and product cores, with kernel verification status recorded in the research backlog. The full 2-adic, Hausdorff, and rationality-preservation statements are not yet formalized. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
 

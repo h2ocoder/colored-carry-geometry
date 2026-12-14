@@ -18,7 +18,7 @@ Define the finite-depth fiber exponent d_k=(s_k/k)log_2(3). The forward real mul
 
     log_2(3^s_k/2^k)/k = d_k-1.
 
-Thus the lower real logarithmic growth rate of the homogeneous part is (dim_H X_w-1)*log(2). The critical dimension 1 is specific to the equality between the odd multiplier 3 and the number of available nonzero colors 3. It is not a statement that full real orbits grow at precisely the homogeneous rate.
+Thus the lower real logarithmic growth rate of the homogeneous part is (dim_H X_w-1)*log(2). The critical dimension 1 is specific to the equality between the odd multiplier 3 and the number of available nonzero colors 3. For arbitrary orbits this is not a statement that full real orbits grow at precisely the homogeneous rate. The later [growth distortion theorem](Critical-growth-distortion.md) proves equality of lower and upper actual and homogeneous logarithmic rates for nonperiodic rational-coordinate orbits, with an explicit finite packing bound.
 
 ## 2. Critical-dimension theorem for rational states
 
