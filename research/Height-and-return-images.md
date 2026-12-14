@@ -2,6 +2,8 @@
 
 14 December 2026. Paper arguments for the shortened positive integer map. Selected counting and affine lemmas are in [VisitPacking.lean](../lean/ColoredCarry/VisitPacking.lean). The asymptotic theorems are not formalized. Neither scalar problem is settled.
 
+**Later refinement.** The [paired-window argument](Paired-windows.md) improves the common late image to $O(H^{\alpha-10^{-8}})$ after $O(\log H)$ visits. It uses a separate external Diophantine theorem. The results below are the earlier estimates.
+
 ## 1. Two clocks give two different exclusions
 
 Put $S_H=\{1,\ldots,H\}$, and let $P_H(x)$ for $x\in S_H$ be the **next** visit to $S_H$ under $T$. Leave it undefined if there is no next visit. A path may spend arbitrarily many steps above $H$. Write

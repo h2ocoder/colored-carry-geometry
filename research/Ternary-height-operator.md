@@ -2,6 +2,8 @@
 
 14 December 2026. Paper proof for the shortened Collatz map, using the common return image in [Height and return images](Height-and-return-images.md). The finite contraction inequality has a [Lean proof](../lean/ColoredCarry/HeightOperator.lean). The asymptotic application and numerical enclosures are outside Lean.
 
+**Later refinement.** The [paired-window argument](Paired-windows.md) improves the common late image to $O(H^{\alpha-10^{-8}})$ after $O(\log H)$ visits. It uses a separate external Diophantine theorem. The results below are the earlier estimates.
+
 ## 1. What information to retain
 
 For $1\le X\le H$, $q=3^h$, $h\ge0$, let $U_{q,c}(X,H)$ count the **distinct** positive integers at most $H$ ever visited by **any** start $1\le n\le X$ with $n\equiv c\bmod q$. Include time zero. Do not restrict the intermediate values. The case $q=1$ pools every seed through $X$.
