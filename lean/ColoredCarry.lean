@@ -5,3 +5,4 @@ import ColoredCarry.ParityCoding
 import ColoredCarry.IntegralComplement
 import ColoredCarry.DenominatorClock
 import ColoredCarry.GlobalClock
+import ColoredCarry.TotientBound
