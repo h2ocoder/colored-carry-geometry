@@ -450,6 +450,20 @@ Fix a minimum floor $\ell$ and a window depth $h$. Consider the cyclic run word 
 \]
 This tends to infinity for fixed $h$, and even uniformly for $h\le(1-\varepsilon)\log_{12}\log k$ for any fixed $0<\varepsilon<1$, since $n$ is proportional to $k=2u+3v$. The required multiplier $1/\lambda$ is bounded. Hence the depth-$h$ relaxed upper-product test passes these nonintegral words, even if distinctness across different odd-run lengths is enforced. This is a counterfamily to the relaxation, not to a condition enforcing coherent affine successors. Exact examples through depth four are in \texttt{fixed\_depth\_counterfamily.js}. See \texttt{Fixed-depth-counterfamily.md} for proof and experimental scope. No kernel verification of this result is claimed.
 
+\paragraph{Coherent contraction clusters with single even runs.}
+Suppose every cyclic even run of a nontrivial positive integer cycle has length one. Every ordinary local minimum is then $n=6x+1$ with $x>0$ integral, since it is odd and has the form $(3m+1)/4$. The complete run $C_a=1^a0$ acts on normalized minima by
+\[
+ F_a(x)=\frac{3^a x+3^{a-1}-2^{a-1}}{2^{a+1}}.
+\]
+Thus $A=C_1$ is homogeneous, $F_1(x)=3x/4$. For $a\ge2$, $F_a(x)=r_a x+(r_a-1)p_a$, where $r_a>1$ and $0<p_a\le1$; the latter follows by comparing the carry $3^{a-1}-2^{a-1}$ to $3^a-2^{a+1}$. Composing expanding maps replaces $p_a$ by a convex combination of the shifts, so an arbitrary expanding stretch $W$ of these runs has the form $Rx+(R-1)p$ with $R>1$ and $0<p\le1$. At the endpoint $y$ of an actual contracting stretch $A^u$, integrality gives $3^u\mid y$ and $y\ge3^u$. For a mixed cyclic word, let $y_i$ denote the normalized valley preceding each expanding stretch, with $u_i$ the length of its preceding contracting stretch. Telescoping actual state ratios gives
+\[
+ \frac{2^k}{3^s}=\prod_{i=1}^b\left(1+\frac{p_i(1-R_i^{-1})}{y_i}\right),
+ \qquad 0<\Lambda=k\log 2-s\log 3<\sum_{i=1}^b3^{-u_i}.
+\]
+In particular the nontrivial cycle has at least one short contracting stretch, $u_i<\log_3(b(2s)^{14})$, by Rhin's bound as stated in Simons--de Weger (Acta Arith.\ 117 (2005), p.~61, Lemma~12), $\Lambda>\exp[-13.3(0.46057+\log s)]>(2s)^{-14}$.
+
+For $b=1$ put $u=u_1$ and $E=2^k-3^s$. The exact multiplier identity gives $Ey<3^s$, hence $E3^u<3^s$. If $v$ is the number of expanding complete runs, $s\ge u+2v$, $k=s+u+v$, and $u\ge2k-3s>s/6$ by $3^{12}>2^{19}$. Consequently $3^{s/6}< (2s)^{14}$. The exact inequality $3^{100}>1200^{14}$ and monotonicity of the log ratio for $s\ge600$ imply $s<600$. The executed integer certificate in \texttt{single\_even\_cluster.js} enumerates $3\le s<600$, $s+2\le k<2s$, retaining only $E>0$ and $E3^{\max(1,2k-3s)}<3^s$. The only surviving $(s,k)$ are $(3,5),(5,8),(10,16)$. For each, enumerate positive multiples $y$ of $3^{\max(1,2k-3s)}$ with $Ey<3^s$. The six distinct original minima $6y+1$ are $19,37,55,73,91,109$, all directly checked to reach $1$. All-A cycles are trivial and all-expanding cycles cannot return. Thus every nontrivial positive cycle with single even runs has at least two separated contracting stretches. This excludes the entire prior $B^vA^u$ family and allows arbitrary heterogeneous expanding stretches, rather than bounding the number of ordinary minima. The two-branch $a=1,2$ normalized map is classical (Yolcu, Aaronson and Heule, Proposition 4.15); novelty of the specific exclusion is not established. The proof uses a published transcendence bound and an executed finite certificate, not Lean verification. See \texttt{Coherent-single-even-clusters.md}. The general $b\ge2$ case and longer even runs remain open.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
