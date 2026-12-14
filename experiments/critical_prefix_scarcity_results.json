@@ -1,0 +1,15 @@
+{
+  "seeds": 1204,
+  "prefixes": 51382,
+  "polynomial_threshold_checks": 411056,
+  "fixed_threshold_checks": 359674,
+  "nonvacuous_polynomial_bounds": 0,
+  "nonvacuous_fixed_bounds": 3290,
+  "longest_nonvacuous_fixed_example": {
+    "seed": "327",
+    "N": 91,
+    "threshold": "1/16",
+    "low_prefixes": "7"
+  },
+  "periodic_counterexamples": 1
+}

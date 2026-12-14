@@ -7,35 +7,6 @@ No density assumption on any individual parity sequence is used. -/
 namespace ColoredCarry
 open Finset
 
-/-- Two starting numerators with the same k parity bits agree modulo 2^k. -/
-theorem scalar_prefix_dvd {q : ℤ} (hq : q % 2 = 1) (x y : ℤ) (k : ℕ)
-    (hp : ∀ t < k, scalarOrbit q x t % 2 = scalarOrbit q y t % 2) :
-    (2:ℤ)^k ∣ x-y := by
-  have hd : ∀ n t : ℕ, n+t ≤ k →
-      2^n ∣ (scalarOrbit q x t - scalarOrbit q y t).natAbs := by
-    intro n
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      intro t ht
-      have h : 2^(n+1) ∣ (2 * (scalarOrbit q x (t+1) - scalarOrbit q y (t+1))).natAbs := by
-        rw [pow_succ', Int.natAbs_mul]
-        exact Nat.mul_dvd_mul_left 2 (ih (t+1) (by omega))
-      have he := hp t (by omega)
-      have heq : 2 * (scalarOrbit q x (t+1) - scalarOrbit q y (t+1)) =
-          scalarOrbit q x t - scalarOrbit q y t ∨
-          2 * (scalarOrbit q x (t+1) - scalarOrbit q y (t+1)) =
-          3 * (scalarOrbit q x t - scalarOrbit q y t) := by
-        rw [scalarOrbit, scalarOrbit]
-        unfold scalarStep
-        split <;> split <;> omega
-      rcases heq with he' | he'
-      · rwa [he'] at h
-      · rw [he', Int.natAbs_mul] at h
-        exact ((show Nat.Coprime 2 3 by decide).pow_left (n+1)).dvd_of_dvd_mul_left h
-  rw [← Int.natAbs_dvd_natAbs, Int.natAbs_pow]
-  exact hd k 0 (by omega)
-
 def visits (q x : ℤ) : ℕ → ℕ
   | 0 => 0
   | k+1 => visits q x k + if scalarOrbit q x k % 2 = 0 then 0 else 1
@@ -116,7 +87,7 @@ theorem box_mass {q : ℤ} (hq : q % 2 = 1) (Q k : ℕ) (s : Finset ℤ)
       · rw [neg_mul]; omega
       · omega
     · intro x hx y hy hh
-      have hd := scalar_prefix_dvd hq x y k (he x hx y hy)
+      have hd := scalar_parity_prefix_dvd q hq k x y (he x hx y hy)
       have hz := Int.sub_ediv_of_dvd_sub hd
       change x / 2^k = y / 2^k at hh
       rw [hh, sub_self] at hz

@@ -1,0 +1,37 @@
+{
+  "actual_prefix": {
+    "seed": "837799",
+    "N": 320,
+    "L": 350,
+    "min": "23",
+    "max": "1487492288",
+    "odd": 193,
+    "even": 127,
+    "height_plus_capacity_min": 66,
+    "odd_denominators_at_most_65_excluded_for_abs_y_at_most_1": 33
+  },
+  "seed_scan": {
+    "r_max": 500,
+    "eligible_seeds": 12723,
+    "unresolved_at_3000_steps": 0,
+    "encountered_primitive_cycles": 481,
+    "low_density_cycles": 225,
+    "low_density_with_minus_one": 150,
+    "low_density_bound_checks": 225,
+    "cycle_state_checks": 18736,
+    "max_low_density_period": 200,
+    "max_group_slack": 484,
+    "smallest_observed_group_to_deficit_ratio": {
+      "r": "5",
+      "k": 3,
+      "t": 1,
+      "g": 4,
+      "small_even": 2,
+      "positive_coset_even": 2,
+      "minus_one": true,
+      "minimum": "1"
+    }
+  },
+  "external_conditional_subgroup_order_strictly_above": "56965471698",
+  "external_conditional_order_if_minus_one_strictly_above": "113930943396"
+}

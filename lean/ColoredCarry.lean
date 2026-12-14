@@ -1,5 +1,13 @@
 import ColoredCarry.Entropy
 import ColoredCarry.Symbolic
+import ColoredCarry.CompanionBound
+import ColoredCarry.ParityCoding
+import ColoredCarry.IntegralComplement
+import ColoredCarry.DenominatorClock
+import ColoredCarry.GlobalClock
+import ColoredCarry.TotientBound
+import ColoredCarry.SuccessorCapacity
+import ColoredCarry.FiniteHeight
 import ColoredCarry.Parity
 import ColoredCarry.Rational
 import ColoredCarry.Sparsity

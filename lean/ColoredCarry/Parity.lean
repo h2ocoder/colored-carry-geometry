@@ -1,4 +1,4 @@
-import ColoredCarry.Symbolic
+import ColoredCarry.ParityCoding
 
 /-! Parity rigidity for both the expanding line and the scalar map. -/
 
@@ -37,37 +37,6 @@ theorem parity_rigid (f : ℕ → ℤ)
   have hz := Nat.eq_zero_of_dvd_of_lt hd Nat.lt_two_pow_self
   simp at hz
   omega
-
-theorem scalar_rigid {q x : ℤ} (hq : q % 2 = 1) (i j : ℕ)
-    (hp : ∀ t, scalarOrbit q x (i+t) % 2 = scalarOrbit q x (j+t) % 2) :
-    scalarOrbit q x i = scalarOrbit q x j := by
-  apply parity_rigid _ _ i j hp
-  intro u v he
-  rw [scalarOrbit, scalarOrbit]
-  unfold scalarStep
-  split <;> split <;> omega
-
-theorem complementary_transfer {q r x y : ℤ} (hr : r % 2 = 1)
-    (hp : ∀ n, scalarOrbit q x n % 2 ≠ scalarOrbit r y n % 2)
-    (hx : ScalarEventuallyPeriodic q x) : ScalarEventuallyPeriodic r y := by
-  obtain ⟨i,j,hij,he⟩ := hx
-  refine ⟨i,j,hij,scalar_rigid hr i j ?_⟩
-  intro t
-  have ht : scalarOrbit q x (i+t) = scalarOrbit q x (j+t) := by
-    induction t with
-    | zero => exact he
-    | succ t ih => exact congrArg (scalarStep q) ih
-  have hi := hp (i+t)
-  have hj := hp (j+t)
-  omega
-
-theorem complementary_both_periodic {q r x y : ℤ}
-    (hq : q % 2 = 1) (hr : r % 2 = 1)
-    (hp : ∀ n, scalarOrbit q x n % 2 ≠ scalarOrbit r y n % 2) :
-    ScalarEventuallyPeriodic q x ∧ ScalarEventuallyPeriodic r y := by
-  rcases complementary_one_periodic hq hr hp with hx | hy
-  · exact ⟨hx, complementary_transfer hr hp hx⟩
-  · exact ⟨complementary_transfer hq (fun n => (hp n).symm) hy, hy⟩
 
 /-- The parity of the positive coordinate on the expanding line and its
 complement cannot both be realized by fixed-odd-denominator scalar orbits. -/
@@ -124,7 +93,6 @@ theorem line_prefix_no_repeat {a q x : ℤ} {m L : ℕ}
   have hz := Nat.eq_zero_of_dvd_of_lt hd (by omega)
   omega
 
-#print axioms complementary_both_periodic
 #print axioms line_prefix_no_repeat
 #print axioms line_pair_obstruction
 

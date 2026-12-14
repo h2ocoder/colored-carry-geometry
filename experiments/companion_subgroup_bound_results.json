@@ -1,0 +1,131 @@
+{
+  "seed": 20261214,
+  "results": [
+    {
+      "d": 5,
+      "g": 4,
+      "phi": 4,
+      "index": 1,
+      "admissible_pairs": 2249,
+      "samples": 1000,
+      "cancelled": 152,
+      "nonprimitive": 0,
+      "long": 706,
+      "short": 142,
+      "synthetic": 24
+    },
+    {
+      "d": 7,
+      "g": 6,
+      "phi": 6,
+      "index": 1,
+      "admissible_pairs": 1481,
+      "samples": 1000,
+      "cancelled": 127,
+      "nonprimitive": 0,
+      "long": 686,
+      "short": 187,
+      "synthetic": 36
+    },
+    {
+      "d": 23,
+      "g": 11,
+      "phi": 22,
+      "index": 2,
+      "admissible_pairs": 816,
+      "samples": 1000,
+      "cancelled": 42,
+      "nonprimitive": 0,
+      "long": 559,
+      "short": 399,
+      "synthetic": 132
+    },
+    {
+      "d": 47,
+      "g": 23,
+      "phi": 46,
+      "index": 2,
+      "admissible_pairs": 390,
+      "samples": 1000,
+      "cancelled": 23,
+      "nonprimitive": 0,
+      "long": 186,
+      "short": 791,
+      "synthetic": 276
+    },
+    {
+      "d": 73,
+      "g": 36,
+      "phi": 72,
+      "index": 2,
+      "admissible_pairs": 241,
+      "samples": 1000,
+      "cancelled": 18,
+      "nonprimitive": 0,
+      "long": 26,
+      "short": 956,
+      "synthetic": 432
+    },
+    {
+      "d": 1081,
+      "g": 253,
+      "phi": 1012,
+      "index": 4,
+      "admissible_pairs": 37,
+      "samples": 1000,
+      "cancelled": 64,
+      "nonprimitive": 2,
+      "long": 0,
+      "short": 934,
+      "synthetic": 6072
+    }
+  ],
+  "witness": [
+    {
+      "p": 7,
+      "k": 70,
+      "s": 44,
+      "attempt": 11,
+      "word": "1111101011101011111011101010111101001011111010011111001110101010000001",
+      "raw_original_v": 1,
+      "raw_companion_v": 1,
+      "original_carry_v": 1,
+      "companion_carry_v": 0,
+      "original_reduced_denominator": "27974388361971438649",
+      "companion_reduced_denominator": "1180591618175545475095"
+    },
+    {
+      "p": 23,
+      "k": 297,
+      "s": 187,
+      "attempt": 14,
+      "word": "100111111111101111101111101111111110110111111010111100111010101010111011111111110011111110000110111001000100100110111011101101111011011110111110101111111010111011101000000110101111001010110110001001100100010010000110111110101000101111111111001000011001101010001011000110010000111001011111101011111",
+      "raw_original_v": 1,
+      "raw_companion_v": 1,
+      "original_carry_v": 2,
+      "companion_carry_v": 0,
+      "original_reduced_denominator": "3827375515891346119023003327225479851445848197443640699744614429785930569617558005393795",
+      "companion_reduced_denominator": "254629497041810760783555711051172270101001021986537494243145562917767491938630341206287623"
+    }
+  ],
+  "conditional": [
+    {
+      "d": 23,
+      "R": "512000000000",
+      "upper_k": "217661839008",
+      "upper_53k": "11536077467424"
+    },
+    {
+      "d": 47,
+      "R": "500000000000",
+      "upper_k": "217494096640",
+      "upper_53k": "11527187121920"
+    },
+    {
+      "d": 1081,
+      "R": "1040000000000",
+      "upper_k": "216359414888",
+      "upper_53k": "11467048989064"
+    }
+  ]
+}

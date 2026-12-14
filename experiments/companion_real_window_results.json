@@ -1,0 +1,66 @@
+{
+  "seeds": {
+    "limit": 50000,
+    "budget": 2000,
+    "resolved": 50000,
+    "unresolved": [],
+    "in_negative_unit_window": 42,
+    "cached_transitions": 79255
+  },
+  "explicit_families": [
+    {
+      "j": 1,
+      "m": 1,
+      "seed_bits": 1,
+      "companion_floor": 2
+    },
+    {
+      "j": 2,
+      "m": 3,
+      "seed_bits": 2,
+      "companion_floor": -1
+    },
+    {
+      "j": 3,
+      "m": 9,
+      "seed_bits": 8,
+      "companion_floor": -8
+    },
+    {
+      "j": 4,
+      "m": 27,
+      "seed_bits": 25,
+      "companion_floor": -16
+    },
+    {
+      "j": 5,
+      "m": 81,
+      "seed_bits": 79,
+      "companion_floor": -32
+    },
+    {
+      "j": 6,
+      "m": 243,
+      "seed_bits": 240,
+      "companion_floor": -64
+    },
+    {
+      "j": 7,
+      "m": 729,
+      "seed_bits": 725,
+      "companion_floor": -128
+    },
+    {
+      "j": 8,
+      "m": 2187,
+      "seed_bits": 2183,
+      "companion_floor": -256
+    },
+    {
+      "j": 9,
+      "m": 6561,
+      "seed_bits": 6556,
+      "companion_floor": -512
+    }
+  ]
+}

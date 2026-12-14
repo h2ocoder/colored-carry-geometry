@@ -18,11 +18,11 @@
 \definecolor{tealfig}{HTML}{147D73}\definecolor{violetfig}{HTML}{7556AB}\definecolor{orangefig}{HTML}{BD7024}
 \title{\textbf{Colored Carries and the Geometry of Periodic Points\\in an Eisenstein Extension of the Collatz Map}}
 \author{Working manuscript for the Collatz research project\\\small Author attribution to be confirmed}
-\date{December 14, 2026 \quad\textbullet\quad Draft 0.2}
+\date{December 14, 2026 \quad\textbullet\quad Draft 0.3 (research branch)}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. We prove eventual periodicity for rational points in binary fibers of Hausdorff dimension below one and classify rationality-preserving letter permutations. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. These results give a geometric refinement of the classical rational-cycle criterion, not a proof of the Collatz conjecture.
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We also prove period locking, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. Complementary scalar trajectories give an independent product-descent obstruction and explicit integral-pair bounds. Neither the cycle problem nor the divergence problem is settled here.
 \end{abstract}
 \noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
 
@@ -188,110 +188,116 @@ Assign odd positions in $S$ to color $1$ and the others to color $\omega$. The f
 \end{proof}
 The density $2^{s-k}$ of allowable residue classes does not guarantee an allowable split in the finite interval $[1,n-1]$. For $n=27$, for example, 26 initial positive splits reduce to two after 24 steps and to zero after 25 steps; the scalar orbit first falls below 27 only at step 59. These facts can be reproduced by keeping the set of live first coordinates: at an odd scalar step send $a$ to $(3a+(a\bmod2))/2$, and at an even scalar step keep only even $a$ and halve it. Thus the assertion that a nondegenerate two-color lift always survives until the first drop is false.
 
-\section{Critical dimension of a binary fiber}
-Extend \eqref{eq:map} to $\E_2=\Z_2[\omega]$, with distance $2^{-k}$
-when $k$ is the largest depth of agreement modulo $2^k\E_2$ (distance
-zero for equal points). Call a state rational if both coordinates are
-rational, hence have a common positive odd denominator. For $c\in\mathcal A$
-put $m_0=1$ and $m_c=3$ for $c\ne0$. Each inverse branch
-$y\mapsto(2y-c)/m_c$ is a similarity of ratio $1/2$ onto the class of
-$c$ modulo 2. Thus the full itinerary map $Q$ identifies length-$k$
-cylinders with residue classes modulo $2^k$. Completeness gives a unique
-point for every infinite word. This is the four-letter analogue of
-scalar parity coding \cite{bernstein}. In particular an eventually
-periodic full code forces eventual periodicity of the state.
+\section{Period locking and critical fiber dimension}
+\label{sec:entropy}
+We next consider infinite binary itineraries, which forget the choice of nonzero color but retain the choice of multiplier. Put $\E_2=\mathbb Z_2[\omega]$ and give it the metric
+$d(z,z')=2^{-\min(v_2(a-a'),v_2(b-b'))}$, with the usual convention for zero differences. Every inverse branch
+$g_u(y)=(2y-u)/m_u$, where $m_0=1$ and $m_u=3$ otherwise, maps $\E_2$ bijectively onto the residue class $u$ modulo $2\E_2$ and is a similarity of ratio $1/2$. Consequently the full four-symbol itinerary map $Q$ is an isometric bijection to the one-sided full shift with the common-prefix metric, and conjugates $F$ to the shift. This is a direct lattice analogue of scalar parity coding \cite{bernstein}.
 
-\begin{theorem}[Critical dimension]
-Let $X_w$ consist of points with binary itinerary $w$, recording only
-whether the correction is nonzero. Write $s_k$ for the number of ones
-among the first $k$ digits. Then
-\[
- d=\dim_H X_w=\liminf_{k\to\infty}\frac{s_k}{k}\log_2 3.
-\]
-If $d<1$, every rational point of $X_w$ is eventually periodic.
+\begin{theorem}[Period locking]\label{thm:periodlock}
+For an integer periodic point of $F$, its least period equals the least period of its binary itinerary.
 \end{theorem}
 \begin{proof}
-There are $3^{s_k}$ allowed depth-$k$ cylinders. For $t$ above the stated
-lower limit their total $t$-cost tends to zero along a subsequence.
-For positive $t$ below it, independent uniform choices at the ones give
-each allowed cylinder mass $3^{-s_k}\le C 2^{-kt}$ for a fixed $C$.
-Any nonempty set of positive diameter lies in a cylinder of that diameter,
-and singletons have zero mass in this case. Summing over any cover proves
-the lower bound, with dimension zero automatic when the lower limit vanishes.
+If two states follow the same binary branch, a strict ordering of their corresponding integer coordinates is preserved: on the odd branch $2(y'-x')=3(y-x)+\delta_y-\delta_x\ge1$ when $y>x$, since the corrections are in $\{-1,0,1\}$; halving also preserves strict order. Thus a strict inequality persists along any common binary prefix. If an orbit of least period $k$ has binary period $r\mid k$ and $F^r(z)\ne z$, compare these two states on a coordinate where they differ strictly. Their block iterates give a strictly monotone chain from $z$ to $F^k(z)=z$, a contradiction.
+\end{proof}
+In particular repeating a primitive binary word introduces no new integral colored periodic points. Moreover a Weyl permutation cannot induce a nontrivial time shift on an off-axis orbit: the signs of $a,b,a-b$ are invariant by Theorem~\ref{thm:pol}, so the relative order of $2a-b,2b-a,-a-b$ is preserved. Permuting these values can preserve that order only by fixing the triple. Every off-axis cycle therefore has six distinct Weyl-conjugate cycles, even when starting points are forgotten.
 
-Put $S_k=s_k\log 3-k\log 2$. Choose $0<\eta<(1-d)\log 2$.
-Then $S_k+\eta k$ is unbounded below. At each of its infinitely many
-strict record minima $n$, one has $S_n-S_j\le-\eta(n-j)$ for $0\le j\le n$.
-Iterating the affine rule with corrections $c_i$ gives, in the real
-coordinate max norm,
+\begin{theorem}[Binary fiber dimension]\label{thm:fiberdim}
+Let $w$ be an infinite binary word and $s_k$ its number of ones before time $k$. The set $X_w\subset\E_2$ of states with this binary itinerary has Hausdorff dimension
 \[
- z_n=e^{S_n}z_0+\tfrac12\sum_{i=0}^{n-1}c_i e^{S_n-S_{i+1}},
+ d_w=\liminf_{k\to\infty}\frac{s_k}{k}\log_2 3.
+\]
+In particular its real homogeneous multiplier $3^{s_k}/2^k$ has lower logarithmic growth rate $(d_w-1)\log 2$.
+\end{theorem}
+\begin{proof}
+The prefix tree has one allowed child at a zero and three at a one. Hence at depth $k$ the fiber meets $3^{s_k}$ ambient cylinders of diameter $2^{-k}$. Covering along a subsequence approaching the lower limit gives the upper bound. For the lower bound, give each allowed choice equal independent probability. Every depth-$k$ cylinder has mass $3^{-s_k}$. For every nonnegative exponent strictly below the stated limit this mass is at most a constant times $2^{-k d}$, where $d$ is that exponent. The ultrametric balls are cylinders at these scales, so the mass distribution principle gives the lower bound. The growth identity follows by taking logarithms.
+\end{proof}
+
+\begin{theorem}[Subcritical fibers have only eventually periodic rational states]\label{thm:subcritical}
+If $d_w<1$, every point of $X_w$ with rational coordinates has an eventually periodic $F$-orbit. Thus an itinerary that is not eventually periodic and has $d_w<1$ contains no rational state; any non-eventually-periodic integer orbit has $d_w\ge1$.
+\end{theorem}
+\begin{proof}
+Set $S_k=s_k\log3-k\log2$. Choose $\eta>0$ so that $S_k+\eta k$ is unbounded below. There are infinitely many increasing record-minimum times $t$ at which $S_t-S_j\le-\eta(t-j)$ for all $0\le j\le t$. The exact affine expansion in the coordinate max norm is
+\[
+ z_t=e^{S_t}z_0+\frac12\sum_{i=0}^{t-1}u_i e^{S_t-S_{i+1}},
  \qquad
- \|z_n\|_\infty\le e^{-\eta n}\|z_0\|_\infty+
+ \|z_t\|_\infty\le e^{-\eta t}\|z_0\|_\infty+
  \frac{1}{2(1-e^{-\eta})}.
 \]
-For $z_0\in q^{-1}\E$ with $q$ odd, each selected numerator
-$m_{c_i}qz_i+qc_i$ is even in $\E$. All record states therefore lie
-in a bounded subset of the same discrete lattice. Two coincide.
+Here $u_i=0$ on even steps and a unit correction otherwise, with coordinate norm at most one. The bound holds at all the record times. A rational point of $\E_2$ has a common odd coordinate denominator $q$; the parity-selected numerator stays divisible by two in each branch and every iterate lies in $q^{-1}\E$. A bounded region meets this lattice in finitely many points, so some state repeats.
 \end{proof}
+The equality between the odd multiplier and the number of odd colors is responsible for the critical dimension one. For Haar-typical points of $\E_2$ the odd frequency is $3/4$ and the dimension is $(3/4)\log_2 3>1$; on a scalar axis the corresponding Haar frequency is $1/2$ and the ambient fiber dimension is $(1/2)\log_2 3<1$. These measure statements do not apply automatically to the countable, Haar-null rational points. The scalar odd-frequency obstruction itself is classical \cite{monks}; here it is identified with the dimension of the higher-rank color fiber.
 
 The integer formulation used in Lean asks for some fixed integer $K>0$
 such that for every $C,N\in\mathbb N$ there is $n\ge N$ with
 $C(K+1)^n3^{s_n}<(2K)^n$. Indeed the logarithm of the ratio without
-$C$ is $S_n+n\log(1+1/K)$. For $d<1$ choose $K$ making this tilt
-smaller than $(1-d)\log 2$. Conversely $C=1$ gives
-$d\le1-\log_2(1+1/K)<1$. Neither argument handles equality.
+$C$ is $S_n+n\log(1+1/K)$. For $d_w<1$ choose $K$ making this tilt
+smaller than $(1-d_w)\log 2$. Conversely $C=1$ gives
+$d_w\le1-\log_2(1+1/K)<1$. Neither argument handles equality.
 
-\section{Complementary parities and symbolic symmetry}
-For rational scalar trajectories $x_i,y_i$ with odd denominators,
-assume exactly one is odd at every time. If neither repeats, each
-eventually leaves every bounded interval by discreteness. When both
-magnitudes exceed one, with $x_i$ odd, we have
+\begin{theorem}[Actual growth on distinct rational lattice trajectories]\label{thm:growthdistortion}
+Let $z_i=(a_i+b_i\omega)/q$ be a rational trajectory with fixed positive odd denominator $q$. Write $R_i=\max(|a_i|,|b_i|)$ and $M_N=3^{s_N}/2^N$. Suppose the first $N$ input states are distinct and all $N+1$ states are nonzero. If $B$ counts the inputs of radius less than $q$, then
 \[
- |x_{i+1}y_{i+1}|\le(3+1/|x_i|)|x_i y_i|/4<|x_i y_i|.
+ \left|\log(R_N/R_0)-\log M_N\right|
+ \le 2\sqrt{2}\,q\sqrt N+B\log(3q),
+ \qquad B\le(2q-1)^2-1.
 \]
-The other case is symmetric. The products lie in a fixed discrete
-lattice, so one orbit repeats. Complementation transfers eventual
-periodicity of its parity word to the other. Scalar parity coding is
-injective by the same inverse-branch argument, so both orbits repeat.
-
-\begin{theorem}[Letter permutations]
-Among the $24$ maps $Q^{-1}\sigma Q$ obtained by permuting individual
-letters, exactly the six fixing zero take every rational state to a
-rational state.
+In particular every non-eventually-periodic rational trajectory satisfies
+\[
+ \liminf_{N\to\infty}\frac{\log\|z_N\|_\infty}{N}
+   =(d_w-1)\log2,
+\]
+and the analogous upper limit uses the upper odd-frequency exponent.
 \end{theorem}
 \begin{proof}
-The permutations fixing zero are generated by rotation and conjugation,
-the Weyl group of the $A_2$ weight lattice with weights
-$(2a-b,2b-a,-a-b)/3$ for $a+b\omega$. They act integrally and commute
-with $F$. Suppose $\sigma(c)=0$ for a nonzero $c$, and choose another
-nonzero letter $e\ne c$. In the basis $(c,e)$ consider the two lattice
-points with coordinates $(1,-2)$ and $(-2,1)$. On $a+b=-1$ parities
-are opposite and the formula becomes
-\[
- (a,-1-a)\longmapsto(U(a),-1-U(a)),\qquad
- U(a)=(3a+(a\bmod 2))/2.
-\]
-The positive coordinate grows strictly, so neither full code is eventually
-periodic. Their letters are exchanged at every time. After relabeling,
-both codes use only $0$ and $\sigma(e)$, hence lie on the scalar axis
-$\Z_2\sigma(e)$ by inverse iteration. Their scalar parities are
-complementary. If both images were rational the preceding descent would
-make both codes eventually periodic, a contradiction.
+An even step satisfies $2R_{i+1}=R_i$; a nonzero color satisfies $3R_i-q\le2R_{i+1}\le3R_i+q$ by the max-norm triangle inequalities. If $R_i\ge q$, the absolute log discrepancy from the homogeneous factor is at most $-\log(1-q/(3R_i))\le q/(2R_i)$. Otherwise the positive integer output radius gives discrepancy at most $\log(3q)$. For the sorted input radii $r_j$, distinct nonzero lattice pairs imply $j\le (2r_j+1)^2-1\le8r_j^2$. Thus $\sum_i1/R_i\le4\sqrt{2N}$. Summing the local discrepancies proves the bound. A nonperiodic rational trajectory has distinct states and never hits zero, so $B$ is bounded independently of $N$. Divide by $N$ and apply Theorem~\ref{thm:fiberdim}.
 \end{proof}
-This gives a pair of witnesses with at least one irrational image for
-each excluded permutation. It does not identify which one. On the scalar
-axis, rationality of the parity complement of a given rational point is
-equivalent to eventual periodicity of that point. The reverse implication
-uses the rational affine fixed point of a periodic block and rational
-inverse branches for its prefix. Thus requiring this preservation on all
-positive integers would already assume eventual periodicity, leaving
-cycle exclusion separate.
+This is a statement about the full real norm, not just the homogeneous multiplier. Supercritical nonperiodic rational orbits have positive lower exponential growth rate; at critical dimension the lower rate is zero even though local finiteness forces escape. The nonperiodicity restriction matters (the scalar fixed point $-1$ is a counterexample otherwise). The qualitative asymptotic also follows directly by averaging local discrepancies tending to zero; the packing proof gives a finite $O_q(\sqrt N)$ error.
+
+\begin{corollary}[Scarcity of low-surplus scalar prefixes]\label{cor:criticalscarcity}
+Let $x_0,\ldots,x_N$ be distinct positive integer scalar states, $s_i$ the original odd count, $M_i=3^{s_i}/2^i$, and $C=64/27$. For all $0\le i\le N$,
+\[
+ x_0M_i\le x_i\le Cx_0M_i(i+1)^{1/9}.
+\]
+Consequently $\max_{i\le N}M_i\ge (N+1)^{8/9}/(Cx_0)$, and for every $A>0$,
+\[
+ \#\{0\le i\le N:M_i\le A\}\le Cx_0 A(N+1)^{1/9}.
+\]
+For any nonperiodic positive integer orbit and $0\le\beta<8/9$, the indices with $s_i\log_2 3-i\le\beta\log_2(i+1)$ have asymptotic density zero.
+\end{corollary}
+\begin{proof}
+The scalar product is $x_i=x_0M_i\prod_{j<i,\ x_j\ {\rm odd}}(1+1/(3x_j))$. After the first odd step all states are units modulo three. Sort the remaining distinct odd three-units $u_j\ge3j-2$. For $j\ge3$, Bernoulli's inequality applied to $(1-1/(3u_j+1))^9$ and then inversion give $(1+1/(3u_j))^9\le(3u_j+1)/(3u_j-8)\le(j-1)/(j-2)$. The factors telescope, and the at most three omitted factors are each bounded by $4/3$. This proves the norm bounds. Distinct positive integers have maximum at least $N+1$; at most $\lfloor Cx_0 A(N+1)^{1/9}\rfloor$ of them can be below that latter threshold. Taking $A=(N+1)^\beta$ proves the density statement.
+\end{proof}
+The scarcity result is a logarithmic refinement of the critical-frequency obstruction, not a proof that a divergent itinerary cannot exist. A critical nonperiodic scalar itinerary must exceed critical odd count by a logarithmic surplus at density-one times, but could still have zero lower exponential growth rate. Exact finite comparisons and counterexamples are recorded in \texttt{critical\_growth\_distortion.js} and \texttt{critical\_prefix\_scarcity.js}; the proofs are not kernel-verified.
+
+
+\section{Complementary trajectories and limits of symbolic symmetry}
+\label{sec:complement}
+The four-symbol code admits every label permutation in $S_4$ as an autoconjugacy via $Q$. We distinguish these particular symbol permutations from arbitrary shift automorphisms. The geometric $S_3$ fixes zero and permutes the three other labels. The rationality of the remaining autoconjugacies is more delicate.
+
+\begin{theorem}[Complementary rational product descent]\label{thm:product}
+Let $x,y\in\mathbb Q\cap\mathbb Z_2$ have complementary infinite scalar parity itineraries under $T$. Then both orbits are eventually periodic.
+\end{theorem}
+\begin{proof}
+Represent the iterates as $x_i=p_i/q$ and $y_i=r_i/h$ with fixed positive odd denominators $q,h$. If either orbit is eventually periodic, its eventually periodic parity word and hence its complement determine eventually periodic states by the scalar parity bijection. Otherwise both trajectories eventually leave every bounded real interval: a finite interval contains finitely many points of each fixed-denominator lattice and no state can repeat. Thus eventually $|x_i|,|y_i|>1$. At each step exactly one coordinate, say $x_i$, is odd, and
+\[
+ |x_{i+1}y_{i+1}|=\frac{|3x_i+1|\,|y_i|}{4}<|x_i y_i|.
+\]
+The symmetric case is identical. This gives an infinite strictly decreasing sequence of positive integer numerator products $|p_i r_i|$, which is impossible.
+\end{proof}
+The result is a discrete proof of a consequence of the known scalar autoconjugacy obstruction of Monks and Yazinski \cite{monks}. A finite certification variant follows from the classical parity coding: for rational initial states $x/q$ and $y/r$ with positive odd denominators and $rx-qy\ne0$, their parity digits first disagree at index $v_2(rx-qy)$ (starting at zero). Indeed, after clearing denominators, an even difference is divided by two and possibly multiplied by three until its valuation becomes zero. If a proposed complementary numerator orbit repeats at indices $a<b$ but the original numerator orbit has difference $d=X_b-X_a\ne0$, then complementarity must fail within the first $b+v_2(d)+1$ digits: the original shifted trajectories disagree at relative index $v_2(d)$, whereas the proposed shifts are identical. If $d=0$, both shifts repeat and the first $b$ comparisons suffice to certify infinite complementarity. This is a finite test for an already periodic candidate, not a bound on the height of a rational complement or an existence proof. In particular rationality of the scalar parity complement of every positive integer is equivalent to absence of divergent positive integer trajectories, not to the entire Collatz conjecture. A separate no-cycle argument is needed.
+
+\begin{theorem}[Global rationality-preserving label permutations]\label{thm:s4}
+Within the four-symbol permutation group, a permutation preserves rational-coordinate points of $\E_2$ if and only if it fixes zero. Each of the other eighteen permutations sends at least one actual Eisenstein integer to a point with a nonrational coordinate.
+\end{theorem}
+\begin{proof}
+On the integer line $b=-1-a$, only colors $1,\omega$ occur and the line is invariant, with $a'=(3a+(a\bmod2))/2$. For $a>0$ this is a strictly increasing integer orbit, so its code is not eventually periodic by injectivity of $Q$. Given a permutation $\sigma$ moving zero, let $c=\sigma^{-1}(0)$ and choose another nonzero color $e$. A Weyl permutation carries this line and its divergent point to one using the pair $c,e$. Exchanging $c,e$ gives a second integer point. After applying $\sigma$ to their codes, the two images use only $0,\sigma(e)$ and their binary parities are complementary. They belong to the same scalar axis over $\mathbb Z_2$ by uniqueness of full coding. Neither image has an eventually periodic code. If both were rational-coordinate states, Theorem~\ref{thm:product} on that axis would give a contradiction. Conversely every permutation fixing zero is geometric and preserves rational coordinates.
+\end{proof}
+Thus global rationality preservation by the additional symbolic symmetries is false; it cannot be the missing theorem for divergence. Preservation by the particular parity complement restricted to positive scalar integers remains open.
 
 \subsection{A finite obstruction for simultaneous approximations}
 The infinite descent alone gives no explicit precision bound. We derive
-one for the two witnesses above, allowing any positive integer $a$ in
-place of $1$. Put $a_i=U^i(a)$. Let scalar starts $x/q,y/r$, with
+one for the two exchanged inputs of Theorem~\ref{thm:s4} with any positive integer $a$. Put $a_i=U^i(a)$, where in this subsection $U(a)=(3a+(a\bmod2))/2$. Let scalar starts $x/q,y/r$, with
 integer numerators and positive odd denominators, realize the first $L$
 parities of $(a_i)$ and their complements respectively. Keep the
 denominators fixed and denote the evolving numerators by $x_i,y_i$.
@@ -345,20 +351,220 @@ cycle $1,2,1,2$. This rules out assuming distinctness over the full
 prefix. Even at complementary steps strict contraction can fail at
 small heights, as the pair $(1,2)$ simply swaps.
 
+\begin{theorem}[Integral complementary pairs and finite-prefix obstruction]\label{thm:pairinteger}
+The only integer pairs with opposite scalar parity at every time are
+\[
+ (0,-1),\ (-1,0),\ (1,2),\ (2,1).
+\]
+For a non-special pair of nonzero integers $x,y$ that has opposite parity for its first $L$ steps, setting $j=\lfloor L/2\rfloor$ gives the exact necessary inequality
+\[
+ 6^j\le |xy|5^j.
+\]
+\end{theorem}
+\begin{proof}
+The displayed four pairs are closed under simultaneous forward iteration. Their only integer predecessors having opposite parity are again among the four, as follows directly from the even predecessor $2n$ and the possible odd predecessor $(2n-1)/3$. No non-special pair can enter this set during a complementary prefix. A nonzero integer cannot map to zero. For a pair of nonzero integers, the product $P_i=|x_i y_i|$ is nonincreasing at a complementary step: if $o$ is the odd coordinate then $P_{i+1}/P_i=|3o+1|/(4|o|)\le1$. Equality requires $o=1$, and otherwise this factor is at most $5/6$ (positive odd $o\ge3$ or negative odd $o\le-1$). Two successive complementary steps cannot both have equality outside the special pairs: the first odd coordinate $1$ becomes $2$, and the other, initially even, must halve to $1$ to achieve equality next. Hence each complete pair of steps contracts the product by at least the stated factor; the product at time $L$ is a positive integer. An infinite complementary prefix is impossible. If one initial coordinate is zero, the other must have the all-odd itinerary, uniquely corresponding to $-1$.
+\end{proof}
+This also shows why requiring \emph{integral}, rather than rational, complements of arbitrary positive integer inputs cannot be a viable proof strategy. The finite-prefix inequality bounds the depth of a spurious integral complement in terms of its height.
+
+For a hypothetical nontrivial positive integer cycle with binary period $k$, odd count $s$ and minimum $m>1$, its complementary word gives a rational cycle with reduced odd denominator $r$. Indeed $2^k=\prod_{\rm odd}(3+1/x_i)<4^s$, whence $s>k/2$. The complement has fewer than $k/2$ odd steps and positive denominator $2^k-3^{k-s}$, so its cycle is positive. The product identity over the two cycles yields the necessary condition
+\begin{equation}\label{eq:complementdenom}
+ 4^k\le (3+1/m)^s(3+r)^{k-s}.
+\end{equation}
+It follows that $r\ge3$, since $r=1$ contradicts Theorem~\ref{thm:pairinteger}. In fact $m\ge32$ implies $r\ge5$: $(3+1/32)^5<2^8$ implies $s>5k/8$, and $r\le3$ would give
+\[
+ 2^k\le(3+r)^{k-s}\le6^{k-s}<6^{3k/8}<2^k,
+\]
+using the complementary cycle identity and $6^3<2^8$. The minimum hypothesis is satisfied by any nontrivial positive integer cycle, since direct iteration from every integer $1,\ldots,31$ reaches $1$. This is a companion-denominator restriction, not an exclusion of the original cycle; large odd denominators remain possible.
+
+\paragraph{Finite companion-denominator sieve.} A further exact reduction gives a finite set of possible minimal numerators for each companion denominator $r$. Put $t=k-s<3k/8$ and write the positive companion minimum as $a/r$ in lowest terms. Since $r$ divides $2^k-3^t$, it is coprime to six and remains constant around the orbit. The minimum $a$ is odd and not divisible by three: at least one odd step occurs in each period, and thereafter the numerator is a unit modulo three. Hence $\gcd(a,6r)=1$. Multiplication of the companion cycle ratios gives $2^k\le(3+r/a)^t$, so
+\[
+ (3a+r)^3>256a^3.
+\]
+In particular $a<r$. For every $r\le 10000$ coprime to six, we exhaustively enumerated these necessary minima, iterated the numerator map, and excluded a seed only on falling below the proposed minimum, repeating a different state, failing the necessary cycle frequency inequalities, or observing a periodic word whose complement has nonintegral affine periodic point. The exact Python check \texttt{companion\_denominator\_sieve.py} rejected all 1,512,049 candidates, with zero unresolved at a 3,000-step budget. Thus any hypothetical nontrivial positive integer cycle must have companion denominator $r>10000$. This is a computational corollary of the finite reduction, not a period cutoff, a kernel-verified theorem, or a proof that all positive cycles are trivial.
+
+\paragraph{Analytic companion-period bound.} The odd numerators of a primitive positive $T_r$-cycle (where $T_r(n)=(3n+r)/2$ for odd $n$ and $n/2$ otherwise) are distinct and coprime to six. Write these in increasing order as $a_1<\cdots<a_t$, so $a_i\ge 3i-2$, and let $u=\lceil r/9\rceil$. Multiplying the cycle ratios and bounding the first factor separately gives
+\begin{equation}\label{eq:companionrank}
+ 2^k=\prod_{i=1}^t(3+r/a_i)
+ \le (r+3)\,3^{t-1}\binom{t-1+u}{t-1}
+ \le (r+3)\,4^{t-1+u}.
+\end{equation}
+Indeed, for $i\ge2$, the inequality $a_i\ge3(i-1)$ gives $3+r/a_i\le3(1+u/(i-1))$; the last bound follows from the binomial expansion of $(1+3)^{t-1+u}$. Since $8t<3k$ for a hypothetical positive integer cycle's companion, raising \eqref{eq:companionrank} to the fourth power and canceling $2^{8t}$ gives
+\begin{equation}\label{eq:companionperiod}
+ 2^k<(r+3)^4\,2^{8(u-1)},\qquad
+ k<8u+4\log_2(r+3)-8.
+\end{equation}
+This bounds the primitive period linearly in the companion denominator, up to a logarithmic term. It is an analytic bound, not a numerical search cutoff. In particular, the ratio $r/k$ has lower limit at least $9/8$ along unbounded primitive periods of this low-density family. The earlier minimum-numerator bound is a specialization of Belaga's classical perigee inequality \cite{belaga}.
+
+As an externally conditional numerical corollary, Hercher's Corollary~29 \cite{hercher} gives $s>137500000000$ odd states when convergence through $3\cdot2^{69}$ is verified. Barina's published verification through $2^{71}$ \cite{barina} supplies that premise. Since $3^{53}>2^{84}$ and $2^k>3^s$, one has $53k>84s>11550000000000$. If $r\le245000000000$, then $u\le27222222223$ and $r+3<2^{38}$, so \eqref{eq:companionperiod} implies $k<217777777928$, contradicting the preceding lower bound. Thus $r>245000000000$ conditional on those external computational results. We did not repeat the external verification. The new exact experiment \texttt{companion\_period\_bound.py} checks the ranking and inequalities for 165,026 marked primitive rational periodic words of lengths through 19 with $0<t<3k/8$, plus the 32 frequency-surviving cycles from the earlier denominator sieve. This does not exclude all possible denominators or solve either open scalar problem.
+
+The supplementary exact experiment \texttt{complementary\_products.py} tests 33,024 opposite-parity integer pairs in $[-128,128]^2$, 32,814 two-step inequalities, 11,200 rational-step product drops, and all 8,190 marked periodic binary words of lengths one through twelve. In these finite checks the inequalities and pair classification held. No nontrivial positive scalar cycle was found, and no novelty or asymptotic conclusion is asserted from these counts.
+
+\paragraph{Divisor-sensitive refinement.} For any fixed divisor $d$ of a companion denominator $r\ge5$, let $h=\varphi(6d)=2\varphi(d)$ and $u=\lceil r\varphi(d)/(9d)\rceil$, where $\varphi$ is Euler's totient. Every odd numerator is coprime to $6d$, so the $i$th smallest satisfies $a_i\ge6d\lfloor(i-1)/h\rfloor+1$. For $i=h+j$, $j\ge1$, this gives $ha_i\ge6dj$, and $rh\le18du$ implies $3+r/a_i\le3(1+u/j)$. If $t\ge h$, the multiplier product is therefore at most $(r+3)^h 3^{t-h}\binom{t-h+u}{t-h}\le(r+3)^h4^{t-h+u}$. Raising to the fourth power and using $8t<3k$ yields
+\[
+2^{k+8h}<(r+3)^{4h}2^{8u}.
+\]
+If $t<h$, the same bound follows from $2^k\le(r+3)^t$ and $r+3\ge8$. For any fixed divisor $d$, the lower limit of $r/k$ along unbounded periods with $d\mid r$ is at least $9d/(8\varphi(d))$: on a subsequence where $r/k$ is bounded the logarithmic and ceiling terms divided by $k$ vanish. With the previous external cycle-length premise, this excludes $r\le306$ billion if $5\mid r$, $r\le286$ billion if $7\mid r$, and $r\le357$ billion if $35\mid r$. No such divisibility is guaranteed, and a large prime denominator evades these fixed-divisor improvements. The reproducible exact experiment \texttt{totient\_period\_bound.py} tests 12,000 sampled words and additional synthetic rank factors; it does not constitute an exhaustive cycle search.
+
+\paragraph{Multiplicative-coset refinement.}
+For a divisor $d>1$ of $r$, let $G_d=\langle 2,3\rangle$ in $(\mathbb Z/d\mathbb Z)^\times$ and $g=|G_d|$. The fixed reduced denominator is a multiple of $d$, so the numerator steps modulo $d$ multiply by $2^{-1}$ or $3\cdot2^{-1}$. All numerators consequently belong to one coset of $G_d$. Odd numerators are also coprime to six. The Chinese remainder theorem gives exactly $2g$ permitted residues per block of $6d$ integers. The preceding rank proof therefore applies with $h=2g$ and $u=\lceil rg/(9d)\rceil$, rather than using $\varphi(d)$. In particular,
+\[
+  2^{k+8h}<(r+3)^{4h}2^{8u},
+  \qquad
+  \liminf_{k\to\infty}\frac{r}{k}\ge\frac{9d}{8g}
+\]
+along unbounded periods with a fixed $d\mid r$. The improvement factor in the asymptotic bound is the subgroup index $\varphi(d)/g$. For example, $g=11$ at $d=23$, $g=23$ at $d=47$, and $g=253$ at $d=1081=23\cdot47$. Under the earlier external cycle-length premise, the resulting necessary lower bounds are $r>512$ billion if $23\mid r$, $r>500$ billion if $47\mid r$, and $r>1.04$ trillion if $1081\mid r$. These are conditional on the indicated divisor; they do not imply any prescribed divisibility.
+
+Local carry cancellation does not automatically transfer to the complementary word. Exact primitive rational examples with $(k,s,p)=(70,44,7)$ and $(297,187,23)$ have $p$ dividing both raw denominators once, the original carry divisible by $p$ (respectively by $p^2$), and the complementary carry not divisible by $p$. Thus the original reduced denominator is prime to $p$ while its companion is not. These original points are not globally integral, so the examples refute only the local implication, not a claim using full integrality. The words and checks are recorded by \texttt{companion\_subgroup\_bound.js}; the experiment samples 6,000 words and checks 5,572 qualifying primitive cycles and 6,972 synthetic ranks. The coset counting and full ranked product argument are paper proofs, not kernel-verified theorems.
+
+\paragraph{Successor-flow refinement.} Let $S$ be the $t$ distinct odd numerators of a primitive-period positive $T_r$-cycle. Its accelerated odd successor is a permutation of $S$. At a threshold $L$, let $N$ count the positive odd three-units up to $L$ and $B$ count those candidates $a$ with $3a+r\equiv2\pmod4$ and $3a+r>2L$. Any selected candidate among these $B$ must have a distinct successor above $L$. Thus if $m=|S\cap[1,L]|$, then $m-(N-B)\le t-m$. For $2L\ge r$, the two relevant residue classes modulo $12$ in $((2L-r)/3,L]$ give $B\ge(L+r)/18-2$; also $N\le L/3+1$. At the ascending rank $L=a_i$ we obtain
+\[
+ 5a_i\ge36i-18t+r-54\qquad(2a_i\ge r).
+\]
+This improves the elementary rank bound by using cycle closure. In the supplementary proof \texttt{Companion-successor-bound.md}, a fixed rational block-product estimate proves $r>6k/5$ whenever $100t\le37k$ and $k\ge6000000$. Specifically, under the contrary assumption, partition the ranks into blocks of size $n=\lceil k/3000\rceil$; use $r\le3600n$, $t\le1110n$ and the two rank bounds to obtain $2^k\le(r+3)Q^n$. The fixed positive rational $Q$ is defined by the explicit binomial first-block estimate and the remaining 1,109 block factors in the supplement. Exact arithmetic verifies $Q<2^{2998}$ and the elementary bound $r+3\le2^{2n-2999}$ holds for $n\ge2000$, a contradiction. Iteration of $1,\ldots,1000$ to $1$ and $3001^{63}<2^{100}1000^{63}$ show that any hypothetical nontrivial positive integer cycle has $100t<37k$ for its companion. Combined with the same imported external period premise above, this strengthens the general necessary companion denominator to $r>261500000000$. The experiment \texttt{companion\_successor\_bound.py} verifies the fixed rational certificate and tests the counting lemma on 18,034 marked primitive low-density words and 481 encountered generalized cycles. This is a paper proof plus a fixed finite arithmetic check; it does not settle either scalar problem or establish a divisor of $r$.
+
+\paragraph{Coset flow and disjoint successor collisions.} Fix $d\mid r$, let $g=|\langle2,3\rangle_d|$ (take $g=1$ when $d=1$), $c=g/d$, $\rho=cr$ and $b_i=ca_i$. Count the candidates $N$ and forced exits $B$ above only in the invariant numerator coset; CRT gives $N\le cL/3+2g$, $B\ge c(L+r)/18-2g$ when $2L\ge r$. The accelerated odd successor $U(a)=(3a+r)/2^{v_2(3a+r)}$ also satisfies $U(4a+r)=U(a)$. When $L\ge r$, count the candidate first endpoints $a\equiv r\pmod3$ with $a\le (L-r)/4$. Their second endpoints $4a+r$ are admissible and lie below $L$, and the pairs are disjoint because the two roles have distinct residues modulo three. Both endpoints lie outside $B$, but at most one can be in the cycle. The number $J$ of such pairs is at least $c(L-r)/24-g$. The flow inequality improves to $2m\le t+N-B-J$. Thus the sorted ranks obey
+\[
+ b_i\ge3i-6g,\quad
+ 5b_i\ge36i-18t+\rho-72g\quad(2a_i\ge r),\quad
+ 17b_i\ge144i-72t+\rho-360g\quad(a_i\ge r).
+\]
+A fixed rational block-product certificate in \texttt{Companion-coset-collision.md} now proves $\rho/k>243/200$ for sufficiently large primitive periods with $10000t\le3693k$. Under the contrary assumption, use $n=\lceil k/10000\rceil$, $\rho\le12150n$, $t\le3693n$, and bound the first $3g$ factors by $(r+3)^{3g}$. The subsequent rank blocks yield $2^k\le(r+3)^{3g}Q^n$, where the exact comparison $Q<2^{9996}$ is verified in the supplement and $(r+3)^{3g}\le2^{4n-9999}$ beyond an explicit divisor-dependent threshold. Hence a contradiction. The exact comparison $3001^{6307}<2^{10000}1000^{6307}$, together with the verified small-seed computation, ensures the frequency restriction for any hypothetical nontrivial positive integer cycle's companion. Using the previous external premise gives $r>264778301886$ unconditionally in the divisor, and $r>553627358490$ if $23\mid r$, $r>541068703855$ if $47\mid r$, and $r>1131325471698$ if $1081\mid r$. No prescribed divisor is proved. The experiment \texttt{companion\_coset\_collision.js} verifies the fixed certificate, direct counts and disjointness of 6,623 pairs and the rank/flow inequalities for 2,601 sampled primitive marked cycles. No sampled individual rank obtained a strict numerical improvement over both earlier bounds; the block certificate nevertheless improves at 496 factors. This is a paper proof with a finite exact arithmetic comparison, not a kernel-verified theorem or a solution of either scalar problem.
+
+\paragraph{Full successor-chain capacity.} The preceding disjoint-pair count can be made exact for the specified coset candidate set $A_L$ of positive odd three-units up to $L$. Indeed $U(a)=U(b)$ for $a<b$ if and only if $b=f^j(a)$ for some $j\ge1$, where $f(a)=4a+r$: equality of successors forces a ratio of powers of two in $3a+r,3b+r$, whose exponent difference is even modulo three. The iterates of $f$ advance by $r$ modulo three, and preserve the coset and oddness. Removing multiples of three, adjacent admissible members are precisely $a\mapsto4a+r$ for $a\equiv r\pmod3$, and $a\mapsto16a+5r$ for $a\equiv2r\pmod3$, whenever the endpoint is at most $L$. Let $E_1,E_2$ count these edges. The disjoint increasing paths give the exact identity $|U(A_L)|=N-E_1-E_2$. Moreover every class with at least two members has its common successor below $L$, since $4a+r\le L$ implies $U(a)\le(3L+r)/8<L$. If $B=\sum_{v\ge1}B_v$ counts all candidates whose odd successor exceeds $L$, then $|U(A_L)\cap[1,L]|=N-E_1-E_2-B$. Each $B_v$ is the count of $2g$ CRT classes modulo $3\cdot2^{v+1}d$ in the interval $\bigl(\max(0,(2^v L-r)/3),L\bigr]$. Thus the $m$ selected low states of a primitive cycle necessarily satisfy $m\le N-E_1-E_2$ and $2m\le t+N-E_1-E_2-B$. These identities count candidate images, not realizable cycles.
+
+In \texttt{Companion-chain-capacity.md} we majorize the two image counts by $\rho G_*(L/r)+4g$ and $\rho F_*(L/r)+8g$ using the full edge count and just the exit classes $v=1,2$. The explicit increasing piecewise-linear functions are given there; their rational inverses supply a block-product certificate $2^k\le(r+3)^{4g}Q^n$ with $M=100000$, $n=\lceil k/M\rceil$ and exact $Q<2^{99990}$. This proves $\rho/k>1223/1000$ when $10000t\le3693k$ and $k$ exceeds an explicit divisor-dependent threshold (at $d=1$, $k\ge1099900001$). The $v=2$ class improves 7,372 block factors; the longer collision-chain edges do not enter the evaluated block lower ratios above the $L/r=5$ breakpoint and are not responsible for the numerical improvement. Using the same external premise gives $r>266521698113$ in general, and $r>557272641509$ if $23\mid r$, $r>544631296144$ if $47\mid r$, and $r>1138774528301$ if $1081\mid r$. No divisor is proved. The exact experiment \texttt{companion\_chain\_capacity.js} checks 2,914 threshold enumerations and 995 sampled primitive marked cycles, in addition to the fixed arithmetic certificate. The new proofs are not kernel-verified and establish neither scalar conjecture.
+
+\paragraph{Scale-uniform multi-step endpoint capacity.} For a fixed normalized threshold $X$, define $P_0=A_{rX}$, $P_{n+1}=A_{rX}\cap U(P_n)$, taking the integral threshold $\lfloor rX\rfloor$. The abstract finite-set inequality $(n+1)m\le nt+|P_n|$ is now kernel-verified in \texttt{SuccessorCapacity.lean}. To bound $|P_n|$ uniformly in $r$, restrict inverse valuations to $1,\ldots,V$. Each inverse word expresses the $j$th normalized predecessor as $(A_jx-B_j)/3^j$ with $x=y/r$, $A_j=2^{v_j}A_{j-1}$, $B_j=2^{v_j}B_{j-1}+3^{j-1}$, $A_0=1,B_0=0$. The requirement that all predecessors belong to $(0,X]$ is a rational half-open interval, and integrality and the earliest three-unit condition amount to $A_n(y/r)-B_n\equiv3^nu\pmod{3^{n+1}}$, $u=1,2$, interpreting $y/r$ modulo the indicated odd modulus. This congruence implies intermediate integrality by reducing the affine numerator modulo $3^j$; parity and coset membership follow from the inverse branch. Merging intervals separately per normalized residue class gives exact truncated endpoint counts by CRT. If $D_{n,V}$ is the sum of merged interval lengths divided by $2\cdot3^{n+1}$ and $M_{n,V}$ the number of merged intervals, then
+\[
+ |P_n|\le \rho\left(D_{n,V}(X)+\frac{n(3X+1)}{3\cdot2^{V+1}}\right)+g(M_{n,V}(X)+2n).
+\]
+The tail follows since a valuation above $V$ has next state at most $r(3X+1)/2^{V+1}$ and each such state yields at most one endpoint at a fixed position. In \texttt{Companion-multistep-capacity.md}, exact envelopes at depths two and three, cutoff eight, on the 300-point rational grid improve the block-product certificate to $Q<2^{19990}$ for block scale $M=20000$ and the contrary assumption $\rho\le5k/4$. This proves $\rho/k>5/4$ for sufficiently large primitive periods with $10000t\le3693k$ (at $d=1$, $k\ge87980001$). The preceding one-step certificate on the same parameters fails; the new inequalities improve 1551 block bounds. Under the same external premise we obtain $r>272405660377$ generally, $r>569575471698$ if $23\mid r$ and $r>1163915094339$ if $1081\mid r$. The exact experiment \texttt{companion\_multistep.py} checks the fixed certificate and 1620 direct depth comparisons, including 584 cases with strict large-valuation tails at cutoff two. The arithmetic interval and product proofs remain unformalized. Neither scalar problem is settled.
+
+
+\paragraph{Exit-tree packing and weighted capacity.} Instead of counting single successors, use the finite directed graph on the candidate region $A=A(L)$, with edges $a\to U(a)$ whenever $U(a)\in A$. Each component either reaches an exit source (a root with $U(a)>L$), or remains in $A$ and eventually reaches an internal cycle. The exit-reaching components are disjoint trees directed toward their roots. Let $h_1\ge\cdots\ge h_b$ be their longest directed path lengths in vertices. If $m=|S\cap A|<t$ for a single primitive odd-cycle set $S$, put $q=t-m$. Every selected low state eventually exits. Injectivity on $S$ means at most one forward-closed path is selected in each exit tree, and their exit successors are distinct high states. Thus
+\[
+ m\le\sum_{j=1}^{\min(q,b)} h_j .
+\]
+This is exact for the relaxed local problem (forward closure while inside $A$, injectivity, eventual exit, at most $q$ exit roots): any ending segment of a longest path is available, and distinct roots have distinct outside images. It is stronger than the two one-step cardinality bounds, and does not assert realizability by a cycle. The hypothesis $m<t$ is essential. For example, at $r=25,d=5,L=550,t=100$ the old exact capacity allows $m\le99$, while tree packing permits only $m\le58$.
+
+The same relaxation admits an exact weighted form. Set $\beta=3+r/L$ and $w(a)=(3+r/a)/\beta$ for $a\in A$. Let $P(m,q)$ maximize the product of these weights over relaxed feasible sets of cardinality $m$ and at most $q$ roots. For each root compute its best path product at each path length, then combine those profiles by a dynamic program with total length and number of nonempty paths as states. This gives the necessary inequality $2^k\le\beta^t P(m,q)$ when $m<t$. It is never weaker than maximizing over unrestricted $m$-subsets of the candidate region. A general multi-step bound also follows by defining $P_0(A)=A$, $P_{n+1}(A)=A\cap U(P_n(A))$: by repeated inclusion-exclusion on the finite closed injective cycle, $(n+1)m\le nt+|P_n(A)|$. A candidate Lean module formalizes this abstract inequality, not the tree or weighted theorem. See \texttt{Companion-exit-tree-packing.md} for proofs; exact experiments over 685 graphs, 130,848 exhaustive small subsets, and 1,533 encountered-cycle partial-rank thresholds verify the relaxation and weighted program. No new uniform asymptotic bound is asserted, since evaluating large threshold graphs is expensive; the preceding 266.52-billion lower bound remains the strongest one in this manuscript.
+
+
+
+
+\paragraph{Exact denominator clock.} Write $\Omega$ for scalar parity autoconjugacy. If $n>0$ has rational complement $\Omega(n)=a/(3^e r)$ in lowest terms with $\gcd(r,6)=1$, then after $i$ steps the reduced companion denominator is $3^{\max(0,e-E_i)}r$, where $E_i$ counts even original steps before $i$. Indeed, an even companion step preserves the denominator; an odd companion step preserves every prime-to-three factor and cancels exactly one power of three if one is present. There are infinitely many even original steps, since an all-odd tail would equal $-1$ by parity injectivity. The integral-pair classification therefore implies that $n$ reaches $\{1,2\}$ if and only if its companion is rational with $r=1$. In the trivial basin, let $E$ count even steps before first entry into $\{1,2\}$. The exact initial reduced denominator is $3^E$: for a nontrivial preperiod, the final original step is $4\to2$ and the companion inverse gives $1/3$. Thereafter each odd inverse $(2a-q)/(3q)$ keeps the numerator coprime to three, while each even inverse $2a/q$ preserves the denominator. The family $\Omega(2^m)=2^m/3^{m-1}-1$ for $m\ge1$ shows that full denominators are unbounded even in the trivial basin. For any $n$ in that basin outside $\{1,2,4\}$ the last original states are $8,4,2$ and $\Omega(8)=-1/9$; both inverse branches preserve $(-\infty,-1/9]$ and send its endpoint strictly below itself. Thus $\Omega(n)\le-1/9$, with equality only at $8$. These statements are basin-conditional, not a proof that all positive integers converge. Exact checks of 10,000 seeds and 557,645 backward steps, plus general rational-denominator checks, are recorded in \texttt{companion\_denominator\_clock.py}. No novelty claim is made for this elementary extension of the classical autoconjugacy framework.
+
+\paragraph{Real companion window in the trivial basin.}
+Write $\mathcal B$ for the positive integers reaching $\{1,2\}$, without assuming that all positive integers do. There is an exact classification
+\[
+ \{n\in\mathcal B:-1<\Omega(n)<0\}
+ =\{2^m:m\ge3\}\cup\{3\cdot2^m:m\ge0\}\cup\{5\cdot2^m:m\ge0\}.
+\]
+Indeed, backwards from $8$ with $z=-\Omega(8)=1/9$, the even predecessor acts on $z$ by $(2z+1)/3$, and an available odd predecessor acts by $2z$. Both preserve $[1,\infty)$; within $(0,1)$ both increase $z$, and the odd predecessor stays in the window only if $z<1/2$. On the even branch from $8$, the next node $16$ has $z=11/27$ but no odd predecessor, and $32$ has $z=49/81>1/2$. The odd branch from $8$ reaches $5$ with $z=2/9$; its even successors in the backwards tree are $10$ (no odd predecessor, $z=13/27$) and $20$ ($z=53/81>1/2$). Its odd predecessor is $3$, with $z=4/9$; all its doubles are divisible by three and have no odd predecessor. The three infinite even rays exhaust the window. All listed points reach the trivial cycle. The window therefore contains only $O(\log X)$ such integers up to $X$.
+
+Real companion magnitudes are nevertheless unbounded even in $\mathcal B$. For $j\ge1$, put $m=3^{j-1}$ and
+\[
+ n_j=\frac{2^j(2^m+1)}{3^j}-1.
+\]
+The divisibility $3^j\mid 2^m+1$ follows inductively from $A^3+1=(A+1)(A^2-A+1)$. All $j$ successive inverse odd steps from $2^m$ are positive odd integers, so $T^j(n_j)=2^m$. Therefore
+\[
+ \Omega(n_j)=2^j\left(\frac{2^m}{3^{m-1}}-1\right)<-2^{j-1}\qquad(j\ge3).
+\]
+Neither the real magnitude nor the full denominator is uniformly bounded on the trivial basin; the prime-to-three denominator part remains a distinct open target. These arguments are restricted to the trivial basin. They do not rule out another basin or divergence. The exact experiment \texttt{companion\_real\_window.py} checks 50,000 seeds, with 42 in this window and 79,255 memoized inverse transitions, and checks the explicit family for $1\le j\le9$.
+
+\paragraph{Finite complementary height budgets and full-modulus group capacity.}
+Suppose the first $N$ states $x_i$ of a positive integer trajectory are distinct, with $s$ odd states, and let $W=\max_{i<N}x_i-\min_{i<N}x_i$. If $a_i$ is a fixed odd-denominator numerator trajectory with complementary parity for $L\ge N-1+b$ digits, where $b\ge1$ and $2^b>W$, then the first $N$ numerator states are distinct: a repeat at $i<j<N$ transfers equality of at least $b$ original parity digits, so $2^b\mid x_i-x_j$ contradicts the width. Define $H_q(a)=\min\{h\in\mathbb N:|a|\le2^hq\}$ for the companion denominator $q>0$. Even steps reduce positive height by exactly one and keep zero height zero; odd steps increase it by at most one. Summation gives $2s-N\le H_q(a_0)+E_{\rm small}$, where $E_{\rm small}$ counts even companion states in $[-q,q]$. Distinctness gives $E_{\rm small}\le q$. For a reduced initial fraction and $d\mid q$ coprime to six, all numerators lie in one coset of $G_d=\langle2,3\rangle_d$, and the even box is a complete residue system modulo $q$. Hence
+\[
+  2s-N\le H_q(a_0)+(q/d)|G_d|.
+\]
+This excludes whole bounded-height candidate classes at once. After the initial three-primary clock of exponent $e$ is spent, the reduced denominator is $r$ and the normalized height has risen by at most $e$, so the same test on the subsequent distinct segment bounds $|G_r|$ from below.
+
+Sorting the distinct odd original states gives $u_i\ge2i-1$. The telescoping squared rank factors satisfy $\bigl(1+1/(3(2i-1))\bigr)^2\le(i+1)/i$, so $2^{2N}\le x_0^2 3^{2s}(s+1)$. If $H_q(a_0)\le H$ and $(q/d)|G_d|\le Q$, take $S=\min(N,\lfloor(N+H+Q)/2\rfloor)$: the exact comparison $2^{2N}>x_0^2 3^{2S}(S+1)$ excludes all such candidates. This is a finite height restriction, not a proof of irrationality. For example the observed distinct 320-state prefix of $837799$ has 193 odd states and width less than $2^{31}$; 350 parity digits exclude every odd denominator at most 65 with real magnitude at most one. The short-suffix assumption cannot be dropped: $2^m-1$ starts with $m$ distinct odd states, all matching the constant even companion zero.
+
+For a positive primitive companion cycle of period $k$, odd count $t$, and reduced denominator $r$ coprime to six, the height returns to itself, so at least $k-2t$ distinct even numerators lie in $(0,r]$. They represent distinct residues in a single coset of the \emph{full} group $G_r$. Thus $|G_r|\ge k-2t$ at all scales, without fixing a divisor as the period grows. If $r>1$ and $-1\in G_r$, the coset representatives pair as $a,r-a$ with opposite parity, giving $|G_r|\ge2(k-2t)$. Under the previous frequency and external period premises these imply $|G_r|>56965471698$, or $>113930943396$ if $-1\in G_r$. They impose an independent group-order restriction, not a stronger general denominator bound or a contradiction. The detailed paper proofs and exact tests are in \texttt{Finite-companion-height.md} and the experiments \texttt{finite\_companion\_height.js}, \texttt{full\_modulus\_capacity.js}. The abstract budget and finite parity transfer have candidate Lean formalizations; the full argument is not yet kernel-verified.
+
+\paragraph{Uniform finite certification and a group-order counterfamily.}
+For a reduced odd-denominator candidate $a/q$ and positive integer $x$, put $b=\lceil\log_2x\rceil$, $h=H_q(a)$, $c_q=\lceil\log_2q\rceil$, and $C=(q/d)|G_d|$ for a divisor $d\mid q$ coprime to six. Let $N=8b+6(h+C)+64$ and $L=2N+\max(b,h+c_q)+1$. Complementary parity for the first $L$ digits certifies $a/q=\Omega(x)$ and an aligned repeat at indices $i<j<N$. Indeed distinctness of the first $N$ original states would give $7N\le34b+17\lceil\log_2(N+1)\rceil+27(h+C)$ by the finite rank and height estimates. For $N\ge64$, $\lceil\log_2(N+1)\rceil\le\lfloor N/8\rfloor$ since $8m+8\le2^m$ for $m\ge8$, contradicting the chosen $N$. An original repeat therefore occurs before $N$. The companion numerator differences in this window have absolute value at most $2^{N+h}q$, since $|T_q(a)|\le2\max(q,|a|)$. The remaining parity suffix and finite parity injectivity force the same repeat in the companion. Determinism proves perpetual complementarity. Thus every false rational candidate has first mismatch index less than $L$, equivalently $v_2(a/q-\Omega(x))<L$. This finite separation is not a proof of rationality or irrationality without independent height and denominator bounds.
+
+There is also a limitation on strategies seeking a linear upper bound on $|G_r|$ from numerical properties of positive original cycles alone. Fix any integer $M\ge1$. By density of the fractional parts of $s\log_2 3$, infinitely many increasing $s$ admit $k=\lceil s\log_2 3\rceil$ with $1/(4M)<2^k/3^s-1<1/(2M)$. Set $t=k-s$; then $10000t<3693k$ for sufficiently large $s$. The primitive word of $s$ odd steps followed by $t$ even steps gives a positive rational cycle of minimum $(3^s-2^s)/(2^k-3^s)\in(M,4M)$. It cannot be integral for large $s$, since $s$ consecutive odd integer steps require its minimum to be at least $2^s-1$. The complementary word, rotated to its odd block, has reduced denominator $r\ge(2^k-3^t)/(3^t-2^t)>2^{k-2t}-1$, so $r\ge2^{k-2t}>2^{k/4}$. The distinct integers $2^i3^j$ with $0\le i\le\lfloor k/8\rfloor$, $0\le j\le\lfloor k/16\rfloor$ all lie below $r$ and represent distinct elements of $G_r$. Hence $|G_r|\ge(\lfloor k/8\rfloor+1)(\lfloor k/16\rfloor+1)\ge k^2/128$. No universal linear upper group-order bound follows merely from positive rationality, primitive period, the frequency restriction and an arbitrarily high original minimum. Full integrality is essential to such a proposed contradiction. This family consists of nonintegral originals and does not refute a theorem using integrality. See \texttt{Finite-certification-and-group-counterfamily.md} and the executed experiment \texttt{finite\_certification\_and\_group\_counterfamily.js}; the new statements are not kernel-verified.
+
+\paragraph{Two-sided run signatures and integrality.}
+A positive primitive numerator cycle for the odd parameter $q$ coprime to six (the scalar case is $q=1$) has distinct local minima $m_i$, followed by maximal odd/even runs of lengths $a_i,b_i$. For $a=a_i,b=b_i$, the classical chain equations give $m_i=2^a u_i-q$ and $3^a u_i-q=2^b m_{i+1}$. Exactness of the even run imposes $u_i\equiv(2^b+q)3^{-a}\pmod{2^{b+1}}$, hence one forward class for $m_i$ modulo $F=2^{a+b+1}$. With $A=a_{i-1},B=b_{i-1}$, the preceding block gives $2^B m_i+q=3^A u_{i-1}$. Thus CRT specifies a single class modulo $F3^A$. Since the preceding minimum is a three-unit, $u_{i-1}\not\equiv q2^{-A}\pmod3$, leaving exactly two refined classes modulo $J=F3^{A+1}$. For any lower bound $\ell\ge1$ on the minima, group the runs by their four-length signature $(A,B,a,b)$. In each group of size $p$ let $v_1<\cdots<v_p$ be the smallest $p$ distinct integers at least $\ell$ from the two refined classes. Sorted actual minima in that group dominate these ranks. The exact run multiplier is $2^k/3^s=\prod_i(1+q(1-(2/3)^{a_i})/m_i)$; the decreasing factors therefore give the necessary condition
+\[
+ 2^k\prod_{\text{groups},j}3^a v_j
+ \ \le\ 3^s\prod_{\text{groups},j}\bigl(3^a v_j+q(3^a-2^a)\bigr).
+\]
+This uses integer congruences and primitivity, unlike positivity and a high real minimum alone. It is only a prefilter: on 840 targeted primitive positive rational words in six $(k,s)$ cells up to $k=1539$, imposing $\ell=1001$ left 436 words under the ordinary minimum-based run product and 223 under the refined signature-rank product. All 840 original candidates were nonintegral by exact carry divisibility. The new test therefore cannot by itself exclude primitive positive cycles. See \texttt{Run-signature-integrality.md} for proofs, exact examples and the experiment \texttt{run\_signature\_sieve.js}; the chain equation is classical (Simons--de Weger, Acta Arith.\ 117 (2005), 51--70). The new sieve is not kernel-verified, and no upper bound on the companion denominator or group order is obtained.
+
+\paragraph{Multirun windows and a matching refinement.}
+For $h$ complete past and future run pairs around a local minimum $m_i$, write $(K_\pm,S_\pm,H_\pm)$ for their lengths, odd counts and carries, so $2^K m_{\rm end}=3^S m_{\rm start}+qH$. The two necessary window congruences are
+\[
+ m_i\equiv(2^{K_+}-qH_+)3^{-S_+}\pmod{2^{K_++1}},
+ \qquad
+ m_i\equiv(qH_-+j3^{S_-})2^{-K_-}\pmod{3^{S_-+1}},
+ \quad j=1,2.
+\]
+The two CRT classes refine those at smaller depth: future parity prefixes refine by coding, and in the past localization at three each complete run pair maps a three-integral starting value to a three-unit. Group indices by their current odd-run length $a$. Within a group of size $p$, consider the first $p$ admissible values for each index, above the imposed minimum floor. No optimal distinct assignment for the decreasing common factor $1+q(1-(2/3)^a)/m$ needs a larger candidate, since at least one of the $p$ smaller choices is unoccupied. Build the bipartite graph from candidate values to eligible indices. The classical transversal matroid greedy rule accepts values in ascending order whenever an augmenting path maintains matchability. At every threshold the accepted count is the matching rank, so the accepted sorted $p$ values are componentwise no larger than any admissible sorted assignment. They maximize the relaxed group product exactly. Combining groups gives the preceding multiplier inequality with these new ranks, allowing collisions only across different $a$ groups and dropping successor consistency. This dominates the identical-signature rank bound and is nonincreasing in depth. The finite test in \texttt{multirun\_matching\_sieve.js} checked all 4368 small bipartite graphs and 99 encountered generalized cycles. At minimum floor 1001, in a separate 420-word primitive sample the earlier rank sieve left 109 words, depth two 44 and depth three 19; all were nonintegral by direct carry. Thus the refinement is still only a necessary condition, without a uniform cycle exclusion. Depth is capped at the number of run pairs; very short words therefore use full-period windows. See \texttt{Multirun-matching-sieve.md} for the proof and limitations. The new result is not kernel-verified.
+
+\paragraph{A limitation of bounded-depth matching.}
+Fix a minimum floor $\ell$ and a window depth $h$. Consider the cyclic run word $B^v A^u$ with $A=10$ and $B=110$, acting by $(3x+1)/4$ and $(9x+5)/8$. For an integer $M\ge\max(5,\ell)$, density of irrational rotations gives arbitrarily large $v$ and $u=\lceil v\log(9/8)/\log(4/3)\rceil$ with $1/(2M)<1-\lambda<1/M$, where $\lambda=(3/4)^u(9/8)^v$. Its primitive rational cycle has minimum $y=1+6(\lambda-(3/4)^u)/(1-\lambda)\in(M,12M+1)$ eventually. It is not integral: an integral return through the last $u$ copies of $A$ would require $3^u\mid y-1$, impossible for large $u$. The complementary odd frequency tends to $1-\log_3 2$. Yet $n=u-2h+1$ minima inside the $A$ block share an admissible CRT class $1$ modulo $J=6\cdot12^h$. Assign them distinct values $m_j=1+J(j_0+j)$, $0\le j<n$, $j_0=\lceil(\ell-1)/J\rceil$, and extend to globally distinct values at all other positions using their infinite residue sets. The product of the interior factors alone satisfies
+\[
+ \log\prod_j(1+1/(3m_j))\ge \frac{1}{4J}\log\frac{j_0+n+1}{j_0+1}.
+\]
+This tends to infinity for fixed $h$, and even uniformly for $h\le(1-\varepsilon)\log_{12}\log k$ for any fixed $0<\varepsilon<1$, since $n$ is proportional to $k=2u+3v$. The required multiplier $1/\lambda$ is bounded. Hence the depth-$h$ relaxed upper-product test passes these nonintegral words, even if distinctness across different odd-run lengths is enforced. This is a counterfamily to the relaxation, not to a condition enforcing coherent affine successors. Exact examples through depth four are in \texttt{fixed\_depth\_counterfamily.js}. See \texttt{Fixed-depth-counterfamily.md} for proof and experimental scope. No kernel verification of this result is claimed.
+
+\paragraph{Coherent contraction clusters with single even runs.}
+Suppose every cyclic even run of a nontrivial positive integer cycle has length one. Every ordinary local minimum is then $n=6x+1$ with $x>0$ integral, since it is odd and has the form $(3m+1)/4$. The complete run $C_a=1^a0$ acts on normalized minima by
+\[
+ F_a(x)=\frac{3^a x+3^{a-1}-2^{a-1}}{2^{a+1}}.
+\]
+Thus $A=C_1$ is homogeneous, $F_1(x)=3x/4$. For $a\ge2$, $F_a(x)=r_a x+(r_a-1)p_a$, where $r_a>1$ and $0<p_a\le1$; the latter follows by comparing the carry $3^{a-1}-2^{a-1}$ to $3^a-2^{a+1}$. Composing expanding maps replaces $p_a$ by a convex combination of the shifts, so an arbitrary expanding stretch $W$ of these runs has the form $Rx+(R-1)p$ with $R>1$ and $0<p\le1$. At the endpoint $y$ of an actual contracting stretch $A^u$, integrality gives $3^u\mid y$ and $y\ge3^u$. For a mixed cyclic word, let $y_i$ denote the normalized valley preceding each expanding stretch, with $u_i$ the length of its preceding contracting stretch. Telescoping actual state ratios gives
+\[
+ \frac{2^k}{3^s}=\prod_{i=1}^b\left(1+\frac{p_i(1-R_i^{-1})}{y_i}\right),
+ \qquad 0<\Lambda=k\log 2-s\log 3<\sum_{i=1}^b3^{-u_i}.
+\]
+In particular the nontrivial cycle has at least one short contracting stretch, $u_i<\log_3(b(2s)^{14})$, by Rhin's bound as stated in Simons--de Weger (Acta Arith.\ 117 (2005), p.~61, Lemma~12), $\Lambda>\exp[-13.3(0.46057+\log s)]>(2s)^{-14}$.
+
+For $b=1$ put $u=u_1$ and $E=2^k-3^s$. The exact multiplier identity gives $Ey<3^s$, hence $E3^u<3^s$. If $v$ is the number of expanding complete runs, $s\ge u+2v$, $k=s+u+v$, and $u\ge2k-3s>s/6$ by $3^{12}>2^{19}$. Consequently $3^{s/6}< (2s)^{14}$. The exact inequality $3^{100}>1200^{14}$ and monotonicity of the log ratio for $s\ge600$ imply $s<600$. The executed integer certificate in \texttt{single\_even\_cluster.js} enumerates $3\le s<600$, $s+2\le k<2s$, retaining only $E>0$ and $E3^{\max(1,2k-3s)}<3^s$. The only surviving $(s,k)$ are $(3,5),(5,8),(10,16)$. For each, enumerate positive multiples $y$ of $3^{\max(1,2k-3s)}$ with $Ey<3^s$. The six distinct original minima $6y+1$ are $19,37,55,73,91,109$, all directly checked to reach $1$. All-A cycles are trivial and all-expanding cycles cannot return. Thus every nontrivial positive cycle with single even runs has at least two separated contracting stretches. This excludes the entire prior $B^vA^u$ family and allows arbitrary heterogeneous expanding stretches, rather than bounding the number of ordinary minima. The two-branch $a=1,2$ normalized map is classical (Yolcu, Aaronson and Heule, Proposition 4.15); novelty of the specific exclusion is not established. The proof uses a published transcendence bound and an executed finite certificate, not Lean verification. See \texttt{Coherent-single-even-clusters.md}. The general $b\ge2$ case and longer even runs remain open.
+
+\paragraph{Coherent propagation of valley floors.}
+In the same single-even-run normalization, every integral expanding-run output is $2$ modulo three, and every expanding-run input is odd (its first shortened odd step on $6x+1$ is $9x+2$). At the peak $z_i$ preceding a maximal contracting stretch $A^{u_i}$ and its valley $y_i$, write $z_i=4^{u_i}q_i$, $y_i=3^{u_i}q_i$. Then $q_i\equiv5\pmod6$, so $v_3(y_i)=u_i$ and $y_i\ge5\cdot3^{u_i}$. Put $r=3/4$, $U=\sum_i u_i$, and let $R_i>1$ and $p_i\in(0,1]$ be the homogeneous slope and effective shift of the expanding stretch following valley $i$. The actual successor equation is
+\[
+ y_{i+1}=r^{u_{i+1}}\bigl(R_i y_i+(R_i-1)p_i\bigr)>r^{u_{i+1}}y_i.
+\]
+For any fixed target valley $j$, enumerate the $b$ contraction lengths backwards from $u_j$ in cyclic order. If $P$ is the sum of the lengths already encountered, propagation gives $y_j\ge5\cdot3^u r^P$ for the next length $u$. Thus $u\le t+(\alpha-1)P$ with $t=\log_3(y_j/5)$ and $\alpha=\log_3 4$. Iterating $P_{\rm new}\le\alpha P+t$ from zero proves $U\le C_b t$, where $C_b=\sum_{h=0}^{b-1}\alpha^h$. Since the target is arbitrary and the global normalized minimum is a valley,
+\[
+ y_{\min}\ge5\cdot3^{U/C_b},\qquad
+ 0<\Lambda<\frac{b}{5\cdot3^{U/C_b}}.
+\]
+As before $U\ge2k-3s>s/6$. Rhin's bound implies
+\[
+ \frac{s\log3}{6 C_b}<14\log(2s)+\log(b/5).
+\]
+Hence every fixed cluster count admits an effective period bound; since $b\le s$, this inequality also forces $b\ge(\log s-\log\log s-O(1))/\log\alpha$ as $s\to\infty$.
+
+For two clusters, $u_L=\max(u_1,u_2)$ and $u_S=\min(u_1,u_2)$ give both valleys the stronger lower bound $5\cdot3^{u_L}r^{u_S}\ge5(3/2)^U$. Thus $\Lambda<(2/5)(2/3)^{s/6}$ and Rhin gives $s<1800$, by $5\cdot3^{300}>2\cdot2^{300}3600^{14}$ and monotonicity beyond $1800$. For each $6\le s<1800$, $s+4\le k\le2s-2$, put $N=3^s$, $D=2^k$, $E=D-N>0$, and $L=\lceil5(3/2)^{\max(2,2k-3s)}\rceil$. Necessarily $y_{\min}\ge L$ and $Ey_{\min}^2<N(2y_{\min}+1)$ by the two-factor multiplier. The executed exact check in \texttt{coherent\_valley\_propagation.js} retains only $(s,k)=(10,16),(17,27),(29,46),(41,65)$, with candidate normalized minimum intervals $[12,18]$, $[17,51]$, $[38,79]$, $[86,173]$, respectively. All 156 distinct candidate original minima $6y+1$ directly reach $1$. This excludes two clusters without an external large verified range.
+
+More generally, use Hercher (JIS 26 (2023), Art.\ 23.3.5, Corollary 29) and Bařina (J.\ Supercomputing 81 (2025), 810) for the published nontrivial-cycle bound $s\ge s_0=137500000000$. If $b\le71$, exact rational comparison gives $\alpha<101/80$ and $C_b<59000000=C$. The preceding inequality implies $s/(6C)<14\log(2s)+\log(71/5)$, impossible for $s\ge s_0$: at $s_0$ the left side exceeds $385.2$ and the right side is less than $385.2$ by $2s_0<2^{39}$, $\log2<0.7$, $\log(71/5)<3$; their difference increases thereafter. Consequently every nontrivial positive integer cycle with single even runs must have at least 72 maximal contracting stretches, using the stated external premises. This is not a bound on the usual number of ordinary local minima or on general cycles. The related two-branch long-run floor literature (rStation paper 300, v3) warrants comparison before any novelty claim. These paper proofs and executed finite certificates are not kernel-verified. See \texttt{Coherent-valley-propagation.md}.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
-A possible further direction is to bound zero-sum subset counts or the geometry of extremal integral candidates uniformly as $k$ grows, in a way that incorporates real height and not just modular data. For the scalar no-cycle problem the required vertex exclusion remains $D\nmid H$ for every relevant nontrivial positive word. The nonexistence of divergent scalar orbits is a separate unresolved problem. Neither is implied by the results here.
+A possible further direction is to bound zero-sum subset counts or the geometry of extremal integral candidates uniformly as $k$ grows, in a way that incorporates real height and not just modular data. For the scalar no-cycle problem the required vertex exclusion remains $D\nmid H$ for every relevant nontrivial positive word. The nonexistence of divergent scalar orbits is a separate unresolved problem. The critical dimension gives a necessary condition for divergence; actual growth distortion and logarithmic surplus scarcity refine that condition but do not establish a subcritical itinerary or an independent scarcity contradiction for every positive integer. The complementary rationality criterion remains conditional on the scalar axis, and its global extension is disproved by Theorem~\ref{thm:s4}. The companion-denominator bound \eqref{eq:complementdenom}, strengthened by the finite sieve to $r>10000$ and by the multi-step capacity bound with external inputs to $r>272405660377$, does not exclude primitive positive scalar cycles. Neither open problem is settled here.
 
-\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. Lean kernel replay covers the subcritical implication in fixed odd denominator coordinates, the expanding line, complementary scalar periodicity and the obstruction to simultaneous rational realization of the two parity streams. The dimension calculation, identification of the symbolic action and Theorem~\ref{thm:precision} are paper proofs. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
+\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The original census accompanies draft 0.1; the complementary-product experiment was executed for draft 0.2. The proofs in the manuscript are mathematical arguments; the Lean project targets the discrete height and product cores, with kernel verification status recorded in the research backlog. The full 2-adic, Hausdorff, and rationality-preservation statements are not yet formalized. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{99}\small
 \bibitem{terras} R.~Terras, A stopping time problem on the positive integers, \emph{Acta Arithmetica} 30 (1976), 241--252. \href{https://doi.org/10.4064/aa-30-3-241-252}{doi:10.4064/aa-30-3-241-252}.
 \bibitem{bohm} C.~B\"ohm and G.~Sontacchi, On the existence of cycles of given length in integer sequences like $x_{n+1}=x_n/2$ if $x_n$ even, and $x_{n+1}=3x_n+1$ otherwise, \emph{Atti Accad. Naz. Lincei Rend. Cl. Sci. Fis. Mat. Natur.} 64 (1978), 260--264.
 \bibitem{lagarias} J.~C.~Lagarias, The set of rational cycles for the $3x+1$ problem, \emph{Acta Arithmetica} 56 (1990), 33--53. \href{https://doi.org/10.4064/aa-56-1-33-53}{doi:10.4064/aa-56-1-33-53}.
 \bibitem{bernstein} D.~J.~Bernstein and J.~C.~Lagarias, The $3x+1$ conjugacy map, \emph{Canadian Journal of Mathematics} 48 (1996), 1154--1169.
+\bibitem{monks} K.~G.~Monks and J.~Yazinski, The autoconjugacy of the $3x+1$ function, \emph{Discrete Mathematics} 275 (2004), 219--236. \href{https://doi.org/10.1016/S0012-365X(03)00125-0}{doi:10.1016/S0012-365X(03)00125-0}.
 \bibitem{kionke} S.~Kionke, A geometric approach to divergent points of higher dimensional Collatz mappings, \href{https://arxiv.org/abs/1511.05893}{arXiv:1511.05893} (2015 preprint).
 \bibitem{siegel} M.~Siegel and R.~O'Dwyer, Almost-boundedness of Collatz-type maps on number rings via archimedean methods, \href{https://arxiv.org/abs/2609.33018}{arXiv:2609.33018} (2026 preprint).
 \bibitem{multisign} S.~Aliaga-Rojas, P.~Landero-Sep\'ulveda, and M.~Inostroza-Ponta, The multisign algebra: a generalization of the sign concept, \href{https://arxiv.org/abs/2512.05421}{arXiv:2512.05421} (2025 preprint, revised 2026).
+\bibitem{belaga} E.~G.~Belaga, Effective polynomial upper bounds to perigees and numbers of $(3x+d)$-cycles of a given oddlength, \emph{Acta Arithmetica} 106 (2003), 197--206.
+\bibitem{hercher} C.~Hercher, There are no Collatz $m$-cycles with $m\le91$, \emph{J. Integer Sequences} 26 (2023), article 23.3.5, Corollary 29, with corrigendum dated 14 June 2026. \href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html}{Journal page}.
+\bibitem{barina} D.~Barina, Improved verification limit for the convergence of the Collatz conjecture, \emph{J. Supercomput.} 81 (2025), 810. \href{https://doi.org/10.1007/s11227-025-07337-0}{doi:10.1007/s11227-025-07337-0}.
 \end{thebibliography}
 \end{document}

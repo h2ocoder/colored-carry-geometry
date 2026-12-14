@@ -1,0 +1,93 @@
+{
+  "direct": {
+    "graphs": 685,
+    "vertices": 36411,
+    "exitVertices": 28494,
+    "closedVertices": 7917,
+    "maxHeight": 58,
+    "capacityComparisons": 34537,
+    "strictImprovements": 26628,
+    "maxImprovement": 41,
+    "witness": {
+      "r": 25,
+      "d": 5,
+      "c": 1,
+      "L": 550,
+      "t": 100,
+      "N": 146,
+      "D": 125,
+      "I": 99,
+      "exitRoots": 26,
+      "exitVertices": 63,
+      "old": 99,
+      "fresh": 58,
+      "heights": [
+        12,
+        6,
+        5,
+        4,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "brute": {
+    "graphs": 72,
+    "subsets": 130848,
+    "feasibleSubsets": 1714,
+    "dpComparisons": 3132,
+    "packingComparisons": 3132
+  },
+  "cycles": {
+    "seeds": 2059,
+    "capped": 0,
+    "primitiveCycles": 139,
+    "nontrivialOddCycles": 133,
+    "rankChecks": 1533,
+    "strictCapacityImprovement": 923,
+    "weightedChecks": 761,
+    "strictWeightedImprovement": 684,
+    "closedComponentRankChecks": 1161,
+    "largestOddLength": 80,
+    "witness": {
+      "r": 7,
+      "t": 2,
+      "k": 4,
+      "m": 1,
+      "q": 1,
+      "L": 5,
+      "odd": [
+        "5",
+        "11"
+      ],
+      "weighted": [
+        "1",
+        "1"
+      ],
+      "naive": [
+        "25",
+        "11"
+      ]
+    }
+  }
+}

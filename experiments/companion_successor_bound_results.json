@@ -1,0 +1,33 @@
+{
+  "certificate": {
+    "M": 3000,
+    "R": 3600,
+    "T": 1110,
+    "U": 400,
+    "product_num_bits": 8664,
+    "product_den_bits": 5667,
+    "exact_product_upper_power": 2998,
+    "min_k": 6000000,
+    "small_seed_count": 1000,
+    "small_seed_max_steps": 113,
+    "conditional_denominator_bound": 261500000000
+  },
+  "residue_count_checks": 7802,
+  "marked_words": {
+    "cycles": 18034,
+    "low_density_cycles": 18034,
+    "flow_rank_checks": 25442,
+    "strict_rank_improvements": 25424,
+    "successor_checks": 77611,
+    "repeated_words": 112
+  },
+  "small_denominators": {
+    "cycles": 481,
+    "low_density_cycles": 50,
+    "flow_rank_checks": 8049,
+    "strict_rank_improvements": 4892,
+    "successor_checks": 9371,
+    "seeds": 12723,
+    "capped_seeds": 0
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "pairs": 178503,
+  "positiveDeficits": 74282,
+  "survivors": [
+    {
+      "s": 3,
+      "k": 5,
+      "u_min": 1,
+      "x_max": 5
+    },
+    {
+      "s": 5,
+      "k": 8,
+      "u_min": 1,
+      "x_max": 18
+    },
+    {
+      "s": 10,
+      "k": 16,
+      "u_min": 2,
+      "x_max": 9
+    }
+  ],
+  "endpointChecks": 8,
+  "uniqueSeeds": [
+    {
+      "n": 19,
+      "steps": 14
+    },
+    {
+      "n": 37,
+      "steps": 15
+    },
+    {
+      "n": 55,
+      "steps": 71
+    },
+    {
+      "n": 73,
+      "steps": 73
+    },
+    {
+      "n": 91,
+      "steps": 59
+    },
+    {
+      "n": 109,
+      "steps": 72
+    }
+  ],
+  "steps": 304,
+  "normalizedChecks": 5001,
+  "compositionChecks": 1364
+}
