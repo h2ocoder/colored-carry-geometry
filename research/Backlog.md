@@ -6,6 +6,15 @@ settled for global letter permutations. No literature priority claimed.
 
 ## Current priorities
 
+### Joint fixed-dictionary interfaces
+
+[Local two-anchor clock](Joint-shift-anchors.md) sums incoming ternary and outgoing dyadic charges at a shared positive normalized endpoint, with a non-effective exceptional set. Prior marked-run dimer work is stronger nonlocally; this is a heterogeneous local specialization, not a new dimer exclusion.
+
+1. Seek an effective two-shift bound for A/B via explicit CRT recurrence or p-adic logarithmic methods. Test every proposed threshold against the 56 exact exceptions to the epsilon=1/4 zero-constant inequality. Do not substitute finite sampling for an effective theorem.
+2. Integrate only rigorously justified effective joint charges into the earlier bidirectional envelope. Investigate how to account for non-effective constants without using them as numerical cycle exclusions.
+3. Explore whether a bounded-size anchor dictionary can cover unrepeated words via local labels or controlled shifts, without assuming the small-denominator cancellation disproved in Reduced-shift-anchors.md. Fixed dictionary is essential in the present proof; moving coefficients require separate work.
+4. Formalize CRT uniqueness, reconstruction and equal-shift divisibility as elementary lemmas; the Subspace Theorem itself remains outside Lean. Keep concurrent window work intact.
+
 ### Follow-up to three correlated observations
 
 [Theorem 13.3 and finite results](Three-windows.md) give a stronger common image bound and a precise conditional recovery result. The [previous one-child formula](Paired-windows.md#10-what-a-third-constraint-would-need-to-force) still poses a separate question for unconditioned translation trees.
