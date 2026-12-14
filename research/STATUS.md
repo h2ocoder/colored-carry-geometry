@@ -2,6 +2,14 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Repeated higher-label expansion blocks (14 December 2026)
+
+[Proof](Repeated-expansion-blocks.md), [exact experiment](../experiments/repeated_expansion_blocks.js), [observed output](../experiments/repeated_expansion_blocks_results.json). Under single even runs, a legal normalized block C_a^t with a>=3 has D^t(Lz+c)=N^t(Lx+c), D^t | Lx+c, for N=3^a,D=2^(a+1),L=N-D,c=3^(a-1)-2^(a-1). Combine the first-token dyadic clock with the repeated-block divisibility clock: for Q_0=at and H=log(6(x+1)), Q_0 log2 <= (15/7)H and H(z)<=(16/7)H for every multiplicity, or constants 5/4 and 7/4 for t>=8. The singleton constants 1 and 8/5 cannot be used unchanged: explicit legal witnesses C_6^2 at x=245 and C_14^2 at x=849237 respectively violate them.
+
+Count d maximal same-label higher blocks (not individual higher tokens), b maximal A clusters, with the prior W_b and M_b bidirectional height weights. For applicable local constants (q,h), G=mu*(mu*h)^d and s<K H_*, K=G*((5/4)W_b+(5/4+(9/2)q)dM_b). Exact rational determinant-gap certificates, conditional on the same published 2^71 verification and Rhin input, give b>=704,678,608,498,391,286 for d<=1,2,5,10,15,20 with unrestricted multiplicity. If every higher block has length >=8, the respective bounds are 706,694,644,566,489,415. This extends the sparse-token theorem to unbounded repetitions within each same-label block. The 706 dimer and 165 general single-even-run bounds remain intact. Repeated affine-block divisibility and dimer propagation are prior art; novelty of the combined bound is not established. The proof is not a global cycle exclusion.
+
+Executed and repeated 1,104 block tests (13,800 complete runs), 782 long-block tests, five singleton-clock counterexamples and one singleton-height counterexample, and all exact threshold certificates. Initial remote head 1ec0c7b; latest built checkpoint dcca467, [actual run 49359833543](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49359833543), job 151903550073, logs show 1,053 jobs and 722 audited declarations with allowed axioms, lint skipped. Compared dcca467 to 1ec0c7b: no Lean/workflow changes. No new Lean verification or manuscript compilation. Concurrent all-time target theorem and critical-dimension/complementary-product sections preserved. Next try repeated heterogeneous motifs or position-sensitive height envelopes; no general scalar divergence progress here. Both problems open.
+
 ## Bounded starting classes and all-time targets on 14 December 2026
 
 **Both scalar problems remain open.** The [return argument](Height-and-return-images.md) and [height operator](Ternary-height-operator.md) are in §11 of the manuscript. They allow excursions of arbitrarily long duration.
