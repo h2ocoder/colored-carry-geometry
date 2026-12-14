@@ -160,6 +160,31 @@ def crt():
                 max_colored_TV_numerator_from_origin=largest)
 
 
+def mixed():
+    # Realize all dyadic lifts modulo M*2^k. No modular randomness.
+    M,k = 60,12
+    for r in range(M):
+        reached = set()
+        for j in range(1,2**k+1):
+            n = r+M*j
+            for _ in range(k):
+                n = T(n)
+            reached.add(n%M)
+        assert {n for n in range(M) if n%3} <= reached
+    scalar = M*2**k
+    M,k = 12,6
+    units = {(a,b) for a,b in product(range(M),repeat=2) if (a+b)%3}
+    for x,y in product(range(M),repeat=2):
+        reached = set()
+        for j,l in product(range(2**k),repeat=2):
+            z = (x+M*j,y+M*l)
+            for _ in range(k):
+                z = F(*z)
+            reached.add((z[0]%M,z[1]%M))
+        assert units <= reached
+    return dict(scalar_mod60_time12=scalar, colored_mod12_time6=(M*2**k)**2)
+
+
 def finite_support(m, colored):
     # Boolean powers on small cases, start from a singleton.
     M = 3**m
@@ -187,6 +212,6 @@ def finite_support(m, colored):
 
 
 if __name__=='__main__':
-    print(json.dumps(dict(crt=crt(), masks_mod9=masks(), fixed_order=[fixed_order(m) for m in (1,2,3)],
+    print(json.dumps(dict(crt=crt(), masks_mod9=masks(), mixed=mixed(), fixed_order=[fixed_order(m) for m in (1,2,3)],
         contrasts=[contrasts(m) for m in range(1,6)],
         support=[finite_support(m,c) for m in (1,2,3) for c in (False,True)]),indent=2))

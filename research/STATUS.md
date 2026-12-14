@@ -2,7 +2,17 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
-## Current checkpoint on 14 December 2026
+## Operator and visit checkpoint on 14 December 2026
+
+**Both scalar problems remain open.** The [operator note](Residue-operators-and-visits.md) and manuscript §10 separate three questions.
+
+1. **Which numbers can one path visit?** Visiting 5 excludes the entire inverse tree of 16 and conversely. Any positive start visits at most 224 distinct values from 1 through one million in the shortened map. This finite maximum is attained at 869889. Two implementations verified the box, with no convergence premise outside it. The [offline calculator](../experiments/visit_explorer.html) and [command-line checker](../experiments/visit_exclusions.py) distinguish exclusions from unfinished searches.
+2. **How fast does a distribution forget an input residue?** On uniform dyadic lifts, differences of scalar laws modulo $3^m$ shrink by exactly $2^{-D}$ after $D=2\cdot3^{m-1}$ steps. For the colored sum coordinate the factor is $4^{-D}$. Keeping the first coordinate alone violates the latter identity for $m\ge2$. See the [finite experiments](../experiments/residue_operator_results.json) and the comparison with Tao's stationary law.
+3. **What information did the average lose?** At every sufficiently late prescribed time, every permitted unit residue is attained by some lift of any fixed starting congruence. This limits fixed congruence tests even when the initial and terminal modulus are composite. The lift can depend on the time and the target.
+
+The actual logs of [run 49350275055, job 151869339211](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49350275055/job/151869339211) at 85dd70f show 1,039 build jobs and **655 audited declarations**, all using only allowed axioms. Local kernel replay passed on 20 modules including the import root. [ResidueOperator.lean](../lean/ColoredCarry/ResidueOperator.lean) proves the weighted scalar contrast and two deterministic exclusion lemmas. The colored theorem, support argument and finite maximum are separate paper or computational results. The revised manuscript compiled to 34 pages.
+
+## Valley checkpoint on 14 December 2026
 
 **Both scalar questions remain open.** Entries below this checkpoint are historical. The [ranked-valley audit](Ranked-valleys.md) and [window argument](Valley-windows.md) supersede the earlier numerical and asymptotic summaries. The full proofs are paper results. See manuscript §9.
 
@@ -20,7 +30,7 @@ Actual logs for the handoff's latest Lean-changing run [49292564989](https://git
 ## Backlog in priority order
 
 1. **Window loss.** For fixed positive slack, bound the loss constant in the window lemma on legal grouped traces as a function of the number of nodes. Start with contiguous two-node arcs and the equation in the previous and next cofactors. Check possible exceptional subspaces before attempting effective constants. A linear loss would force a positive density of nodes. No such estimate is known here.
-2. **Divergence.** Seek a deterministic mechanism forcing high contraction weight between low-surplus times. Test against both the critical filler family and supercritical streams. The prefix corollary only helps after a real height restriction has been established. Avoid parity independence and universal companion height assumptions.
+2. **Divergence.** Fixed congruences allow all terminal units after sufficiently many steps if the lift may vary. Combine exact coalescence with height restrictions on a single lift, and quantify the rank of the remaining images. Seek a deterministic mechanism forcing high contraction weight between low-surplus times. Test against both the critical filler family and supercritical streams. The prefix corollary only helps after a real height restriction has been established. Avoid parity independence and universal companion height assumptions.
 3. **Lean.** Connect scalar orbit parsing to the signed trace and to the list of disjoint reverse arcs. Verify the five rational brackets and log enclosures. Keep published computational and Diophantine inputs explicit. Then tackle entropy and Hausdorff dimension.
 4. **Cycles with many nodes.** Study the interaction of exact endpoint cofactors, raw expansion multipliers and both parity clocks. Compare with periodic-dictionary results before any priority claim. Fixed-depth independent matching has a counterfamily.
 5. **Review.** Independently audit the Evertse specialization, review the entropy endpoint proof and consolidate overlapping historical sections before publication. Confirm authorship with the owner.

@@ -20,6 +20,10 @@
     "pass_on_pair": 18,
     "fail_on_pair": 54
   },
+  "mixed": {
+    "scalar_mod60_time12": 245760,
+    "colored_mod12_time6": 589824
+  },
   "fixed_order": [
     {
       "m": 1,

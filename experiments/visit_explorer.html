@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which numbers can an orbit visit?</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172b38;--green:#006655;--cream:#f5f2ea;--line:#d9ded6;--gold:#fbb958}
+body{background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:960px;margin:auto;padding:38px 20px}
+h1,h2,p{margin:0 0 12px} h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.13}
+h1{font-size:clamp(2.1rem,5vw,3.6rem)}h2{font-size:1.75rem}
+small,.tag{font:600 12px/1.6 system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+section{margin-top:24px;border:1px solid var(--line);background:#fffefa;padding:clamp(15px,3vw,28px);border-radius:12px}
+form,.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+form{margin:18px 0 12px}label{font-size:14px;font-weight:600;flex:1 1 120px}
+input,button{font:inherit;color:inherit;border-radius:6px;border:1px solid #acbdb9;background:white;padding:9px 12px}
+input{width:100%;margin-top:4px;font:500 17px/1.4 monospace}
+button{cursor:pointer}button:hover,button:focus-visible{outline:2px solid #c98012;outline-offset:2px}
+.primary{background:var(--ink);color:white}
+.row button{padding:4px 10px;font-size:14px}
+#verdict{background:#e8f2ee;padding:15px 18px;border-left:4px solid var(--green);margin:18px 0;overflow-wrap:anywhere}
+#status{font-weight:700;font-size:1.15rem}
+#path,#metrics{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#path{font:15px/1.7 monospace;max-height:130px;overflow:auto}
+#grid{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:16px 0}
+#grid button{font:14px/1.6 monospace;border:0;padding:6px 0}
+.yes{background:var(--green);color:white}.no{background:#f5ded6;color:#813423}.maybe{background:#e9edef;color:#344a58}
+#grid .picked{box-shadow:inset 0 0 0 3px #f1a620}
+.leg{font-size:13px;padding:3px 7px;border-radius:4px}
+#bars{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;align-items:end;border-bottom:1px solid var(--line);margin:18px 0}
+.bin{text-align:center;font:14px/1.6 monospace}
+.bar{background:#48667b;border-radius:3px 3px 0 0}.bonus{background:var(--gold)}
+#explain,footer,.muted{font-size:14px;color:#48606b}
+footer{margin-top:20px}
+@media(max-width:580px){#grid{grid-template-columns:repeat(8,1fr)}main{padding:20px 12px}#bars{gap:3px}}
+</style>
+<main>
+<small>Colored carry geometry &nbsp; / &nbsp; Orbit explorer</small>
+<h1>Which numbers can an orbit visit?</h1>
+<p>Choose a positive integer. Each even step halves it. Each odd step sends it to (3n + 1) / 2.</p>
+<section>
+<h2>One starting number</h2>
+<form id="controls">
+<label>Start<input id="seed" inputmode="numeric" value="27" maxlength="120" required></label>
+<label>Target<input id="target" inputmode="numeric" value="16" maxlength="120" required></label>
+<label>Step limit<input id="limit" type="number" value="100" min="0" max="10000" required></label>
+<button class="primary">Check visit</button>
+</form>
+<div class="row"><button id="early">27 after one step</button><button id="left">Start at 27</button><button id="right">Start at 423</button></div>
+<div id="verdict" role="status"><div id="status"></div><div id="reason"></div></div>
+<p id="metrics"></p>
+<div class="row"><span class="leg yes">Visited or forced</span><span class="leg no">Excluded forever</span><span class="leg maybe">Unresolved</span></div>
+<div id="grid"></div>
+<p class="muted">Select any tile to check it. A short trace can leave a target unresolved. Try comparing 27 with 423 for target 16.</p>
+<details><summary>Show distinct states in time order</summary><div id="path"></div></details>
+</section>
+<section>
+<h2>When only the residue is known</h2>
+<p id="ensemble"></p>
+<div id="bars"></div>
+<p class="muted">Each column gives a count out of 64 above the endpoint residue. Blue counts are the same for every starting residue. Gold marks one additional path with six even steps.</p>
+<p id="explain">Knowing the residue modulo 9 leaves six hidden parity bits here. Each choice corresponds to one integer in a complete set of 64 lifts. A positive bar does not guarantee that the exact seed visits that class. For example, 27 and 423 have the same bars and incompatible visits to 5 and 16.</p>
+</section>
+<footer>Offline, exact integer calculations. Time zero counts as a visit. The histogram always uses six steps, independently of the step limit above. This is an exploration of the shortened map, with no assumption of universal convergence.</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+function step(n){return n%2n ? (3n*n+1n)/2n : n/2n}
+function orbit(seed,k){
+  const seen=new Map();
+  let x=seed;
+  for(let i=0;i<=k&&!seen.has(x);++i){seen.set(x,i);x=step(x)}
+  return {seed,k,seen,closed:seen.has(x)};
+}
+function check(o,y){
+  const {seed,k,seen,closed}=o;
+  if(seen.has(y)) return ['yes','Visited at step '+seen.get(y),'This value occurs in the computed path.'];
+  if(y%3n===0n){
+    let x=seed, i=0;
+    while(x%2n===0n){x/=2n;++i;if(x===y)return ['yes','Forced at step '+i,'The initial sequence of halvings must pass through this value.']}
+    return ['no','Excluded forever','It is a multiple of 3 outside the initial halving sequence. After the first odd step, divisibility by 3 can never return.'];
+  }
+  for(const [a,b] of [[5n,16n],[16n,5n]]){
+    if(!seen.has(a))continue;
+    let z=y;
+    for(let j=0;j<=k;++j){
+      if(z===b)return ['no','Excluded forever','The path visits '+a+' at step '+seen.get(a)+'. '+(j?'The target flows to '+b+' after '+j+' steps. ':'')+'Both 5 and 16 lead directly to 8, and 8 never returns to itself. No orbit can visit both branches.'];
+      if(z<=2n||z===a)break;
+      z=step(z);
+    }
+  }
+  if(closed)return ['no','Excluded forever','The path has repeated a state. Every future value is already in the recorded set.'];
+  return ['maybe','Unresolved','The target has not been seen through step '+k+'. The available exclusions do not decide this case.'];
+}
+function counts(r){
+  let bars=Array(9).fill(0);
+  for(let j=1n;j<=64n;++j){
+    let x=r+9n*j;
+    for(let i=0;i<6;i++)x=step(x);
+    ++bars[Number(x%9n)];
+  }
+  return bars;
+}
+function render(){
+  for(const id of ['seed','target']){
+    if(!/^\d{1,120}$/.test(el(id).value)||BigInt(el(id).value)===0n){
+      el('status').textContent='Enter a positive whole number in both fields.';
+      for(const key of ['reason','path','metrics','grid','bars','ensemble'])el(key).textContent='';
+      return;
+    }
+  }
+  const seed=BigInt(el('seed').value), y=BigInt(el('target').value);
+  if(!el('limit').checkValidity() || !el('limit').value){
+    el('limit').reportValidity();return;
+  }
+  const o=orbit(seed,Number(el('limit').value));
+  const [kind,status,why]=check(o,y);
+  el('status').textContent=y+' · '+status;
+  el('reason').textContent=why;
+  el('metrics').textContent=o.seen.size+' distinct states recorded. '+(o.closed?'The next step repeats a known state.':'No return detected yet.');
+  el('path').textContent=Array.from(o.seen.keys()).join(' → ');
+  el('grid').replaceChildren();
+  for(let i=1n;i<=96n;++i){
+    const b=document.createElement('button');
+    const [state,label,reason]=check(o,i);
+    b.className=state+(i===y?' picked':'');
+    b.textContent=i.toString();b.title=reason;b.setAttribute('aria-label',i+' '+label);
+    b.onclick=()=>{el('target').value=i.toString();render()};
+    el('grid').append(b);
+  }
+  const r=seed%9n;
+  el('ensemble').textContent='Starting residue '+r+' modulo 9. Here are all 64 possible six-step paths from that residue, grouped by where they end modulo 9.';
+  el('bars').replaceChildren();
+  counts(r).forEach((v,i)=>{
+    const extra=Number(r===BigInt(i));
+    const bin=document.createElement('div');bin.className='bin';
+    bin.innerHTML='<b>'+v+'</b><div class="bonus" style="height:'+7*extra+'px"></div><div class="bar" style="height:'+7*(v-extra)+'px"></div>'+i;
+    el('bars').append(bin);
+  });
+}
+function pick(n,k){el('seed').value=n;el('limit').value=k;el('target').value='16';render()}
+el('early').onclick=()=>pick('27','1');
+el('left').onclick=()=>pick('27','100');
+el('right').onclick=()=>pick('423','100');
+el('controls').onsubmit=e=>{e.preventDefault();render()};
+render();
+</script>
+</html>

@@ -8,6 +8,8 @@ settled for global letter permutations. No literature priority claimed.
 
 See [STATUS](STATUS.md) for the current queue, verification scope and CI logs. The next question is whether the fixed-window loss in the signed trace can be made effective on legal trajectories. Keep the dimension fixed when using Evertse. The elementary height comparison gives no such uniform loss. The scalar question needs a reason forcing the excluded configurations, particularly when the surplus is large.
 
+**Operator follow-up.** Quantify reachable target sets for a fixed congruence with a bounded interval of lifts. The unrestricted support theorem fails to distinguish individual seeds. Test whether sublinear height windows or a sequence of compatible refinements give a genuinely new restriction beyond the existing shift bound. For formalization, connect the centered contrast to the CRT counting bijection and verify the ordered-color version.
+
 ## Results by iteration
 
 1. **Build repair.** Two uses of simplification at successor indices left
@@ -57,11 +59,19 @@ See [STATUS](STATUS.md) for the current queue, verification scope and CI logs. T
 10. **Grouped carries.** [Proof and limitations](Valley-windows.md). The signed trace, fixed-dimensional Diophantine bound and backwards grouping give a superlogarithmic necessary condition. This step is ineffective. The finite experiments check the trace and height bookkeeping. An early small-input halving test violated the required height condition.
 11. **Open prefixes.** The window bound constrains subexponential subsequences and disproves integer realization of a family of critical codes. Exhaustive 14-bit tests checked cutting and final partial runs. They do not test the asymptotic conclusion. The combined manuscript and verification details are in STATUS.
 
+12. **Residue operators.** [Proofs and scope](Residue-operators-and-visits.md). Distinguish contraction on uniform lifts from deterministic image rank. Exact contraction survives some linear color projections. The single-coordinate counterexample, full support on unit targets and the incompatible orbits of 27 and 423 block a direct inference from averaging. The sharp finite occupancy test includes excursions and returns.
+
 ### Checks and failed strengthenings
 
 Run from the repository root, with Python assertions enabled.
 
 ~~~sh
+python3 experiments/residue_operator.py > /tmp/operator.json
+diff -u experiments/residue_operator_results.json /tmp/operator.json
+python3 experiments/visit_exclusions.py > /tmp/visits.json
+diff -u experiments/visit_exclusions_results.json /tmp/visits.json
+g++ -O2 -std=c++17 experiments/check_visit_box.cpp -o /tmp/verify-visits
+/tmp/verify-visits
 python3 experiments/valley_audit.py > /tmp/rank.json
 diff -u experiments/valley_audit_results.json /tmp/rank.json
 python3 experiments/valley_windows.py > /tmp/window.json
