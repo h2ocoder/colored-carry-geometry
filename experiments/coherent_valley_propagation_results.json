@@ -1,0 +1,47 @@
+{
+  "pairs": 1610115,
+  "positive": 669288,
+  "survivors": [
+    {
+      "s": 10,
+      "k": 16,
+      "U": 2,
+      "L": 12,
+      "upper": 18
+    },
+    {
+      "s": 17,
+      "k": 27,
+      "U": 3,
+      "L": 17,
+      "upper": 51
+    },
+    {
+      "s": 29,
+      "k": 46,
+      "U": 5,
+      "L": 38,
+      "upper": 79
+    },
+    {
+      "s": 41,
+      "k": 65,
+      "U": 7,
+      "L": 86,
+      "upper": 173
+    }
+  ],
+  "uniqueSeeds": 156,
+  "steps": 7378,
+  "maxSteps": 113,
+  "runChecks": 100056,
+  "valleyChecks": 4166,
+  "propagationChecks": 483,
+  "maxValleys": 5,
+  "compositionChecks": 19607,
+  "externalCertificate": {
+    "s0": "137500000000",
+    "excludedClusters": 71,
+    "C_upper": 59000000
+  }
+}
