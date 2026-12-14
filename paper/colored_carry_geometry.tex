@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small Colored carries and Eisenstein Collatz dynamics}\fancyhead[R]{\small Working draft}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\E}{\mathcal E}\newcommand{\R}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\definecolor{tealfig}{HTML}{147D73}\definecolor{violetfig}{HTML}{7556AB}\definecolor{orangefig}{HTML}{BD7024}
+\title{\textbf{Colored Carries and the Geometry of Periodic Points\\in an Eisenstein Extension of the Collatz Map}}
+\author{Working manuscript for the Collatz research project\\\small Author attribution to be confirmed}
+\date{December 13, 2026 \quad\textbullet\quad Draft 0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. These results give a geometric refinement of the classical rational-cycle criterion, not a proof of the Collatz conjecture.
+\end{abstract}
+\noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
+
+\section{Introduction}
+The shortened Collatz map $T:\Z\to\Z$ is given by $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. Its conjectured convergence on positive integers is still open. The classical parity-word approach reduces a finite iterate to an affine map and a periodic point to a rational expression with denominator $2^k-3^s$, where $k$ is the length of the word and $s$ is its number of odd steps \cite{terras,bohm,lagarias,bernstein}. The present note refines that expression by replacing each additive correction with a choice of one of three directions in a lattice.
+
+Higher-dimensional Collatz mappings and residue-class-wise affine dynamics on number rings are established research subjects \cite{kionke,siegel}. The recent interest in three-sign arithmetic \cite{multisign} motivates the choice of directions here, but our construction uses the ordinary associative ring of Eisenstein integers, not a nonassociative multisign addition. We do not claim priority for the map or the general affine-word method. Our focus is the explicit face classification of the carry triangle, the corresponding subset-sum formula, and its relation to scalar periodic points.
+
+\section{The lattice map and its affine certificates}
+Let $\omega=e^{2\pi i/3}$ and $\E=\Z[\omega]$, so $1+\omega+\omega^2=0$. The polynomial $X^2+X+1$ is irreducible over $\mathbb F_2$; hence $\E/2\E\cong\mathbb F_4$. The four elements of $\mathcal A=\{0,1,\omega,\omega^2\}$ represent the four residue classes. Write $u(z)$ for the unique representative congruent to $z$ modulo $2\E$. Define
+\begin{equation}\label{eq:map}
+ F(z)=\begin{cases}z/2,&u(z)=0,\\ (3z+u(z))/2,&u(z)\ne0.\end{cases}
+\end{equation}
+The map is well-defined on $\E$ because $3z+u(z)\equiv z+u(z)\equiv0\pmod{2\E}$. It commutes with multiplication by $\omega$ and with complex conjugation. On each ray $\{n\omega^j:n>0\}$ it acts as $T$ on the magnitude; on the opposite rays it acts as the shortened $3n-1$ map on the magnitude. In coordinates $z=a+b\omega$, its exact rule is
+\begin{equation}\label{eq:pair}
+ F(a,b)=\begin{cases}
+ (a/2,b/2),&a,b\text{ even},\\
+ ((3a+1)/2,3b/2),&a\text{ odd},\ b\text{ even},\\
+ (3a/2,(3b+1)/2),&a\text{ even},\ b\text{ odd},\\
+ ((3a-1)/2,(3b-1)/2),&a,b\text{ odd}.
+ \end{cases}
+\end{equation}
+
+Fix a word of length $k\ge1$ over $\mathcal A$. Its binary itinerary records whether each symbol is zero or nonzero. If $j_0<\cdots<j_{s-1}$ are the zero-based nonzero positions, define
+\begin{equation}\label{eq:weights}
+ h_i=3^{s-1-i}2^{j_i},\quad H=\sum_{i=0}^{s-1}h_i,\quad D=2^k-3^s.
+\end{equation}
+Assign a nonzero symbol $u_i\in\{1,\omega,\omega^2\}$ at each position $j_i$, and write $C=\sum_i h_i u_i$ for the colored carry. The zero-word case has $s=0$, $C=0$, and only the periodic point $0$; henceforth assume $s>0$.
+
+\begin{lemma}[Affine realization]\label{lem:cert}
+For $x,y\in\E$ and a prescribed colored word as above, the identity
+\begin{equation}\label{eq:cert}
+ 3^s x+C=2^k y
+\end{equation}
+holds if and only if $x$ follows exactly that colored word and $F^k(x)=y$. In particular its starting residue class modulo $2^k\E$ is uniquely determined by $x\equiv-3^{-s}C\pmod{2^k\E}$.
+\end{lemma}
+\begin{proof}
+Composing the affine branches gives \eqref{eq:cert}. Conversely, let $v$ denote the first symbol, let $m=1$ if $v=0$ and $m=3$ otherwise, and let $s'$ and $C'$ belong to the remaining word. Then $3^s=3^{s'}m$ and $C=3^{s'}v+2C'$. Reducing \eqref{eq:cert} modulo $2\E$ gives $x\equiv v$, since $3$ is a unit modulo $2$ and the characteristic is two. Thus $v=u(x)$, and $x'=(mx+v)/2=F(x)$ lies in $\E$. Dividing the identity by $2$ gives $3^{s'}x'+C'=2^{k-1}y$. Induction on $k$ proves realization, including the empty-word base case $x=y$. The residue statement follows because $3^s$ is invertible modulo $2^k$; conversely such a residue makes the affine endpoint integral. This is the lattice analogue of the usual parity certificate.
+\end{proof}
+
+\section{The colored-carry triangle theorem}
+Partition the weights $h_i$ into three labeled sets according to whether their symbols are $1$, $\omega$, or $\omega^2$, and let their sums be $A,B,G$, respectively. (We use $G$ for the third sum to distinguish it from the carry $C$.) Thus $A+B+G=H$, and
+\begin{equation}\label{eq:colored}
+ C=A+B\omega+G\omega^2=(A-G)+(B-G)\omega.
+\end{equation}
+\begin{theorem}[Carry triangle and exact face classification]\label{thm:triangle}
+Fix a binary itinerary with $s>0$ and define $H,D$ by \eqref{eq:weights}. Each coloring yields a unique rational periodic candidate
+\begin{equation}\label{eq:point}
+ z=\frac{(A-G)+(B-G)\omega}{D}\in\Q(\omega).
+\end{equation}
+These candidates are distinct and belong to the triangle
+\begin{equation}\label{eq:triangle}
+ \Delta_w=\conv\left\{\frac{H}{D},\frac{H}{D}\omega,\frac{H}{D}\omega^2\right\}.
+\end{equation}
+A candidate is an actual periodic point in $\E$, with the given itinerary, if and only if
+\begin{equation}\label{eq:congruence}
+ A\equiv B\equiv G\pmod{|D|}.
+\end{equation}
+Its location in the triangle classifies its coloring: vertices use one color, relative interiors of edges use two, and the interior uses all three. If a vertex or edge contains such a point, then $D\mid H$. Moreover, any actual periodic point on a line $\R\omega^j$ is a vertex of its own carry triangle.
+\end{theorem}
+\begin{proof}
+Because $D\ne0$, setting $x=y$ in \eqref{eq:cert} forces \eqref{eq:point}. In the basis $1,\omega$, integrality is exactly \eqref{eq:congruence}; Lemma~\ref{lem:cert} guarantees that an integral candidate follows the prescribed word and returns to itself. The triangle representation has barycentric coordinates $(A/H,B/H,G/H)$, nonnegative and summing to one. Each weight is strictly positive, so the number of positive barycentric coordinates is exactly the number of colors. This proves the face classification. On the boundary at least one sum vanishes, forcing all three sums to be divisible by $D$ and therefore $D\mid H$.
+
+To see distinctness, take two different colorings and the earliest position $j_i$ where they differ. The difference of their carries, divided by $2^{j_i}$, is an odd power of $3$ times the difference of two distinct nonzero residue representatives, plus a multiple of $2$ in $\E$. Its reduction in $\mathbb F_4$ is nonzero. Thus the carries differ. In particular two disjoint nonempty subsets of the weights cannot have equal sums: their earliest differing position has smaller $2$-adic valuation than all later terms. A point on $\R$ has $B=G$, and this forces $B=G=0$, so it is a vertex. Rotation gives the other two lines.
+\end{proof}
+
+\begin{corollary}[Exact edge count]\label{cor:count}
+Let $M=|D|$ and let
+\[
+ Z_w=\#\left\{S\subseteq\{0,\ldots,s-1\}:\sum_{i\in S}h_i\equiv0\pmod M\right\}.
+\]
+There are exactly three integral vertices if $M\mid H$, and none otherwise. The number of integral candidates in the open edges is
+\[
+ E_w=\begin{cases}3(Z_w-2),&M\mid H,\\0,&M\nmid H.\end{cases}
+\]
+The interior count is the number of ordered partitions into three nonempty subsets satisfying \eqref{eq:congruence}. In particular it is divisible by six.
+\end{corollary}
+\begin{proof}
+If $M\mid H$, the empty and full subsets contribute to $Z_w$. For each of the three pairs of colors, choose a nonempty proper subset of zero residue for the first color and assign its complement to the second. Both sums are divisible by $M$, and the third sum is zero. This accounts for $Z_w-2$ choices per pair, without duplication by Theorem~\ref{thm:triangle}. No boundary point is possible if $M\nmid H$. The interior assignments admit a free action of the six permutations of the labels, since all three labels occur; this action preserves the congruence.
+\end{proof}
+A useful computational form is to calculate $Z_w$ as the coefficient of $X^0$ in $\prod_i(1+X^{h_i})$ in $\Z[X]/(X^M-1)$. Similarly, the total count is the coefficient of $X^0Y^0$ in
+\[
+ \prod_i\left(X^{h_i}+Y^{h_i}+X^{-h_i}Y^{-h_i}\right)
+\]
+in the group ring of $(\Z/M\Z)^2$. These are exact counts of marked words (or starting points for a fixed binary word), not necessarily primitive cycles.
+
+\begin{corollary}[Projection of a two-color cycle]\label{cor:projection}
+If a periodic point uses exactly two colors, then it projects to a scalar periodic point with the same binary itinerary and value $H/D$. If $D>0$, this scalar periodic orbit is nontrivial.
+\end{corollary}
+\begin{proof}
+Rotate the two colors to $1,\omega$ and set $\pi(a+b\omega)=a+b$. Along a word using only these two nonzero colors, the even branch has both coordinates even, whereas each of the two permitted odd branches has exactly one coordinate odd. Equation \eqref{eq:pair} therefore gives $\pi(F(z))=T(\pi(z))$ at each step. By \eqref{eq:point}, the projected value is $(A+B)/D=H/D$. For $D>0$ the starting coordinates $a=A/D$ and $b=B/D$ are positive integers. Each subsequent allowed update preserves strict positivity of both coordinates; hence their sum can never be $1$. The projected periodic orbit is positive and cannot be the cycle $1\leftrightarrow2$.
+\end{proof}
+\noindent This strengthens the boundary implication: the absence of nontrivial positive scalar cycles would exclude every two-color periodic point with $D>0$. The converse is not established. Excluding positive vertices other than the trivial cycle remains exactly the classical condition $D\nmid H$ for the corresponding words; the theorem does not establish that exclusion.
+
+\section{Sector polarity and the obstruction to off-axis merging}
+The sign of the cubic $P(z)=2\operatorname{Re}(z^3)$ is a rotationally invariant notion of polarity. In coordinates,
+\begin{equation}\label{eq:pol}
+ P(a,b)=(2a-b)(a-2b)(a+b).
+\end{equation}
+The three positive sectors contain the positive scalar rays, and the three negative sectors contain the mirror rays. Neutral lines bisect adjacent rays.
+\begin{theorem}[Cubic polarity and invariant axes]\label{thm:pol}
+Under $F$, strict positive and strict negative polarity are each preserved. Every nonzero neutral lattice point enters negative polarity in finitely many steps. In addition, each line $\R\omega^j$ is completely invariant: a lattice point maps into that line if and only if it already lies on it.
+\end{theorem}
+\begin{proof}
+For each linear factor $L$ of \eqref{eq:pol}, an even step replaces $L(z)$ by $L(z)/2$ and an odd step replaces it by $(3L(z)+L(u))/2$ with $|L(u)|\le2$. Nonzero integer values of $L$ keep their sign. To handle a neutral point, rotate its line to $a=2b$. Halving remains on the line until $b$ is odd. The next coordinates are $(3b,(3b+1)/2)$, and the three factors become $(9b-1)/2,-1,(9b+1)/2$. Their product is negative for every nonzero integer $b$. The origin is fixed.
+
+For axis invariance use $a,b,a-b$. Each has a correction of absolute value at most one, so a nonzero value retains its sign. A zero remains zero, by the corresponding parity cases in \eqref{eq:pair}. The axes are exactly the three zero sets. This proves complete invariance, including the assertion about inverse images.
+\end{proof}
+The final assertion rules out using an off-axis Eisenstein ancestor to produce a new scalar inverse-fiber merger. Positive polarity is not a strict Lyapunov function: Section~\ref{sec:examples} gives positive-polarity periodic points off the axes.
+
+\section{Exact examples and finite enumeration}\label{sec:examples}
+For the word $110$ one has $h=(3,2)$, $H=5$, $D=-1$. Every coloring is integral, yielding three vertices and six open-edge points. Each two-color point projects, after the appropriate rotation, to the scalar cycle containing $-5$.
+
+In contrast, for the word $11101010$ the weights are $(81,54,36,48,64)$, $H=283$, $D=13$. Assign the colors $(1,\omega,\omega,1,\omega^2)$, giving $(A,B,G)=(129,90,64)$. The residues agree modulo $13$; the point is $5+2\omega$. The six permutations of the colors yield six integral interior candidates. There are no others for this word, by exact enumeration of its $3^5$ colorings. No boundary candidate is possible because $13\nmid283$. The point $5+2\omega$ has positive polarity, $P(5,2)=56$, and has exact period eight by direct iteration. Thus a periodic point with all three colors may exist even when the corresponding binary word has no scalar periodic point.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(-0.5cm,0.866cm)},scale=.135]
+ \coordinate (A) at ({283/13},0);\coordinate (B) at (0,{283/13});\coordinate (C) at ({-283/13},{-283/13});
+ \fill[tealfig!7] (A)--(B)--(C)--cycle;
+ \foreach \x in {-24,...,24}{\foreach \y in {-24,...,24}{\pgfmathtruncatemacro{\ok}{(\x*\x-\x*\y+\y*\y<=490)?1:0}\ifnum\ok=1\fill[black!15] (\x,\y) circle[radius=0.19];\fi}}
+ \draw[tealfig,thick] (A)--(B)--(C)--cycle;
+ \foreach \p in {A,B,C}{\draw[tealfig,fill=white,thick] (\p) circle[radius=.65];}
+ \draw[black!35,dashed] (-22,0)--(22,0) (0,-22)--(0,22) (-22,-22)--(22,22);
+ \foreach \x/\y in {5/2,3/-2,2/5,-2/3,-3/-5,-5/-3}{\fill[violetfig] (\x,\y) circle[radius=.73];}
+ \draw[violetfig] (5,2)--(11,5) node[right,black,font=\small]{$5+2\omega$};
+ \node[right,font=\small] at (A) {$H/D$};\node[above left,font=\small] at (B) {$(H/D)\omega$};\node[below left,font=\small] at (C) {$(H/D)\omega^2$};
+\end{tikzpicture}
+\caption{Carry triangle for $w=11101010$. Open circles are nonintegral vertices; purple dots are the six integral colored periodic candidates for this word, all interior. The faint lattice points are not necessarily candidates. Dashed lines are the invariant scalar axes.}
+\label{fig:triangle}
+\end{figure}
+
+We independently enumerate all $\binom{k}{s}3^s$ marked colored words for the cells in Table~\ref{tab:counts}, test \eqref{eq:congruence}, and iterate every integral candidate to check its itinerary and return. The count includes all possible starting positions, including periodic words whose period may divide $k$.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+$k$&$s$&$D$&Words tested&One color&Two colors&Three colors\\
+\midrule
+1&1&$-1$&3&3&0&0\\
+2&1&1&6&6&0&0\\
+3&2&$-1$&27&9&18&0\\
+5&3&5&270&0&0&0\\
+8&5&13&13,608&0&0&96\\
+11&7&$-139$&721,710&33&0&0\\
+\bottomrule
+\end{tabular}
+\caption{Exact finite enumeration by color support. The $(8,5)$ cell contains 48 positive-polarity and 48 negative-polarity marked points, all three-color.}
+\label{tab:counts}
+\end{table}
+
+\section{Finite two-color lifts and their limits}
+The projection in Corollary~\ref{cor:projection} suggests an attempted proof strategy: split a positive scalar start $n=a+b$ with $a,b>0$, and evolve it using only colors $1$ and $\omega$. The following statement describes exactly how many splits survive a fixed prefix at the residue level.
+\begin{theorem}[Finite split lifts]\label{thm:lifts}
+Fix the first $k$ scalar steps of $n$, with weights $h_i$ and $s$ odd steps. The splits that lift without the third color for these $k$ steps are exactly the integers $a$ satisfying
+\begin{equation}\label{eq:split}
+ a\equiv-3^{-s}\sum_{i\in S}h_i\pmod{2^k}
+\end{equation}
+for some subset $S$ of the $s$ odd positions. The $2^s$ subsets give distinct residues. Positive nondegenerate lifts are those with $1\le a\le n-1$.
+\end{theorem}
+\begin{proof}
+Assign odd positions in $S$ to color $1$ and the others to color $\omega$. The first coordinate of the forced affine endpoint is integral precisely when \eqref{eq:split} holds. Its sum with the second coordinate is the integral scalar endpoint, so the second coordinate is integral too. Lemma~\ref{lem:cert} gives the prescribed lift. Necessity follows from the same first-coordinate identity. Distinctness follows because the least-index weight in a difference of subsets has a uniquely smallest $2$-adic valuation. Positivity of both coordinates persists while only the permitted colors are used.
+\end{proof}
+The density $2^{s-k}$ of allowable residue classes does not guarantee an allowable split in the finite interval $[1,n-1]$. For $n=27$, for example, 26 initial positive splits reduce to two after 24 steps and to zero after 25 steps; the scalar orbit first falls below 27 only at step 59. These facts can be reproduced by keeping the set of live first coordinates: at an odd scalar step send $a$ to $(3a+(a\bmod2))/2$, and at an even scalar step keep only even $a$ and halve it. Thus the assertion that a nondegenerate two-color lift always survives until the first drop is false.
+
+\section{Conclusions and open problems}
+The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
+
+A possible further direction is to bound zero-sum subset counts or the geometry of extremal integral candidates uniformly as $k$ grows, in a way that incorporates real height and not just modular data. For the scalar no-cycle problem the required vertex exclusion remains $D\nmid H$ for every relevant nontrivial positive word. The nonexistence of divergent scalar orbits is a separate unresolved problem. Neither is implied by the results here.
+
+\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The experiments were rerun for this draft; the proofs are mathematical arguments and have not been formalized in Lean. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
+
+\begin{thebibliography}{9}\small
+\bibitem{terras} R.~Terras, A stopping time problem on the positive integers, \emph{Acta Arithmetica} 30 (1976), 241--252. \href{https://doi.org/10.4064/aa-30-3-241-252}{doi:10.4064/aa-30-3-241-252}.
+\bibitem{bohm} C.~B\"ohm and G.~Sontacchi, On the existence of cycles of given length in integer sequences like $x_{n+1}=x_n/2$ if $x_n$ even, and $x_{n+1}=3x_n+1$ otherwise, \emph{Atti Accad. Naz. Lincei Rend. Cl. Sci. Fis. Mat. Natur.} 64 (1978), 260--264.
+\bibitem{lagarias} J.~C.~Lagarias, The set of rational cycles for the $3x+1$ problem, \emph{Acta Arithmetica} 56 (1990), 33--53. \href{https://doi.org/10.4064/aa-56-1-33-53}{doi:10.4064/aa-56-1-33-53}.
+\bibitem{bernstein} D.~J.~Bernstein and J.~C.~Lagarias, The $3x+1$ conjugacy map, \emph{Canadian Journal of Mathematics} 48 (1996), 1154--1169.
+\bibitem{kionke} S.~Kionke, A geometric approach to divergent points of higher dimensional Collatz mappings, \href{https://arxiv.org/abs/1511.05893}{arXiv:1511.05893} (2015 preprint).
+\bibitem{siegel} M.~Siegel and R.~O'Dwyer, Almost-boundedness of Collatz-type maps on number rings via archimedean methods, \href{https://arxiv.org/abs/2609.33018}{arXiv:2609.33018} (2026 preprint).
+\bibitem{multisign} S.~Aliaga-Rojas, P.~Landero-Sep\'ulveda, and M.~Inostroza-Ponta, The multisign algebra: a generalization of the sign concept, \href{https://arxiv.org/abs/2512.05421}{arXiv:2512.05421} (2025 preprint, revised 2026).
+\end{thebibliography}
+\end{document}
