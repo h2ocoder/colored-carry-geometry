@@ -1,0 +1,110 @@
+{
+  "legacy": [
+    {
+      "rows": [
+        {
+          "s": 3,
+          "k": 5,
+          "u_min": 1,
+          "x_max": 5
+        },
+        {
+          "s": 5,
+          "k": 8,
+          "u_min": 1,
+          "x_max": 18
+        },
+        {
+          "s": 10,
+          "k": 16,
+          "u_min": 2,
+          "x_max": 9
+        }
+      ],
+      "seeds": 6,
+      "steps": 304
+    },
+    {
+      "rows": [
+        {
+          "s": 10,
+          "k": 16,
+          "U": 2,
+          "L": 12,
+          "upper": 18
+        },
+        {
+          "s": 17,
+          "k": 27,
+          "U": 3,
+          "L": 17,
+          "upper": 51
+        },
+        {
+          "s": 29,
+          "k": 46,
+          "U": 5,
+          "L": 38,
+          "upper": 79
+        },
+        {
+          "s": 41,
+          "k": 65,
+          "U": 7,
+          "L": 86,
+          "upper": 173
+        }
+      ],
+      "seeds": 156,
+      "steps": 7378
+    }
+  ],
+  "ranked": {
+    "excluded_through": 164,
+    "scaled_by": "1000000 * 2^71 / 6",
+    "brackets": [
+      {
+        "T": null,
+        "first_forbidden_rank": null,
+        "required_s": 0,
+        "scaled_cap_ceiling": 164000001,
+        "scaled_gap_floor": 705706937,
+        "new_s": 397560349370386783
+      },
+      {
+        "T": 54,
+        "first_forbidden_rank": 22,
+        "required_s": 349728858803098342,
+        "scaled_cap_ceiling": 21005807,
+        "scaled_gap_floor": 59693321,
+        "new_s": 4640282259296926456
+      },
+      {
+        "T": 54,
+        "first_forbidden_rank": 11,
+        "required_s": 4522560390080751261,
+        "scaled_cap_ceiling": 10006254,
+        "scaled_gap_floor": 10612924,
+        "new_s": 27444133206411171953
+      },
+      {
+        "T": 54,
+        "first_forbidden_rank": 4,
+        "required_s": 23056843888695009243,
+        "scaled_cap_ceiling": 3006538,
+        "scaled_gap_floor": 3984225,
+        "new_s": 77692117359936589403
+      },
+      {
+        "T": 70,
+        "first_forbidden_rank": 1,
+        "required_s": 60073398812483088749,
+        "scaled_cap_ceiling": 1,
+        "scaled_gap_floor": 35027,
+        "new_s": 7941964418702608664581
+      }
+    ],
+    "tail": 1000000000000000000000,
+    "tail_exponent_floor": 1165
+  }
+}
