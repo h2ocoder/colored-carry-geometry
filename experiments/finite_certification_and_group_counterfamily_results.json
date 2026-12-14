@@ -1,0 +1,159 @@
+{
+  "uniform_certification": {
+    "seed_cases": 70,
+    "candidates": 60130,
+    "true_candidates": 79,
+    "false_candidates": 60051,
+    "direct_parity_comparisons": 153832,
+    "constructed_long_matches": 350,
+    "coset_savings": 52080,
+    "max_false_match": 256,
+    "min_certificate_slack": "140",
+    "longest_false_match_example": {
+      "x": "1",
+      "a": "115792089237316195423570985008687907853269984665640564039457584007913129639938",
+      "q": "1",
+      "h": "257",
+      "C": "1",
+      "N": "1612",
+      "L": "3482",
+      "first_mismatch": 256
+    },
+    "true_candidate_examples": [
+      {
+        "x": "837799",
+        "preperiod": 328,
+        "denominator_bits": 211,
+        "certificate_length": "34380178228685708528154865263878904429117665003076352674126740509"
+      },
+      {
+        "x": "1208925819614629174706176",
+        "preperiod": 79,
+        "denominator_bits": 126,
+        "certificate_length": "591235317657383693264332840825533191939"
+      }
+    ]
+  },
+  "packed_family": {
+    "searched_s_through": 9616,
+    "cycle_step_checks": 97766,
+    "examples": [
+      {
+        "minimum_lower_bound": "1",
+        "cases": [
+          {
+            "k": 899,
+            "s": 567,
+            "t": 332,
+            "original_denominator_bits": 897,
+            "companion_denominator_bits": 899,
+            "group_order_lower_bound": "6441"
+          },
+          {
+            "k": 964,
+            "s": 608,
+            "t": 356,
+            "original_denominator_bits": 960,
+            "companion_denominator_bits": 962,
+            "group_order_lower_bound": "7381"
+          },
+          {
+            "k": 983,
+            "s": 620,
+            "t": 363,
+            "original_denominator_bits": 981,
+            "companion_denominator_bits": 983,
+            "group_order_lower_bound": "7626"
+          }
+        ]
+      },
+      {
+        "minimum_lower_bound": "10",
+        "cases": [
+          {
+            "k": 195,
+            "s": 123,
+            "t": 72,
+            "original_denominator_bits": 186,
+            "companion_denominator_bits": 193,
+            "group_order_lower_bound": "325"
+          },
+          {
+            "k": 260,
+            "s": 164,
+            "t": 96,
+            "original_denominator_bits": 250,
+            "companion_denominator_bits": 258,
+            "group_order_lower_bound": "561"
+          },
+          {
+            "k": 279,
+            "s": 176,
+            "t": 103,
+            "original_denominator_bits": 275,
+            "companion_denominator_bits": 279,
+            "group_order_lower_bound": "630"
+          }
+        ]
+      },
+      {
+        "minimum_lower_bound": "100",
+        "cases": [
+          {
+            "k": 401,
+            "s": 253,
+            "t": 148,
+            "original_denominator_bits": 393,
+            "companion_denominator_bits": 401,
+            "group_order_lower_bound": "1326"
+          },
+          {
+            "k": 886,
+            "s": 559,
+            "t": 327,
+            "original_denominator_bits": 879,
+            "companion_denominator_bits": 886,
+            "group_order_lower_bound": "6216"
+          },
+          {
+            "k": 1455,
+            "s": 918,
+            "t": 537,
+            "original_denominator_bits": 1444,
+            "companion_denominator_bits": 1451,
+            "group_order_lower_bound": "16562"
+          }
+        ]
+      },
+      {
+        "minimum_lower_bound": "1000",
+        "cases": [
+          {
+            "k": 13133,
+            "s": 8286,
+            "t": 4847,
+            "original_denominator_bits": 13123,
+            "companion_denominator_bits": 13133,
+            "group_order_lower_bound": "1348082"
+          },
+          {
+            "k": 14187,
+            "s": 8951,
+            "t": 5236,
+            "original_denominator_bits": 14176,
+            "companion_denominator_bits": 14187,
+            "group_order_lower_bound": "1573538"
+          },
+          {
+            "k": 15241,
+            "s": 9616,
+            "t": 5625,
+            "original_denominator_bits": 15230,
+            "companion_denominator_bits": 15241,
+            "group_order_lower_bound": "1816418"
+          }
+        ]
+      }
+    ]
+  }
+}
