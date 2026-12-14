@@ -22,7 +22,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator gives an asymptotic count of targets reached from a bounded starting class. Pairing adjacent parity windows and applying a two-term inequality of Evertse saves a fixed power over the single-window entropy bound. Three correlated observations give a stronger late-visit bound and a conditional recovery theorem for individual states. Neither scalar problem is settled here.
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator gives an asymptotic count of targets reached from a bounded starting class. Pairing adjacent parity windows and applying a two-term inequality of Evertse saves a fixed power over the single-window entropy bound. Three correlated observations give a stronger late-visit bound and a conditional recovery theorem for individual states. We also give a lower bound on parity mismatches without a height floor and apply it to all nontrivial rotations of primitive cycle words. Neither scalar problem is settled here.
 \end{abstract}
 \noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
 
@@ -1100,6 +1100,38 @@ d & M=3 & M=4 & M=6\\\hline
 \]
 All even runs must still be single. These bounds use the external cycle-size inputs already stated, not a new exhaustive verification of those inputs. The executed scripts \texttt{terminal\_motif\_clock.js}, \texttt{mean\_label\_motif\_bound.js} and \texttt{shift\_anchor\_dictionary.js} check the exact endpoint identities, finite dictionary and grid certificates. See \texttt{Reduced-shift-anchors.md}. These are paper arguments, not kernel-verified theorems, and the general unrepeated-motif and divergence questions remain open.
 
+\paragraph{A simultaneous clock at a fixed-dictionary interface.}
+Fix a finite dictionary of expanding complete-run motifs and the contracting label $A=10$ in normalized coordinates. For a motif $I$ let its slope be $N_I/D_I=3^{S_I}/2^{K_I}$ and its reduced shift be $m_I/q_I$ (zero for $A$). At an integral interface $y>0$ between $t$ copies of $I$ and $u$ copies of $J$, put $U=N_I^t$, $V=D_J^u$. The endpoint identities give $U\mid q_I y+m_I$ and $V\mid q_J y+m_J$. For every $\varepsilon>0$, the simultaneous bound
+\[
+ \log U+\log V\le(1+\varepsilon)\log y+C
+\]
+holds with a constant depending on the fixed dictionary and $\varepsilon$. Indeed apply the two-dimensional $p$-adic Subspace Theorem (Evertse, \emph{Notes on Diophantine Approximation}, 6 December 2007, \href{https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf}{Theorem 11.1.2, p.~103}) to $(y,1)$. Use the coordinate forms at infinity, $(q_I Y+m_I Z,Z)$ at three and $(q_J Y+m_J Z,Z)$ at two. These are independent pairs, and the product is at most $y/(UV)$. If $UV\ge y^{1+\varepsilon}$, the theorem confines the vectors to finitely many lines, each meeting $Z=1$ in at most one point. Positive shifted values are nonzero, so their valuations bound the exceptional exponents at each exceptional $y$. Taking the finite maximum gives $C$. For a common shift $m/q$ one has the stronger elementary bound $UV\mid qy+m$.
+
+In particular for an expansion $M_i^{v_i}$ from valley $y_i$ to peak $z_i$, preceded by $A^{u_i}$ and followed by $A^{u_{i+1}}$, the two local bounds are
+\[
+ u_i\log3+v_i K_i\log2\le(1+\varepsilon)\log y_i+C,\qquad
+ v_i S_i\log3+u_{i+1}\log4\le(1+\varepsilon)\log z_i+C.
+\]
+They charge both adjacent blocks to the same height. They are ineffective, so do not establish a new explicit cycle-count exclusion. The finite dictionary is essential to this proof. The leading exponent is optimal for local integral segments: the two congruences define one class modulo $UV$, with least positive representative $y\le UV$. The shifted endpoint equations reconstruct integral endpoints since $N_I=D_I\bmod q_I$ and $N_J=D_J\bmod q_J$, with positive left endpoint for sufficiently large $t$. Prefix denominators divide the full denominator and suffix multipliers are odd, so intermediate complete runs are integral. Thus as both exponents grow, $\log y/\log(UV)\to1$ by the theorem. This does not construct cycles. Related nonlocal dimer anchor results are in \cite{marked}; no novelty is claimed. The exact experiment \texttt{joint\_shift\_anchors.js} checked 20,736 genuine integral segments and found 56 distinct-shift exceptions to $(UV)^4\le y^5$. See \texttt{Joint-shift-anchors.md}. The result is not kernel-verified.
+
+\paragraph{Effective pooled anchor packing.}
+Fix the two anchor forms, and take distinct endpoints in a half-open interval of length $L>0$. Write $P_y=U_yV_y$ and $U_*=\max U_y$, $V_*=\max V_y$. The common modulus $\min(U_y,U_z)\min(V_y,V_z)$ divides $|y-z|$ for distinct endpoints. Thus the points with $P_y>L$ form a strict antichain; ordered by increasing $U_i$, they have decreasing $V_i$. For $h>0$ such points,
+\[
+ \prod_{i=1}^h U_iV_i=U_hV_1\prod_{i=1}^{h-1}U_iV_{i+1}
+ \le U_*V_*L^{h-1}.
+\]
+Consequently $\prod_y\max(1,P_y/L)\le\max(1,U_*V_*/L)$, and for $r>0$ endpoints, $\prod_y P_y\le L^{r-1}U_*V_*$. On $H\le y<2H$, this charges the total excess $\sum_y\log^+(P_y/y)$ to at most $\log^+(U_*V_*/H)$, with $\log^+t=\max(0,\log t)$. For maximal dimer valleys or peaks separately, the contracting cofactor is at least five, so $U_*V_*<4H^2/5$ and at most three endpoints in either orientation violate $P_y^4\le y^5$.
+
+For a combined count, reflect peaks $z$ to $-z-1$ and leave valleys $y$ unchanged. Both orientations now have $U\mid w$, $V\mid w+1$, and signed coordinates in $[-2H,2H)$. Since $U,V\le2H$, five distinct typed violations would give $H^{25/4}<4^5 H^6$, impossible for $H\ge2^{40}$. For $H=2^j$, $0\le j<40$, the exact CRT certificate in \texttt{reflected\_anchor\_packing.js} enumerates all candidate power pairs bounded by $2H$ with $(UV)^4>H^5$ and tests the unique possible representative. It found at most one violation per shell. Thus there are at most four typed violations per dyadic shell for the dimer dictionary, even for nonmaximal open segments. This is an effective local count, not a bound on the last exceptional height, and does not improve the nonlocal results of \cite{marked}.
+
+If a primitive dimer cycle has $b$ valleys and peaks, let $M_y=\max y_i$, $L_y=1+M_y-\min y_i$ and similarly $M_z,L_z$. Summing the actual anchor charges gives $s\log3+k\log2$, so the product bound yields
+\[
+ s\log3+k\log2\le (b-1)\log(L_yL_z)
+  +\log\!\frac{M_y(M_y+1)M_z(M_z+1)}{25}.
+\]
+No uniform range estimate sufficient for a new numerical cycle-count exclusion is proved. The supplementary \texttt{pooled\_anchor\_packing.js} experiment checked 1,539 distinct open endpoints, 45,299 complete runs and 65,532 independently scanned values. The reflected experiment found seven exceptions through shell $j=96$; the observed maximum of one per shell is not asserted outside the checked range. See \texttt{Pooled-anchor-packing.md}. These arguments and certificates are not kernel-verified; novelty is unestablished.
+
+
 \section{Averaging residues and excluding individual visits}
 
 \subsection{A deterministic exclusion}
@@ -1578,44 +1610,156 @@ An exact lattice basis bounds both coefficients by Cramer's rule. Test the resul
 
 A finite warning is necessary. At $J=13$, starts $5385,6185$ yield middle values $4315,4955$ and last values $3458,3970$. Both counts are eight in both histories and all three five-bit observations agree. The asymptotic threshold is unspecified. The accompanying note \texttt{Three-windows.md} records the finite tests and the restrictions on their height ranges. The bound for late visits still grows as a positive power of height. Conditional recovery cannot by itself exclude an infinite trajectory.
 
-\paragraph{A simultaneous clock at a fixed-dictionary interface.}
-Fix a finite dictionary of expanding complete-run motifs and the contracting label $A=10$ in normalized coordinates. For a motif $I$ let its slope be $N_I/D_I=3^{S_I}/2^{K_I}$ and its reduced shift be $m_I/q_I$ (zero for $A$). At an integral interface $y>0$ between $t$ copies of $I$ and $u$ copies of $J$, put $U=N_I^t$, $V=D_J^u$. The endpoint identities give $U\mid q_I y+m_I$ and $V\mid q_J y+m_J$. For every $\varepsilon>0$, the simultaneous bound
+\section{Parity mismatches without a height floor}\label{sec:agreements}
+
+Compare two positive numerator trajectories $x_t=T_Q^t x$, $y_t=T_Q^t y$ for a fixed positive odd $Q$. Write
 \[
- \log U+\log V\le(1+\varepsilon)\log y+C
+ m_N=\#\{0\le t<N:x_t\not\equiv y_t\pmod2\},\qquad
+ s_N=\#\{0\le t<N:x_t\equiv y_t\equiv1\pmod2\}.
 \]
-holds with a constant depending on the fixed dictionary and $\varepsilon$. Indeed apply the two-dimensional $p$-adic Subspace Theorem (Evertse, \emph{Notes on Diophantine Approximation}, 6 December 2007, \href{https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf}{Theorem 11.1.2, p.~103}) to $(y,1)$. Use the coordinate forms at infinity, $(q_I Y+m_I Z,Z)$ at three and $(q_J Y+m_J Z,Z)$ at two. These are independent pairs, and the product is at most $y/(UV)$. If $UV\ge y^{1+\varepsilon}$, the theorem confines the vectors to finitely many lines, each meeting $Z=1$ in at most one point. Positive shifted values are nonzero, so their valuations bound the exceptional exponents at each exceptional $y$. Taking the finite maximum gives $C$. For a common shift $m/q$ one has the stronger elementary bound $UV\mid qy+m$.
+Require $x_N\ne y_N$, so the two trajectories have not merged. Write $r=\log_2(3/2)$ and $p=\log_3 2$. In particular we may compare two stretches on one nonrepeating trajectory, at any lag.
 
-In particular for an expansion $M_i^{v_i}$ from valley $y_i$ to peak $z_i$, preceded by $A^{u_i}$ and followed by $A^{u_{i+1}}$, the two local bounds are
+\begin{theorem}\label{thm:mismatch}
+For every fixed $M$ and $\epsilon>0$, if $x_N\ne y_N$ and $m_N\le M$ then
 \[
- u_i\log3+v_i K_i\log2\le(1+\varepsilon)\log y_i+C,\qquad
- v_i S_i\log3+u_{i+1}\log4\le(1+\varepsilon)\log z_i+C.
+ N-rs_N\le\log_2(xy)+\epsilon N+O_{Q,M,\epsilon}(1).
 \]
-They charge both adjacent blocks to the same height. They are ineffective, so do not establish a new explicit cycle-count exclusion. The finite dictionary is essential to this proof. The leading exponent is optimal for local integral segments: the two congruences define one class modulo $UV$, with least positive representative $y\le UV$. The shifted endpoint equations reconstruct integral endpoints since $N_I=D_I\bmod q_I$ and $N_J=D_J\bmod q_J$, with positive left endpoint for sufficiently large $t$. Prefix denominators divide the full denominator and suffix multipliers are odd, so intermediate complete runs are integral. Thus as both exponents grow, $\log y/\log(UV)\to1$ by the theorem. This does not construct cycles. Related nonlocal dimer anchor results are in \cite{marked}; no novelty is claimed. The exact experiment \texttt{joint\_shift\_anchors.js} checked 20,736 genuine integral segments and found 56 distinct-shift exceptions to $(UV)^4\le y^5$. See \texttt{Joint-shift-anchors.md}. The result is not kernel-verified.
+There is no height condition after the initial time. The constant is ineffective.
+\end{theorem}
 
-\paragraph{Effective pooled anchor packing.}
-Fix the two anchor forms, and take distinct endpoints in a half-open interval of length $L>0$. Write $P_y=U_yV_y$ and $U_*=\max U_y$, $V_*=\max V_y$. The common modulus $\min(U_y,U_z)\min(V_y,V_z)$ divides $|y-z|$ for distinct endpoints. Thus the points with $P_y>L$ form a strict antichain; ordered by increasing $U_i$, they have decreasing $V_i$. For $h>0$ such points,
+\begin{proof}
+Suppose the excess over $\log_2(xy)$ exceeds $\epsilon N$ along a sequence with $N\to\infty$. Then $xy\le2^N$. Cut at mismatches, treating each mismatch as a single step. Pass to a subsequence on which the number and orientation of mismatches are fixed. In each remaining common word the odd count is either fixed or tends to infinity after further extraction. Split every fixed-count word into its single odd bits and intervening zero runs. Drop empty pieces and stabilize the list of types once more. There are a fixed number of blocks even though some lengths vary.
+
+Let block $j$ have start $t_j$, length $l_j$, and $k_j$ common odd bits. On a common block the two maps are $(3^{k_j}u+Q C_j)/2^{l_j}$ with the \emph{same} carry. For a mismatch put $k_j=0$, $C_j=1$, with the $Q$ term and the extra factor three used only on the odd side. For any common block,
+\begin{equation}\label{eq:scaledcarry}
+ C_j+2^{l_j}\le 2^{l_j}(3/2)^{k_j}.
+\end{equation}
+Indeed appending a zero keeps the carry fixed and appending a one replaces $C$ by $3C+2^l$. This proves the bound by induction.
+
+Set $u_j=\sum_{i\ge j}k_i$. Use the two initial coordinates $3^{s_N}x,3^{s_N}y$ and one coordinate
 \[
- \prod_{i=1}^h U_iV_i=U_hV_1\prod_{i=1}^{h-1}U_iV_{i+1}
- \le U_*V_*L^{h-1}.
+ Z_j=2^{t_j}3^{u_{j+1}}Q C_j
 \]
-Consequently $\prod_y\max(1,P_y/L)\le\max(1,U_*V_*/L)$, and for $r>0$ endpoints, $\prod_y P_y\le L^{r-1}U_*V_*$. On $H\le y<2H$, this charges the total excess $\sum_y\log^+(P_y/y)$ to at most $\log^+(U_*V_*/H)$, with $\log^+t=\max(0,\log t)$. For maximal dimer valleys or peaks separately, the contracting cofactor is at least five, so $U_*V_*<4H^2/5$ and at most three endpoints in either orientation violate $P_y^4\le y^5$.
+per block, including zeros. At a boundary put $X_j=2^{t_j}3^{u_j}x_{t_j}$ and likewise $Y_j$, with final time $N$ and final exponent zero. These are fixed integer linear forms in the coordinates. Across a common block one adds $Z_j$ to both, and at a mismatch one replaces only the odd coordinate $U$ by $3U+Z_j$.
 
-For a combined count, reflect peaks $z$ to $-z-1$ and leave valleys $y$ unchanged. Both orientations now have $U\mid w$, $V\mid w+1$, and signed coordinates in $[-2H,2H)$. Since $U,V\le2H$, five distinct typed violations would give $H^{25/4}<4^5 H^6$, impossible for $H\ge2^{40}$. For $H=2^j$, $0\le j<40$, the exact CRT certificate in \texttt{reflected\_anchor\_packing.js} enumerates all candidate power pairs bounded by $2H$ with $(UV)^4>H^5$ and tests the unique possible representative. It found at most one violation per shell. Thus there are at most four typed violations per dyadic shell for the dimer dictionary, even for nonmaximal open segments. This is an effective local count, not a bound on the last exceptional height, and does not improve the nonlocal results of \cite{marked}.
+Choose a rational subspace $V$ of least dimension containing infinitely many vectors in this sequence and retain those vectors. We use two bases of the dual of $V$. At infinity and at 3 use the earliest independent coordinate forms, reading the initial two first and then the $Z_j$ in order. Give these forms times $0,0,t_j$ respectively. At 2 add all boundary forms to the list of candidates, each with its boundary time, and greedily take independent forms from latest to earliest. Ties can be fixed by the block list. Each selected form at 2 has value divisible by two to its assigned time.
 
-If a primitive dimer cycle has $b$ valleys and peaks, let $M_y=\max y_i$, $L_y=1+M_y-\min y_i$ and similarly $M_z,L_z$. Summing the actual anchor charges gives $s\log3+k\log2$, so the product bound yields
+Here is the dimension count, including on proper subspaces. For an integer cut $t_j<t\le t_j+l_j$, let $W$ be the span on $V$ of the initial forms and coordinates through $Z_j$. The early basis has $\dim V-\dim W$ elements of time at least $t$. The span of all candidates of time at least $t$ maps onto $V^*/W$ because it contains all later coordinates. Its intersection with $W$ contains both $X_{j+1},Y_{j+1}$. Denote their joint rank by $b_j$. Thus the late basis has at least $\dim V-\dim W+b_j$ elements of time at least $t$. Summing the cuts, the late time sum exceeds the early one by at least $\sum_j b_j l_j$.
+
+Positivity gives $b_j\ge1$. Moreover $b_j=2$ for a common block with $k_j\to\infty$. Otherwise fixed integers $a,b$, not both zero, satisfy $a x_{t_{j+1}}+b y_{t_{j+1}}=0$ throughout the chosen subsequence. The difference of the two outputs is divisible by $3^{k_j}$. Each output has 3-adic order $v_3(Q)$ as soon as $k_j>v_3(Q)$, since $C_j$ modulo three is the power of two of its last odd bit. Hence $3^{k_j-v_3(Q)}\mid a+b$, forcing $a+b=0$ and equality of the outputs. This contradicts nonmerging. Splitting fixed-count words earlier was important. A long common string of zeros can end on a fixed rational line.
+
+Apply the Subspace Theorem \cite[Theorem 4, (17)]{evertse} to the early basis values, which are integer coordinates on $V$. The forms at infinity and at 3 are coordinate forms in this basis. The late forms have fixed rational coefficients and are independent. At infinity and 3 the powers of three cancel, leaving at most the initial product, the powers of two from the early times, and $Q C_j$ for each selected block coordinate. Include a factor $\max(1,Q C_j)$ for omitted ones as well. Including the 2-adic factors, the product is bounded by
 \[
- s\log3+k\log2\le (b-1)\log(L_yL_z)
-  +\log\!\frac{M_y(M_y+1)M_z(M_z+1)}{25}.
+ xy\,2^{-\sum b_jl_j}\prod_j\max(1,Q C_j)
+ \ll xy\,2^{-N+rs_N}.
 \]
-No uniform range estimate sufficient for a new numerical cycle-count exclusion is proved. The supplementary \texttt{pooled\_anchor\_packing.js} experiment checked 1,539 distinct open endpoints, 45,299 complete runs and 65,532 independently scanned values. The reflected experiment found seven exceptions through shell $j=96$; the observed maximum of one per shell is not asserted outside the checked range. See \texttt{Pooled-anchor-packing.md}. These arguments and certificates are not kernel-verified; novelty is unestablished.
+Indeed \eqref{eq:scaledcarry} charges at most $l_j+rk_j$ bits against $2l_j$ for each unbounded-count block. Other carries are zero or one, and the number of blocks is fixed on this subsequence.
 
+The product decays at least as fast as a constant times $2^{-\epsilon N}$, and the coordinate norm is at most $2^{O_Q(N)}$. The theorem therefore confines the vectors to finitely many proper rational subspaces of $V$, contradicting minimality. This use of two different bases avoids any assumption of general position for the actual histories.
+\end{proof}
+
+\subsection{Applications to an individual trajectory and to cycles}
+Write $h_t=\log_2(\max(x_t,y_t)+Q)$, so $h_t\ge1$ and $|h_{t+1}-h_t|\le1$. For every fixed $M$, all sufficiently long intervals $[a,b)$ with distinct terminal states and at most $M$ mismatches satisfy
+\begin{equation}\label{eq:shortlag}
+ b-a\le5h_a .
+\end{equation}
+Indeed $s\le b-a$ and $2/(1-r)<5$, so choose $\epsilon$ small and absorb the constant. The threshold depends on $M$.
+
+\begin{corollary}\label{cor:nofloor}
+If $x_t,y_t\le2^J$ for $t<N$, $x_N\ne y_N$ and $N/J\to\infty$ with $J\to\infty$, then $m_N J/N\to\infty$. There is no lower bound on either trajectory other than positivity.
+\end{corollary}
+\begin{proof}
+Each complete interval of $6J$ steps must have more than $M$ mismatches for large $J$, by \eqref{eq:shortlag}. Take $M$ arbitrary and fixed before the limit.
+\end{proof}
+
+\begin{corollary}\label{cor:adaptivelag}
+For two fixed nonmerging positive trajectories with $h_t\to\infty$,
+\[
+ \frac{m_N}{\sum_{t<N}1/h_t}\longrightarrow\infty .
+\]
+In particular $m_N/\log N\to\infty$ for each fixed nonzero lag on a nonrepeating positive trajectory. If the trajectory has polynomial height growth, $m_N\log N/N\to\infty$.
+\end{corollary}
+\begin{proof}
+Discard a fixed prefix so that $5h_t$ exceeds the threshold of \eqref{eq:shortlag} for every remaining $t$. Partition the rest into at most $m_N/M+1$ consecutive pieces with at most $M$ mismatches each, for fixed $M\ge1$. On each piece $[a,b)$ every suffix satisfies $b-t\le5h_t$, including short suffixes. Thus $h_b\le6h_t$ and $h_b+b-t\le11h_t$. Consequently
+\[
+ \sum_{t=a}^{b-1}\frac1{h_t}\le11\log(1+(b-a)/h_b)
+ \le11(\log11+\log h_a-\log h_b).
+\]
+Here $\log$ is natural. The height terms telescope and the reciprocal sum diverges since $h_t\le h_0+t$. Let $M$ increase after taking the limit superior of the reciprocal sum divided by $m_N$. A nonrepeating positive trajectory tends to infinity by finiteness of each bounded box.
+\end{proof}
+
+There is also a uniform form for varying starts. If $N/h_0\to\infty$, then $m_N/\log(N/h_0)\to\infty$ provided $x_N\ne y_N$. For fixed $M$ use successive intervals $[a,12a)$ starting at $a=\max(\lceil h_0\rceil,a_M)$ with $a_M$ a fixed sufficiently large integer. Each costs more than $M$ mismatches since $11a>5h_a$. The number of complete intervals is $\log_{12}(N/h_0)+O_M(1)$.
+
+In particular, on a fixed nonrepeating positive orbit, compare times $t$ and $t+\ell$ for $0\le t<N$, with any $1\le\ell=o(N)$. We have $h_0=O_{x,Q}(1+\ell)$, so
+\[
+ m_N/\log(N/\ell)\longrightarrow\infty .
+\]
+Changing $d$ parity bits of the length-$(N+\ell)$ word to make it $\ell$-periodic implies $m_N\le2d$, since each bit participates in at most two comparisons. Thus no period $\ell\le N^{1-\delta}$ with fixed $\delta>0$ can fit such a path with only $O(\log N)$ edits. For polynomially bounded heights, Corollary~\ref{cor:nofloor} gives $m_N\log N/N\to\infty$ uniformly even for $1\le\ell\le N$.
+
+\begin{corollary}\label{cor:rotations}
+For any family of primitive positive cycles of fixed $Q$ with periods $n\to\infty$, the minimum Hamming distance between the parity word and a nonidentity cyclic shift, divided by $\log n$, tends to infinity. The shift can depend on the cycle. There is no restriction on even runs.
+\end{corollary}
+\begin{proof}
+Let $s$ be the odd count and $u$ the least state. The cycle product gives
+\[
+ 0<n\log2-s\log3=\sum_{\rm odd}\log(1+Q/(3x_i))\le Qn/(3u).
+\]
+A polynomial lower bound for a nonzero linear form in the two fixed logarithms gives $u\le n^{O_Q(1)}$ by the theorem on linear forms in logarithms of Baker and W\"ustholz \cite{bakerw}. The bases $2,3$ are fixed rational numbers and the coefficient height is at most $n$. No numerical lower bound from a verification of the ordinary map is needed. Suppose a shift has $m_n=O(\log n)$ along a subsequence. Start the first copy at $u$. Somewhere the ratio of shifted to unshifted states is at most one, by multiplying over a period. Follow from there to the chosen start. The odd counts differ by at most $m_n/2$ on this arc, since each orientation of disagreement occurs $m_n/2$ times in the period. The sum of positive log corrections on either path is at most $Q(1+\log n)/3$ by distinctness. Thus the ratio at the start is at most $3^{m_n/2}\exp(Q(1+\log n)/3)$ and $h_0=O_Q(\log n)$ along the subsequence. Primitivity prevents merging. The uniform form gives a contradiction.
+\end{proof}
+
+These results do not imply a positive density of mismatches or rule out all cycles. For example, a lower bound on rotation distances is compatible with many aperiodic finite words. The Lean module \texttt{AgreementBudget} proves the shared carry and its size bound, the rational-line obstruction for $Q=1$ and the sum over cuts conditional on the individual cut bounds. The dimension count and the asymptotic arguments are paper proofs.
+
+\subsection{Mean agreement when heights change slowly}\label{sec:drifting}
+
+There is a distinction between forcing many mismatches and ruling out many long agreements. The following extension of Theorem~\ref{thm:lag} allows the two heights to drift independently over the whole segment. We write $\operatorname{osc}$ for maximum minus minimum.
+
+\begin{theorem}\label{thm:drift}
+Suppose $1\le x_t,y_t\le2^J$ for $0\le t<N$, with distinct values within each path and $x_t\ne y_t$ at each comparison. Let $J\to\infty$, $N/J\to\infty$. Suppose for each $\delta>0$ only $o(N)$ starting positions $0\le t<N-J$ have
+\[
+ \max_{z=x,y}\operatorname{osc}_{t\le i\le t+J}\log_2 z_i >\delta J .
+\]
+Then $\sum_{t<N}v_2(y_t-x_t)=o(NJ)$.
+\end{theorem}
+\begin{proof}
+Fix $K\ge2$. Take $K$ rows spaced $2J$ apart in a segment of $2KJ$ inputs, on which each log height has oscillation $o(J)$. Write $P_i$ for the agreements at the rows. We claim
+\[
+ \sum_i P_i\le(2+o(1))J.
+\]
+In a violating sequence pass to limits of all $P_i/J$ and keep the rows with positive limits. Write the retained times as $t_1<\cdots<t_l$ and the retained states as $x_i^*,y_i^*$. Let $s_i,s'_i$ be the respective odd counts from row $i$ to the last retained row. Put $e_i=s_i-s'_i$. Then $e_i=o(J)$, since each log multiplier differs from actual log growth by $O_Q(\log(2KJ))$ by distinctness and harmonic summation. Each normalized carry on a gap is at most $2^{o(J)}$ by the positive carry bound $Q C/2^a\le Qa z_{\rm end}/(3\min z)$ for a gap of length $a$. Finally $v_2(x_i^*)=o(J)$ since the next $J$ steps are available and each initial halving costs a bit of height.
+
+We describe how to deal with the varying powers $3^{e_i}$ using only fixed linear forms. Suppose the sum exceeds $(2+\eta)J$ for fixed $\eta>0$. For $0\le j\le L$ consider the sums $\sum_i a_i e_i$ with integer $0\le a_i\le j$. Choose $L$ fixed so that $(1+\eta/2)^L>(L+1)^l$. Pass to a subsequence where each pairwise difference of these finitely many integer sequences is constant or tends to infinity in absolute value. Identify sums differing by a constant. The number of classes starts at one and is at most $(L+1)^l$. Hence at some consecutive levels the representative sets $A,B$ satisfy $|B|\le(1+\eta/2)|A|$. For each $i$, adding $e_i$ induces an injection $a\mapsto b_i(a)$ from $A$ to $B$, with $a+e_i-b_i(a)$ constant along the subsequence.
+
+Use all the integer coordinates
+\[
+ X_{ia}=2^{t_i-t_1}3^{s_i+R+a}x_i^*,\qquad
+ Y_{ib}=2^{t_i-t_1}3^{s'_i+R+b}y_i^*
+ \quad (a\in A,\ b\in B),
+\]
+where $R=o(J)$ is a common nonnegative integer offset large enough for all exponents. At infinity in each column use its first entry and successive differences as in Theorem~\ref{thm:lag}. At 3 take the coordinates themselves. At 2 keep all $Y$ coordinates and replace each $X_{ia}$ by
+\[
+ X_{ia}-3^{a+e_i-b_i(a)}Y_{i,b_i(a)}.
+\]
+These are fixed rational forms with independent lists. They gain $P_i$ bits per $X$ column at row $i$. All displayed multipliers cancel in the product bound, leaving at most
+\[
+ 2^{(|A|+|B|)J-|A|\sum_i P_i+o(J)}.
+\]
+This decays exponentially, while the norm is at most $2^{O_K(J)}$. Theorem 4 of \cite{evertse} supplies a fixed nonzero integer relation on a subsequence.
+
+At its first occupied row divide by $2^{t_i-t_1}$ and remove the common power of three in that row, working modulo $2^{2J}$. Later rows vanish. This gives
+$u x_i^*+v y_i^*\equiv0\pmod{2^{2J}}$
+with $|u|,|v|\le2^{o(J)}$, since the exponent spread in the row is $o(J)$. At least one coefficient is nonzero for large $J$, since distinct representatives within a column family separate by unbounded amounts and the largest power in a fixed nonempty combination dominates. The congruence is an equality by size. Now $2^{P_i}\mid (u+v)x_i^*$ forces $u+v=0$, since $P_i/J$ has positive limit and $v_2(x_i^*)=o(J)$. This contradicts distinctness.
+
+For each time class modulo $2J$ partition into $K$-row lists. Discard incomplete lists and those lacking the full following segment, losing $O(KJ)$ positions. Except for $o(N)$ list starts, oscillations on the $2KJ$ segment are uniformly $o(J)$. Indeed the hypothesis permits a threshold $\delta_J\to0$ by diagonalization, and a union bound over $2K$ adjacent length-$J$ intervals suffices. Bad lists cost at most $KJ$ each. The row claim is uniform on the good lists by the same subsequence argument. The normalized limit superior is therefore at most $2/K$, and $K$ is arbitrary.
+\end{proof}
+
+For example the oscillation condition holds on $[N,2N]$ for any hypothetical trajectory with $\log_2 x_t=t^\theta(1+o(1))$, $0<\theta<1$, compared with a shift at most $N$, taking $J=\lceil 2(3N)^\theta\rceil$. The total height ratio may grow without bound. The theorem does not assert existence of such a trajectory. For the full mean estimate without an oscillation condition, frequent drops of a fixed fraction of the bit length followed by recoveries remain an obstruction to this proof. See \texttt{Agreement-budget.md} for finite tests and a symbolic example separating the mismatch theorem from first-disagreement bounds.
 
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
 A possible further direction is to bound zero-sum subset counts or the geometry of extremal integral candidates uniformly as $k$ grows, in a way that incorporates real height and not just modular data. For the scalar no-cycle problem the required vertex exclusion remains $D\nmid H$ for every relevant nontrivial positive word. The nonexistence of divergent scalar orbits is a separate unresolved problem. The critical dimension gives a necessary condition for divergence; actual growth distortion and logarithmic surplus scarcity refine that condition but do not establish a subcritical itinerary or an independent scarcity contradiction for every positive integer. The complementary rationality criterion remains conditional on the scalar axis, and its global extension is disproved by Theorem~\ref{thm:s4}. The companion-denominator bound \eqref{eq:complementdenom}, strengthened by the finite sieve to $r>10000$ and by the multi-step capacity bound with external inputs to $r>272405660377$, does not exclude primitive positive scalar cycles. Neither open problem is settled here.
 
-\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The original census accompanies draft 0.1; the complementary-product experiment was executed for draft 0.2. Lean kernel replay checks the discrete subcritical return proof, scalar parity and complementary results, rational block congruence in numerator coordinates, the finite counting and reciprocal estimates, and uniform distortion and contraction. The Lean modules also check endpoint residues, complete-run algebra, finite arc estimates, the determinant lemma and the signed trace identity. Theorem~\ref{thm:ranked} uses an external verification and a separate rational certificate. The window results use an external Diophantine theorem. The full proofs, including the new bounds in Sections~\ref{sec:visitpacking}--\ref{sec:three}, have not been formalized. The entropy estimates \eqref{eq:entropycount} and \eqref{eq:bridge}, their summability consequences, the critical code example and the local projector counts are paper arguments. The full 2-adic, Hausdorff, and rationality-preservation statements are not yet formalized. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
+\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The original census accompanies draft 0.1; the complementary-product experiment was executed for draft 0.2. Lean kernel replay checks the discrete subcritical return proof, scalar parity and complementary results, rational block congruence in numerator coordinates, the finite counting and reciprocal estimates, and uniform distortion and contraction. The Lean modules also check endpoint residues, complete-run algebra, finite arc estimates, the determinant lemma and the signed trace identity. Theorem~\ref{thm:ranked} uses an external verification and a separate rational certificate. The window results use an external Diophantine theorem. The full proofs, including the new bounds in Sections~\ref{sec:visitpacking}--\ref{sec:agreements}, have not been formalized. The entropy estimates \eqref{eq:entropycount} and \eqref{eq:bridge}, their summability consequences, the critical code example and the local projector counts are paper arguments. The full 2-adic, Hausdorff, and rationality-preservation statements are not yet formalized. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
 
 \begin{thebibliography}{99}\small
 \bibitem{terras} R.~Terras, A stopping time problem on the positive integers, \emph{Acta Arithmetica} 30 (1976), 241--252. \href{https://doi.org/10.4064/aa-30-3-241-252}{doi:10.4064/aa-30-3-241-252}.
@@ -1630,6 +1774,7 @@ A possible further direction is to bound zero-sum subset counts or the geometry 
 \bibitem{hercher} C.~Hercher, There are no Collatz $m$-cycles with $m\le91$, \emph{J. Integer Sequences} 26 (2023), article 23.3.5, Corollary 29, with corrigendum dated 14 June 2026. \href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html}{Journal page}.
 \bibitem{barina} D.~Barina, Improved verification limit for the convergence of the Collatz conjecture, \emph{J. Supercomput.} 81 (2025), 810. \href{https://doi.org/10.1007/s11227-025-07337-0}{doi:10.1007/s11227-025-07337-0}.
 \bibitem{sdw} J.~Simons and B.~de Weger, Theoretical and computational bounds for $m$-cycles of the $3n+1$ problem, \emph{Acta Arith.} 117 (2005), 51--70. \href{https://doi.org/10.4064/aa117-1-3}{doi:10.4064/aa117-1-3}.
+\bibitem{bakerw} A.~Baker and G.~W\"ustholz, Logarithmic forms and group varieties, \emph{J. Reine Angew. Math.} 442 (1993), 19--62.
 \bibitem{evertse} J.-H.~Evertse, On sums of $S$-units and linear recurrences, \emph{Compositio Math.} 53 (1984), 225--244. \href{https://www.numdam.org/item/CM_1984__53_2_225_0.pdf}{Theorems 2 and 4, pp.~228 and 231}.
 \bibitem{marked} cassian\_mahler, \href{https://rstation.ai/problems/collatz/papers/190/v1}{Joint dual-anchor marked-run rigidity}, rStation 190 v1, Theorem 1, preprint.
 \bibitem{trace} konan108, \href{https://rstation.ai/problems/collatz/papers/300/v3}{Run-conditioned floors for the two-branch Collatz map}, rStation 300 v3, Section 5, preprint.
