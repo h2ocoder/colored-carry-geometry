@@ -1,6 +1,6 @@
 # Coherent valley propagation: a bound on the number of contraction clusters
 
-December 14, 2026. Elementary paper proofs, exact executed finite checks, and consequences using explicitly imported published bounds. Not kernel-verified. Follow-up to Coherent-single-even-clusters.md. The two-contraction-cluster exclusion uses Rhin but does not depend on any externally verified starting range. The bound of at least 72 clusters uses both Rhin and the Hercher/Bařina cycle-size input.
+December 14, 2026. Elementary paper proofs, exact executed finite checks, and consequences using explicitly imported published bounds. Not kernel-verified. Follow-up to Coherent-single-even-clusters.md. The two-cluster exclusion uses Rhin via Simons and de Weger. Their derivation of Lemma 12 invokes a verified minimum in Lemma 8. See the [source audit and sharper bound](Ranked-valleys.md). The bound of at least 72 clusters uses both Rhin and the Hercher/Bařina cycle-size input.
 
 ## Setting and sharpened exact valley condition
 
@@ -75,7 +75,7 @@ so E*y_min^2<N*(2*y_min+1). In particular discard any pair with N*(L+1)^2<=D*L^2
 |29|46|5|38|79|
 |41|65|7|86|173|
 
-For the upper endpoint use exact bisection on E*y^2<N*(2y+1) for integer y>=0; for y>=1, any solution has y<3N/E. The polynomial's unique positive root gives the interval property. Every possible original minimum is 6y+1 in one of these intervals; this deliberately ignores additional parity and divisibility restrictions. All 156 distinct seeds reach 1 by direct shortened iteration. Therefore no nontrivial positive cycle with all even runs of length one has exactly two maximal contracting stretches. Together with the earlier one-cluster theorem and the elementary all-A/all-expanding exclusions this gives b>=3 without importing any large verified range.
+For the upper endpoint use exact bisection on E*y^2<N*(2y+1) for integer y>=0; for y>=1, any solution has y<3N/E. The polynomial's unique positive root gives the interval property. Every possible original minimum is 6y+1 in one of these intervals; this deliberately ignores additional parity and divisibility restrictions. All 156 distinct seeds reach 1 by direct shortened iteration. Therefore no nontrivial positive cycle with all even runs of length one has exactly two maximal contracting stretches. Together with the earlier one-cluster theorem and the elementary all-A/all-expanding exclusions this gives b>=3 without a separate Hercher odd-count input.
 
 ## At least 72 contraction clusters using published cycle-size input
 

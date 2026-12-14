@@ -84,6 +84,22 @@ Thus along any sequence of such cycles with $s\to\infty$, **$N/\log s\to\infty$*
 
 ## A deterministic test on the divergent side
 
+### Open-prefix consequence
+
+On a nonrepeating positive orbit, denote the state at time $k$ by $n_k$. Count nodes $N_k$ in its first $k$ bits using ordinary, noncyclic splitting. Ignore initial even bits before the first odd and any final unfinished run of ones. Count partial final chunks and pair stretches as they stand. For every $\lambda>1$,
+$$
+ 2k-3s_k\le O_{n_0,\lambda}(1)+O_\lambda\big(\lambda^{N_k}(1+\log n_k)\big).
+$$
+Indeed fix $d$ as in the cycle proof and discard a fixed prefix through the start of an odd run beyond the required finite box. There are infinitely many odd runs, since runs of only zeros halve a positive integer and a tail of ones would force $2^j\mid n+1$ for all $j$. Cutting at such a boundary can only shorten or remove a node. Unfinished final ones contribute negatively to $2k-3s_k$. After the last node any remaining complete expansions and unfinished ones increase raw height. Start the reverse grouping there with target at most $n_k$. If there are no nodes, the remaining contribution to $2k-3s_k$ is nonpositive.
+
+In particular along any subsequence with $\log n_k=o(k)$,
+$$
+ \frac{N_k}{\log(k/(1+\log n_k))}\longrightarrow\infty .
+$$
+In fact $n_k\ge n_0 M_k$ gives $s_k/k\le\log_3 2+o(1)<2/3$, so $2k-3s_k$ is at least a positive multiple of $k$. Take logs and use each fixed $\lambda>1$ in turn. Such subsequences exist at critical lower frequency by uniform distortion. This is a necessary combinatorial condition on real low-growth prefixes. It has no force when $\log n_k$ grows linearly, and even linear node counts are consistent with it.
+
+### A critical family
+
 For a nonrepeating positive integer orbit, every sufficiently late state exceeds any fixed cutoff. Thus (W) holds on every sufficiently late arc of bounded node count. It rules out the following family of itineraries even though their homogeneous heights pass individual floors asymptotically and every positive inverse-power summability test.
 
 Write $M=3^s/2^k$ for cumulative prefix slope. In stage $m=1,2,\ldots$, append fillers $C_2$ or $C_3$ until appending $A^m C_2 A^m$ would give $M\ge3^{3m/2}$ at stage end. Stop at the first such opportunity and append that tail. Either filler choice is allowed independently. At least one is needed at every stage, since the tail has slope $(9/8)(3/4)^{2m}<1$. Overshoot is less than a factor 2. The number of fillers is $\Theta(m)$ since the log slope needed to restore the tail loss is linear in $m$ and filler log slopes are bounded between two positive constants.
@@ -94,4 +110,4 @@ If the word came from a positive integer, its irrational limiting frequency woul
 
 ## Reproduction and boundaries
 
-[Code](../experiments/valley_windows.py) and [record](../experiments/valley_windows_results.json). Run `python3 experiments/valley_windows.py`. Bit lifting gives legal high starts for all 6,800 tested five-token windows. Forward iteration checked 246,835 bits, the exact grouped trace, valuation separation, size bounds and 45,168 propagated envelopes. Consecutive E chunks and cuts are allowed. The finite critical example uses the parity of the binary digit sum as a filler selector over 80 stages. It checks exact slope comparisons, not irrationality or a numerical constant for Evertse. The two Lean modules cover selected algebraic ingredients. The analytic inequalities, source theorem and asymptotic deductions are paper mathematics.
+[Code](../experiments/valley_windows.py) and [record](../experiments/valley_windows_results.json). Run `python3 experiments/valley_windows.py`. Bit lifting gives legal high starts for all 6,800 tested five-token windows. Forward iteration checked 246,835 bits, the exact grouped trace, valuation separation, size bounds and 45,168 propagated envelopes. Consecutive E chunks and cuts are allowed. A second test realized all 16,384 words of length 14 at high integer starts. It checked 61,440 odd-run cuts for weight accounting, nonincreasing node count under cutting and final height domination. The finite critical example uses the parity of the binary digit sum as a filler selector over 80 stages. It checks exact slope comparisons, not irrationality or a numerical constant for Evertse. The two Lean modules cover selected algebraic ingredients. The analytic inequalities, source theorem and asymptotic deductions are paper mathematics.

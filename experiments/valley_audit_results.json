@@ -107,6 +107,7 @@
     "tail": 1000000000000000000000,
     "tail_exponent_floor": 1165
   },
+  "alternate_gap_checks": 5,
   "dimer": {
     "excluded_through": 705,
     "W_ceiling": 990364246999458,

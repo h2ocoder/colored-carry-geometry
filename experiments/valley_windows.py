@@ -1,6 +1,6 @@
 """Exact stress tests of actual integer windows and the signed carry trace."""
 from fractions import Fraction as F
-from itertools import product
+from itertools import product, groupby
 import json
 
 if not __debug__:
@@ -118,6 +118,50 @@ def symbolic(mmax):
     return data
 
 
+def prefix_checks(k=14):
+    """Check open cuts independently, including all parity strings of length k."""
+    assert 9**19 > 9*8**19 and 4**20 < 3**26
+    seen = set()
+    cuts = 0
+    for r in range(2**k):
+        n = 2**110+r
+        bits = ''
+        states = [n]
+        for _ in range(k):
+            bits += str(n%2)
+            n = n//2 if n%2 == 0 else (3*n+1)//2
+            states.append(n)
+        seen.add(bits)
+        prior = None
+        for start in range(k):
+            if bits[start] != '1' or (start and bits[start-1] == '1'):
+                continue
+            runs = [len(list(g)) for _,g in groupby(bits[start:])]
+            N = U = 0
+            last = start
+            paired = False
+            pos = start
+            for a,e in zip(runs[::2],runs[1::2]):
+                pos += a+e
+                if a == 1:
+                    N += int(not paired)
+                    U += 1
+                    last = pos
+                paired = (a == e == 1)
+                if e > 1:
+                    chunks = (e-1+17)//18
+                    N += chunks
+                    U += 44*chunks
+                    last = pos
+            assert U >= 2*(k-start)-3*bits[start:].count('1')
+            assert states[last] <= n
+            assert prior is None or N <= prior
+            prior = N
+            cuts += 1
+    assert len(seen) == 2**k
+    return dict(bits=k, distinct_prefixes=len(seen), odd_run_cuts=cuts)
+
+
 def main():
     choices = [('A',1),('A',7),('E',1),('E',18),('W',2),('W',3),('W',6)]
     totals = [0]*4
@@ -132,6 +176,7 @@ def main():
         mixed += int(set(t for t,a in w) == set('AEW'))
     # Short explicit disproofs of tempting stronger claims.
     assert 3**44*2**19 > 4**44
+    assert (2**18)//2**18 < 3**44  # E^18 on a small input
     assert (3*13+1)//8 == 5 and 5%6 != 1
     assert (3*9+1)//4 == 7 and (7-1)//6 < 3
     q = 23
@@ -144,7 +189,7 @@ def main():
     print(json.dumps(dict(windows=count, all_three_types=mixed, digits=totals[0],
                           arc_envelopes=totals[1], trace_terms=totals[2],
                           extra_chunks=totals[3], denominator_five=rational,
-                          critical_stages=symbolic(80)), indent=2))
+                          open_prefixes=prefix_checks(), critical_stages=symbolic(80)), indent=2))
 
 
 if __name__ == '__main__':

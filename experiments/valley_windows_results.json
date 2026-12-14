@@ -13,6 +13,11 @@
     46,
     23
   ],
+  "open_prefixes": {
+    "bits": 14,
+    "distinct_prefixes": 16384,
+    "odd_run_cuts": 61440
+  },
   "critical_stages": [
     {
       "m": 1,

@@ -117,6 +117,28 @@ def certify():
                 brackets=rows, tail=tail, tail_exponent_floor=tail//(6*geo(M)))
 
 
+def independent_brackets():
+    """Cross-check the five gap signs with a second series and integer rounding.
+    -log(1-1/n) has tail after m terms at most 1/((m+1)*(n-1)*n**m).
+    """
+    scale = 10**68
+    m = 130
+
+    def bounds(n):
+        lower = sum(scale//(i*n**i) for i in range(1,m+1))
+        return lower, lower + m + scale//((m+1)*(n-1)*n**m) + 1
+
+    # log(2)=log(3/2)+log(4/3), log(3)=2log(3/2)+log(4/3).
+    lo, hi = bounds(3)
+    a, b = bounds(4)
+    for T,j,p,q,r,t in BRACKETS:
+        ceiling = 6*M*scale//(X-1)+1 if T is None else (
+            6*(j-1)*scale//(X-1)+6*(M-j+1)*scale//(3**T-1)+2)
+        assert p*(lo+a)-q*(2*hi+b) > ceiling
+        assert r*(hi+b)-t*(2*lo+a) < 0
+    return len(BRACKETS)
+
+
 def dimer():
     """Use the end brackets with the concurrent bidirectional height chain."""
     m = 705
@@ -142,4 +164,5 @@ def step(n):
 
 
 if __name__ == '__main__':
-    print(json.dumps(dict(legacy=[legacy(1), legacy(2)], ranked=certify(), dimer=dimer()), indent=2))
+    print(json.dumps(dict(legacy=[legacy(1), legacy(2)], ranked=certify(),
+                          alternate_gap_checks=independent_brackets(), dimer=dimer()), indent=2))

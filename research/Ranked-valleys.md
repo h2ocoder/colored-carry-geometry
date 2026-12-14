@@ -85,7 +85,7 @@ Then $(k,s)=a(p,q)+c(r,t)$ with $a=kt-rs>0$ integral. If $c\le0$ then $\Lambda>L
 | 54 | 4 | 23056843888695009243 | 77692117359936589403 |
 | 70 | 1 | 60073398812483088749 | 7941964418702608664581 |
 
-For $x=1/3,1/2$, the first 100 terms of $2\sum_{i\ge0} x^{2i+1}/(2i+1)$ enclose the needed logs from below with error at most $2x^{201}/(201(1-x^2))$. The [record](../experiments/valley_audit_results.json) shows outward-rounded scaled margins. All comparisons used fractions.
+For $x=1/3,1/2$, the first 100 terms of $2\sum_{i\ge0} x^{2i+1}/(2i+1)$ enclose the needed logs from below with error at most $2x^{201}/(201(1-x^2))$. The [record](../experiments/valley_audit_results.json) shows outward-rounded scaled margins. All comparisons used exact arithmetic. As a separate check, sum the first 130 terms of $-\log(1-1/n)$ for $n=3,4$ rounding each down in units of $10^{-68}$. Add one such unit per term and the tail bound $1/(131(n-1)n^{130})$ for the upper endpoint. Writing these logs as $a,b$ gives $\log 2=a+b$, $\log 3=2a+b$. This also verifies all five gap comparisons.
 
 Finally apply the one-target recurrence to the smallest node output to obtain $\log y_{\min}> s/(6C_M)$. Thus $(2s)^{-14}<\Lambda<1968\exp[-s/(6C_M)]$. At $s_*=10^{21}$, $s_* /(6C_M)>708$, whereas $14\log(2s_*)+\log1968<14\cdot50+8$. The difference increases for $s\ge s_*$ since $s_*>84C_M$. This contradicts the final row.
 
