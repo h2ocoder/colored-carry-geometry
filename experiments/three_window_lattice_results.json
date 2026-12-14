@@ -1,0 +1,97 @@
+[
+  {
+    "first_J": 32,
+    "last_J": 63,
+    "certificates": 218,
+    "max_extra_J_n_m_B": [
+      10,
+      41,
+      25,
+      27,
+      24
+    ],
+    "largest_ratio_B_J_n_m": [
+      20,
+      32,
+      19,
+      19
+    ],
+    "half_or_more": 155
+  },
+  {
+    "first_J": 64,
+    "last_J": 127,
+    "certificates": 421,
+    "max_extra_J_n_m_B": [
+      11,
+      92,
+      57,
+      59,
+      42
+    ],
+    "largest_ratio_B_J_n_m": [
+      33,
+      68,
+      44,
+      44
+    ],
+    "half_or_more": 0
+  },
+  {
+    "first_J": 128,
+    "last_J": 255,
+    "certificates": 847,
+    "max_extra_J_n_m_B": [
+      12,
+      216,
+      136,
+      137,
+      84
+    ],
+    "largest_ratio_B_J_n_m": [
+      54,
+      129,
+      82,
+      81
+    ],
+    "half_or_more": 0
+  },
+  {
+    "first_J": 256,
+    "last_J": 511,
+    "certificates": 1694,
+    "max_extra_J_n_m_B": [
+      13,
+      361,
+      228,
+      229,
+      134
+    ],
+    "largest_ratio_B_J_n_m": [
+      98,
+      257,
+      161,
+      161
+    ],
+    "half_or_more": 0
+  },
+  {
+    "first_J": 512,
+    "last_J": 1024,
+    "certificates": 3397,
+    "max_extra_J_n_m_B": [
+      14,
+      743,
+      470,
+      470,
+      262
+    ],
+    "largest_ratio_B_J_n_m": [
+      183,
+      512,
+      322,
+      324
+    ],
+    "half_or_more": 0
+  }
+]

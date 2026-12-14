@@ -21,3 +21,4 @@ import ColoredCarry.VisitPacking
 import ColoredCarry.HeightOperator
 import ColoredCarry.PairedWindows
 import ColoredCarry.ThreeWindows
+import ColoredCarry.WindowCertificate
