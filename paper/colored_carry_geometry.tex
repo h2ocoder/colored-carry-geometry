@@ -22,7 +22,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Neither the cycle problem nor the divergence problem is settled here.
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. Neither the cycle problem nor the divergence problem is settled here.
 \end{abstract}
 \noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
 
@@ -1067,12 +1067,85 @@ To see this, work backwards from a unit $y$ at precision $3^m$. Choose $t=1$ or 
 
 The Lean module \texttt{ResidueOperator} verifies the integer-weighted scalar contrast, exclusion after an odd step and the common-image incompatibility lemma. The colored conclusions and support argument are paper proofs. The exact tests and their scope are recorded in \texttt{Residue-operators-and-visits.md}.
 
+\section{Common sets of possible targets at bounded height}\label{sec:visitpacking}
+
+Changing the lift of a congruence class can erase exclusions. We now restrict height and distinguish the number of ordinary steps from the number of visits to a box. Let $S_H=\{1,\ldots,H\}$. On this set let $P_H$ send a state to its next visit to $S_H$, leaving the map undefined in the absence of a return. Write
+\[
+ R_H(k)=T^k(S_H),\qquad D_H(k)=P_H^k(S_H).
+\]
+For a partial map only defined images contribute. The sets $D_H(k)$ are nested. In fact $D_H(k)$ contains exactly the targets in the box reached with at least $k$ earlier visits by some positive orbit, even one starting above $H$. Count time zero when applicable. The last $k$ earlier visits provide a witness. By contrast, $R_H(k)$ allows the endpoint to lie above $H$ and prescribes the exact ordinary time.
+
+\begin{theorem}\label{thm:common}
+Let $J=\lceil\log_2 H\rceil\ge2$, $L=\lceil\log_{5/4}(J+1)\rceil$, $\rho=\log_3 2$, $\alpha=H_2(\rho)$ and $B_J=2^{\alpha J}J^{-3/2}$. Uniformly in the box,
+\[
+ |R_H(k)|\ll B_J\quad(k\ge JL),\qquad
+ |D_H(k)|\ll B_J\quad(k\ge2JL).
+\]
+\end{theorem}
+In particular a \emph{single} set of size $O(B_J)$ contains all visits following the first $2JL$ visits across all orbits. This strengthens the individual estimate \eqref{eq:bridge}. At precision $3^m\asymp H^\alpha$, at most an $O(J^{-3/2})$ fraction of unit residues occur among these later targets. Each residue class still has order $H^{1-\alpha}$ representatives in the box. The time and height restrictions are essential to this comparison with the preceding section.
+
+\begin{proof}
+We can enlarge the box to $2^J$. For each distinct endpoint at index $K=k$ choose one witness history, labeled by its endpoint. Index its rows by ordinary steps for $R$ and by consecutive visits for $D$. At any fixed row the states across labels are distinct by determinism of the remaining steps or returns.
+
+At level $i\le J$ and row $r$, let $U_i(r)$ count states at most $2^i$ in row $r$ alone for the ordinary clock, and in all rows $0,\ldots,r$ for the visit clock. In the latter case count occurrences with both their labels and row indices. Set $W=1$ or $K+1$, respectively. Then $U_i(r)\le W2^i$, and $U_i=0$ at negative levels.
+
+For a fixed ordinary offset $t$ with $r+t\le K$, the number of these occurrences landing at or below $2^b$ after $t$ steps, $b\le J$, is at most $U_b(r+t)$. For visits, this shift need not advance the row by exactly $t$. Within a label it maps distinct ordinary times to distinct ordinary times and advances by at most $t$ visits. Different labels remain distinguished. This proves the bound without multiplying by the number of possible delays.
+
+Suppose $i>J/2$. Put $d=J-i$, $e=\lceil d/4\rceil$ and define
+\[
+ b_i=1+e,\qquad b_t=6+e+\lceil4\log_2(1+\min(t,i-t))\rceil
+ \quad(1\le t<i).
+\]
+For a counted start $x_0$ write $x_t=T^t(x_0)$, with $s_t$ the odd count up to time $t$. Charge any drop $x_t\le2^{i-b_t}$ to the corresponding shifted count. The remaining words obey $Z_t=s_t-\rho t>-\rho(b_t+1)$ since
+$2^t x_t\le3^{s_t}(x_0+2^t)\le3^{s_t}2^{i+1}$.
+Let $A(i,d)$ count these words of length $i$. Each has at most one representative in $[1,2^i]$ at a given row, by parity coding. Thus
+\begin{equation}\label{eq:packrec}
+ U_i(r)\le W A(i,d)+\sum_{t=1}^i U_{i-b_t}(r+t)\qquad (r+i\le K).
+\end{equation}
+
+Use Bernoulli bits of parameter $\rho$ to count words. For $Y=Z$ or $-Z$, fixed $c\ge0$ and $b\ge0$,
+\begin{equation}\label{eq:curve}
+ \Pr\{Y_t\ge-b-c\log(1+t),\ 1\le t\le n\}\ll_c (1+b)/\sqrt n.
+\end{equation}
+We may assume $b\le\sqrt n$. Stop at the first strict lower exit, first crossing of $\sqrt n$ from below, or $n$. Applying the constant-boundary estimate in the proof of \eqref{eq:bridge} to time $s-1$ with allowance $b+c\log(1+s)$ gives $\Pr(\tau\ge s)\ll(1+b+c\log(1+s))/\sqrt s$. Hence $\mathbb E\log(1+\tau)\le\sum_{s\ge1}\Pr(\tau\ge s)/s\ll_c 1+b$. The stopped negative part is at most $1+b+c\log(1+\tau)$, so the zero mean gives $\mathbb E|Y_\tau|\ll_c1+b$. The stopped value has magnitude $O_c(\sqrt n)$. The identity $\mathbb E Y_\tau^2=\rho(1-\rho)\mathbb E\tau$ bounds the probability of lasting to $n$ by $O_c((1+b)/\sqrt n)$. The positive part bounds the probability of upper exit by the same quantity. This proves \eqref{eq:curve}.
+
+Fix $z=Z_i>-\rho(2+e)$. Apply \eqref{eq:curve} to the first third and to the reversed, sign-changed last third. Their allowances are $O(1+d)$ and $O(1+d+\max(z,0))$, respectively. The middle third must have a prescribed count of probability $O(i^{-1/2})$. Divide by the weight $2^{-\alpha i}(\rho/(1-\rho))^z$ per word and sum over $z$ in steps of one. Since $1<\rho/(1-\rho)<2$, the geometric sum and first moment give
+\[
+ A(i,d)\ll 2^{\alpha i}i^{-3/2}(1+d)^2 2^{d/4}
+ \ll B_J 2^{-d/2},
+\]
+using $\alpha>3/4$ and $i>J/2$.
+
+At every descent in \eqref{eq:packrec} the new deficit satisfies $d'+1\ge(5/4)(d+1)$. At most $L$ descents are needed to reach $i\le J/2$, where $2^i\ll B_J2^{-d/2}$. Each descent advances at most $J$ rows. After normalizing by $W B_J2^{-d/2}$ the coefficients sum to at most
+\[
+ 2^{-1/2}+\tfrac14\sum_{u\ge1}(1+u)^{-2}\le 2^{-1/2}+\tfrac14<1.
+\]
+Unfolding to the leaves therefore gives $U_i(r)\ll W B_J2^{-d/2}$ whenever $r\le K-JL$. Use $U_J(0)$ for ordinary steps. For visits use $U_J(K-JL)$, where every label contributes at least $(K+1)/2$ occurrences.
+\end{proof}
+
+\begin{corollary}\label{cor:peak}
+For an absolute $c>0$, every sufficiently long segment of $n$ distinct positive states has maximum
+\[
+ H\gg n^{1/\alpha}\exp(c(\log n)^{1/3}).
+\]
+\end{corollary}
+\begin{proof}
+Take $K=(L+1)J$ and retain only endpoints with histories wholly in $S_H$ through time $K$. With $D=\lfloor J^{1/3}/16\rfloor$, the labels dipping to $2^{J-D}$ or below during rows 0 through $J$ cost $O((J+1)B_J2^{-D/2})$ by the ordinary-clock estimate on $U_{J-D}(r)$ above. For the rest, $-D-1<Z_t<D$ for $1\le t\le J$. The upper bound follows from $3^{s_t}x_0\le 2^t x_t$.
+
+From any point in that strip the probability of remaining inside for $\ell=\lceil40(D+2)^2\rceil$ more steps is at most $1/2$. Indeed the displacement stopped on exit or at $\ell$ has magnitude at most $2D+3$, so the mean stopped time is at most $(2D+3)^2/(\rho(1-\rho))\le\ell/2$. Iterating on disjoint blocks and dividing by the minimum word weight bounds the number of remaining starts by $2^{\alpha J+D+1-\lfloor J/\ell\rfloor}$. Both contributions are $O(2^{\alpha J}\exp(-c_0J^{1/3}))$ for some $c_0>0$. In the segment each state after the first $K$ is such a capped endpoint. Adding $K$ and inverting gives the result.
+\end{proof}
+
+By uniform distortion, a positive trajectory with $M_t=3^{s_t}/2^t=O(t^{1/\alpha}(\log t)^A)$ for any fixed real $A$ must therefore repeat. This improves the inverse-series test, which permits the model $t^{1/\alpha}(\log t)^2$. It supplies no reason for arbitrary positive seeds to obey such an envelope. The accompanying note \texttt{Height-and-return-images.md} also constructs $2^{\alpha J-O(J^{1/3})}$ different starts confined for one $J$-step window with a prescribed odd congruence of up to $O(J^{1/3})$ bits. Their endpoints need not be distinct.
+
+\paragraph{Finite exclusions.}
+For $H=10^6$, removing zero-indegree vertices in the first-return graph gives $|D_H(100)|=1414$. Deleting excursions instead gives only 679 targets. For example $869889$ visits $32735$ at step 103 with 100 earlier visits in the box, although without excursions this target admits at most 95 earlier visits. The 1371 targets congruent to 565 modulo 729 in the box admit at most 48 earlier visits. The orbit of 27 misses this class at steps 0 through 48, all in the box, so it can never visit those targets. Independent Python and C++ passes agree on every target depth. The Lean module \texttt{VisitPacking} checks the return synchronization, shifted counting injection, dyadic uniqueness and integer barrier inequalities. The asymptotic deductions are paper proofs.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
 A possible further direction is to bound zero-sum subset counts or the geometry of extremal integral candidates uniformly as $k$ grows, in a way that incorporates real height and not just modular data. For the scalar no-cycle problem the required vertex exclusion remains $D\nmid H$ for every relevant nontrivial positive word. The nonexistence of divergent scalar orbits is a separate unresolved problem. The critical dimension gives a necessary condition for divergence; actual growth distortion and logarithmic surplus scarcity refine that condition but do not establish a subcritical itinerary or an independent scarcity contradiction for every positive integer. The complementary rationality criterion remains conditional on the scalar axis, and its global extension is disproved by Theorem~\ref{thm:s4}. The companion-denominator bound \eqref{eq:complementdenom}, strengthened by the finite sieve to $r>10000$ and by the multi-step capacity bound with external inputs to $r>272405660377$, does not exclude primitive positive scalar cycles. Neither open problem is settled here.
 
-\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The original census accompanies draft 0.1; the complementary-product experiment was executed for draft 0.2. Lean kernel replay checks the discrete subcritical return proof, scalar parity and complementary results, rational block congruence in numerator coordinates, the finite counting and reciprocal estimates, and uniform distortion and contraction. The Lean modules also check endpoint residues, complete-run algebra, finite arc estimates, the determinant lemma and the signed trace identity. Theorem~\ref{thm:ranked} uses an external verification and a separate rational certificate. The window results use an external Diophantine theorem. Neither full proof has been formalized. The entropy estimates \eqref{eq:entropycount} and \eqref{eq:bridge}, their summability consequences, the critical code example and the local projector counts are paper arguments. The full 2-adic, Hausdorff, and rationality-preservation statements are not yet formalized. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
+\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The original census accompanies draft 0.1; the complementary-product experiment was executed for draft 0.2. Lean kernel replay checks the discrete subcritical return proof, scalar parity and complementary results, rational block congruence in numerator coordinates, the finite counting and reciprocal estimates, and uniform distortion and contraction. The Lean modules also check endpoint residues, complete-run algebra, finite arc estimates, the determinant lemma and the signed trace identity. Theorem~\ref{thm:ranked} uses an external verification and a separate rational certificate. The window results use an external Diophantine theorem. The full proofs, including the new bounds in Section~\ref{sec:visitpacking}, have not been formalized. The entropy estimates \eqref{eq:entropycount} and \eqref{eq:bridge}, their summability consequences, the critical code example and the local projector counts are paper arguments. The full 2-adic, Hausdorff, and rationality-preservation statements are not yet formalized. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
 
 \begin{thebibliography}{99}\small
 \bibitem{terras} R.~Terras, A stopping time problem on the positive integers, \emph{Acta Arithmetica} 30 (1976), 241--252. \href{https://doi.org/10.4064/aa-30-3-241-252}{doi:10.4064/aa-30-3-241-252}.
