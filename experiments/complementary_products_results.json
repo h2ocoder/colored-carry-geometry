@@ -1,0 +1,21 @@
+{
+  "integer_pairs": {
+    "radius": 128,
+    "opposite_parity_pairs": 33024,
+    "one_step_checks": 65580,
+    "two_step_checks": 32814,
+    "longest_nonspecial_prefix": 18,
+    "witness": [
+      -63,
+      66
+    ]
+  },
+  "rational_step_checks": 11200,
+  "periodic_words": {
+    "max_length": 12,
+    "marked_periodic_words": 8190,
+    "both_integral": 36,
+    "positive_cycle_min_gt_one": 1347,
+    "largest_complement_min": "781/1805"
+  }
+}
