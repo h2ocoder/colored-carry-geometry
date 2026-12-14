@@ -1,0 +1,74 @@
+[
+  {
+    "J": 10,
+    "denominator": 1,
+    "representatives": 318,
+    "groups": 249,
+    "ordered_pairs": 480,
+    "far_pairs": 162,
+    "pooled_keys": 76,
+    "periods": 123,
+    "keys_with_multiple_incoming_words": 50,
+    "largest_variety": 5
+  },
+  {
+    "J": 14,
+    "denominator": 1,
+    "representatives": 3450,
+    "groups": 2381,
+    "ordered_pairs": 6164,
+    "far_pairs": 2714,
+    "pooled_keys": 478,
+    "periods": 1185,
+    "keys_with_multiple_incoming_words": 366,
+    "largest_variety": 44
+  },
+  {
+    "J": 17,
+    "denominator": 1,
+    "representatives": 20918,
+    "groups": 12342,
+    "ordered_pairs": 47090,
+    "far_pairs": 26172,
+    "pooled_keys": 3052,
+    "periods": 9246,
+    "keys_with_multiple_incoming_words": 2320,
+    "largest_variety": 138
+  },
+  {
+    "J": 18,
+    "denominator": 1,
+    "representatives": 38285,
+    "groups": 22658,
+    "ordered_pairs": 87061,
+    "far_pairs": 48776,
+    "pooled_keys": 3570,
+    "periods": 13338,
+    "keys_with_multiple_incoming_words": 2936,
+    "largest_variety": 175
+  },
+  {
+    "J": 14,
+    "denominator": 7,
+    "representatives": 3412,
+    "groups": 2305,
+    "ordered_pairs": 6436,
+    "far_pairs": 3024,
+    "pooled_keys": 548,
+    "periods": 1313,
+    "keys_with_multiple_incoming_words": 400,
+    "largest_variety": 35
+  },
+  {
+    "J": 14,
+    "denominator": 25,
+    "representatives": 3419,
+    "groups": 2302,
+    "ordered_pairs": 6499,
+    "far_pairs": 3080,
+    "pooled_keys": 536,
+    "periods": 1337,
+    "keys_with_multiple_incoming_words": 418,
+    "largest_variety": 42
+  }
+]

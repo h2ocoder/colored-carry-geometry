@@ -1,0 +1,1 @@
+J=17..1024, 525672 exponent cases, 325566 continued fraction checks, no surviving pair.

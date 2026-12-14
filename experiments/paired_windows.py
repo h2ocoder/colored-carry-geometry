@@ -112,6 +112,52 @@ def separation_scan():
                 near_by_J=dict(by_scale),last_examples=failures[-5:])
 
 
+def full_separation(last=1024):
+    # For Q=1, starts in the entire signed box. A shared w makes D the
+    # difference of two states after a steps divided by 2^b. Hence
+    # 0<|D|<=2*3^a for J>=4. Test every possible exponent l+s.
+    possible, fallbacks, tests = {}, {}, 0
+    for J in range(2,last+1):
+        a = J//4
+        M = 2**J
+        C = 3**a-2**a
+        D = 2*3**a
+        assert 2*C < M and D<M
+        survivors = []
+        A = 1
+        for e in range(J+1):
+            tests += 1
+            # Positive D by exchange. K=0 is inadmissible.
+            if A*D+C >= M:
+                n = near_count(D,M,A,C+1)-min(D,C//A)
+                assert n>=0
+                if n:
+                    survivors.append(e)
+            A *= 3
+        if survivors:
+            possible[J] = survivors
+            # Do not present a passed numerical filter as an actual pair.
+            # Resolve every remaining scale by direct orbit enumeration.
+            assert J<=20, ('unresolved scale',J)
+            seen = {}
+            for x in range(-M,M+1):
+                y,p = word(x,J)
+                z,u = word(y,J)
+                key = (p>>a,(u%(2**a)).bit_count(),u>>a)
+                assert seen.setdefault(key,z)==z, ('collision',J,x,key)
+            fallbacks[J] = 2*M+1
+    # A small counterexample for a different fixed denominator.
+    examples = []
+    for x in (1678,2761):
+        y,p = word(x,12,7)
+        z,u = word(y,12,7)
+        assert (p>>3,(u%8).bit_count(),u>>3)==(37,2,333)
+        examples.append([x,y,z])
+    assert examples==[[1678,34,32],[2761,493,275]]
+    return dict(first_J=2,last_J=last,tests=tests,possible_exponents=possible,
+                starts_checked_at_surviving_scales=fallbacks,denominator_7_failure=examples)
+
+
 def traces(J,denom=1,signed=False):
     """Exhaust all positive starts in the box, keeping one witness per z.
     Use a broad height band, with no restriction on the internal odd counts.
@@ -188,6 +234,7 @@ def single_window(J):
 if __name__ == '__main__':
     print(json.dumps(dict(constants=audited_constants(), paired_mass=paired_mass(),
                           separation=separation_scan(),
+                          unconditional_scan=full_separation(),
                           traces=[traces(J) for J in range(6,21,2)],
                           signed=[traces(14,q,True) for q in (1,3,5,7,15,25,81)],
                           single_window=[single_window(J) for J in range(6,21,2)]),indent=2))
