@@ -11,7 +11,7 @@ if not __debug__:
     raise RuntimeError("This experiment requires Python assertions.")
 
 BOX = 10**6
-LEVELS = (1, 5, 10, 20, 30, 60, 100, 150, 200, 220, 221, 222)
+LEVELS = (1, 5, 10, 20, 30, 60, 100, 128, 150, 200, 220, 221, 222)
 MODS = (9, 81, 729, 6561, 59049)
 
 
@@ -102,6 +102,17 @@ def profile(H):
     for _ in range(49):
         assert 1<=x<=H and x%729 != 565
         x = T(x)
+    # A different incoming history can be continued by exactly the same tail.
+    assert all(depth[graph[v]] >= min(H,depth[v]+1) for v in range(1,H+1))
+    w, count = 854034, 0
+    for _ in range(157):
+        count += w <= H
+        w = T(w)
+    assert (w,count) == (T(27),127) == (41,depth[41])
+    assert depth[27]==15 and ranks[128]['targets']==433
+    assert all(z%27 != 25 for z in (27,w))
+    family = depth[25::27]
+    assert (len(family),max(family)) == (37037,123)
     # Disproves using the clipped image to exclude arbitrary late hits.
     y, earlier = 869889, 0
     for _ in range(103):
@@ -112,6 +123,10 @@ def profile(H):
     return dict(box=H, **diagnostics,
                 certificate=dict(seed=27, last_step_checked=48, modulus=729,
                                  residue=565, excluded=len(group), max_prior_visits=max(group)),
+                shared_tail=dict(seed=27, last_step_checked=1, common_state=w,
+                                 witness=854034, witness_time=157, witness_prior_visits=count,
+                                 possible_later_targets=ranks[count+1]['targets'],
+                                 modulus=27, residue=25, excluded=len(family), max_prior_visits=max(family)),
                 excursion_example=dict(seed=869889, time=103, value=y, earlier_visits=earlier,
                                        depth=depth[y], clipped_depth=clipped[y]), depth_sha256=sha256(encoded.tobytes()).hexdigest(),
                 max_transient_depth=max(d for d in stats if d < H),

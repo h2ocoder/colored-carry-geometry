@@ -11,6 +11,19 @@
     "excluded": 1371,
     "max_prior_visits": 48
   },
+  "shared_tail": {
+    "seed": 27,
+    "last_step_checked": 1,
+    "common_state": 41,
+    "witness": 854034,
+    "witness_time": 157,
+    "witness_prior_visits": 127,
+    "possible_later_targets": 433,
+    "modulus": 27,
+    "residue": 25,
+    "excluded": 37037,
+    "max_prior_visits": 123
+  },
   "excursion_example": {
     "seed": 869889,
     "time": 103,
@@ -104,6 +117,18 @@
         "729": 376,
         "6561": 1043,
         "59049": 1376
+      }
+    },
+    "128": {
+      "targets": 433,
+      "multiples_of_3": 0,
+      "clipped": 241,
+      "residues": {
+        "9": 6,
+        "81": 49,
+        "729": 229,
+        "6561": 390,
+        "59049": 432
       }
     },
     "150": {
