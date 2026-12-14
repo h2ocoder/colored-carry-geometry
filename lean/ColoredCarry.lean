@@ -16,3 +16,4 @@ import ColoredCarry.Contraction
 import ColoredCarry.Period
 import ColoredCarry.Valley
 import ColoredCarry.ValleyTrace
+import ColoredCarry.ResidueOperator
