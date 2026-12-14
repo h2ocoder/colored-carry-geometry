@@ -18,11 +18,11 @@
 \definecolor{tealfig}{HTML}{147D73}\definecolor{violetfig}{HTML}{7556AB}\definecolor{orangefig}{HTML}{BD7024}
 \title{\textbf{Colored Carries and the Geometry of Periodic Points\\in an Eisenstein Extension of the Collatz Map}}
 \author{Working manuscript for the Collatz research project\\\small Author attribution to be confirmed}
-\date{December 13, 2026 \quad\textbullet\quad Draft 0.1}
+\date{December 13, 2026 \quad\textbullet\quad Draft 0.2 (research branch)}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. These results give a geometric refinement of the classical rational-cycle criterion, not a proof of the Collatz conjecture.
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We also prove period locking, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. Complementary scalar trajectories give an independent product-descent obstruction and explicit integral-pair bounds. These results refine the classical cycle and divergence criteria, not a proof of the Collatz conjecture.
 \end{abstract}
 \noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
 
@@ -188,18 +188,110 @@ Assign odd positions in $S$ to color $1$ and the others to color $\omega$. The f
 \end{proof}
 The density $2^{s-k}$ of allowable residue classes does not guarantee an allowable split in the finite interval $[1,n-1]$. For $n=27$, for example, 26 initial positive splits reduce to two after 24 steps and to zero after 25 steps; the scalar orbit first falls below 27 only at step 59. These facts can be reproduced by keeping the set of live first coordinates: at an odd scalar step send $a$ to $(3a+(a\bmod2))/2$, and at an even scalar step keep only even $a$ and halve it. Thus the assertion that a nondegenerate two-color lift always survives until the first drop is false.
 
+\section{Period locking and critical fiber dimension}
+\label{sec:entropy}
+We next consider infinite binary itineraries, which forget the choice of nonzero color but retain the choice of multiplier. Put $\E_2=\mathbb Z_2[\omega]$ and give it the metric
+$d(z,z')=2^{-\min(v_2(a-a'),v_2(b-b'))}$, with the usual convention for zero differences. Every inverse branch
+$g_u(y)=(2y-u)/m_u$, where $m_0=1$ and $m_u=3$ otherwise, maps $\E_2$ bijectively onto the residue class $u$ modulo $2\E_2$ and is a similarity of ratio $1/2$. Consequently the full four-symbol itinerary map $Q$ is an isometric bijection to the one-sided full shift with the common-prefix metric, and conjugates $F$ to the shift. This is a direct lattice analogue of scalar parity coding \cite{bernstein}.
+
+\begin{theorem}[Period locking]\label{thm:periodlock}
+For an integer periodic point of $F$, its least period equals the least period of its binary itinerary.
+\end{theorem}
+\begin{proof}
+If two states follow the same binary branch, a strict ordering of their corresponding integer coordinates is preserved: on the odd branch $2(y'-x')=3(y-x)+\delta_y-\delta_x\ge1$ when $y>x$, since the corrections are in $\{-1,0,1\}$; halving also preserves strict order. Thus a strict inequality persists along any common binary prefix. If an orbit of least period $k$ has binary period $r\mid k$ and $F^r(z)\ne z$, compare these two states on a coordinate where they differ strictly. Their block iterates give a strictly monotone chain from $z$ to $F^k(z)=z$, a contradiction.
+\end{proof}
+In particular repeating a primitive binary word introduces no new integral colored periodic points. Moreover a Weyl permutation cannot induce a nontrivial time shift on an off-axis orbit: the signs of $a,b,a-b$ are invariant by Theorem~\ref{thm:pol}, so the relative order of $2a-b,2b-a,-a-b$ is preserved. Permuting these values can preserve that order only by fixing the triple. Every off-axis cycle therefore has six distinct Weyl-conjugate cycles, even when starting points are forgotten.
+
+\begin{theorem}[Binary fiber dimension]\label{thm:fiberdim}
+Let $w$ be an infinite binary word and $s_k$ its number of ones before time $k$. The set $X_w\subset\E_2$ of states with this binary itinerary has Hausdorff dimension
+\[
+ d_w=\liminf_{k\to\infty}\frac{s_k}{k}\log_2 3.
+\]
+In particular its real homogeneous multiplier $3^{s_k}/2^k$ has lower logarithmic growth rate $(d_w-1)\log 2$.
+\end{theorem}
+\begin{proof}
+The prefix tree has one allowed child at a zero and three at a one. Hence at depth $k$ the fiber has $3^{s_k}$ cylinders of diameter $2^{-k}$. Covering along a subsequence approaching the lower limit gives the upper bound. For the lower bound, give each allowed choice equal independent probability. Every depth-$k$ cylinder has mass $3^{-s_k}$. For every nonnegative exponent strictly below the stated limit this mass is at most a constant times $2^{-k d}$, where $d$ is that exponent. The ultrametric balls are cylinders at these scales, so the mass distribution principle gives the lower bound. The growth identity follows by taking logarithms.
+\end{proof}
+
+\begin{theorem}[Subcritical fibers have only eventually periodic rational states]\label{thm:subcritical}
+If $d_w<1$, every point of $X_w$ with rational coordinates has an eventually periodic $F$-orbit. Thus an itinerary that is not eventually periodic and has $d_w<1$ contains no rational state; any non-eventually-periodic integer orbit has $d_w\ge1$.
+\end{theorem}
+\begin{proof}
+Set $S_k=s_k\log3-k\log2$. Choose $\eta>0$ so that $S_k+\eta k$ is unbounded below. There are infinitely many increasing record-minimum times $t$ at which $S_t-S_j\le-\eta(t-j)$ for all $0\le j\le t$. The exact affine expansion in the coordinate max norm is
+\[
+ z_t=e^{S_t}z_0+\frac12\sum_{i=0}^{t-1}u_i e^{S_t-S_{i+1}},
+ \qquad
+ \|z_t\|_\infty\le e^{-\eta t}\|z_0\|_\infty+
+ \frac{1}{2(1-e^{-\eta})}.
+\]
+Here $u_i=0$ on even steps and a unit correction otherwise, with coordinate norm at most one. The bound holds at all the record times. A rational point of $\E_2$ has a common odd coordinate denominator $q$; the parity-selected numerator stays divisible by two in each branch and every iterate lies in $q^{-1}\E$. A bounded region meets this lattice in finitely many points, so some state repeats.
+\end{proof}
+The equality between the odd multiplier and the number of odd colors is responsible for the critical dimension one. For Haar-typical points of $\E_2$ the odd frequency is $3/4$ and the dimension is $(3/4)\log_2 3>1$; on a scalar axis the corresponding Haar frequency is $1/2$ and the ambient fiber dimension is $(1/2)\log_2 3<1$. These measure statements do not apply automatically to the countable, Haar-null rational points. The scalar odd-frequency obstruction itself is classical \cite{monks}; here it is identified with the dimension of the higher-rank color fiber.
+
+\section{Complementary trajectories and limits of symbolic symmetry}
+\label{sec:complement}
+The four-symbol code admits every label permutation in $S_4$ as an autoconjugacy via $Q$. We distinguish these particular symbol permutations from arbitrary shift automorphisms. The geometric $S_3$ fixes zero and permutes the three other labels. The rationality of the remaining autoconjugacies is more delicate.
+
+\begin{theorem}[Complementary rational product descent]\label{thm:product}
+Let $x,y\in\mathbb Q\cap\mathbb Z_2$ have complementary infinite scalar parity itineraries under $T$. Then both orbits are eventually periodic.
+\end{theorem}
+\begin{proof}
+Represent the iterates as $x_i=p_i/q$ and $y_i=r_i/h$ with fixed positive odd denominators $q,h$. If either orbit is eventually periodic, its eventually periodic parity word and hence its complement determine eventually periodic states by the scalar parity bijection. Otherwise both trajectories eventually leave every bounded real interval: a finite interval contains finitely many points of each fixed-denominator lattice and no state can repeat. Thus eventually $|x_i|,|y_i|>1$. At each step exactly one coordinate, say $x_i$, is odd, and
+\[
+ |x_{i+1}y_{i+1}|=\frac{|3x_i+1|\,|y_i|}{4}<|x_i y_i|.
+\]
+The symmetric case is identical. This gives an infinite strictly decreasing sequence of positive integer numerator products $|p_i r_i|$, which is impossible.
+\end{proof}
+The result is a discrete proof of a consequence of the known scalar autoconjugacy obstruction of Monks and Yazinski \cite{monks}. In particular rationality of the scalar parity complement of every positive integer is equivalent to absence of divergent positive integer trajectories, not to the entire Collatz conjecture. A separate no-cycle argument is needed.
+
+\begin{theorem}[Global rationality-preserving label permutations]\label{thm:s4}
+Within the four-symbol permutation group, a permutation preserves rational-coordinate points of $\E_2$ if and only if it fixes zero. Each of the other eighteen permutations sends at least one actual Eisenstein integer to a point with a nonrational coordinate.
+\end{theorem}
+\begin{proof}
+On the integer line $b=-1-a$, only colors $1,\omega$ occur and the line is invariant, with $a'=(3a+(a\bmod2))/2$. For $a>0$ this is a strictly increasing integer orbit, so its code is not eventually periodic by injectivity of $Q$. Given a permutation $\sigma$ moving zero, let $c=\sigma^{-1}(0)$ and choose another nonzero color $e$. A Weyl permutation carries this line and its divergent point to one using the pair $c,e$. Exchanging $c,e$ gives a second integer point. After applying $\sigma$ to their codes, the two images use only $0,\sigma(e)$ and their binary parities are complementary. They belong to the same scalar axis over $\mathbb Z_2$ by uniqueness of full coding. Neither image has an eventually periodic code. If both were rational-coordinate states, Theorem~\ref{thm:product} on that axis would give a contradiction. Conversely every permutation fixing zero is geometric and preserves rational coordinates.
+\end{proof}
+Thus global rationality preservation by the additional symbolic symmetries is false; it cannot be the missing theorem for divergence. Preservation by the particular parity complement restricted to positive scalar integers remains open.
+
+\begin{theorem}[Integral complementary pairs and finite-prefix obstruction]\label{thm:pairinteger}
+The only integer pairs with opposite scalar parity at every time are
+\[
+ (0,-1),\ (-1,0),\ (1,2),\ (2,1).
+\]
+For a non-special pair of nonzero integers $x,y$ that has opposite parity for its first $L$ steps, setting $j=\lfloor L/2\rfloor$ gives the exact necessary inequality
+\[
+ 6^j\le |xy|5^j.
+\]
+\end{theorem}
+\begin{proof}
+The displayed four pairs are closed under simultaneous forward iteration. Their only integer predecessors having opposite parity are again among the four, as follows directly from the even predecessor $2n$ and the possible odd predecessor $(2n-1)/3$. No non-special pair can enter this set during a complementary prefix. A nonzero integer cannot map to zero. For a pair of nonzero integers, the product $P_i=|x_i y_i|$ is nonincreasing at a complementary step: if $o$ is the odd coordinate then $P_{i+1}/P_i=|3o+1|/(4|o|)\le1$. Equality requires $o=1$, and otherwise this factor is at most $5/6$ (positive odd $o\ge3$ or negative odd $o\le-1$). Two successive complementary steps cannot both have equality outside the special pairs: the first odd coordinate $1$ becomes $2$, and the other, initially even, must halve to $1$ to achieve equality next. Hence each complete pair of steps contracts the product by at least the stated factor; the product at time $L$ is a positive integer. An infinite complementary prefix is impossible. If one initial coordinate is zero, the other must have the all-odd itinerary, uniquely corresponding to $-1$.
+\end{proof}
+This also shows why requiring \emph{integral}, rather than rational, complements of arbitrary positive integer inputs cannot be a viable proof strategy. The finite-prefix inequality bounds the depth of a spurious integral complement in terms of its height.
+
+For a hypothetical nontrivial positive integer cycle with binary period $k$, odd count $s$ and minimum $m>1$, its complementary word gives a rational cycle with reduced odd denominator $r$. Indeed $2^k=\prod_{\rm odd}(3+1/x_i)<4^s$, whence $s>k/2$. The complement has fewer than $k/2$ odd steps and positive denominator $2^k-3^{k-s}$, so its cycle is positive. The product identity over the two cycles yields the necessary condition
+\begin{equation}\label{eq:complementdenom}
+ 4^k\le (3+1/m)^s(3+r)^{k-s}.
+\end{equation}
+It follows that $r\ge3$, since $r=1$ contradicts Theorem~\ref{thm:pairinteger}. In fact $m\ge32$ implies $r\ge5$: $(3+1/32)^5<2^8$ implies $s>5k/8$, and $r\le3$ would give
+\[
+ 2^k\le(3+r)^{k-s}\le6^{k-s}<6^{3k/8}<2^k,
+\]
+using the complementary cycle identity and $6^3<2^8$. The minimum hypothesis is satisfied by any nontrivial positive integer cycle, since direct iteration from every integer $1,\ldots,31$ reaches $1$. This is a companion-denominator restriction, not an exclusion of the original cycle; large odd denominators remain possible.
+
+The supplementary exact experiment \texttt{complementary\_products.py} tests 33,024 opposite-parity integer pairs in $[-128,128]^2$, 32,814 two-step inequalities, 11,200 rational-step product drops, and all 8,190 marked periodic binary words of lengths one through twelve. In these finite checks the inequalities and pair classification held. No nontrivial positive scalar cycle was found, and no novelty or asymptotic conclusion is asserted from these counts.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
-A possible further direction is to bound zero-sum subset counts or the geometry of extremal integral candidates uniformly as $k$ grows, in a way that incorporates real height and not just modular data. For the scalar no-cycle problem the required vertex exclusion remains $D\nmid H$ for every relevant nontrivial positive word. The nonexistence of divergent scalar orbits is a separate unresolved problem. Neither is implied by the results here.
+A possible further direction is to bound zero-sum subset counts or the geometry of extremal integral candidates uniformly as $k$ grows, in a way that incorporates real height and not just modular data. For the scalar no-cycle problem the required vertex exclusion remains $D\nmid H$ for every relevant nontrivial positive word. The nonexistence of divergent scalar orbits is a separate unresolved problem. The critical dimension gives a necessary condition for divergence but does not establish a subcritical itinerary for every positive integer. The complementary rationality criterion remains conditional on the scalar axis, and its global extension is disproved by Theorem~\ref{thm:s4}. The companion-denominator bound \eqref{eq:complementdenom} does not exclude primitive positive scalar cycles. Neither open problem is settled here.
 
-\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The experiments were rerun for this draft; the proofs are mathematical arguments and have not been formalized in Lean. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
+\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The original census accompanies draft 0.1; the complementary-product experiment was executed for draft 0.2. The proofs in the manuscript are mathematical arguments; the Lean project targets the discrete height and product cores, with kernel verification status recorded in the research backlog. The full 2-adic, Hausdorff, and rationality-preservation statements are not yet formalized. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
 
 \begin{thebibliography}{9}\small
 \bibitem{terras} R.~Terras, A stopping time problem on the positive integers, \emph{Acta Arithmetica} 30 (1976), 241--252. \href{https://doi.org/10.4064/aa-30-3-241-252}{doi:10.4064/aa-30-3-241-252}.
 \bibitem{bohm} C.~B\"ohm and G.~Sontacchi, On the existence of cycles of given length in integer sequences like $x_{n+1}=x_n/2$ if $x_n$ even, and $x_{n+1}=3x_n+1$ otherwise, \emph{Atti Accad. Naz. Lincei Rend. Cl. Sci. Fis. Mat. Natur.} 64 (1978), 260--264.
 \bibitem{lagarias} J.~C.~Lagarias, The set of rational cycles for the $3x+1$ problem, \emph{Acta Arithmetica} 56 (1990), 33--53. \href{https://doi.org/10.4064/aa-56-1-33-53}{doi:10.4064/aa-56-1-33-53}.
 \bibitem{bernstein} D.~J.~Bernstein and J.~C.~Lagarias, The $3x+1$ conjugacy map, \emph{Canadian Journal of Mathematics} 48 (1996), 1154--1169.
+\bibitem{monks} K.~G.~Monks and J.~Yazinski, The autoconjugacy of the $3x+1$ function, \emph{Discrete Mathematics} 275 (2004), 219--236. \href{https://doi.org/10.1016/S0012-365X(03)00125-0}{doi:10.1016/S0012-365X(03)00125-0}.
 \bibitem{kionke} S.~Kionke, A geometric approach to divergent points of higher dimensional Collatz mappings, \href{https://arxiv.org/abs/1511.05893}{arXiv:1511.05893} (2015 preprint).
 \bibitem{siegel} M.~Siegel and R.~O'Dwyer, Almost-boundedness of Collatz-type maps on number rings via archimedean methods, \href{https://arxiv.org/abs/2609.33018}{arXiv:2609.33018} (2026 preprint).
 \bibitem{multisign} S.~Aliaga-Rojas, P.~Landero-Sep\'ulveda, and M.~Inostroza-Ponta, The multisign algebra: a generalization of the sign concept, \href{https://arxiv.org/abs/2512.05421}{arXiv:2512.05421} (2025 preprint, revised 2026).
