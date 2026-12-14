@@ -197,7 +197,9 @@ theorem repeat_persists {z : Point} {i j : ℕ}
     orbit z (i+t) = orbit z (j+t) := by
   induction t with
   | zero => simpa using h
-  | succ t ih => simpa only [Nat.add_succ,orbit] using congrArg step ih
+  | succ t ih =>
+    change step (orbit z (i+t)) = step (orbit z (j+t))
+    exact congrArg step ih
 
 theorem finite_height_box (K : ℕ) : {z : Point | height z < K}.Finite := by
   have hf := (Set.finite_Icc (-(K : ℤ)) (K : ℤ)).prod
