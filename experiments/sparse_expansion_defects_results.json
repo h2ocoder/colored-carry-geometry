@@ -1,0 +1,60 @@
+{
+  "C": "4000000000000000",
+  "S0": "397560349370386783",
+  "S1": "7941964418702608664581",
+  "thresholds": [
+    {
+      "d": 0,
+      "excluded_b_through": 705
+    },
+    {
+      "d": 1,
+      "excluded_b_through": 705
+    },
+    {
+      "d": 2,
+      "excluded_b_through": 698
+    },
+    {
+      "d": 3,
+      "excluded_b_through": 683
+    },
+    {
+      "d": 5,
+      "excluded_b_through": 655
+    },
+    {
+      "d": 10,
+      "excluded_b_through": 587
+    },
+    {
+      "d": 15,
+      "excluded_b_through": 521
+    },
+    {
+      "d": 20,
+      "excluded_b_through": 458
+    },
+    {
+      "d": 30,
+      "excluded_b_through": 332
+    },
+    {
+      "d": 40,
+      "excluded_b_through": 209
+    },
+    {
+      "d": 50,
+      "excluded_b_through": 87
+    },
+    {
+      "d": 60,
+      "excluded_b_through": 0
+    }
+  ],
+  "runChecks": 19987,
+  "highChecks": 5020,
+  "chainChecks": 4366,
+  "backChecks": 7475,
+  "defectChecks": 7483
+}
