@@ -22,7 +22,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator gives an asymptotic count of targets reached from a bounded starting class. Pairing adjacent parity windows and applying a two-term inequality of Evertse saves a fixed power over the single-window entropy bound. Neither the cycle problem nor the divergence problem is settled here.
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator gives an asymptotic count of targets reached from a bounded starting class. Pairing adjacent parity windows and applying a two-term inequality of Evertse saves a fixed power over the single-window entropy bound. Three correlated observations give a stronger late-visit bound and a conditional recovery theorem for individual states. Neither scalar problem is settled here.
 \end{abstract}
 \noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
 
@@ -1378,12 +1378,145 @@ For any target missed by the early strict words take a shortest witness. Its fir
 
 The Lean module \texttt{PairedWindows} proves the unnormalized paired identity with odd strides, its pooled bound on selected pairs at fixed translation, incoming divisibility and the reduction to a small gap in Lemma~\ref{lem:pairedsep} for $Q=1$. The asymptotic estimates and external input remain paper arguments. See \texttt{Paired-windows.md} for the checks and scope. Even the smaller power in the common image bound permits an exceptional infinite trajectory.
 
+\section{Three correlated parity windows}\label{sec:three}
+We now use three short observations at times separated by $J$ steps. They give a conditional exclusion on a single trajectory and a stronger unconditional bound for the common set of late visits. The second conclusion needs a separate count of the observations. Theorem~\ref{thm:threetargets} strengthens both the exponent and the cutoff of Theorem~\ref{thm:paired}. Throughout, $Q$ is fixed, $p,\alpha,\lambda,\gamma$ are as in Section~\ref{sec:paired}, $H=2^J$, and a prefix of length $B$ at a state is equivalent to its residue modulo $2^B$.
+
+\subsection{Recovering a state from two earlier observations}
+
+Write $Y_i=T_Q^{iJ}Y_0$ for $0\le i\le2$. Record the two odd counts $n,m$ in the intervening blocks. Put
+\[
+ d=4\cdot10^{-6},\quad (c_0,c_1,c_2)=(4,20,80)\cdot10^{-6},
+ \quad E=2^{.0001J},\qquad B=\lceil .3335J\rceil.
+\]
+Suppose $|Y_i|\le 2^{(1+c_i)J}$ and every state from $Y_0$ through $Y_2$ has magnitude at least $h=2^{(1-d)J}$. No upper bound is imposed between observations.
+
+\begin{theorem}\label{thm:threeprefix}
+For all sufficiently large $J$ the two counts and the three length-$B$ prefixes determine $Y_2$. More generally the prefix lengths $B_0,B_1,B_2$ may differ if $B_1,B_2\ge .001J$ and their sum with $B_0$ is at least $1.0005J$.
+\end{theorem}
+Thus, once the past observations and counts are fixed, every occupied path in the depth-$J$ parity tree of possible current states has only one child at each level from $B$ through $J-1$. This includes histories taken from a single orbit. Histories ending at the same state need not be distinguished.
+
+\begin{proof}
+For any intervening segment of length $l\le 2J$ ending at $z$, the normalized carry satisfies
+\[
+ 0\le Q C/2^l \ll_Q l |z|/h.
+\]
+Indeed each odd step contributes $Q/2$ times the slope of the remaining suffix. That slope is at most $|z|$ divided by the magnitude immediately after the step, times $(1-Q/(3h))^{-l}$, by the product of the factors $1+Q/(3x)$ at odd inputs. This last factor is bounded for large $J$. For segments ending at an observation the bound is at most $E$. Also for any block of length $l$ and odd count $s$, from $u$ to $v$, one has $|v|/3^s\le |u|/2^l+Q$ by the elementary carry bound in Section~\ref{sec:paired}.
+
+Compare two histories with the same data but different $Y_2$. All three differences $D_i=Y_i'-Y_i$ are nonzero, with $2^{B_i}\mid D_i$. Put
+\[
+ X_0=3^{n+m}D_0,\qquad X_1=2^J3^mD_1,\qquad X_2=2^{2J}D_2.
+\]
+Subtraction of the affine equations gives
+$|X_1-X_0|\le 3^m 2^J E$ and $|X_2-X_1|\le 2^{2J} E$.
+Use Schlickewei's Subspace Theorem as stated in \cite[Theorem 4, (17), p.~231]{evertse}, over $\Q$. Take the forms $X_0,X_1-X_0,X_2-X_1$ at infinity and the three coordinate forms at each of $2,3$. Each list is independent. Multiplying the nine absolute values gives at most
+\[
+ |D_0| E^2 2^{-\sum B_i}\le 2^{1-.000296J}.
+\]
+Indeed the displayed powers of $2,3$ in each coordinate cancel the corresponding factors in the real bound. The maximum coordinate is at most $2^{6J}$ for large $J$. Thus (17) holds with exponent $10^{-5}$, and the integral vectors lie in finitely many proper rational subspaces.
+
+Choose a fixed nonzero integer relation on each such subspace. Its last nonzero coefficient $a_i$ must have $i=1$ or $2$. Cancel the common power of three from this relation. The previous terms force $3^{s_i}\mid a_iD_i$ with $s_1=n,s_2=m$. Consequently
+\[
+ 2^{B_i}\le |a_i|\,|D_i|/3^{s_i}\le 2|a_i|(2^{c_{i-1}J}+Q),
+\]
+which fails for large $J$ for every relation on this finite list. This also handles zero real differences between adjacent coordinates.
+\end{proof}
+
+\begin{lemma}\label{lem:threeincoming}
+Suppose in addition that the two histories share an incoming word ending at $Y_0$ with $\ell$ odd bits, where $3^\ell\ge2^{.6784J}$. For fixed $n,m$, any \emph{one} of the three length-$B$ prefixes determines the last state among such histories.
+\end{lemma}
+\begin{proof}
+We have $3^\ell\mid D_0$. At the first row the result follows from $2^B3^\ell>|D_0|$ for nonzero differences. At row $i=1,2$, let $s$ be the total odd count from $Y_0$ to $Y_i$. Use the two coordinates $3^sD_0,2^{iJ}D_i$, the first coordinate and the difference at infinity, and coordinate forms at $2,3$. The product is at most
+$|D_0| E/(3^\ell 2^B)\le 2^{1-.011796J}$.
+The same theorem applies. Now $3^s\mid a_iD_i$ is impossible by the same last-coefficient argument using $|Y_0|/2^{iJ}\le2^{c_0J}$.
+\end{proof}
+
+\subsection{Paying for the three observations}
+\begin{theorem}\label{thm:threetargets}
+For arbitrary $H\ge 2$, $J=\lceil\log_2 H\rceil$ and $k\ge20J$,
+\[
+ |R_H(k)|\ll_Q H^{\alpha-1.2\cdot10^{-6}},\qquad
+ |D_H(k)|\ll_Q H^{\alpha-10^{-6}} .
+\]
+In particular the latter exponent applies to all distinct visits of a single orbit and to the union of all periodic states in the box. The constants are ineffective.
+\end{theorem}
+
+\begin{proof}
+Round up to $H=2^J$ and put $\eta=1.2\cdot10^{-6}$. We first handle paths from $|x|\le H$ staying at magnitude at least $h$ through time $4J$. Choose one path per distinct time-$4J$ endpoint. Every earlier row is injective on these labels. Set $Y_i=T_Q^{(i+1)J}x$.
+
+Discard paths violating the three successive row caps above. If the previous cap exponent is $1+c$ (initially $c=0$) and the new one $1+c'$, a violation requires at least $pJ+p(c'-c)J-O_Q(1)$ odd bits in the intervening word. This follows from $|v|\le 3^s(|u|/2^J+Q)$. A word occurs at most $O(2^{cJ})$ times at the previous row. Thus the cost by the Bernoulli count is $O_Q(2^{(\alpha-\eta)J})$, since $.45(c'-c)-c>\eta$ in all three cases and $\lambda p>.45$.
+
+Write the initial $J$-word as $uw$ of lengths $a=\lfloor.32J\rfloor$ and $b=J-a$. Discard if $\ell=s(w)<pb-.001J$. The full word has at least $pJ-dJ-O_Q(1)$ ones, so $u$ exceeds $pa$ by at least $(.001-d)J-O_Q(1)$. Hoeffding for the counting weight on $u$, divided by the minimum full-word mass and using bounded multiplicity, gives a saving in the exponent of at least
+$2(.001-d)^2/.32-.8d>\eta$ up to $O_Q(1/J)$. Here $e^{-t}\le2^{-t}$ for $t\ge0$. The remaining $\ell$ satisfy $3^\ell\ge2^{.6784J}$.
+
+Suppose at least $2^{(\alpha-\eta)J}$ labels remain. Group by $(w,n,m)$. There are at most
+\[
+ G=(J+1)^2 2^{\alpha b+.0008J}
+\]
+groups, by the word count. Groups of size below $2^{.302J}$ contain a negligible fraction since $.32\alpha-.0008-\eta>.302$ (use $\alpha>.949$). In a larger group each prefix separately is injective by Lemma~\ref{lem:threeincoming}. For two independent uniform labels in this group, let $M$ be the total Hamming distance in the three prefixes. In any one prefix the bit frequencies $q_j$ satisfy $\sum_j H_2(q_j)\ge .302J$ by entropy subadditivity. The inequality
+\[
+ 2q(1-q)\ge\tfrac12-(\log_e 2)(1-H_2(q))
+\]
+follows from $H_2''(q)\le-4/\log_e 2$. Summing the exact disagreement probabilities of the independent labels gives
+$\mathbb E M\ge 3(B/2-.7(B-.302J))>.43J$
+for large $J$. This uses no independence of bits or of windows. Since $M\le3B$, a fixed fraction of the ordered pairs in every large group have $M\ge.42J$. By Cauchy--Schwarz the number $P$ of these pairs satisfies
+\[
+ 2^{2(\alpha-\eta)J}\ll G P .
+\]
+
+For the upper bound pool all groups with the same $\ell,n,m$. Choose $D_0$ as a multiple of $3^\ell$ in the first cap, so there are $O(2^{(.32+.0016+c_0)J})$ choices. The two normalized carry differences give
+\[
+ |D_1-3^nD_0/2^J|\le E,\qquad |D_2-3^mD_1/2^J|\le E .
+\]
+There are $O(E^2)$ further choices. No incoming word is charged again. For fixed differences and counts, the three prefixes of the first label determine its $Y_2$ by Theorem~\ref{thm:threeprefix}, hence its endpoint and label. The second label is then determined by $D_2$.
+
+Sum over the full product of three dyadic residue sets modulo $2^B$. Within coordinate $i$ the two words start at translates by $D_i$. Lemma~\ref{lem:pairedmass} gives mass one in each coordinate, so the product has mass one. This is a bound by injection into a larger set. For each member of a pair, prefix $i$ has at least $pB-(c_i+d)J-O_Q(1)$ ones, by its starting cap and terminal floor. Since $.8\sum_i(c_i+d)<.0001$, every counted pair has mass at least a constant times
+$2^{-3\alpha B-.0001J}\gamma^{-.42J}$. We conclude
+\[
+ P\ll_Q (J+1)^3 2^{(.32+.0016+c_0)J} E^2
+               2^{3\alpha B+.0001J-.021J}.
+\]
+Using $3B\le1.0005J+3$, the exponent of $GP$ above $2\alpha J$, divided by $J$ and ignoring $O_Q(\log J/J)$, is at most
+\[
+ .051(.32)+.0024+c_0+.0002+.0005+.0001-.021=-.001476<-2\eta .
+\]
+This is a contradiction for large $J$.
+
+For completeness a short auxiliary iteration handles paths dropping below $h$. For $r\ge0$ fixed and $L\ge1$, at time $k\ge rL$ one has
+\[
+ |R_{2^L}(k)|\ll_{Q,r} 2^{(\alpha+e_r)L},
+ \qquad e_r=(1-\alpha)2^{-r}.
+\]
+The claim at zero is trivial. Split after $L$ steps at magnitude $2^{(1-.6e_r)L}$. The higher outputs cost $O_Q(2^{(\alpha+.6\lambda p e_r)L})$ by the full-word count with bounded multiplicity. On lower outputs apply the induction hypothesis at the rounded-up smaller scale for the remaining time. Both exponents are at most $\alpha+e_r/2$ up to rounding, since $.6\lambda p<.5$ and $.6\alpha>.5$. This proves the induction.
+
+For a low visit through time $4J$, at least $16J$ steps remain. Use $r=16$ and $L=\lceil(1-d)J\rceil$. Since $.949d-.051/2^{16}>\eta$, the factor $4J+1$ for the time is absorbed. This proves the ordinary bound. The shift at $20J$ ordinary steps costs at most $20J+1$ choices of visit index, exactly as in Section~\ref{sec:paired}. Nested return images finish the proof.
+\end{proof}
+
+\subsection{Scope and finite tests}
+For $Q=1$, $J=64$ the following is an effective instance. Suppose the three successive rows are positive and at most $2^{64}$, every input in the two blocks is at least $2^{58}$, the counts are $40,41$, and the three residues modulo $2^{30}$ are
+\[
+ (170298243,\ 984804295,\ 1042741851).
+\]
+Exactly one triple of states qualifies. In chronological order it is
+\[
+ (8780560539440286595,\ 5786989679856511943,\ 11442065482382244443).
+\]
+The Lean module \texttt{WindowCertificate} verifies existence and uniqueness, using three integer linear forms to exclude a short difference vector. No asymptotic theorem is needed for this instance. The module \texttt{ThreeWindows} checks the finite forms, exceptional plane calculation and product mass conditional on an injection. The general separation and counting theorems remain paper proofs.
+
+In this example the two earlier 30-bit observations alone already suffice in a separate exhaustive search. To measure the contribution of the third observation, keep only 26 bits at each earlier row, with the same counts and height conditions. There are six possible last values. Requiring agreement with the displayed last value modulo $2,4,8$ leaves respectively four, two and one. Thus three current bits suffice, and two fail. These smaller observations are a computational result. In brief, a competing first and second row differ from the reference by $2^{26}u,2^{26}v$. The first affine strip puts
+\[
+ (1408u,3^{40}u-2^{64}v)
+ \quad\text{in the square of radius }1408\cdot2^{38}.
+\]
+An exact lattice basis bounds both coefficients by Cramer's rule. Test the resulting starts by direct iteration. The note gives the basis, search totals and independent checks.
+
+A finite warning is necessary. At $J=13$, starts $5385,6185$ yield middle values $4315,4955$ and last values $3458,3970$. Both counts are eight in both histories and all three five-bit observations agree. The asymptotic threshold is unspecified. The accompanying note \texttt{Three-windows.md} records the finite tests and the restrictions on their height ranges. The bound for late visits still grows as a positive power of height. Conditional recovery cannot by itself exclude an infinite trajectory.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
 A possible further direction is to bound zero-sum subset counts or the geometry of extremal integral candidates uniformly as $k$ grows, in a way that incorporates real height and not just modular data. For the scalar no-cycle problem the required vertex exclusion remains $D\nmid H$ for every relevant nontrivial positive word. The nonexistence of divergent scalar orbits is a separate unresolved problem. The critical dimension gives a necessary condition for divergence; actual growth distortion and logarithmic surplus scarcity refine that condition but do not establish a subcritical itinerary or an independent scarcity contradiction for every positive integer. The complementary rationality criterion remains conditional on the scalar axis, and its global extension is disproved by Theorem~\ref{thm:s4}. The companion-denominator bound \eqref{eq:complementdenom}, strengthened by the finite sieve to $r>10000$ and by the multi-step capacity bound with external inputs to $r>272405660377$, does not exclude primitive positive scalar cycles. Neither open problem is settled here.
 
-\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The original census accompanies draft 0.1; the complementary-product experiment was executed for draft 0.2. Lean kernel replay checks the discrete subcritical return proof, scalar parity and complementary results, rational block congruence in numerator coordinates, the finite counting and reciprocal estimates, and uniform distortion and contraction. The Lean modules also check endpoint residues, complete-run algebra, finite arc estimates, the determinant lemma and the signed trace identity. Theorem~\ref{thm:ranked} uses an external verification and a separate rational certificate. The window results use an external Diophantine theorem. The full proofs, including the new bounds in Sections~\ref{sec:visitpacking} and~\ref{sec:paired}, have not been formalized. The entropy estimates \eqref{eq:entropycount} and \eqref{eq:bridge}, their summability consequences, the critical code example and the local projector counts are paper arguments. The full 2-adic, Hausdorff, and rationality-preservation statements are not yet formalized. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
+\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The original census accompanies draft 0.1; the complementary-product experiment was executed for draft 0.2. Lean kernel replay checks the discrete subcritical return proof, scalar parity and complementary results, rational block congruence in numerator coordinates, the finite counting and reciprocal estimates, and uniform distortion and contraction. The Lean modules also check endpoint residues, complete-run algebra, finite arc estimates, the determinant lemma and the signed trace identity. Theorem~\ref{thm:ranked} uses an external verification and a separate rational certificate. The window results use an external Diophantine theorem. The full proofs, including the new bounds in Sections~\ref{sec:visitpacking}--\ref{sec:three}, have not been formalized. The entropy estimates \eqref{eq:entropycount} and \eqref{eq:bridge}, their summability consequences, the critical code example and the local projector counts are paper arguments. The full 2-adic, Hausdorff, and rationality-preservation statements are not yet formalized. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
 
 \begin{thebibliography}{99}\small
 \bibitem{terras} R.~Terras, A stopping time problem on the positive integers, \emph{Acta Arithmetica} 30 (1976), 241--252. \href{https://doi.org/10.4064/aa-30-3-241-252}{doi:10.4064/aa-30-3-241-252}.
@@ -1398,7 +1531,7 @@ A possible further direction is to bound zero-sum subset counts or the geometry 
 \bibitem{hercher} C.~Hercher, There are no Collatz $m$-cycles with $m\le91$, \emph{J. Integer Sequences} 26 (2023), article 23.3.5, Corollary 29, with corrigendum dated 14 June 2026. \href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html}{Journal page}.
 \bibitem{barina} D.~Barina, Improved verification limit for the convergence of the Collatz conjecture, \emph{J. Supercomput.} 81 (2025), 810. \href{https://doi.org/10.1007/s11227-025-07337-0}{doi:10.1007/s11227-025-07337-0}.
 \bibitem{sdw} J.~Simons and B.~de Weger, Theoretical and computational bounds for $m$-cycles of the $3n+1$ problem, \emph{Acta Arith.} 117 (2005), 51--70. \href{https://doi.org/10.4064/aa117-1-3}{doi:10.4064/aa117-1-3}.
-\bibitem{evertse} J.-H.~Evertse, On sums of $S$-units and linear recurrences, \emph{Compositio Math.} 53 (1984), 225--244. \href{https://www.numdam.org/item/CM_1984__53_2_225_0.pdf}{Theorem 2, p.~228}.
+\bibitem{evertse} J.-H.~Evertse, On sums of $S$-units and linear recurrences, \emph{Compositio Math.} 53 (1984), 225--244. \href{https://www.numdam.org/item/CM_1984__53_2_225_0.pdf}{Theorems 2 and 4, pp.~228 and 231}.
 \bibitem{marked} cassian\_mahler, \href{https://rstation.ai/problems/collatz/papers/190/v1}{Joint dual-anchor marked-run rigidity}, rStation 190 v1, Theorem 1, preprint.
 \bibitem{trace} konan108, \href{https://rstation.ai/problems/collatz/papers/300/v3}{Run-conditioned floors for the two-branch Collatz map}, rStation 300 v3, Section 5, preprint.
 \bibitem{tao} T.~Tao, Almost all orbits of the Collatz map attain almost bounded values, \emph{Forum Math. Pi} 10 (2022), e12. \href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}.
