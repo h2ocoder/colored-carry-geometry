@@ -17,6 +17,10 @@ The [two-window argument](Paired-windows.md) gives a strict power saving for the
 
 The discrete and analytic tests, the exact scripts and the failed shortcuts are listed in [the audit trail](Paired-windows.md#9-reproduction-and-audit-trail). Continue the independent cycle work below.
 
+### Reduced-shift anchors and mean-label refinement (14 December 2026)
+
+The [two-sided anchor argument](Reduced-shift-anchors.md) supplies an additional terminal clock and a conditional start clock for a single unrepeated motif. The repeated-motif grid now permits bounded mean labels without bounding individual labels: at most 20 twice-repeated motifs of mean label <=3,4,6 imply at least 565,503,429 contraction clusters respectively under the single-even-run restriction and existing external inputs. The terminal-only modification did not improve the effective unrestricted bounds. The finite anchor graph census through q=10000 and primitive counterfamily B^v C_3 show that a small reduced denominator cannot be assumed even for simple unrepeated words. Next investigate independent carry cancellation or decompositions into a small number of anchors, and constraints joining two distinct shifts at a shared endpoint. Avoid treating a complete finite dictionary or exact parity residue as an asymptotic theorem. Preserve the independent three-window and Lean certificate work. See [STATUS](STATUS.md) for executed counts and the latest CI check.
+
 ### Related formal and cycle work
 
 1. **Formal verification.** Instantiate the finite weighted maximum inequality at ternary residues, then prove disjoint layer counting with an error per word and the shared-tail depth inequality for a partial return map. Axiom audit and replay must still pass.
