@@ -1,0 +1,705 @@
+{
+  "constants": {
+    "tau_ppb": 250000,
+    "height_slack_ppb": 25,
+    "raw_saving_ppb": 11,
+    "visit_saving_ppb": 10
+  },
+  "paired_mass": {
+    "translations": 4092,
+    "lifts": 1398100,
+    "mismatch_histograms_at_9": {
+      "0": {
+        "0": 512
+      },
+      "1": {
+        "1": 2,
+        "2": 130,
+        "3": 24,
+        "4": 68,
+        "5": 80,
+        "6": 84,
+        "7": 72,
+        "8": 32,
+        "9": 20
+      },
+      "3": {
+        "1": 2,
+        "2": 14,
+        "3": 76,
+        "4": 164,
+        "5": 144,
+        "6": 76,
+        "7": 28,
+        "8": 8
+      },
+      "256": {
+        "1": 512
+      }
+    }
+  },
+  "separation": {
+    "first_J": 4,
+    "last_J": 1024,
+    "cases": 6493,
+    "near_cases": 7,
+    "largest_J_with_near_case": 5,
+    "near_by_J": {
+      "4": 4,
+      "5": 3
+    },
+    "last_examples": [
+      [
+        4,
+        2,
+        0,
+        1
+      ],
+      [
+        4,
+        2,
+        1,
+        1
+      ],
+      [
+        5,
+        2,
+        0,
+        1
+      ],
+      [
+        5,
+        2,
+        1,
+        1
+      ],
+      [
+        5,
+        3,
+        1,
+        1
+      ]
+    ]
+  },
+  "traces": [
+    {
+      "J": 6,
+      "denominator": 1,
+      "starts": 64,
+      "distinct_endpoints": 9,
+      "groups": 9,
+      "pairs": 0,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {},
+      "examples": {}
+    },
+    {
+      "J": 8,
+      "denominator": 1,
+      "starts": 256,
+      "distinct_endpoints": 34,
+      "groups": 29,
+      "pairs": 5,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {
+        "3": 2,
+        "4": 3
+      },
+      "examples": {
+        "no_incoming_word": [
+          [
+            41,
+            121,
+            350,
+            31,
+            1,
+            59
+          ],
+          [
+            71,
+            206,
+            593,
+            53,
+            2,
+            59
+          ]
+        ]
+      }
+    },
+    {
+      "J": 10,
+      "denominator": 1,
+      "starts": 1024,
+      "distinct_endpoints": 59,
+      "groups": 56,
+      "pairs": 3,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {
+        "3": 1,
+        "5": 1,
+        "6": 1
+      },
+      "examples": {}
+    },
+    {
+      "J": 12,
+      "denominator": 1,
+      "starts": 4096,
+      "distinct_endpoints": 170,
+      "groups": 162,
+      "pairs": 8,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {
+        "2": 1,
+        "3": 3,
+        "4": 2,
+        "5": 2
+      },
+      "examples": {
+        "no_incoming_word": [
+          [
+            1383,
+            6652,
+            31985,
+            190,
+            4,
+            447
+          ],
+          [
+            1665,
+            8018,
+            38546,
+            506,
+            2,
+            447
+          ]
+        ]
+      }
+    },
+    {
+      "J": 14,
+      "denominator": 1,
+      "starts": 16384,
+      "distinct_endpoints": 581,
+      "groups": 533,
+      "pairs": 53,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {
+        "1": 1,
+        "2": 7,
+        "3": 4,
+        "4": 7,
+        "5": 10,
+        "6": 9,
+        "7": 13,
+        "9": 2
+      },
+      "examples": {
+        "no_incoming_word": [
+          [
+            1511,
+            5453,
+            19682,
+            1870,
+            1,
+            2041
+          ],
+          [
+            6057,
+            21836,
+            78731,
+            479,
+            4,
+            2041
+          ]
+        ]
+      }
+    },
+    {
+      "J": 16,
+      "denominator": 1,
+      "starts": 65536,
+      "distinct_endpoints": 1661,
+      "groups": 1442,
+      "pairs": 258,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {
+        "1": 5,
+        "2": 19,
+        "3": 25,
+        "4": 36,
+        "5": 55,
+        "6": 47,
+        "7": 39,
+        "8": 23,
+        "9": 7,
+        "10": 2
+      },
+      "examples": {
+        "no_incoming_word": [
+          [
+            4065,
+            32987,
+            29726,
+            3055,
+            11,
+            3667
+          ],
+          [
+            7359,
+            59687,
+            53783,
+            3531,
+            7,
+            3667
+          ]
+        ]
+      }
+    },
+    {
+      "J": 18,
+      "denominator": 1,
+      "starts": 262144,
+      "distinct_endpoints": 5317,
+      "groups": 4806,
+      "pairs": 544,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {
+        "1": 1,
+        "2": 6,
+        "3": 24,
+        "4": 35,
+        "5": 98,
+        "6": 102,
+        "7": 111,
+        "8": 79,
+        "9": 52,
+        "10": 22,
+        "11": 11,
+        "12": 3
+      },
+      "examples": {
+        "no_incoming_word": [
+          [
+            38652,
+            705307,
+            4289588,
+            8175,
+            11,
+            10047
+          ],
+          [
+            39339,
+            239273,
+            1455236,
+            14842,
+            13,
+            10047
+          ]
+        ]
+      }
+    },
+    {
+      "J": 20,
+      "denominator": 1,
+      "starts": 1048576,
+      "distinct_endpoints": 16559,
+      "groups": 13825,
+      "pairs": 3174,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {
+        "1": 1,
+        "2": 15,
+        "3": 73,
+        "4": 184,
+        "5": 387,
+        "6": 569,
+        "7": 656,
+        "8": 595,
+        "9": 387,
+        "10": 194,
+        "11": 82,
+        "12": 27,
+        "13": 4
+      },
+      "examples": {
+        "no_incoming_word": [
+          [
+            61679,
+            844046,
+            427787,
+            26527,
+            14,
+            26545
+          ],
+          [
+            67353,
+            921719,
+            467153,
+            24062,
+            7,
+            26545
+          ]
+        ],
+        "no_middle_count": [
+          [
+            445543,
+            2032304,
+            343358,
+            5623,
+            16,
+            32533
+          ],
+          [
+            987105,
+            1500863,
+            20538116,
+            5623,
+            31,
+            32533
+          ]
+        ]
+      }
+    }
+  ],
+  "signed": [
+    {
+      "J": 14,
+      "denominator": 1,
+      "starts": 32769,
+      "distinct_endpoints": 1201,
+      "groups": 997,
+      "pairs": 234,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {
+        "1": 5,
+        "2": 20,
+        "3": 32,
+        "4": 43,
+        "5": 50,
+        "6": 45,
+        "7": 27,
+        "8": 6,
+        "9": 6
+      },
+      "examples": {
+        "no_incoming_word": [
+          [
+            -15841,
+            -6343,
+            -7615,
+            299,
+            5,
+            1845
+          ],
+          [
+            -15402,
+            -55495,
+            -66664,
+            1786,
+            5,
+            1845
+          ]
+        ]
+      }
+    },
+    {
+      "J": 14,
+      "denominator": 3,
+      "starts": 32769,
+      "distinct_endpoints": 721,
+      "groups": 650,
+      "pairs": 75,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {
+        "2": 6,
+        "3": 13,
+        "4": 12,
+        "5": 13,
+        "6": 15,
+        "7": 6,
+        "8": 6,
+        "9": 2,
+        "10": 2
+      },
+      "examples": {
+        "no_incoming_word": [
+          [
+            -15247,
+            -54921,
+            -65964,
+            1963,
+            1,
+            1711
+          ],
+          [
+            -14456,
+            -5772,
+            -6915,
+            1499,
+            4,
+            1711
+          ]
+        ],
+        "no_middle_count": [
+          [
+            10461,
+            37716,
+            5037,
+            1243,
+            4,
+            363
+          ],
+          [
+            15002,
+            18033,
+            7224,
+            1243,
+            3,
+            363
+          ]
+        ]
+      }
+    },
+    {
+      "J": 14,
+      "denominator": 5,
+      "starts": 32769,
+      "distinct_endpoints": 1155,
+      "groups": 950,
+      "pairs": 231,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {
+        "1": 7,
+        "2": 41,
+        "3": 38,
+        "4": 31,
+        "5": 33,
+        "6": 34,
+        "7": 33,
+        "8": 10,
+        "9": 3,
+        "10": 1
+      },
+      "examples": {
+        "no_incoming_word": [
+          [
+            -14485,
+            -5795,
+            -20840,
+            1125,
+            5,
+            1725
+          ],
+          [
+            -14250,
+            -51305,
+            -184865,
+            1883,
+            3,
+            1725
+          ]
+        ]
+      }
+    },
+    {
+      "J": 14,
+      "denominator": 7,
+      "starts": 32769,
+      "distinct_endpoints": 1162,
+      "groups": 969,
+      "pairs": 225,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {
+        "2": 5,
+        "3": 16,
+        "4": 35,
+        "5": 53,
+        "6": 55,
+        "7": 39,
+        "8": 20,
+        "9": 2
+      },
+      "examples": {
+        "no_incoming_word": [
+          [
+            -15752,
+            -6259,
+            -7474,
+            1517,
+            3,
+            1521
+          ],
+          [
+            -15420,
+            -55411,
+            -66523,
+            2027,
+            3,
+            1521
+          ]
+        ]
+      }
+    },
+    {
+      "J": 14,
+      "denominator": 15,
+      "starts": 32769,
+      "distinct_endpoints": 696,
+      "groups": 634,
+      "pairs": 67,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {
+        "3": 8,
+        "4": 14,
+        "5": 15,
+        "6": 11,
+        "7": 14,
+        "8": 5
+      },
+      "examples": {
+        "no_incoming_word": [
+          [
+            -15531,
+            -18627,
+            -22299,
+            439,
+            3,
+            1498
+          ],
+          [
+            -12827,
+            -45942,
+            -55104,
+            2033,
+            6,
+            1498
+          ]
+        ],
+        "no_middle_count": [
+          [
+            -12534,
+            -4956,
+            -17511,
+            1866,
+            4,
+            2027
+          ],
+          [
+            12201,
+            14727,
+            159636,
+            1866,
+            5,
+            2027
+          ]
+        ]
+      }
+    },
+    {
+      "J": 14,
+      "denominator": 25,
+      "starts": 32769,
+      "distinct_endpoints": 1166,
+      "groups": 949,
+      "pairs": 253,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {
+        "1": 1,
+        "2": 4,
+        "3": 20,
+        "4": 50,
+        "5": 55,
+        "6": 77,
+        "7": 27,
+        "8": 14,
+        "9": 4,
+        "11": 1
+      },
+      "examples": {
+        "no_incoming_word": [
+          [
+            -15868,
+            -18866,
+            -22592,
+            766,
+            6,
+            719
+          ],
+          [
+            -15421,
+            -6109,
+            -7283,
+            1699,
+            3,
+            719
+          ]
+        ]
+      }
+    },
+    {
+      "J": 14,
+      "denominator": 81,
+      "starts": 32769,
+      "distinct_endpoints": 99,
+      "groups": 97,
+      "pairs": 2,
+      "suffix_collisions": 0,
+      "suffix_mismatches": {
+        "4": 1,
+        "5": 1
+      },
+      "examples": {}
+    }
+  ],
+  "single_window": [
+    {
+      "J": 6,
+      "words": 3,
+      "endpoints": 3,
+      "max_fiber": 1
+    },
+    {
+      "J": 8,
+      "words": 7,
+      "endpoints": 7,
+      "max_fiber": 1
+    },
+    {
+      "J": 10,
+      "words": 12,
+      "endpoints": 12,
+      "max_fiber": 1
+    },
+    {
+      "J": 12,
+      "words": 30,
+      "endpoints": 30,
+      "max_fiber": 1
+    },
+    {
+      "J": 14,
+      "words": 173,
+      "endpoints": 173,
+      "max_fiber": 1
+    },
+    {
+      "J": 16,
+      "words": 476,
+      "endpoints": 476,
+      "max_fiber": 1
+    },
+    {
+      "J": 18,
+      "words": 961,
+      "endpoints": 961,
+      "max_fiber": 1
+    },
+    {
+      "J": 20,
+      "words": 2652,
+      "endpoints": 2652,
+      "max_fiber": 1
+    }
+  ]
+}
