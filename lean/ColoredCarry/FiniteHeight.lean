@@ -1,4 +1,5 @@
 import ColoredCarry.SuccessorCapacity
+import ColoredCarry.ParityCoding
 
 /-!
 # Finite complementary height budgets
