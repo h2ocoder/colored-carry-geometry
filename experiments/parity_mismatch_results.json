@@ -1,0 +1,8 @@
+{
+  "cross_denominator_pairs": 107584,
+  "equal_rational_pairs": 628,
+  "max_unequal_agreement": 8,
+  "cycle_candidate_tests": 65520,
+  "forced_periodic_examples": 36,
+  "max_mismatch_certificate_length": 19
+}
