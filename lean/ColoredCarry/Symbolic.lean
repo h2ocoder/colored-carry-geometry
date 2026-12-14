@@ -168,7 +168,10 @@ theorem complementary_one_periodic {q r x y : ℤ}
     have hx' := hNx (N+t) (by dsimp [N]; omega)
     have hy' := hNy (N+t) (by dsimp [N]; omega)
     have he := complementary_product_drop hq hr (hpar (N+t)) hx' hy'
-    simpa only [P,Nat.add_succ,scalarOrbit] using he
+    change (scalarStep q (scalarOrbit q x (N+t))).natAbs *
+      (scalarStep r (scalarOrbit r y (N+t))).natAbs <
+      (scalarOrbit q x (N+t)).natAbs * (scalarOrbit r y (N+t)).natAbs
+    exact he
   have hb : ∀ t, P t+t ≤ P 0 := by
     intro t
     induction t with
