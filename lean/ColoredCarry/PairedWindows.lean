@@ -93,6 +93,72 @@ theorem stride_mass (u v : R) (x y r s : ℤ) (hr : r%2=1) (hs : s%2=1) (k : ℕ
 theorem translate_mass (u v : R) (x y : ℤ) (k : ℕ) :
     (∑ i ∈ range (2^k), weight u v (x+i) (y+i) k) = (2*(u+v))^k := by
   simpa using stride_mass u v x y 1 1 (by decide) (by decide) k
+/-- On a fixed input cylinder, the states after its prefix form an
+arithmetic progression with odd stride, also for negative shifts. -/
+theorem cylinder (x : ℤ) (a : ℕ) :
+    ∃ r : ℤ, r%2=1 ∧ ∀ i : ℤ, O (x+2^a*i) a = O x a + i*r := by
+  induction a generalizing x with
+  | zero => exact ⟨1,by decide,fun i => by simp [scalarOrbit]⟩
+  | succ a ih =>
+    obtain ⟨r,hr,h⟩ := ih (T x)
+    by_cases hx : x%2=0
+    · refine ⟨r,hr,fun i => ?_⟩
+      have he : T (x+2^(a+1)*i) = T x+2^a*i := by
+        rw [pow_succ,mul_right_comm]
+        simp only [scalarStep]
+        split_ifs <;> omega
+      rw [after_one,after_one x,he,h]
+    · refine ⟨3*r,by omega,fun i => ?_⟩
+      have he : T (x+2^(a+1)*i) = T x+2^a*(3*i) := by
+        rw [pow_succ,mul_right_comm,mul_left_comm ((2:ℤ)^a) 3]
+        simp only [scalarStep]
+        split_ifs <;> omega
+      rw [after_one,after_one x,he,h]
+      ring
+
+variable [LinearOrder R] [IsStrictOrderedRing R]
+
+theorem weight_nonneg (u v : R) (hu : 0 ≤ u) (hv : 0 ≤ v) (x y : ℤ) (b : ℕ) :
+    0 ≤ weight u v x y b := by
+  induction b with
+  | zero => simp [weight]
+  | succ b ih =>
+    rw [weight]
+    apply mul_nonneg ih
+    unfold factor
+    split_ifs <;> positivity
+
+/-- All incoming words may share one mass bound. At fixed translation and
+prefix, a label determines a lift in a block of length 2^b. The only
+multiplicity hypothesis is that the first middle states are distinct. -/
+theorem pooled_mass {ι : Type*} (labels : Finset ι) (idx : ι → ℕ)
+    (u v : R) (hu : 0 ≤ u) (hv : 0 ≤ v) (x shift : ℤ) (a b : ℕ)
+    (hmem : ∀ j ∈ labels, idx j < 2^b)
+    (hinj : Set.InjOn (fun j => x+2^a*(idx j : ℤ)) ↑labels) :
+    (∑ j ∈ labels, weight u v (O (x+2^a*(idx j : ℤ)) a)
+      (O (x+2^a*(idx j : ℤ)+shift) a) b) ≤ (2*(u+v))^b := by
+  obtain ⟨r,hr,hx⟩ := cylinder x a
+  obtain ⟨s,hs,hy⟩ := cylinder (x+shift) a
+  let f (i : ℕ) := weight u v (O x a+i*r) (O (x+shift) a+i*s) b
+  have hi : Set.InjOn idx ↑labels := by
+    intro i hi j hj he
+    exact hinj hi hj (by simp only [he])
+  calc
+    _ = ∑ j ∈ labels, f (idx j) := by
+      apply sum_congr rfl
+      intro j _
+      unfold f
+      rw [add_right_comm x _ shift, hx, hy]
+    _ = ∑ i ∈ labels.image idx, f i := (sum_image hi).symm
+    _ ≤ ∑ i ∈ range (2^b), f i := by
+      apply sum_le_sum_of_subset_of_nonneg
+      · intro i h
+        obtain ⟨j,hj,rfl⟩ := mem_image.mp h
+        exact mem_range.mpr (hmem j hj)
+      · intro i _ _
+        exact weight_nonneg u v hu hv _ _ _
+    _ = _ := stride_mass u v (O x a) (O (x+shift) a) r s hr hs b
+
 end Weights
 
 /-- An identical incoming word determines the outgoing ternary class. -/
@@ -170,6 +236,7 @@ theorem suffix_gap (a b l : ℕ) (x y d : ℤ)
   rw [identity, abs_lt]
   constructor <;> omega
 
+#print axioms pooled_mass
 #print axioms stride_mass
 #print axioms incoming
 #print axioms translate_mass
