@@ -1511,6 +1511,36 @@ An exact lattice basis bounds both coefficients by Cramer's rule. Test the resul
 
 A finite warning is necessary. At $J=13$, starts $5385,6185$ yield middle values $4315,4955$ and last values $3458,3970$. Both counts are eight in both histories and all three five-bit observations agree. The asymptotic threshold is unspecified. The accompanying note \texttt{Three-windows.md} records the finite tests and the restrictions on their height ranges. The bound for late visits still grows as a positive power of height. Conditional recovery cannot by itself exclude an infinite trajectory.
 
+\paragraph{Reduced-shift endpoint clocks and mean-label bounds.}
+For any expanding motif $M$ of $r$ complete runs, $S$ odd steps and $k=S+r$, write its map as $(Nx+c)/D$ with $N=3^S$, $D=2^k$, and its effective shift $c/(N-D)=m/q$ in lowest terms. The shifts of individual expanding runs lie in $(1/3,1]$, and this interval is preserved by composition, so $1/3<m/q\le1$ and $q<N$, with $\gcd(q,6)=1$. For positive integral endpoints of $t\ge1$ repetitions the exact shifted equation and coprimality give
+\[
+ qx+m=D^t w,\qquad qz+m=N^t w,\qquad w\in\mathbb Z_{>0}.
+\]
+Consequently with $Q=tS$, $H(x)=\log(6(x+1))$,
+\[
+ H(x)\ge tk\log2-\log q+\log6,\qquad
+ H(z)\ge Q\log3-\log q+\log6.
+\]
+The first bound can charge an unrepeated motif when its reduced shift denominator is smaller than $D$. This is not automatic: for $M=B^vC_3$ one has $N-D-c=6\cdot8^v$ and $\gcd(c,N-D)=1$, so $q=N-D>D$ for $v\ge2$. Thus small-denominator cancellation alone cannot charge all primitive motifs. The usual rational periodic-point correspondence (Lagarias, Acta Arith.\ 56 (1990), 33--53) identifies such shifts with negative rational cycles. The marked normalized minima of the corresponding cycle are $-m_i/q$ with $m_i=q-6j_i$, $0\le j_i<q/9$, $\gcd(j_i,q)=1$. Their labels are $a_i=2+v_2(q-9j_i)$. The partial graph retaining precisely integral successors in this vertex set enumerates all primitive motifs at fixed $q$ up to rotation. In particular $r\le J=\lceil q/9\rceil$ and $S\le2J+\sum_{h=1}^{\lfloor\log_2 q\rfloor}\lceil J/2^h\rceil$. The exact census through $q=10000$ found 18 cycles, 11 heterogeneous; only three of the heterogeneous cycles had $q<D$. This is a finite dictionary, not an asymptotic bound on carry cancellation.
+
+For $t\ge2$ the terminal bound yields $Q\log2\le q_b H(z)$ with $q_b=24/19$, or $18/19$ for $t\ge3$ and $96/133$ for $t\ge8$, by $3^{12}>2^{19}$. In the position-sensitive grid the horizontal weight can therefore be replaced by $(9/2)\min(q_f g(i,p),q_b\nu^{b+1-i})$, using the same backward cap at the block end. This pointwise improvement did not improve the effective unrestricted thresholds in the tested table after combining with the general bound $b\ge165$. A more substantial gain follows if every exceptional motif has mean label $S/r\le M$ and repeats at least twice. Retaining $k/S\ge1+1/M$ and using $\log_2 3<8/5$ gives
+\[
+ q_f=\frac{2}{2/5+2/M},\qquad
+ H(z)\le h H(x),\quad h=1+(3/5-1/M)q_f.
+\]
+Here $Q\log2\le q_f H(x)$ and the terminal coefficient is still $24/19$. Individual labels and motif lengths remain unrestricted. The exact grid and the preceding published determinant-gap/transcendence inputs imply the following effective minimum contraction-cluster counts for at most $d$ exceptional motifs:
+\[
+\begin{array}{c|rrr}
+d & M=3 & M=4 & M=6\\\hline
+5 &690&675&656\\
+10&648&617&580\\
+20&565&503&429\\
+30&481&389&277\\
+40&398&274&165
+\end{array}
+\]
+All even runs must still be single. These bounds use the external cycle-size inputs already stated, not a new exhaustive verification of those inputs. The executed scripts \texttt{terminal\_motif\_clock.js}, \texttt{mean\_label\_motif\_bound.js} and \texttt{shift\_anchor\_dictionary.js} check the exact endpoint identities, finite dictionary and grid certificates. See \texttt{Reduced-shift-anchors.md}. These are paper arguments, not kernel-verified theorems, and the general unrepeated-motif and divergence questions remain open.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
