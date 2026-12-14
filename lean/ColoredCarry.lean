@@ -13,3 +13,4 @@ import ColoredCarry.Rational
 import ColoredCarry.Sparsity
 import ColoredCarry.Precision
 import ColoredCarry.Contraction
+import ColoredCarry.Period

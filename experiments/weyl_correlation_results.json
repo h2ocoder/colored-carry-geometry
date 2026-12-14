@@ -1,0 +1,86 @@
+{
+  "brute": 66339,
+  "16,10": {
+    "primitive": {
+      "words": 7952,
+      "left": 2766960,
+      "right": 480,
+      "joint": 0,
+      "word": {
+        "exact": "16864/6561",
+        "decimal": 2.57034
+      },
+      "weyl": {
+        "exact": "25248/9841",
+        "decimal": 2.565593
+      },
+      "shape": {
+        "exact": "944/525",
+        "decimal": 1.798095
+      },
+      "first_block": {
+        "exact": "2",
+        "decimal": 2.0
+      },
+      "joint_shapes": {}
+    },
+    "repeated": {
+      "words": 56,
+      "left": 19008,
+      "right": 13608,
+      "joint": 96,
+      "word": {
+        "exact": "704/9",
+        "decimal": 78.222222
+      },
+      "weyl": {
+        "exact": "760320/9841",
+        "decimal": 77.260441
+      },
+      "shape": {
+        "exact": "1216/21",
+        "decimal": 57.904762
+      },
+      "first_block": {
+        "exact": "180",
+        "decimal": 180.0
+      },
+      "joint_shapes": {
+        "(2, 4, 4)": 96
+      }
+    }
+  },
+  "19,12": {
+    "primitive": {
+      "words": 50388,
+      "left": 50638971,
+      "right": 271890,
+      "joint": 1482,
+      "word": {
+        "exact": "30172988/59049",
+        "decimal": 510.982201
+      },
+      "weyl": {
+        "exact": "45180936/88573",
+        "decimal": 510.098292
+      },
+      "shape": {
+        "exact": "70809713/138600",
+        "decimal": 510.89259
+      },
+      "first_block": {
+        "exact": "157035/256",
+        "decimal": 613.417969
+      },
+      "joint_shapes": {
+        "(1, 3, 8)": 114,
+        "(1, 4, 7)": 114,
+        "(1, 5, 6)": 114,
+        "(2, 3, 7)": 228,
+        "(2, 4, 6)": 342,
+        "(2, 5, 5)": 228,
+        "(3, 4, 5)": 342
+      }
+    }
+  }
+}

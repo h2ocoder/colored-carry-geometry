@@ -1,0 +1,9 @@
+{
+  "colored_words": 510417,
+  "longer_block_period": 507240,
+  "sum_factor_checks": 171,
+  "noncoprime_sum_factors": 3,
+  "divisor_checks": 1632,
+  "strict_reductions": 495,
+  "intermediate_reductions": 170
+}
