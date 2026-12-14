@@ -170,8 +170,9 @@ theorem global_three_clock (r a : ℤ) (e : ℕ) (hr : r%2=1)
 
 private theorem positive_scalar_step {x : ℤ} (hx : 0<x) :
     0<scalarStep 1 x := by
-  rcases Int.emod_two_eq_zero_or_one x with he | ho <;>
-    simp [scalarStep,he,ho] <;> omega
+  rcases Int.emod_two_eq_zero_or_one x with he | ho
+  · simp [scalarStep,he] <;> omega
+  · simp [scalarStep,ho] <;> omega
 
 private theorem positive_scalar_orbit {x : ℤ} (hx : 0<x) (n : ℕ) :
     0<scalarOrbit 1 x n := by
@@ -188,7 +189,7 @@ private theorem minus_one_orbit_clock (n : ℕ) : scalarOrbit 1 (-1) n = -1 := b
 
 /-- No positive integer trajectory can have a permanently all-odd tail. -/
 theorem positive_even_later {x : ℤ} (hx : 0<x) (N : ℕ) :
-    ∃ i : ℕ, N≤i ∧ scalarOrbit 1 x i %2=0 := by
+    ∃ i : ℕ, N ≤ i ∧ scalarOrbit 1 x i %2=0 := by
   by_contra hn
   have he : scalarOrbit 1 x N = -1 := by
     apply scalar_parity_injective 1 (by decide)
@@ -209,7 +210,7 @@ private theorem odd_count_mono (q y : ℤ) : Monotone (scalarOddCount q y) := by
 
 theorem companion_odd_count_unbounded {q x y : ℤ} (hx : 0<x)
     (hpar : ∀ i : ℕ, scalarOrbit 1 x i %2 ≠ scalarOrbit q y i %2)
-    (e : ℕ) : ∃ n : ℕ, e≤scalarOddCount q y n := by
+    (e : ℕ) : ∃ n : ℕ, e ≤ scalarOddCount q y n := by
   induction e with
   | zero => exact ⟨0,by simp [scalarOddCount]⟩
   | succ e ih =>
@@ -238,7 +239,7 @@ theorem power_three_companion_reaches_trivial (x y : ℤ) (e : ℕ)
   have hc := global_three_clock 1 y e (by decide) hy n
   dsimp only at hc
   simp only [mul_one] at hc
-  change e≤scalarOddCount ((3:ℤ)^e) y n at hn
+  change e ≤ scalarOddCount ((3:ℤ)^e) y n at hn
   rw [min_eq_left hn] at hc
   obtain ⟨b,hb,_⟩ := hc
   change scalarOrbit q y n=q*b at hb
