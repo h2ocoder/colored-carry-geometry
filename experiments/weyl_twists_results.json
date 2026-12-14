@@ -1,0 +1,261 @@
+{
+  "lattice_points": 19881,
+  "words_by_length": [
+    {
+      "k": 1,
+      "nonzero_words": 3,
+      "rotation_congruences": 6,
+      "ordinary_returns": 3,
+      "mono_returns": 3,
+      "reflection_returns": 3,
+      "period_lock_checks": 3
+    },
+    {
+      "k": 2,
+      "nonzero_words": 15,
+      "rotation_congruences": 30,
+      "ordinary_returns": 9,
+      "mono_returns": 9,
+      "reflection_returns": 9,
+      "period_lock_checks": 9
+    },
+    {
+      "k": 3,
+      "nonzero_words": 63,
+      "rotation_congruences": 126,
+      "ordinary_returns": 30,
+      "mono_returns": 12,
+      "reflection_returns": 12,
+      "period_lock_checks": 30
+    },
+    {
+      "k": 4,
+      "nonzero_words": 255,
+      "rotation_congruences": 510,
+      "ordinary_returns": 9,
+      "mono_returns": 9,
+      "reflection_returns": 9,
+      "period_lock_checks": 9
+    },
+    {
+      "k": 5,
+      "nonzero_words": 1023,
+      "rotation_congruences": 2046,
+      "ordinary_returns": 3,
+      "mono_returns": 3,
+      "reflection_returns": 3,
+      "period_lock_checks": 3
+    },
+    {
+      "k": 6,
+      "nonzero_words": 4095,
+      "rotation_congruences": 8190,
+      "ordinary_returns": 36,
+      "mono_returns": 18,
+      "reflection_returns": 18,
+      "period_lock_checks": 36
+    },
+    {
+      "k": 7,
+      "nonzero_words": 16383,
+      "rotation_congruences": 32766,
+      "ordinary_returns": 3,
+      "mono_returns": 3,
+      "reflection_returns": 3,
+      "period_lock_checks": 3
+    },
+    {
+      "k": 8,
+      "nonzero_words": 65535,
+      "rotation_congruences": 131070,
+      "ordinary_returns": 105,
+      "mono_returns": 9,
+      "reflection_returns": 9,
+      "period_lock_checks": 105
+    },
+    {
+      "k": 9,
+      "nonzero_words": 262143,
+      "rotation_congruences": 524286,
+      "ordinary_returns": 30,
+      "mono_returns": 12,
+      "reflection_returns": 12,
+      "period_lock_checks": 30
+    }
+  ],
+  "total_nonzero_words": 349515,
+  "total_rotation_congruences": 699030,
+  "repeated_binary_words": [
+    {
+      "primitive_binary_word": "1",
+      "repetitions": {
+        "1": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "2": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "3": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "4": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "5": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "6": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "7": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "8": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        }
+      }
+    },
+    {
+      "primitive_binary_word": "10",
+      "repetitions": {
+        "1": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "2": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "3": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "4": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "5": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "6": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "7": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "8": {
+          "marked": 3,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        }
+      }
+    },
+    {
+      "primitive_binary_word": "110",
+      "repetitions": {
+        "1": {
+          "marked": 9,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 1
+        },
+        "2": {
+          "marked": 9,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "3": {
+          "marked": 9,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "4": {
+          "marked": 9,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "5": {
+          "marked": 9,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        },
+        "6": {
+          "marked": 9,
+          "scalar_indicator": 1,
+          "new_off_axis_sixfold_families": 0
+        }
+      }
+    },
+    {
+      "primitive_binary_word": "11100",
+      "repetitions": {
+        "1": {
+          "marked": 0,
+          "scalar_indicator": 0,
+          "new_off_axis_sixfold_families": 0
+        },
+        "2": {
+          "marked": 0,
+          "scalar_indicator": 0,
+          "new_off_axis_sixfold_families": 0
+        },
+        "3": {
+          "marked": 0,
+          "scalar_indicator": 0,
+          "new_off_axis_sixfold_families": 0
+        },
+        "4": {
+          "marked": 0,
+          "scalar_indicator": 0,
+          "new_off_axis_sixfold_families": 0
+        }
+      }
+    },
+    {
+      "primitive_binary_word": "11101010",
+      "repetitions": {
+        "1": {
+          "marked": 6,
+          "scalar_indicator": 0,
+          "new_off_axis_sixfold_families": 1
+        },
+        "2": {
+          "marked": 6,
+          "scalar_indicator": 0,
+          "new_off_axis_sixfold_families": 0
+        },
+        "3": {
+          "marked": 6,
+          "scalar_indicator": 0,
+          "new_off_axis_sixfold_families": 0
+        }
+      }
+    }
+  ],
+  "additional_repeated_necklace_checks": 231
+}
