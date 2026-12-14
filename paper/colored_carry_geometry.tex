@@ -998,6 +998,25 @@ Consider the cumulative slope $M_k=3^{s_k}/2^k$. In stage $m=1,2,\ldots$ append 
 
 A positive integer realizing this word could never repeat because the frequency is irrational. Its states eventually exceed every fixed cutoff. But $n_k/M_k=n_0+\sum_{i<k,\ n_i\ {\rm odd}}1/(2M_{i+1})$ is bounded, so at stage end $\log_3 n_k\le3m/2+O(1)$. Lemma~\ref{lem:window} on the two final nodes with $\epsilon=1/4$ gives $2m\le15m/8+O(1)$, impossible. This excludes a family of critical codes. There is no proof that all escaping orbits must contain such windows.
 
+\subsection{A joint bound with sparse higher odd runs}
+For single even runs let $b$ count maximal $A=C_1$ stretches, $V$ count $B=C_2$ tokens, and $d$ count individual tokens $C_a$ with $a\ge3$, of total odd length $Q$. Higher labels are arbitrary in size. Define $H(x)=\log(6(x+1))$ for normalized minima and $H_* = H(y_{\min})$. Put $\mu=\log_8 9$, $\nu=\log_3 4$, $\eta=\log_2 3$. An actual $B^v$ from $x$ to $z$ satisfies $8^v\mid x+1$ and $z+1=(9/8)^v(x+1)$, hence $v\log8\le H(x)$ and $H(z)\le\mu H(x)$. An actual higher token $C_a$ has $2^a\mid 6x+2$ by the odd-run identity on $n+1$, so $a\log2\le H(x)$. Its shift $p_a\le1$ gives $z+1\le r_a(x+1)$ and $H(z)\le\eta H(x)$. An $A^u$ from $z$ to $y$ satisfies $3^u\mid y$ and $H(z)\le\nu H(y)$.
+
+Index a minimum valley first. At a start of a $B$ chain or a higher token within expanding stretch $W_i$, at most $i+d$ forward $B$ chains and $d$ higher tokens precede it; the backward path from the minimum crosses $b+1-i$ contractions. The height there is consequently at most $G_dw_iH_*$, where
+\[
+ w_i=\min(\mu^{i-1},\nu^{b+1-i}),\qquad
+ W_b=\sum_iw_i,\quad M_b=\max_iw_i,\quad G_d=\mu(\mu\eta)^d .
+\]
+Charge one primary $B$ chain per stretch, with at most $d$ extra chains in total. The height clocks imply $V\log8\le G_d(W_b+dM_b)H_*$ and $Q\log2\le G_ddM_bH_*$. The exact cluster product with $y_i\ge15$ gives $\Lambda<L/15$ for total expanding log slope $L=V\log(9/8)+Q\log(3/2)-d\log2$. Since $U\log(4/3)=L+\Lambda$, exact power comparisons give $U<V/2+2Q$, so $s=U+2V+Q<5V/2+3Q$. Using $\log8>2$ and $\log2>2/3$ yields
+\[
+ s<K(b,d)H_*,\qquad
+ K(b,d)=G_d\left(\tfrac54W_b+\tfrac{23}4dM_b\right).
+\]
+This is a heterogeneous extension of the earlier dimer height argument, with a penalty exponential in the number of higher tokens, not their label sizes.
+
+If $b\le705$ and $K(b,d)<C=4\cdot10^{15}$, the first determinant bracket in the ranked-valley argument applies to $\Lambda<6b/(2^{71}-1)$ and gives $s\ge397560349370386783$. Thus $H_*>s/C>80\log3$. Since $y_{\min}\ge e^{H_*}/12$, $\Lambda<12b e^{-H_*}<6\cdot164/(3^{70}-1)$. The final determinant bracket gives $s\ge7941964418702608664581>10^{21}$. Then $\Lambda<8460e^{-s/C}$ contradicts Rhin's bound $(2s)^{-14}<\Lambda$ at $10^{21}$ and thereafter by monotonicity. These brackets use the published verification range and logarithmic lower bound from the preceding theorem.
+
+The exact certificate \texttt{sparse\_expansion\_defects.js}, with rational upper bases $317/300,631/500,8/5$, shows that for at most $d=0,1,2,5,10,20,40$ higher tokens, respectively, $b$ must be at least $706,706,699,656,588,459,210$. The $d=0$ case recovers the concurrent ranked dimer result; the other bounds address larger classes. The full proof, table and executed local checks are in \texttt{Sparse-expansion-defects.md}. No new Lean verification or claim of novelty is made. The method does not exclude unrestricted higher-token counts or longer even runs.
+
 \section{Averaging residues and excluding individual visits}
 
 \subsection{A deterministic exclusion}
