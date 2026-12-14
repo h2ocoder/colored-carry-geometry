@@ -1039,6 +1039,37 @@ t\ge8\ \text{in every higher block}&706&694&644&566&489&415
 \]
 In particular, arbitrary repetition of one higher label does not remove the near-dimer exclusion. The repeated-block affine divisibility identity is prior art (see rStation Collatz paper~161, \url{https://rstation.ai/problems/collatz/papers/161}); this extension uses it jointly with the single-token clock. The exact certificate \texttt{repeated\_expansion\_blocks.js} also checked 1,104 integral blocks containing 13,800 complete runs, and verified the displayed counterexamples. See \texttt{Repeated-expansion-blocks.md} for details. The proof depends on the same external verification and transcendence inputs; the extension is not kernel-verified and does not handle unbounded block count or general even-run patterns.
 
+\subsection{Repeated heterogeneous motifs and position-sensitive bounds}
+Let $M$ be a nonempty word of expanding complete runs $C_a$ with $a\ge2$, not necessarily of the same label. Write its affine map as $(Nx+c)/D$, where $N=3^S$, $D=2^k$, $S$ is its odd count, $k$ its shortened length and $L=N-D>0$. The effective shift is a convex combination of the shifts of the expanding factors, so $0<c\le L$. A legal integral segment $M^t$ from $x>0$ to $z>0$ gives
+\[
+ D^t(Lz+c)=N^t(Lx+c),\qquad
+ D^t\mid Lx+c,\qquad 2^{tk}\le Lx+c\le3^S(x+1).
+\]
+Writing $Q_0=tS$, we obtain $(t-\eta)S\log2\le H(x)$ and
+$H(z)\le H(x)+(\eta-1)Q_0\log2$. Hence the local bounds
+$Q_0\log2\le qH(x)$, $H(z)\le hH(x)$ hold with
+$(q,h)=(5,4)$ for $t\ge2$, $(15/7,16/7)$ for $t\ge3$, or $(5/4,7/4)$ for $t\ge8$. The motif length and its internal label changes are unrestricted. The first-token argument for constant labels does not prove the stronger pair for a heterogeneous motif with $t=2$.
+
+We can also sharpen the global bound by retaining the positions of the exceptional blocks. Partition each expanding stretch $W_i$ into $B$ chains alternating with exceptional repeated motifs (or the earlier higher-label blocks), inserting empty $B$ slots as necessary. Index a minimum valley first and let $p$ be the number of preceding exceptional blocks. A $B$ slot and the exceptional block immediately following it have respective start heights bounded by $H_*$ times
+\[
+ f(i,p)=\min(\mu^{i-1+p}h^p,\nu^{b+1-i}),\qquad
+ g(i,p)=\min(\mu^{i+p}h^p,\nu^{b+1-i}).
+\]
+Indeed exactly $i-1+p$ earlier $B$ slots precede the former in the forward direction; the backward path crosses $b+1-i$ contractions and incurs no expansion penalty. Count $V$ as the number of $B$ tokens outside exceptional blocks and $Q$ as the total odd count inside them. The preceding product argument gives $s<5V/2+3Q$. Each $B$ slot thus contributes at most $\frac54 f(i,p)H_*$ to this bound and each exceptional block contributes at most $\frac92qg(i,p)H_*$.
+
+Let $K_{\rm pos}(b,d;q,h)$ be the maximum weight of a monotone path from $(1,0)$ to $(b,d)$, with node weights $\frac54f(i,p)$ and horizontal-edge weights $\frac92qg(i,p)$. A horizontal step adds an exceptional block; a vertical step finishes a stretch. Then $s<K_{\rm pos}H_*$ for any decomposition with at most $d$ exceptional blocks, since padding the last row adds nonnegative weights. The maximum is nondecreasing in $b$ by appending a row, which also increases all earlier backward caps. An exact dynamic program computes it using $O(bd)$ grid entries. In contrast to the global-$G$ estimate, late defects cannot inflate the forward height bounds in earlier stretches.
+
+Using rational upper bases $317/300$ and $631/500$ for $\mu$ and $\nu$, and the preceding determinant-gap certificate for $b\le705$, $K_{\rm pos}\le4\cdot10^{15}$, the following minimum values of $b$ result:
+\[
+\begin{array}{c|rrrrrr}
+d&1&2&5&10&15&20\\\hline
+t\ge2&706&680&601&470&340&209\\
+t\ge3&706&700&652&572&492&412\\
+t\ge8&706&706&676&620&565&509
+\end{array}
+\]
+The middle row applies also to arbitrary multiplicities of identical higher labels using the earlier local constants. The last row allows arbitrary heterogeneous motifs repeated at least eight times. The general bound of 165 still applies where the raw position-sensitive certificate is weaker. The exact script \texttt{motif\_position\_bound.js} checked 2,979 integral repeated blocks with 66,474 complete runs and compared the dynamic program with exhaustive allocation enumeration in 120 small grids. This extension uses the same external verification and transcendence bounds, is not kernel-verified, and does not control unbounded motif count or general even-run patterns. Repeated affine-word divisibility itself is prior art.
+
 \section{Averaging residues and excluding individual visits}
 
 \subsection{A deterministic exclusion}
