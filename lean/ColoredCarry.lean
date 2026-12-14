@@ -20,3 +20,4 @@ import ColoredCarry.ResidueOperator
 import ColoredCarry.VisitPacking
 import ColoredCarry.HeightOperator
 import ColoredCarry.PairedWindows
+import ColoredCarry.ThreeWindows
