@@ -302,6 +302,24 @@ The supplementary exact experiment \texttt{complementary\_products.py} tests 33,
 
 \paragraph{Exact denominator clock.} Write $\Omega$ for scalar parity autoconjugacy. If $n>0$ has rational complement $\Omega(n)=a/(3^e r)$ in lowest terms with $\gcd(r,6)=1$, then after $i$ steps the reduced companion denominator is $3^{\max(0,e-E_i)}r$, where $E_i$ counts even original steps before $i$. Indeed, an even companion step preserves the denominator; an odd companion step preserves every prime-to-three factor and cancels exactly one power of three if one is present. There are infinitely many even original steps, since an all-odd tail would equal $-1$ by parity injectivity. The integral-pair classification therefore implies that $n$ reaches $\{1,2\}$ if and only if its companion is rational with $r=1$. In the trivial basin, let $E$ count even steps before first entry into $\{1,2\}$. The exact initial reduced denominator is $3^E$: for a nontrivial preperiod, the final original step is $4\to2$ and the companion inverse gives $1/3$. Thereafter each odd inverse $(2a-q)/(3q)$ keeps the numerator coprime to three, while each even inverse $2a/q$ preserves the denominator. The family $\Omega(2^m)=2^m/3^{m-1}-1$ for $m\ge1$ shows that full denominators are unbounded even in the trivial basin. For any $n$ in that basin outside $\{1,2,4\}$ the last original states are $8,4,2$ and $\Omega(8)=-1/9$; both inverse branches preserve $(-\infty,-1/9]$ and send its endpoint strictly below itself. Thus $\Omega(n)\le-1/9$, with equality only at $8$. These statements are basin-conditional, not a proof that all positive integers converge. Exact checks of 10,000 seeds and 557,645 backward steps, plus general rational-denominator checks, are recorded in \texttt{companion\_denominator\_clock.py}. No novelty claim is made for this elementary extension of the classical autoconjugacy framework.
 
+\paragraph{Real companion window in the trivial basin.}
+Write $\mathcal B$ for the positive integers reaching $\{1,2\}$, without assuming that all positive integers do. There is an exact classification
+\[
+ \{n\in\mathcal B:-1<\Omega(n)<0\}
+ =\{2^m:m\ge3\}\cup\{3\cdot2^m:m\ge0\}\cup\{5\cdot2^m:m\ge0\}.
+\]
+Indeed, backwards from $8$ with $z=-\Omega(8)=1/9$, the even predecessor acts on $z$ by $(2z+1)/3$, and an available odd predecessor acts by $2z$. Both preserve $[1,\infty)$; within $(0,1)$ both increase $z$, and the odd predecessor stays in the window only if $z<1/2$. On the even branch from $8$, the next node $16$ has $z=11/27$ but no odd predecessor, and $32$ has $z=49/81>1/2$. The odd branch from $8$ reaches $5$ with $z=2/9$; its even successors in the backwards tree are $10$ (no odd predecessor, $z=13/27$) and $20$ ($z=53/81>1/2$). Its odd predecessor is $3$, with $z=4/9$; all its doubles are divisible by three and have no odd predecessor. The three infinite even rays exhaust the window. All listed points reach the trivial cycle. The window therefore contains only $O(\log X)$ such integers up to $X$.
+
+Real companion magnitudes are nevertheless unbounded even in $\mathcal B$. For $j\ge1$, put $m=3^{j-1}$ and
+\[
+ n_j=\frac{2^j(2^m+1)}{3^j}-1.
+\]
+The divisibility $3^j\mid 2^m+1$ follows inductively from $A^3+1=(A+1)(A^2-A+1)$. All $j$ successive inverse odd steps from $2^m$ are positive odd integers, so $T^j(n_j)=2^m$. Therefore
+\[
+ \Omega(n_j)=2^j\left(\frac{2^m}{3^{m-1}}-1\right)<-2^{j-1}\qquad(j\ge3).
+\]
+Neither the real magnitude nor the full denominator is uniformly bounded on the trivial basin; the prime-to-three denominator part remains a distinct open target. These arguments are restricted to the trivial basin. They do not rule out another basin or divergence. The exact experiment \texttt{companion\_real\_window.py} checks 50,000 seeds, with 42 in this window and 79,255 memoized inverse transitions, and checks the explicit family for $1\le j\le9$.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
