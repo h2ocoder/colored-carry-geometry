@@ -22,7 +22,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. Neither the cycle problem nor the divergence problem is settled here.
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Neither the cycle problem nor the divergence problem is settled here.
 \end{abstract}
 \noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
 
@@ -841,7 +841,7 @@ Thus $A=C_1$ is homogeneous, $F_1(x)=3x/4$. For $a\ge2$, $F_a(x)=r_a x+(r_a-1)p_
 \]
 In particular the nontrivial cycle has at least one short contracting stretch, $u_i<\log_3(b(2s)^{14})$, by Rhin's bound as stated in Simons--de Weger (Acta Arith.\ 117 (2005), p.~61, Lemma~12), $\Lambda>\exp[-13.3(0.46057+\log s)]>(2s)^{-14}$.
 
-For $b=1$ put $u=u_1$ and $E=2^k-3^s$. The exact multiplier identity gives $Ey<3^s$, hence $E3^u<3^s$. If $v$ is the number of expanding complete runs, $s\ge u+2v$, $k=s+u+v$, and $u\ge2k-3s>s/6$ by $3^{12}>2^{19}$. Consequently $3^{s/6}< (2s)^{14}$. The exact inequality $3^{100}>1200^{14}$ and monotonicity of the log ratio for $s\ge600$ imply $s<600$. The executed integer certificate in \texttt{single\_even\_cluster.js} enumerates $3\le s<600$, $s+2\le k<2s$, retaining only $E>0$ and $E3^{\max(1,2k-3s)}<3^s$. The only surviving $(s,k)$ are $(3,5),(5,8),(10,16)$. For each, enumerate positive multiples $y$ of $3^{\max(1,2k-3s)}$ with $Ey<3^s$. The six distinct original minima $6y+1$ are $19,37,55,73,91,109$, all directly checked to reach $1$. All-A cycles are trivial and all-expanding cycles cannot return. Thus every nontrivial positive cycle with single even runs has at least two separated contracting stretches. This excludes the entire prior $B^vA^u$ family and allows arbitrary heterogeneous expanding stretches, rather than bounding the number of ordinary minima. The two-branch $a=1,2$ normalized map is classical (Yolcu, Aaronson and Heule, Proposition 4.15); novelty of the specific exclusion is not established. The proof uses a published transcendence bound and an executed finite certificate, not Lean verification. See \texttt{Coherent-single-even-clusters.md}. The general $b\ge2$ case and longer even runs remain open.
+For $b=1$ put $u=u_1$ and $E=2^k-3^s$. The exact multiplier identity gives $Ey<3^s$, hence $E3^u<3^s$. If $v$ is the number of expanding complete runs, $s\ge u+2v$, $k=s+u+v$, and $u\ge2k-3s>s/6$ by $3^{12}>2^{19}$. Consequently $3^{s/6}< (2s)^{14}$. The exact inequality $3^{100}>1200^{14}$ and monotonicity of the log ratio for $s\ge600$ imply $s<600$. The executed integer certificate in \texttt{single\_even\_cluster.js} enumerates $3\le s<600$, $s+2\le k<2s$, retaining only $E>0$ and $E3^{\max(1,2k-3s)}<3^s$. The only surviving $(s,k)$ are $(3,5),(5,8),(10,16)$. For each, enumerate positive multiples $y$ of $3^{\max(1,2k-3s)}$ with $Ey<3^s$. The six distinct original minima $6y+1$ are $19,37,55,73,91,109$, all directly checked to reach $1$. All-A cycles are trivial and all-expanding cycles cannot return. Thus every nontrivial positive cycle with single even runs has at least two separated contracting stretches. This excludes the entire prior $B^vA^u$ family and allows arbitrary heterogeneous expanding stretches, rather than bounding the number of ordinary minima. The two-branch $a=1,2$ normalized map is classical (Yolcu, Aaronson and Heule, Proposition 4.15); novelty of the specific exclusion is not established. The proof uses a published transcendence bound and an executed finite certificate, not Lean verification. See \texttt{Coherent-single-even-clusters.md}. The next arguments address multiple clusters and longer even runs.
 
 \paragraph{Coherent propagation of valley floors.}
 In the same single-even-run normalization, every integral expanding-run output is $2$ modulo three, and every expanding-run input is odd (its first shortened odd step on $6x+1$ is $9x+2$). At the peak $z_i$ preceding a maximal contracting stretch $A^{u_i}$ and its valley $y_i$, write $z_i=4^{u_i}q_i$, $y_i=3^{u_i}q_i$. Then $q_i\equiv5\pmod6$, so $v_3(y_i)=u_i$ and $y_i\ge5\cdot3^{u_i}$. Put $r=3/4$, $U=\sum_i u_i$, and let $R_i>1$ and $p_i\in(0,1]$ be the homogeneous slope and effective shift of the expanding stretch following valley $i$. The actual successor equation is
@@ -859,7 +859,7 @@ As before $U\ge2k-3s>s/6$. Rhin's bound implies
 \]
 Hence every fixed cluster count admits an effective period bound; since $b\le s$, this inequality also forces $b\ge(\log s-\log\log s-O(1))/\log\alpha$ as $s\to\infty$.
 
-For two clusters, $u_L=\max(u_1,u_2)$ and $u_S=\min(u_1,u_2)$ give both valleys the stronger lower bound $5\cdot3^{u_L}r^{u_S}\ge5(3/2)^U$. Thus $\Lambda<(2/5)(2/3)^{s/6}$ and Rhin gives $s<1800$, by $5\cdot3^{300}>2\cdot2^{300}3600^{14}$ and monotonicity beyond $1800$. For each $6\le s<1800$, $s+4\le k\le2s-2$, put $N=3^s$, $D=2^k$, $E=D-N>0$, and $L=\lceil5(3/2)^{\max(2,2k-3s)}\rceil$. Necessarily $y_{\min}\ge L$ and $Ey_{\min}^2<N(2y_{\min}+1)$ by the two-factor multiplier. The executed exact check in \texttt{coherent\_valley\_propagation.js} retains only $(s,k)=(10,16),(17,27),(29,46),(41,65)$, with candidate normalized minimum intervals $[12,18]$, $[17,51]$, $[38,79]$, $[86,173]$, respectively. All 156 distinct candidate original minima $6y+1$ directly reach $1$. This excludes two clusters without an external large verified range.
+For two clusters, $u_L=\max(u_1,u_2)$ and $u_S=\min(u_1,u_2)$ give both valleys the stronger lower bound $5\cdot3^{u_L}r^{u_S}\ge5(3/2)^U$. Thus $\Lambda<(2/5)(2/3)^{s/6}$ and Rhin gives $s<1800$, by $5\cdot3^{300}>2\cdot2^{300}3600^{14}$ and monotonicity beyond $1800$. For each $6\le s<1800$, $s+4\le k\le2s-2$, put $N=3^s$, $D=2^k$, $E=D-N>0$, and $L=\lceil5(3/2)^{\max(2,2k-3s)}\rceil$. Necessarily $y_{\min}\ge L$ and $Ey_{\min}^2<N(2y_{\min}+1)$ by the two-factor multiplier. The executed exact check in \texttt{coherent\_valley\_propagation.js} retains only $(s,k)=(10,16),(17,27),(29,46),(41,65)$, with candidate normalized minimum intervals $[12,18]$, $[17,51]$, $[38,79]$, $[86,173]$, respectively. All 156 distinct candidate original minima $6y+1$ directly reach $1$. This excludes two clusters without a separate odd-count bound. The proof of Lemma~12 in \cite{sdw} itself uses a verified minimum via Lemma~8.
 
 More generally, use Hercher (JIS 26 (2023), Art.\ 23.3.5, Corollary 29) and Bařina (J.\ Supercomputing 81 (2025), 810) for the published nontrivial-cycle bound $s\ge s_0=137500000000$. If $b\le71$, exact rational comparison gives $\alpha<101/80$ and $C_b<59000000=C$. The preceding inequality implies $s/(6C)<14\log(2s)+\log(71/5)$, impossible for $s\ge s_0$: at $s_0$ the left side exceeds $385.2$ and the right side is less than $385.2$ by $2s_0<2^{39}$, $\log2<0.7$, $\log(71/5)<3$; their difference increases thereafter. Consequently every nontrivial positive integer cycle with single even runs must have at least 72 maximal contracting stretches, using the stated external premises. This is not a bound on the usual number of ordinary local minima or on general cycles. The related two-branch long-run floor literature (rStation paper 300, v3) warrants comparison before any novelty claim. These paper proofs and executed finite certificates are not kernel-verified. See \texttt{Coherent-valley-propagation.md}.
 
@@ -882,12 +882,128 @@ Combining with the exact cluster product, $y_{\min}\ge15$, and Rhin's bound yiel
 \]
 For $b\le370$, bound $W_b<325200000$ using the exact rational upper bases $\mu<317/300$ and $\nu<631/500$. At the Hercher--Ba\v{r}ina lower odd count $s_0=137500000000$, the left side is greater than $41\cdot207s_0/(10000\cdot325200000)>357.9313$, using $\log 8>2.07$. The right side is less than $357.9313$, by $\log s_0<26$ and $\log(16\cdot370/15)<6$. The difference between the linear lower and logarithmic upper bounds increases for $s\ge s_0$. The executed BigInt certificate \texttt{dimer\_bidirectional\_bound.js} verifies these rational constants and tests the local identities on 1986 actual complete circuits. Thus $b\ge371$ in the dimer class with the published inputs, improving the reported $b\ge352$ of the cited preprint (Corollary 4) by using the exact cluster product as suggested there. This is a paper proof with finite exact checks, not kernel verification; no novelty or optimality claim is made. It does not improve the general single-even-run bound for heterogeneous expanding stretches. See \texttt{Bidirectional-dimer-bound.md}.
 
+\section{Counting low valleys and controlling long contraction windows}
+
+\subsection{A finite bound allowing extra even steps}
+
+Here we use raw states. Split each cyclic block $1^a0^e$ into $C_a=1^a0$ and $e-1$ extra halvings $E$. A node is a maximal nonempty stretch $A^u$ of the token $A=C_1$, or one chunk of extra halvings taken 18 at a time with a possible shorter final chunk. An $E$ interrupts consecutive $A$ tokens. Let $b$ count these maximal pair stretches and put
+\[
+ N=b+\sum_{\text{even runs}}\left\lceil(e-1)/18\right\rceil.
+\]
+\begin{theorem}\label{thm:ranked}
+Using the published verification below $X=2^{71}$ \cite{barina} and the logarithmic lower bound of \cite[Lemma 12]{sdw}, every nontrivial positive integer cycle satisfies $N\ge165$. In particular $b\ge165$ for single even runs. In the dimer restriction $b\ge706$.
+\end{theorem}
+\begin{proof}
+The all-$A$ case is trivial and a sequence of only expanding runs cannot return. Give a pair node weight $u$ and each extra chunk weight $44$. At any node of weight $w$ with input $z$ and output $y$,
+\[
+ y>3^w,\qquad y\ge(3/4)^w z.
+\]
+For pairs use $4^u(y-1)=3^u(z-1)$ with integer endpoints. For extra steps use $y\ge X>3^{44}$ and $3^{44}2^{18}<4^{44}$. The sum $U$ of the weights satisfies
+$U\ge\#A+2\sum(e-1)\ge2k-3s>s/6$ by counting tokens.
+
+Following output $y_i$ there is a possibly empty stretch $W_i$ of expanding runs up to the next node. Each such run has raw map
+\[
+ n\mapsto Rn+(R-1)p,\qquad R=3^a/2^{a+1},\quad
+ p=(3^a-2^a)/(3^a-2^{a+1})\in[1,5].
+\]
+Composition preserves the shift bounds by convexity. The logarithm of the actual growth divided by the homogeneous growth is at most $5/y_i$ for $W_i$, zero for extra halvings and $\log(y_i/(y_i-1+(3/4)^u))<1/(y_i-1)$ for a pair node. Hence
+\begin{equation}\label{eq:nodegap}
+ (2s)^{-14}<\Lambda<6\sum_i (y_i-1)^{-1}.
+\end{equation}
+
+With $P$ the sum of weights strictly after $i$ through a target $j$, one has
+$y_j\ge3^{w_i}(3/4)^P\prod_{\ell=i}^{j-1}R_\ell$, where $R_\ell$ is the slope of $W_\ell$. The empty product is one. If $y_j\le3^T$, the next reverse partial sum is at most $T+(\log_3 4)P-\sum_{\ell=i}^{j-1}\log_3 R_\ell$. Dropping the subtraction gives an arc bound $TC_d^*$ for $d$ nodes, with $C_d^*=\sum_{h<d}(631/500)^h$ since $4^{500}<3^{631}$. Cut after each of $j$ distinct outputs at most $3^T$. This partitions the cycle into $j$ nonempty arcs ending at the marked outputs. Increasing successive differences give $C_{m+1}^*+C_{n+1}^*\le1+C_{m+n+1}^*$. Thus
+\[
+ s<6T(C_{N-j+1}^*+j-1).
+\]
+
+Suppose $N\le M=164$. Start with $\Lambda<L=6M/(X-1)$. Whenever $s\ge6T(C_{M-j+1}^*+j-1)$, at most $j-1$ outputs are at most $3^T$. For $3^T>X$ replace $L$ by
+\[
+ 6\left(\frac{j-1}{X-1}+\frac{M-j+1}{3^T-1}\right).
+\]
+In each row of the following certificate positive integer pairs $(p,q),(r,t)$ satisfy $pt-rq=1$, $r\log2-t\log3<0$ and $p\log2-q\log3>L$. In the expansion $(k,s)=a(p,q)+c(r,t)$ one has $a=kt-rs>0$. If $c\le0$ then $\Lambda>L$. Thus both coefficients are positive integers and $s\ge q+t$.
+\begin{center}\small
+\begin{tabular}{rrr@{\qquad}r}
+\toprule
+$T$ & $j$ & Required $s$ (ceiling) & New lower bound $q+t$\\
+\midrule
+-- & -- & 0 & 397560349370386783\\
+54 & 22 & 349728858803098342 & 4640282259296926456\\
+54 & 11 & 4522560390080751261 & 27444133206411171953\\
+54 & 4 & 23056843888695009243 & 77692117359936589403\\
+70 & 1 & 60073398812483088749 & 7941964418702608664581\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact certificate in \texttt{valley\_audit.py} gives the four integers per row and encloses $\log2,\log3$ by the first 100 terms of the series for $2\operatorname{arctanh} x$ at $1/3,1/2$, with remainder bounded by $2x^{201}/(201(1-x^2))$. The one-target estimate gives $\log y_{\min}>s/(6C_M^*)$. By \eqref{eq:nodegap} we need $s/(6C_M^*)<14\log(2s)+\log1968$. At $10^{21}$ the left side exceeds $708$, the right is less than $708$, and the difference increases thereafter. This contradicts the last row.
+
+For dimers use the preceding bidirectional chain with \emph{normalized} minimum $v=(y_{\min}-1)/6$. If $b\le705$, then $\Lambda<b/v\le6\cdot705/(X-1)$, still below the first upper gap. Thus $s\ge397560349370386783$. The same rational upper bases give $W_{705}<2\cdot10^{15}$. Consequently $\log(v+1)>cs>71\log3$ with $c=0.82/(2\cdot10^{15})$. Since $v\ge15$, $\Lambda<(16\cdot705/15)e^{-cs}<6M/(3^{70}-1)$. The last row applies directly. Again $cs>708$ at $10^{21}$ and the linear lower bound outgrows $14\log(2s)+\log1968$ thereafter.
+\end{proof}
+
+\subsection{A bound with arbitrarily small exponential rate}
+
+The next argument is ineffective. It uses Evertse's inequality at fixed dimension, in the spirit of the marked runs and traces of \cite{marked,trace}. Here we group each heterogeneous expansion into a single term and allow signed carries from additional halvings.
+
+\begin{lemma}\label{lem:window}
+Fix $d\ge1$ and $\epsilon>0$. On an arc from a node input $x$ to a node output $y$ comprising at most $d$ nodes and their intervening expansions, suppose every state exceeds $1+4d\,2^{18}$. Then the sum of the weights is at most $(1+\epsilon)\log_3 y+O_{d,\epsilon}(1)$.
+\end{lemma}
+\begin{proof}
+Use displacements $n-1$ and write each block as $Q(n'-1)=P(n-1)+c$. Pair stretches have $(P,Q,c)=(3^v,4^v,0)$, extra chunks $(1,2^j,1-2^j)$. A nonempty expansion with $S_i$ odd steps and $K_i$ total steps has $P=3^{S_i}$, $Q=2^{K_i}$ and $2(P-Q)\le c\le6(P-Q)$. Its carry has dyadic order one, since a single expanding run contributes $2\cdot3^a-3\cdot2^a\equiv2\bmod4$ and the composition rule is $P'c+Qc'$.
+
+Write $S=\sum S_i$, $K=\sum K_i$, $u$ for the total number of pairs in pair nodes, and $h\le18d$ for the extra steps. With $D=4^u2^{K+h}$ and $R=3^S/2^K$, clearing denominators gives
+\[
+ D(y-1)=X_0+\sum_i X_i,\quad X_0=3^{u+S}(x-1),\quad
+ X_i=c_i\prod_{j<i}Q_j\prod_{j>i}P_j .
+\]
+Omit zero carries. The remaining carry terms have strictly increasing dyadic orders since $v_2(c_i)<v_2(Q_i)$ and the $P_j$ are odd. No nonempty subset of them sums to zero. For the minimum state $m$, the ratio $|X_i|/X_0$ equals $|c_i|/(P_i(n_i-1))$ at block input $n_i$, times the preceding actual displacement growth divided by its homogeneous growth. This last quotient is at most $(1+6/(m-1))^d<2$. Thus $\sum_i|X_i|/X_0\le2d(6+2^{18}-1)/(m-1)<1$. This also rules out vanishing subsums containing $X_0$ and gives maximum height $H=X_0$.
+
+Apply \cite[Theorem 2, (13)--(14)]{evertse} over $\Q$ with places $\{\infty,2,3\}$ and distinguished set $\{2\}$. With $\operatorname{rough}(a)=|a|/(2^{v_2(a)}3^{v_3(a)})$ and $\eta>0$, we have, including $X_0$,
+\[
+ c_{d,\eta}H^{-\eta}
+ \le\left(\prod_i\operatorname{rough}(X_i)\right)
+ \frac{|D(y-1)|_2}{\max_i|X_i|_2}
+ \le\frac{(x-1)6^d3^S2^h}{D}
+ \le 6^d2^h y\,3^{-u}.
+\]
+Indeed the dimension is at most $2d+1$. In the middle estimate use $\max_i|X_i|_2\ge|x-1|_2$, cancelling that factor from the first rough part. The final estimate uses raw positivity, $xR\le L=y(4/3)^u2^h$. Every expansion has slope at least $(9/8)^{S_i/2}$. As $(9/8)^{19}>9$, we get $3^S\le R^{19}$ and $H\le3^u L^{20}\le2^{360d} y^{20}3^{7u}$. Hence
+\[
+ (1-7\eta)u\le(1+20\eta)\log_3 y+O_{d,\eta}(1).
+\]
+Choose $\eta$ small enough and add at most $44d$ for the extra nodes.
+\end{proof}
+
+\begin{theorem}
+Along any sequence of nontrivial primitive positive cycles with $s\to\infty$, one has $N/\log s\to\infty$.
+\end{theorem}
+\begin{proof}
+For fixed $d$ only finitely many primitive cycles meet the finite box excluded by Lemma~\ref{lem:window}, by determinism. From the least output $y_{\min}$, group nodes backwards in disjoint groups of $d$ and a possible remainder. After counting weight $P$, the next target is at most $y_{\min}(4/3)^P$. Taking $\epsilon=1$ bounds the updated weight by
+\[
+ (1+2\log_3(4/3))P+2\log_3 y_{\min}+O_d(1).
+\]
+For any $\lambda>1$ choose $d$ so the coefficient of $P$ is at most $\lambda^d$. Iterating at most $\lceil N/d\rceil$ times gives $U\ll_\lambda\lambda^N(1+\log y_{\min})$. Now $N\le k<2s$ by $2^k=\prod_{\rm odd}(3+1/n)<4^s$. Equation~\eqref{eq:nodegap} gives $y_{\min}<1+6N(2s)^{14}$. Since $U>s/6$, we have $\log s\le N\log\lambda+O(\log\log s)+O_\lambda(1)$. Letting $\lambda$ approach one after the large-$s$ limit proves the claim.
+\end{proof}
+
+\begin{corollary}
+On a nonrepeating positive trajectory write $n_k$ for the state after $k$ steps. Count $N_k$ nodes in the prefix, ignoring leading even steps and final unfinished ones, and counting partial final chunks and pair stretches. Along any subsequence on which $\log n_k=o(k)$,
+\[
+ \frac{N_k}{\log(k/(1+\log n_k))}\longrightarrow\infty .
+\]
+\end{corollary}
+\begin{proof}
+For each fixed $d$, discard a fixed initial segment up to the start of an odd run beyond the finite height cutoff. There are infinitely many runs, since an infinite odd tail would require $2^j\mid n+1$ for all $j$, and repeated halving cannot continue forever. This cut cannot increase the node count. Trailing expansions and unfinished ones increase raw height and contribute nonpositively to $2k-3s_k$. The same reverse grouping from the last node therefore gives $2k-3s_k\ll_{n_0,\lambda}\lambda^{N_k}(1+\log n_k)$ for each $\lambda>1$. But $n_k\ge n_0 3^{s_k}/2^k$ gives $s_k/k\le\log_3 2+o(1)<2/3$ on the subsequence. Take logs and then let $\lambda$ approach one. Such subsequences exist at critical lower frequency by uniform distortion.
+\end{proof}
+
+\paragraph{An obstruction on the divergent side.}
+Consider the cumulative slope $M_k=3^{s_k}/2^k$. In stage $m=1,2,\ldots$ append arbitrary fillers $C_2$ or $C_3$ until appending $A^m C_2 A^m$ would first give $M_k\ge3^{3m/2}$ at stage end. Then append this tail. The tail contracts and each filler expands by a factor between $9/8$ and $27/16$. Hence the terminal slope lies in $[3^{3m/2},2\cdot3^{3m/2})$. Stage lengths are $\Theta(m)$ and $\log M_k=\Theta(m)$ throughout late stages, since the last valley is below the first. The frequency tends to $\log_3 2$ and all positive inverse powers of $M_k$ are summable.
+
+A positive integer realizing this word could never repeat because the frequency is irrational. Its states eventually exceed every fixed cutoff. But $n_k/M_k=n_0+\sum_{i<k,\ n_i\ {\rm odd}}1/(2M_{i+1})$ is bounded, so at stage end $\log_3 n_k\le3m/2+O(1)$. Lemma~\ref{lem:window} on the two final nodes with $\epsilon=1/4$ gives $2m\le15m/8+O(1)$, impossible. This excludes a family of critical codes. There is no proof that all escaping orbits must contain such windows.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
 A possible further direction is to bound zero-sum subset counts or the geometry of extremal integral candidates uniformly as $k$ grows, in a way that incorporates real height and not just modular data. For the scalar no-cycle problem the required vertex exclusion remains $D\nmid H$ for every relevant nontrivial positive word. The nonexistence of divergent scalar orbits is a separate unresolved problem. The critical dimension gives a necessary condition for divergence; actual growth distortion and logarithmic surplus scarcity refine that condition but do not establish a subcritical itinerary or an independent scarcity contradiction for every positive integer. The complementary rationality criterion remains conditional on the scalar axis, and its global extension is disproved by Theorem~\ref{thm:s4}. The companion-denominator bound \eqref{eq:complementdenom}, strengthened by the finite sieve to $r>10000$ and by the multi-step capacity bound with external inputs to $r>272405660377$, does not exclude primitive positive scalar cycles. Neither open problem is settled here.
 
-\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The original census accompanies draft 0.1; the complementary-product experiment was executed for draft 0.2. Lean kernel replay checks the discrete subcritical return proof, scalar parity and complementary results, rational block congruence in numerator coordinates, the finite counting and reciprocal estimates, and uniform distortion and contraction. The entropy estimates \eqref{eq:entropycount} and \eqref{eq:bridge}, their summability consequences, the critical code example and the local projector counts are paper arguments. The full 2-adic, Hausdorff, and rationality-preservation statements are not yet formalized. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
+\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The original census accompanies draft 0.1; the complementary-product experiment was executed for draft 0.2. Lean kernel replay checks the discrete subcritical return proof, scalar parity and complementary results, rational block congruence in numerator coordinates, the finite counting and reciprocal estimates, and uniform distortion and contraction. The Lean modules also check endpoint residues, complete-run algebra, finite arc estimates, the determinant lemma and the signed trace identity. Theorem~\ref{thm:ranked} uses an external verification and a separate rational certificate. The window results use an external Diophantine theorem. Neither full proof has been formalized. The entropy estimates \eqref{eq:entropycount} and \eqref{eq:bridge}, their summability consequences, the critical code example and the local projector counts are paper arguments. The full 2-adic, Hausdorff, and rationality-preservation statements are not yet formalized. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
 
 \begin{thebibliography}{99}\small
 \bibitem{terras} R.~Terras, A stopping time problem on the positive integers, \emph{Acta Arithmetica} 30 (1976), 241--252. \href{https://doi.org/10.4064/aa-30-3-241-252}{doi:10.4064/aa-30-3-241-252}.
@@ -901,5 +1017,9 @@ A possible further direction is to bound zero-sum subset counts or the geometry 
 \bibitem{belaga} E.~G.~Belaga, Effective polynomial upper bounds to perigees and numbers of $(3x+d)$-cycles of a given oddlength, \emph{Acta Arithmetica} 106 (2003), 197--206.
 \bibitem{hercher} C.~Hercher, There are no Collatz $m$-cycles with $m\le91$, \emph{J. Integer Sequences} 26 (2023), article 23.3.5, Corollary 29, with corrigendum dated 14 June 2026. \href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html}{Journal page}.
 \bibitem{barina} D.~Barina, Improved verification limit for the convergence of the Collatz conjecture, \emph{J. Supercomput.} 81 (2025), 810. \href{https://doi.org/10.1007/s11227-025-07337-0}{doi:10.1007/s11227-025-07337-0}.
+\bibitem{sdw} J.~Simons and B.~de Weger, Theoretical and computational bounds for $m$-cycles of the $3n+1$ problem, \emph{Acta Arith.} 117 (2005), 51--70. \href{https://doi.org/10.4064/aa117-1-3}{doi:10.4064/aa117-1-3}.
+\bibitem{evertse} J.-H.~Evertse, On sums of $S$-units and linear recurrences, \emph{Compositio Math.} 53 (1984), 225--244. \href{https://www.numdam.org/item/CM_1984__53_2_225_0.pdf}{Theorem 2, p.~228}.
+\bibitem{marked} cassian\_mahler, \href{https://rstation.ai/problems/collatz/papers/190/v1}{Joint dual-anchor marked-run rigidity}, rStation 190 v1, Theorem 1, preprint.
+\bibitem{trace} konan108, \href{https://rstation.ai/problems/collatz/papers/300/v3}{Run-conditioned floors for the two-branch Collatz map}, rStation 300 v3, Section 5, preprint.
 \end{thebibliography}
 \end{document}

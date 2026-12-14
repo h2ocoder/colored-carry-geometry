@@ -1,9 +1,12 @@
 # Research log and backlog — 14 December 2026
 
-Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee was integrated locally in 8d4347a. Work isolated on
-research/complement-audit-20261214. Earlier notes describe the state
+Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee was integrated locally in 8d4347a. The earlier isolated work is now integrated on the research branch, together with concurrent checkpoint b239ac7. Earlier notes describe the state
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
+
+## Current priorities
+
+See [STATUS](STATUS.md) for the current queue, verification scope and CI logs. The next question is whether the fixed-window loss in the signed trace can be made effective on legal trajectories. Keep the dimension fixed when using Evertse. The elementary height comparison gives no such uniform loss. The scalar question needs a reason forcing the excluded configurations, particularly when the surplus is large.
 
 ## Results by iteration
 
@@ -50,11 +53,24 @@ settled for global letter permutations. No literature priority claimed.
    [proof and evidence guide](Shift-counts-and-periods.md) for scope,
    experiments and commands. No independent priority check is claimed.
 
+9. **Ranked endpoints.** [Source audit and proof](Ranked-valleys.md). Rechecked the 72 bound, the one- and two-node certificates and the concurrent dimer result. Exact determinant brackets and reciprocal sums give 165 for single even runs, 165 for a combined statistic with extra halvings, and 706 for dimers. The shifted raw coordinate avoids assuming that every minimum is 1 modulo 6.
+10. **Grouped carries.** [Proof and limitations](Valley-windows.md). The signed trace, fixed-dimensional Diophantine bound and backwards grouping give a superlogarithmic necessary condition. This step is ineffective. The finite experiments check the trace and height bookkeeping. An early small-input halving test violated the required height condition.
+11. **Open prefixes.** The window bound constrains subexponential subsequences and disproves integer realization of a family of critical codes. Exhaustive 14-bit tests checked cutting and final partial runs. They do not test the asymptotic conclusion. The combined manuscript and verification details are in STATUS.
+
 ### Checks and failed strengthenings
 
 Run from the repository root, with Python assertions enabled.
 
 ~~~sh
+python3 experiments/valley_audit.py > /tmp/rank.json
+diff -u experiments/valley_audit_results.json /tmp/rank.json
+python3 experiments/valley_windows.py > /tmp/window.json
+diff -u experiments/valley_windows_results.json /tmp/window.json
+node experiments/single_even_cluster.js
+node experiments/coherent_valley_propagation.js
+node experiments/dimer_bidirectional_bound.js
+pdflatex -halt-on-error -output-directory=/tmp paper/colored_carry_geometry.tex
+pdflatex -halt-on-error -output-directory=/tmp paper/colored_carry_geometry.tex
 python3 experiments/complement_prefix.py > /tmp/prefix.json
 diff -u experiments/complement_prefix_results.json /tmp/prefix.json
 cd lean
@@ -93,7 +109,7 @@ bounds, not evidence of irrationality on either specified side.
   least 2,669. The exact least absolute numerators are both larger than
   10^18. Sharpness is open.
 
-## Next investigations
+## Further investigations from the earlier iterations
 
 - [ ] **Entropy proof.** Formalize the finite recurrence for counts
   below $q2^j$, including the last $j$ missing endpoints. Audit the

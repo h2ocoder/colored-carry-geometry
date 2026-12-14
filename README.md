@@ -71,6 +71,7 @@ The share figure is generated from exact word data; regenerate it with `python3 
 
 - Draft 0.3 (December 14, 2026); mathematical review welcome.
 - Lean kernel replay covers the discrete subcritical return theorem for fixed odd denominators, the expanding line, complementary scalar periodicity, rational block returns, finite visit counts, uniform distortion and the divergence of the multiplier under nonrepetition. See the [research log and backlog](research/Backlog.md) for commands, remaining paper proofs and counterexamples.
+- [Ranked valley estimates](research/Ranked-valleys.md) and [fixed-window propagation](research/Valley-windows.md) give necessary conditions on hypothetical cycles and low-growth prefixes. The [current status](research/STATUS.md) distinguishes the paper arguments from the discrete Lean lemmas.
 - No claim of priority for the generalized map, affine certificates, or the classical cycle formula. The face classification and edge-count formula are the focus of this note.
 - Neither exclusion of nontrivial positive scalar cycles nor exclusion of divergent scalar orbits has been established.
 - The manuscript acknowledges AI assistance. Author attribution and licensing should be confirmed by the project owner before formal publication; this package does not select a license on their behalf.
