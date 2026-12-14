@@ -1578,6 +1578,20 @@ An exact lattice basis bounds both coefficients by Cramer's rule. Test the resul
 
 A finite warning is necessary. At $J=13$, starts $5385,6185$ yield middle values $4315,4955$ and last values $3458,3970$. Both counts are eight in both histories and all three five-bit observations agree. The asymptotic threshold is unspecified. The accompanying note \texttt{Three-windows.md} records the finite tests and the restrictions on their height ranges. The bound for late visits still grows as a positive power of height. Conditional recovery cannot by itself exclude an infinite trajectory.
 
+\paragraph{A simultaneous clock at a fixed-dictionary interface.}
+Fix a finite dictionary of expanding complete-run motifs and the contracting label $A=10$ in normalized coordinates. For a motif $I$ let its slope be $N_I/D_I=3^{S_I}/2^{K_I}$ and its reduced shift be $m_I/q_I$ (zero for $A$). At an integral interface $y>0$ between $t$ copies of $I$ and $u$ copies of $J$, put $U=N_I^t$, $V=D_J^u$. The endpoint identities give $U\mid q_I y+m_I$ and $V\mid q_J y+m_J$. For every $\varepsilon>0$, the simultaneous bound
+\[
+ \log U+\log V\le(1+\varepsilon)\log y+C
+\]
+holds with a constant depending on the fixed dictionary and $\varepsilon$. Indeed apply the two-dimensional $p$-adic Subspace Theorem (Evertse, \emph{Notes on Diophantine Approximation}, 6 December 2007, \href{https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf}{Theorem 11.1.2, p.~103}) to $(y,1)$. Use the coordinate forms at infinity, $(q_I Y+m_I Z,Z)$ at three and $(q_J Y+m_J Z,Z)$ at two. These are independent pairs, and the product is at most $y/(UV)$. If $UV\ge y^{1+\varepsilon}$, the theorem confines the vectors to finitely many lines, each meeting $Z=1$ in at most one point. Positive shifted values are nonzero, so their valuations bound the exceptional exponents at each exceptional $y$. Taking the finite maximum gives $C$. For a common shift $m/q$ one has the stronger elementary bound $UV\mid qy+m$.
+
+In particular for an expansion $M_i^{v_i}$ from valley $y_i$ to peak $z_i$, preceded by $A^{u_i}$ and followed by $A^{u_{i+1}}$, the two local bounds are
+\[
+ u_i\log3+v_i K_i\log2\le(1+\varepsilon)\log y_i+C,\qquad
+ v_i S_i\log3+u_{i+1}\log4\le(1+\varepsilon)\log z_i+C.
+\]
+They charge both adjacent blocks to the same height. They are ineffective, so do not establish a new explicit cycle-count exclusion. The finite dictionary is essential to this proof. The leading exponent is optimal for local integral segments: the two congruences define one class modulo $UV$, with least positive representative $y\le UV$. The shifted endpoint equations reconstruct integral endpoints since $N_I=D_I\bmod q_I$ and $N_J=D_J\bmod q_J$, with positive left endpoint for sufficiently large $t$. Prefix denominators divide the full denominator and suffix multipliers are odd, so intermediate complete runs are integral. Thus as both exponents grow, $\log y/\log(UV)\to1$ by the theorem. This does not construct cycles. Related nonlocal dimer anchor results are in \cite{marked}; no novelty is claimed. The exact experiment \texttt{joint\_shift\_anchors.js} checked 20,736 genuine integral segments and found 56 distinct-shift exceptions to $(UV)^4\le y^5$. See \texttt{Joint-shift-anchors.md}. The result is not kernel-verified.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
