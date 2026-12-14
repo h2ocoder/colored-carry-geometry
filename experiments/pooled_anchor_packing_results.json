@@ -1,0 +1,26 @@
+{
+  "bins": 192,
+  "crtPairs": 59351,
+  "exceptionalPoints": 1539,
+  "restrictedPoints": 887,
+  "quarterExceptions": 7,
+  "restrictedQuarterExceptions": 3,
+  "scanValues": 65532,
+  "actualRuns": 45299,
+  "maxRestrictedQuarterPerBin": 1,
+  "maxQuarterPerBin": 1,
+  "maxRestrictedQuarterExample": {
+    "peak": false,
+    "j": 10,
+    "points": [
+      "1215"
+    ]
+  },
+  "maxQuarterExample": {
+    "peak": false,
+    "j": 5,
+    "points": [
+      "63"
+    ]
+  }
+}
