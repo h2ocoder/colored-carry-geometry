@@ -1,0 +1,42 @@
+{
+  "windows": 6800,
+  "all_three_types": 4608,
+  "digits": 246835,
+  "arc_envelopes": 45168,
+  "trace_terms": 28178,
+  "extra_chunks": 12690,
+  "denominator_five": [
+    23,
+    37,
+    58,
+    29,
+    46,
+    23
+  ],
+  "critical_stages": [
+    {
+      "m": 1,
+      "digits": 35,
+      "odds": 24,
+      "expanding_fillers": 8
+    },
+    {
+      "m": 8,
+      "digits": 532,
+      "odds": 348,
+      "expanding_fillers": 104
+    },
+    {
+      "m": 32,
+      "digits": 6065,
+      "odds": 3875,
+      "expanding_fillers": 1102
+    },
+    {
+      "m": 80,
+      "digits": 34896,
+      "odds": 22137,
+      "expanding_fillers": 6199
+    }
+  ]
+}
