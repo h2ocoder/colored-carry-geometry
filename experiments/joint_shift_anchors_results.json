@@ -1,0 +1,39 @@
+{
+  "checks": 20736,
+  "shiftEqual": 2304,
+  "distinct": 18432,
+  "adjusted": 0,
+  "runChecks": 587520,
+  "oddSteps": 1645056,
+  "quarterExponentViolations": 56,
+  "largestQuarterExponentViolation": {
+    "left": [
+      2
+    ],
+    "right": [
+      5
+    ],
+    "t": 8,
+    "u": 4,
+    "x": "99958652927",
+    "y": "256472363717",
+    "z": "53302278345662",
+    "product": "722204136308736",
+    "sameShift": false
+  },
+  "largestProductToHeightRatio": {
+    "left": [
+      2
+    ],
+    "right": [
+      5
+    ],
+    "t": 9,
+    "u": 4,
+    "x": "88852135935",
+    "y": "256472363717",
+    "z": "53302278345662",
+    "product": "6499837226778624",
+    "sameShift": false
+  }
+}
