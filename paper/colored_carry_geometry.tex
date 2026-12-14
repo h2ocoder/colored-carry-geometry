@@ -1070,6 +1070,36 @@ t\ge8&706&706&676&620&565&509
 \]
 The middle row applies also to arbitrary multiplicities of identical higher labels using the earlier local constants. The last row allows arbitrary heterogeneous motifs repeated at least eight times. The general bound of 165 still applies where the raw position-sensitive certificate is weaker. The exact script \texttt{motif\_position\_bound.js} checked 2,979 integral repeated blocks with 66,474 complete runs and compared the dynamic program with exhaustive allocation enumeration in 120 small grids. This extension uses the same external verification and transcendence bounds, is not kernel-verified, and does not control unbounded motif count or general even-run patterns. Repeated affine-word divisibility itself is prior art.
 
+\paragraph{Reduced-shift endpoint clocks and mean-label bounds.}
+For any expanding motif $M$ of $r$ complete runs, $S$ odd steps and $k=S+r$, write its map as $(Nx+c)/D$ with $N=3^S$, $D=2^k$, and its effective shift $c/(N-D)=m/q$ in lowest terms. The shifts of individual expanding runs lie in $(1/3,1]$, and this interval is preserved by composition, so $1/3<m/q\le1$ and $q<N$, with $\gcd(q,6)=1$. For positive integral endpoints of $t\ge1$ repetitions the exact shifted equation and coprimality give
+\[
+ qx+m=D^t w,\qquad qz+m=N^t w,\qquad w\in\mathbb Z_{>0}.
+\]
+Consequently with $Q=tS$, $H(x)=\log(6(x+1))$,
+\[
+ H(x)\ge tk\log2-\log q+\log6,\qquad
+ H(z)\ge Q\log3-\log q+\log6.
+\]
+The first bound can charge an unrepeated motif when its reduced shift denominator is smaller than $D$. This is not automatic: for $M=B^vC_3$ one has $N-D-c=6\cdot8^v$ and $\gcd(c,N-D)=1$, so $q=N-D>D$ for $v\ge2$. Thus small-denominator cancellation alone cannot charge all primitive motifs. The usual rational periodic-point correspondence (Lagarias, Acta Arith.\ 56 (1990), 33--53) identifies such shifts with negative rational cycles. The marked normalized minima of the corresponding cycle are $-m_i/q$ with $m_i=q-6j_i$, $0\le j_i<q/9$, $\gcd(j_i,q)=1$. Their labels are $a_i=2+v_2(q-9j_i)$. The partial graph retaining precisely integral successors in this vertex set enumerates all primitive motifs at fixed $q$ up to rotation. In particular $r\le J=\lceil q/9\rceil$ and $S\le2J+\sum_{h=1}^{\lfloor\log_2 q\rfloor}\lceil J/2^h\rceil$. The exact census through $q=10000$ found 18 cycles, 11 heterogeneous; only three of the heterogeneous cycles had $q<D$. This is a finite dictionary, not an asymptotic bound on carry cancellation.
+
+For $t\ge2$ the terminal bound yields $Q\log2\le q_b H(z)$ with $q_b=24/19$, or $18/19$ for $t\ge3$ and $96/133$ for $t\ge8$, by $3^{12}>2^{19}$. In the position-sensitive grid the horizontal weight can therefore be replaced by $(9/2)\min(q_f g(i,p),q_b\nu^{b+1-i})$, using the same backward cap at the block end. This pointwise improvement did not improve the effective unrestricted thresholds in the tested table after combining with the general bound $b\ge165$. A more substantial gain follows if every exceptional motif has mean label $S/r\le M$ and repeats at least twice. Retaining $k/S\ge1+1/M$ and using $\log_2 3<8/5$ gives
+\[
+ q_f=\frac{2}{2/5+2/M},\qquad
+ H(z)\le h H(x),\quad h=1+(3/5-1/M)q_f.
+\]
+Here $Q\log2\le q_f H(x)$ and the terminal coefficient is still $24/19$. Individual labels and motif lengths remain unrestricted. The exact grid and the preceding published determinant-gap/transcendence inputs imply the following effective minimum contraction-cluster counts for at most $d$ exceptional motifs:
+\[
+\begin{array}{c|rrr}
+d & M=3 & M=4 & M=6\\\hline
+5 &690&675&656\\
+10&648&617&580\\
+20&565&503&429\\
+30&481&389&277\\
+40&398&274&165
+\end{array}
+\]
+All even runs must still be single. These bounds use the external cycle-size inputs already stated, not a new exhaustive verification of those inputs. The executed scripts \texttt{terminal\_motif\_clock.js}, \texttt{mean\_label\_motif\_bound.js} and \texttt{shift\_anchor\_dictionary.js} check the exact endpoint identities, finite dictionary and grid certificates. See \texttt{Reduced-shift-anchors.md}. These are paper arguments, not kernel-verified theorems, and the general unrepeated-motif and divergence questions remain open.
+
 \section{Averaging residues and excluding individual visits}
 
 \subsection{A deterministic exclusion}
@@ -1491,6 +1521,43 @@ The claim at zero is trivial. Split after $L$ steps at magnitude $2^{(1-.6e_r)L}
 For a low visit through time $4J$, at least $16J$ steps remain. Use $r=16$ and $L=\lceil(1-d)J\rceil$. Since $.949d-.051/2^{16}>\eta$, the factor $4J+1$ for the time is absorbed. This proves the ordinary bound. The shift at $20J$ ordinary steps costs at most $20J+1$ choices of visit index, exactly as in Section~\ref{sec:paired}. Nested return images finish the proof.
 \end{proof}
 
+\subsection{Long parity agreements on a single trajectory}
+
+One can remove the prescribed counts when comparing two long stretches in the same fixed height range. In this statement the observation step is one, so it includes all possible offsets of the $J$-step grid.
+
+\begin{theorem}\label{thm:lag}
+Fix $A\ge1$ and $Q$. As $J\to\infty$ let $N/J\to\infty$. Suppose $x_t=T_Q^t x$ and $x'_t=T_Q^t x'$ are distinct from one another at each $0\le t<N$, and both magnitudes lie in $[2^J/A,A2^J]$ at these times. Then
+\[
+ \frac{1}{NJ}\sum_{t=0}^{N-1}v_2(x'_t-x_t)\longrightarrow0 .
+\]
+In particular take any two such stretches on one nonrepeating orbit. The lag may vary with $J$. For each fixed $\delta>0$, only $o(N)$ positions can begin identical parity strings of length $\lceil\delta J\rceil$ at that lag.
+\end{theorem}
+\begin{proof}
+Fix an integer $K\ge2$. First consider $K$ observations $J$ apart, restarting time at the first. Write $P_i=v_2(x'_{iJ}-x_{iJ})$, $0\le i<K$. Group the indices by the difference of the two cumulative odd counts since the restart. There are at most $D_A=2\lceil4\log_3 A+1\rceil+1$ groups for large $J$. Indeed each cumulative count is $piJ+\log_3|x_{iJ}/x_0|+O_{A,Q}(KJ2^{-J})$ on its path, by the odd-step product. Counts between two indices in one group agree exactly on the two paths.
+
+For each group we claim
+\[
+ \sum_{i\ \mathrm{in\ group}} P_i\le (1+o_{A,Q,K}(1))J.
+\]
+Otherwise take a violating subsequence with the same indices, and with every $P_i/J$ convergent, using $P_i\le J+O_A(1)$. Discard indices with zero limit. At least two indices $i_1<\cdots<i_r$ remain. Put $d_j=x'_{i_jJ}-x_{i_jJ}$ and let $s(j,k)$ count odd steps from row $i_j$ to row $i_k$ on either path. Use the integer vector
+\[
+ X_j=2^{(i_j-i_1)J}3^{s(j,r)}d_j,\qquad 1\le j\le r.
+\]
+Use the first coordinate and successive differences at infinity, and coordinate forms at $2,3$. The normalized carry on each gap is $O_{A,Q}(KJ)$ as in Theorem~\ref{thm:threeprefix}. Thus $|X_j-X_{j-1}|$ for $j>1$ is at most $O_{A,Q}(KJ)$ times the displayed multiplier of $d_j$. Cancelling these multipliers bounds the product in (17) by
+\[
+ |d_1|\, O_{A,Q,K}(J^{r-1})\,2^{-\sum_{j=1}^r P_{i_j}} .
+\]
+This decays exponentially on the subsequence, while the vector norm is at most $2^{O_{A,K}(J)}$. The same Subspace Theorem applies with fixed dimension. A fixed exceptional relation with last coefficient $a_j\ne0$ has $j>1$ and forces $3^{s(j-1,j)}\mid a_jd_j$. The gap has length at least $J$, so $|d_j|/3^{s(j-1,j)}\le2(A+Q)$. This contradicts $2^{P_{i_j}}\le2|a_j|(A+Q)$, proving the uniform claim.
+
+For each residue class of $t$ modulo $J$, partition its indices into successive groups of $K$ observations, leaving fewer than $K$ unused. The normalized sum has limit superior at most $D_A/K$, since the fewer than $KJ$ unused terms each cost $J+O_A(1)$. Now let $K$ increase. This order of limits never applies the external theorem in growing dimension. The final assertion follows by parity coding and the count of terms at least $\delta J$.
+\end{proof}
+
+If $m$ positions disagree in parity, the at most $m+1$ runs of agreement contribute at least $(N-m)^2/(2(m+1))$ to the sum by Cauchy--Schwarz. Hence $mJ/N\to\infty$. This gives no positive lower density of mismatches, since even a mismatch every $\lfloor\sqrt J\rfloor$ positions would suffice for the limit. Nor does the proof force a divergent path to spend this long in a fixed multiplicative height range.
+
+\begin{remark}[A single-orbit obstruction at one window]
+The restriction on duration has content. For $Q=1$ take arbitrarily large $q$ with $0<s-pq<1/q$ for an integer $s$, using the upper continued fraction convergents to the irrational $p$. Set $J=q^2$, $H=2^J$ and prescribe the parity word with cumulative counts $s_i=\lceil is/q\rceil$, $0\le i\le J$. Take its unique start in $[H,2H)$. Since $0\le s_i-pi<2$, the slopes lie in $[1,9)$, and $C_i/3^{s_i}\le i/3$ by the carry formula. All states through $J$ lie in $[H,20H]$ for large $q$. Each complete $q$-block within the word has $s$ ones and expands strictly. Thus $x_{t+q}>x_t$ for $0\le t<N=J-q$. The two stretches at lag $q$ agree in parity throughout these $N$ positions. Consequently $v_2(x_{t+q}-x_t)\ge N-t$, and the normalized sum has limit inferior at least $1/2$ despite $N/J\to1$. This is a family of finite positive trajectories. The prescribed periodic string need not continue beyond $J$.
+\end{remark}
+
 \subsection{Scope and finite tests}
 For $Q=1$, $J=64$ the following is an effective instance. Suppose the three successive rows are positive and at most $2^{64}$, every input in the two blocks is at least $2^{58}$, the counts are $40,41$, and the three residues modulo $2^{30}$ are
 \[
@@ -1510,36 +1577,6 @@ In this example the two earlier 30-bit observations alone already suffice in a s
 An exact lattice basis bounds both coefficients by Cramer's rule. Test the resulting starts by direct iteration. The note gives the basis, search totals and independent checks.
 
 A finite warning is necessary. At $J=13$, starts $5385,6185$ yield middle values $4315,4955$ and last values $3458,3970$. Both counts are eight in both histories and all three five-bit observations agree. The asymptotic threshold is unspecified. The accompanying note \texttt{Three-windows.md} records the finite tests and the restrictions on their height ranges. The bound for late visits still grows as a positive power of height. Conditional recovery cannot by itself exclude an infinite trajectory.
-
-\paragraph{Reduced-shift endpoint clocks and mean-label bounds.}
-For any expanding motif $M$ of $r$ complete runs, $S$ odd steps and $k=S+r$, write its map as $(Nx+c)/D$ with $N=3^S$, $D=2^k$, and its effective shift $c/(N-D)=m/q$ in lowest terms. The shifts of individual expanding runs lie in $(1/3,1]$, and this interval is preserved by composition, so $1/3<m/q\le1$ and $q<N$, with $\gcd(q,6)=1$. For positive integral endpoints of $t\ge1$ repetitions the exact shifted equation and coprimality give
-\[
- qx+m=D^t w,\qquad qz+m=N^t w,\qquad w\in\mathbb Z_{>0}.
-\]
-Consequently with $Q=tS$, $H(x)=\log(6(x+1))$,
-\[
- H(x)\ge tk\log2-\log q+\log6,\qquad
- H(z)\ge Q\log3-\log q+\log6.
-\]
-The first bound can charge an unrepeated motif when its reduced shift denominator is smaller than $D$. This is not automatic: for $M=B^vC_3$ one has $N-D-c=6\cdot8^v$ and $\gcd(c,N-D)=1$, so $q=N-D>D$ for $v\ge2$. Thus small-denominator cancellation alone cannot charge all primitive motifs. The usual rational periodic-point correspondence (Lagarias, Acta Arith.\ 56 (1990), 33--53) identifies such shifts with negative rational cycles. The marked normalized minima of the corresponding cycle are $-m_i/q$ with $m_i=q-6j_i$, $0\le j_i<q/9$, $\gcd(j_i,q)=1$. Their labels are $a_i=2+v_2(q-9j_i)$. The partial graph retaining precisely integral successors in this vertex set enumerates all primitive motifs at fixed $q$ up to rotation. In particular $r\le J=\lceil q/9\rceil$ and $S\le2J+\sum_{h=1}^{\lfloor\log_2 q\rfloor}\lceil J/2^h\rceil$. The exact census through $q=10000$ found 18 cycles, 11 heterogeneous; only three of the heterogeneous cycles had $q<D$. This is a finite dictionary, not an asymptotic bound on carry cancellation.
-
-For $t\ge2$ the terminal bound yields $Q\log2\le q_b H(z)$ with $q_b=24/19$, or $18/19$ for $t\ge3$ and $96/133$ for $t\ge8$, by $3^{12}>2^{19}$. In the position-sensitive grid the horizontal weight can therefore be replaced by $(9/2)\min(q_f g(i,p),q_b\nu^{b+1-i})$, using the same backward cap at the block end. This pointwise improvement did not improve the effective unrestricted thresholds in the tested table after combining with the general bound $b\ge165$. A more substantial gain follows if every exceptional motif has mean label $S/r\le M$ and repeats at least twice. Retaining $k/S\ge1+1/M$ and using $\log_2 3<8/5$ gives
-\[
- q_f=\frac{2}{2/5+2/M},\qquad
- H(z)\le h H(x),\quad h=1+(3/5-1/M)q_f.
-\]
-Here $Q\log2\le q_f H(x)$ and the terminal coefficient is still $24/19$. Individual labels and motif lengths remain unrestricted. The exact grid and the preceding published determinant-gap/transcendence inputs imply the following effective minimum contraction-cluster counts for at most $d$ exceptional motifs:
-\[
-\begin{array}{c|rrr}
-d & M=3 & M=4 & M=6\\\hline
-5 &690&675&656\\
-10&648&617&580\\
-20&565&503&429\\
-30&481&389&277\\
-40&398&274&165
-\end{array}
-\]
-All even runs must still be single. These bounds use the external cycle-size inputs already stated, not a new exhaustive verification of those inputs. The executed scripts \texttt{terminal\_motif\_clock.js}, \texttt{mean\_label\_motif\_bound.js} and \texttt{shift\_anchor\_dictionary.js} check the exact endpoint identities, finite dictionary and grid certificates. See \texttt{Reduced-shift-anchors.md}. These are paper arguments, not kernel-verified theorems, and the general unrepeated-motif and divergence questions remain open.
 
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.

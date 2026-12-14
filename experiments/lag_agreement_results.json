@@ -1,0 +1,133 @@
+{
+  "finite_repetitions": [
+    {
+      "q": 3,
+      "s": 2,
+      "J": 9,
+      "N": 6,
+      "low_64_bits": 1019,
+      "peak_ceiling_in_H": 6,
+      "initial_agreement": 7,
+      "normalized_sum": "1/2"
+    },
+    {
+      "q": 11,
+      "s": 7,
+      "J": 121,
+      "N": 110,
+      "low_64_bits": 14332722014105263099,
+      "peak_ceiling_in_H": 9,
+      "initial_agreement": 114,
+      "normalized_sum": "119/242"
+    },
+    {
+      "q": 19,
+      "s": 12,
+      "J": 361,
+      "N": 342,
+      "low_64_bits": 12466316350106524667,
+      "peak_ceiling_in_H": 5,
+      "initial_agreement": 343,
+      "normalized_sum": "345/722"
+    },
+    {
+      "q": 38,
+      "s": 24,
+      "J": 1444,
+      "N": 1406,
+      "low_64_bits": 12466316350106524667,
+      "peak_ceiling_in_H": 11,
+      "initial_agreement": 1410,
+      "normalized_sum": "1415/2888"
+    },
+    {
+      "q": 84,
+      "s": 53,
+      "J": 7056,
+      "N": 6972,
+      "low_64_bits": 12466316350106524667,
+      "peak_ceiling_in_H": 5,
+      "initial_agreement": 6973,
+      "normalized_sum": "775/1568"
+    }
+  ],
+  "measures": [
+    "J",
+    "start",
+    "lag",
+    "length",
+    "agreement_sum",
+    "max"
+  ],
+  "lag_scans": [
+    {
+      "seed": 27,
+      "distinct_states": 71,
+      "intervals": 137,
+      "tests": 4417,
+      "matched_gaps": 1575,
+      "longest": [
+        9,
+        4,
+        1,
+        54,
+        50,
+        5
+      ],
+      "highest_mean": [
+        6,
+        0,
+        15,
+        21,
+        61,
+        7
+      ]
+    },
+    {
+      "seed": 77031,
+      "distinct_states": 222,
+      "intervals": 300,
+      "tests": 18799,
+      "matched_gaps": 6544,
+      "longest": [
+        13,
+        88,
+        1,
+        109,
+        136,
+        7
+      ],
+      "highest_mean": [
+        13,
+        88,
+        58,
+        52,
+        142,
+        13
+      ]
+    },
+    {
+      "seed": 837799,
+      "distinct_states": 330,
+      "intervals": 179,
+      "tests": 6237,
+      "matched_gaps": 2085,
+      "longest": [
+        8,
+        243,
+        1,
+        60,
+        57,
+        5
+      ],
+      "highest_mean": [
+        6,
+        253,
+        15,
+        27,
+        57,
+        7
+      ]
+    }
+  ]
+}
