@@ -6,6 +6,15 @@ settled for global letter permutations. No literature priority claimed.
 
 ## Current priorities
 
+### Effective pooled anchors
+
+[Interval and reflected-shell theorem](Pooled-anchor-packing.md): at most four typed dimer violations of the quarter-power clock per dyadic shell. This is a count, not an effective upper bound on their heights.
+
+1. Formalize the elementary two-prime antichain product lemma in Lean, starting with sorted pairs and common-divisor gaps. Keep the finite CRT certificate separate until kernel replay succeeds.
+2. Try to pool variable motif shifts by grouping common residue classes rather than requiring identical rational forms. Track the cost of the groups, not just their maximum size.
+3. Test the exact range-period inequality against multi-valley propagation, comparing to trivial multiplier range bounds. Do not claim a new cycle-count exclusion without a uniform range estimate.
+4. Seek an effective bound on the last exceptional shell. The observed maximum of one per shell through j=96 is not a theorem; the reflected proof gives four. Check actual maximal continuation conditions separately from the necessary cofactor filter.
+
 ### Joint fixed-dictionary interfaces
 
 [Local two-anchor clock](Joint-shift-anchors.md) sums incoming ternary and outgoing dyadic charges at a shared positive normalized endpoint, with a non-effective exceptional set. Prior marked-run dimer work is stronger nonlocally; this is a heterogeneous local specialization, not a new dimer exclusion.
