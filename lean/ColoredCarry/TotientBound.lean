@@ -47,7 +47,7 @@ theorem divisor_period_power_bound (k h v r u : ℕ)
       (r+3)^(4*h)*2^(8*v+8*u) =
           ((r+3)^(4*h)*2^(8*u))*2^(8*v) := by rw [pow_add]; ring
       _ ≤ 2^(k+8*h)*2^(8*v) := Nat.mul_le_mul_right _ hn'
-      _ = 2^(k+8*h+8*v) := by rw [pow_add]
+      _ = 2^(k+8*h+8*v) := (pow_add (2 : ℕ) (k+8*h) (8*v)).symm
       _ < 2^(k*4) := Nat.pow_lt_pow_right (by decide) (by omega)
   exact (not_lt_of_ge hupper) hless
 
