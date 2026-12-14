@@ -1,0 +1,126 @@
+{
+  "crt": {
+    "scalar_starts": 576,
+    "colored_starts": 331776,
+    "common_counts_mod_9": [
+      0,
+      8,
+      16,
+      0,
+      11,
+      4,
+      0,
+      2,
+      22
+    ],
+    "first_coordinate_counterexample": 7,
+    "max_colored_TV_numerator_from_origin": 19
+  },
+  "masks_mod9": {
+    "pass_on_pair": 18,
+    "fail_on_pair": 54
+  },
+  "fixed_order": [
+    {
+      "m": 1,
+      "ordered_lists": 6,
+      "placements": 8
+    },
+    {
+      "m": 2,
+      "ordered_lists": 126,
+      "placements": 728
+    },
+    {
+      "m": 3,
+      "ordered_lists": 30,
+      "placements": 56136
+    }
+  ],
+  "contrasts": [
+    {
+      "m": 1,
+      "steps": 2,
+      "scalar_TV_numerator": 1,
+      "sum_TV_numerator": 1,
+      "first_coordinate_TV_numerator": 1,
+      "highest_difference": 3
+    },
+    {
+      "m": 2,
+      "steps": 6,
+      "scalar_TV_numerator": 1,
+      "sum_TV_numerator": 1,
+      "first_coordinate_TV_numerator": 7,
+      "highest_difference": 18
+    },
+    {
+      "m": 3,
+      "steps": 18,
+      "scalar_TV_numerator": 1,
+      "sum_TV_numerator": 1,
+      "first_coordinate_TV_numerator": 262,
+      "highest_difference": 972
+    },
+    {
+      "m": 4,
+      "steps": 54,
+      "scalar_TV_numerator": 1,
+      "sum_TV_numerator": 1,
+      "first_coordinate_TV_numerator": 45253,
+      "highest_difference": 472392
+    },
+    {
+      "m": 5,
+      "steps": 162,
+      "scalar_TV_numerator": 1,
+      "sum_TV_numerator": 1,
+      "first_coordinate_TV_numerator": 54263815,
+      "highest_difference": 2066242608
+    }
+  ],
+  "support": [
+    {
+      "m": 1,
+      "colored": false,
+      "starts": 3,
+      "units": 2,
+      "max_first_cover": 2
+    },
+    {
+      "m": 1,
+      "colored": true,
+      "starts": 9,
+      "units": 6,
+      "max_first_cover": 2
+    },
+    {
+      "m": 2,
+      "colored": false,
+      "starts": 9,
+      "units": 6,
+      "max_first_cover": 6
+    },
+    {
+      "m": 2,
+      "colored": true,
+      "starts": 81,
+      "units": 54,
+      "max_first_cover": 6
+    },
+    {
+      "m": 3,
+      "colored": false,
+      "starts": 27,
+      "units": 18,
+      "max_first_cover": 8
+    },
+    {
+      "m": 3,
+      "colored": true,
+      "starts": 729,
+      "units": 486,
+      "max_first_cover": 9
+    }
+  ]
+}

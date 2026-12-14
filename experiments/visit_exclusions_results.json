@@ -1,0 +1,156 @@
+{
+  "examples": [
+    {
+      "seed": 27,
+      "distinct_prefix": 2,
+      "closed": false,
+      "peak_in_prefix": 41,
+      "targets": [
+        {
+          "target": 5,
+          "result": "unresolved",
+          "absent_through": 1
+        },
+        {
+          "target": 16,
+          "result": "unresolved",
+          "absent_through": 1
+        },
+        {
+          "target": 32,
+          "result": "unresolved",
+          "absent_through": 1
+        },
+        {
+          "target": 41,
+          "result": "visited",
+          "time": 1
+        },
+        {
+          "target": 54,
+          "result": "excluded",
+          "reason": "initial halvings and mod 3"
+        }
+      ]
+    },
+    {
+      "seed": 27,
+      "distinct_prefix": 71,
+      "closed": true,
+      "peak_in_prefix": 4616,
+      "targets": [
+        {
+          "target": 5,
+          "result": "visited",
+          "time": 66
+        },
+        {
+          "target": 16,
+          "result": "excluded",
+          "reason": "incompatible branches",
+          "visited": 5,
+          "other": 16,
+          "target_steps": 0
+        },
+        {
+          "target": 32,
+          "result": "excluded",
+          "reason": "incompatible branches",
+          "visited": 5,
+          "other": 16,
+          "target_steps": 1
+        },
+        {
+          "target": 41,
+          "result": "visited",
+          "time": 1
+        },
+        {
+          "target": 54,
+          "result": "excluded",
+          "reason": "initial halvings and mod 3"
+        }
+      ]
+    },
+    {
+      "seed": 423,
+      "distinct_prefix": 24,
+      "closed": true,
+      "peak_in_prefix": 1610,
+      "targets": [
+        {
+          "target": 5,
+          "result": "excluded",
+          "reason": "incompatible branches",
+          "visited": 16,
+          "other": 5,
+          "target_steps": 0
+        },
+        {
+          "target": 16,
+          "result": "visited",
+          "time": 19
+        },
+        {
+          "target": 32,
+          "result": "visited",
+          "time": 18
+        },
+        {
+          "target": 41,
+          "result": "excluded",
+          "reason": "incompatible branches",
+          "visited": 16,
+          "other": 5,
+          "target_steps": 65
+        },
+        {
+          "target": 54,
+          "result": "excluded",
+          "reason": "initial halvings and mod 3"
+        }
+      ]
+    }
+  ],
+  "cases": 120000,
+  "finite_box": {
+    "M": 1000000,
+    "image_sizes": [
+      [
+        0,
+        1000000
+      ],
+      [
+        6,
+        401043
+      ],
+      [
+        60,
+        28175
+      ],
+      [
+        100,
+        6781
+      ],
+      [
+        200,
+        259
+      ],
+      [
+        300,
+        6
+      ],
+      [
+        328,
+        2
+      ]
+    ],
+    "rank_bound": 293,
+    "at_k": 274,
+    "rank": 19,
+    "exact_maximum": 224,
+    "witness": 869889,
+    "distinct_on_witness": 227,
+    "never_visited_at_least": 999776
+  }
+}
