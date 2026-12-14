@@ -6,6 +6,15 @@ settled for global letter permutations. No literature priority claimed.
 
 ## Current priorities
 
+### Parity agreement and height changes
+
+[The new results](Agreement-budget.md) remove the residence requirement for the mismatch count. The mean common-prefix estimate still has a local oscillation hypothesis. Consult §14 of the manuscript for precise quantifiers.
+
+1. **Frequent deep excursions.** When many length-$J$ intervals lose or regain a positive fraction of $J$ height bits, the normalized carries between aligned observations may be exponential. Bound their aggregate contribution, or find actual counterfamilies to the unrestricted mean estimate. The two-copy symbolic construction identifies a failure of the first-disagreement test only.
+2. **Use mismatch positions, not just their number.** To strengthen the paired mass bound, control how much new information is charged at mismatches that occur in overlapping windows. A mismatch count growing faster than $\log N$ is still compatible with a divergent orbit. No fixed positive frequency is available.
+3. **Cycle rotations.** Seek an upper bound on the least rotation distance for arithmetic reasons particular to integral cycles. Generic binary words can have large distance at every shift. Test against varying-denominator examples before combining with Corollary 14.4. Determine whether the same method controls families with prescribed sparse shift defects quantitatively.
+4. **Audit and formalize.** Review the two different bases on a minimal subspace in Theorem 14.1, including zero coordinates and all-even runs. Formalize the cut rank inequality and greedy basis selection next. Verify the fixed-exponent alignment argument in Theorem 14.5 separately. Making the number of mismatches a growing dimension directly is unjustified.
+
 ### Effective pooled anchors
 
 [Interval and reflected-shell theorem](Pooled-anchor-packing.md): at most four typed dimer violations of the quarter-power clock per dyadic shell. This is a count, not an effective upper bound on their heights.
@@ -29,7 +38,7 @@ settled for global letter permutations. No literature priority claimed.
 [Theorem 13.3 and finite results](Three-windows.md) give a stronger common image bound and a precise conditional recovery result. The [previous one-child formula](Paired-windows.md#10-what-a-third-constraint-would-need-to-force) still poses a separate question for unconditioned translation trees.
 
 1. **Charge observations across overlapping segments of one orbit.** Compare pairs of windows at many lags with both earlier counts fixed. Try to prove a deficit in the number of new earlier residue bits that must be specified per segment, including segments with large excursions. A proof that simply supplies each past prefix as free information will not address divergence. Test on the 25-bit example where two extra bits leave the same competitors.
-2. **Remove the residence hypothesis in the lag theorem.** Theorem 13.4 allows arbitrary lags and charges every offset in a fixed-ratio band. For a widening band, cumulative count differences may now occupy an unbounded number of groups. Seek a dichotomy between growth of those differences and loss of parity agreement. Test it against $q$ repeated blocks of a length-$q$ upper convergent.
+2. **Updated in §14.** The mismatch result now has no floor. For the remaining mean question, Theorem 13.4 allows arbitrary lags and charges every offset in a fixed-ratio band. For a widening band, cumulative count differences may now occupy an unbounded number of groups. Seek a dichotomy between growth of those differences and loss of parity agreement. Test it against $q$ repeated blocks of a length-$q$ upper convergent.
 3. **Audit the exponent and test more rows.** The grouping in §13 uses separate injectivity inside a group and joint injectivity across groups. Check both under changes in window spacing. For any fixed number of rows, the last nonzero coefficient test needs enough dyadic precision at every possible last index. Track the cost of every transported difference and the increasing height caps before claiming a gain.
 4. **Effective and formal work.** Extend the finite search to unequal precisions. Certify the two-dimensional Cramer bounds and the finite enumeration for the six competing histories in Lean. Then prove the entropy lower bound on Hamming distances for a finite set with injective projections. No claim of formal verification of the Subspace Theorem or the asymptotic result.
 5. **Individual exclusion without height data.** Study predecessor trees capped at earlier visits, with no prescribed future band or terminal selection. Separate gains due to merging from those due to arithmetic. The current fixed-count counterfamily rules out a uniform linear gain from words alone in the absence of height restrictions.
