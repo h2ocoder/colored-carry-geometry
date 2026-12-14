@@ -156,7 +156,15 @@ The remaining cycles have infinite depth. On this box only 1 and 2 remain. This 
 
 A counterexample to deleting excursions is the orbit of 869889. At raw time 103 it visits 32735 with 100 earlier visits inside the box. The clipped depth is only 95. Another failed shortcut was to remove all multiples of three after one visit. Initial halvings can still reach them, for example $6\to3$. For such a target $y$ at depth $k$ one must have $2^k y\le H$.
 
-To exclude a target family, count visits to the box including time zero when applicable. If the family was missed and the count **exceeds** its greatest depth, the exclusion is permanent. For 565 modulo 729 there are 1371 targets in the box and the greatest depth is 48. The first 49 values of the orbit of 27 all lie in the box and miss this family. This is an exact exclusion for that seed. It uses a shared table for the whole box, not just information available from 49 local steps. The [offline explorer](../experiments/visit_explorer.html) reconstructs the table and shows the refinement.
+To exclude a target family, count visits to the box including time zero when applicable. If the family was missed and the count **exceeds** its greatest depth, the exclusion is permanent. For 565 modulo 729 there are 1371 targets in the box and the greatest depth is 48. The first 49 values of the orbit of 27 all lie in the box and miss this family. This is an exact exclusion for that seed. It uses a shared table for the whole box, not just information available from 49 local steps. There is a stronger shortcut. For every edge $x\to P_H(x)$,
+$$
+ d_H(P_H(x))\ge d_H(x)+1
+$$
+in the extended naturals. Append the edge to any history reaching $x$. In particular every subsequent visit has depth at least $d_H(x)+1$, even when the trace we actually observed is short. If $d_H(x)$ is infinite the orbit is already on a cycle of the finite partial map.
+
+For $27\to41$, the depths jump from 15 to 127. A witness is $T^{157}(854034)=41$ with 127 earlier visits to the box. From this common state the two paths agree forever. Thus after just this first observed step of 27, the shared table confines the future in the box to **433** members of $D_H(128)$. The 37037 targets equal to 25 modulo 27 in the box have depth at most 123. Neither 27 nor 41 is one of them. This excludes all 37037 targets permanently. The same argument alone leaves 16 open because its depth is 152. A positive depth test gives no guarantee of a hit.
+
+The [offline explorer](../experiments/visit_explorer.html) reconstructs the table and shows the refinement. For an asymptotic bound on all targets pooled across a starting interval or a ternary class, see the [height operator](Ternary-height-operator.md).
 
 Run from the repository root with assertions enabled.
 

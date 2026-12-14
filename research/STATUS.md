@@ -2,6 +2,15 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Bounded starting classes and all-time targets on 14 December 2026
+
+**Both scalar problems remain open.** The [return argument](Height-and-return-images.md) and [height operator](Ternary-height-operator.md) are in §11 of the manuscript. They allow excursions of arbitrarily long duration.
+
+* **Individual exclusions.** For the first million positive integers, use the greatest possible number of earlier visits before hitting each target. After the shortened step $27\to41$, a second incoming path to 41 leaves only 433 possible later targets in the box by this bound. All 37037 numbers equal to 25 modulo 27 in the box are excluded. Python, C++ and JavaScript agreed on the million depths. The [offline explorer](../experiments/visit_explorer.html) can also pool all starts in a bounded ternary class and follow their complete paths in this graph.
+* **Common late targets.** Put $\alpha=H_2(\log_3 2)$, $J=\lceil\log_2 H\rceil$ and $B_J=2^{\alpha J}J^{-3/2}$. After the first $2J\lceil\log_{5/4}(J+1)\rceil$ visits, all later targets through $H$ belong to a common set of size $O(B_J)$ across all positive starts. A distinct segment of length $n$ must reach height at least a constant times $n^{1/\alpha}\exp(c(\log n)^{1/3})$ for some $c>0$. These are paper proofs.
+* **Averaging and exclusions.** The maximum of compatible real heights at each ternary address contracts in the mean absolute difference of their $3/2$ powers, for a fixed baseline. Ordinary mean distance need not contract strictly. For $1\le X\le H$ the union of all orbits starting through $X$ in one class modulo $q=3^h$ reaches $O(X(1+\log q)/q+B_J)$ targets through $H$, over all future times. The logarithm is necessary in general. For $q=1$ this proves zero relative density when $X=o(H)$. See Theorem 11.4 for the sharper profile and [exact checks](../experiments/pooled_targets_results.json). The error term can still hide an infinite exceptional path.
+* **Verification.** [VisitPacking.lean](../lean/ColoredCarry/VisitPacking.lean) covers synchronization, the shifted injection and integer parity barriers. [HeightOperator.lean](../lean/ColoredCarry/HeightOperator.lean) verifies the finite weighted maximum inequality including the rational contraction factor for the given weight equations. The residue identification, asymptotic estimates and computation are separate. Local build, audit and kernel replay passed on all 22 modules including the import root. Actual GitHub logs at dcca467, [run 49359833543, job 151903550073](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49359833543/job/151903550073), report 1,053 jobs and **722 declarations** within the allowlist. The earlier [run 49355817024](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49355817024) at 00bfa96 passed with 714. The 39-page manuscript compiled twice without warnings.
+
 ## Operator and visit checkpoint on 14 December 2026
 
 **Both scalar problems remain open.** The [operator note](Residue-operators-and-visits.md) and manuscript §10 separate three questions.

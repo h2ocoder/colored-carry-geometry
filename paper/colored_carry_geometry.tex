@@ -22,7 +22,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. Neither the cycle problem nor the divergence problem is settled here.
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator on ternary height profiles gives an asymptotic count of all targets reached from a bounded starting class. Neither the cycle problem nor the divergence problem is settled here.
 \end{abstract}
 \noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
 
@@ -1015,7 +1015,7 @@ This is a heterogeneous extension of the earlier dimer height argument, with a p
 
 If $b\le705$ and $K(b,d)<C=4\cdot10^{15}$, the first determinant bracket in the ranked-valley argument applies to $\Lambda<6b/(2^{71}-1)$ and gives $s\ge397560349370386783$. Thus $H_*>s/C>80\log3$. Since $y_{\min}\ge e^{H_*}/12$, $\Lambda<12b e^{-H_*}<6\cdot164/(3^{70}-1)$. The final determinant bracket gives $s\ge7941964418702608664581>10^{21}$. Then $\Lambda<8460e^{-s/C}$ contradicts Rhin's bound $(2s)^{-14}<\Lambda$ at $10^{21}$ and thereafter by monotonicity. These brackets use the published verification range and logarithmic lower bound from the preceding theorem.
 
-The exact certificate \texttt{sparse\_expansion\_defects.js}, with rational upper bases $317/300,631/500,8/5$, shows that for at most $d=0,1,2,5,10,20,40$ higher tokens, respectively, $b$ must be at least $706,706,699,656,588,459,210$. The $d=0$ case recovers the concurrent ranked dimer result; the other bounds address larger classes. The full proof, table and executed local checks are in \texttt{Sparse-expansion-defects.md}. No new Lean verification or claim of novelty is made. The method does not exclude unrestricted higher-token counts or longer even runs.
+The certificate \texttt{sparse\_expansion\_defects.js} uses rational upper bases $317/300$, $631/500$ and $8/5$. It shows that for at most $d=0,1,2,5,10,20,40$ higher tokens, respectively, $b$ must be at least $706,706,699,656,588,459,210$. The $d=0$ case recovers the concurrent ranked dimer result; the other bounds address larger classes. The full proof, table and executed local checks are in \texttt{Sparse-expansion-defects.md}. No new Lean verification or claim of novelty is made. The method does not exclude unrestricted higher-token counts or longer even runs.
 
 \section{Averaging residues and excluding individual visits}
 
@@ -1138,7 +1138,60 @@ From any point in that strip the probability of remaining inside for $\ell=\lcei
 By uniform distortion, a positive trajectory with $M_t=3^{s_t}/2^t=O(t^{1/\alpha}(\log t)^A)$ for any fixed real $A$ must therefore repeat. This improves the inverse-series test, which permits the model $t^{1/\alpha}(\log t)^2$. It supplies no reason for arbitrary positive seeds to obey such an envelope. The accompanying note \texttt{Height-and-return-images.md} also constructs $2^{\alpha J-O(J^{1/3})}$ different starts confined for one $J$-step window with a prescribed odd congruence of up to $O(J^{1/3})$ bits. Their endpoints need not be distinct.
 
 \paragraph{Finite exclusions.}
-For $H=10^6$, removing zero-indegree vertices in the first-return graph gives $|D_H(100)|=1414$. Deleting excursions instead gives only 679 targets. For example $869889$ visits $32735$ at step 103 with 100 earlier visits in the box, although without excursions this target admits at most 95 earlier visits. The 1371 targets congruent to 565 modulo 729 in the box admit at most 48 earlier visits. The orbit of 27 misses this class at steps 0 through 48, all in the box, so it can never visit those targets. Independent Python and C++ passes agree on every target depth. The Lean module \texttt{VisitPacking} checks the return synchronization, shifted counting injection, dyadic uniqueness and integer barrier inequalities. The asymptotic deductions are paper proofs.
+For $H=10^6$, removing zero-indegree vertices in the first-return graph gives $|D_H(100)|=1414$. Deleting excursions instead gives only 679 targets. For example $869889$ visits $32735$ at step 103 with 100 earlier visits in the box, although without excursions this target admits at most 95 earlier visits. Let $d_H(y)=\sup\{k:y\in D_H(k)\}$. Every return edge increases depth by at least one, allowing infinity, since any incoming history continues along that edge. The first step $27\to41$ meets another history from $854034$ at step 157 with 127 earlier visits. Every later visit therefore belongs to $D_H(128)$, of size 433. All 37037 targets equal to 25 modulo 27 in the box have depth at most 123 and the first two values miss them. This excludes the whole family using one observed step and the shared table. Independent Python and C++ passes agree on every target depth. The Lean module \texttt{VisitPacking} checks the return synchronization, shifted counting injection, dyadic uniqueness and integer barrier inequalities. The asymptotic deductions are paper proofs.
+
+\subsection{A contracting operator for the union over all times}
+
+Fix $q=3^h$, $h\ge0$, and a starting residue $c$. Let $U_{q,c}(X,H)$ count the distinct positive targets at most $H$ reached at any time from any $1\le n\le X$ with $n\equiv c\bmod q$. Include time zero and all excursions. On $\Z_3$ with normalized Haar measure $\mu$ put $g(y)=1_{y\equiv c\bmod q}$. For nonnegative functions define
+\[
+ (\mathcal B_g f)(y)=\max\left\{g(y),\ \frac{f(2y)}2,\
+ \frac32 f\left(\frac{2y-1}3\right)\ \text{if }y\equiv2\bmod3\right\},
+\]
+omitting the third entry off its domain. The maximum counts overlapping histories by their greatest relative height. Put $f_l=\mathcal B_g^l g$ and $v_l=\mathcal B_0^l g$, so $f_l=\max_{0\le t\le l}v_t$.
+
+\begin{lemma}\label{lem:heightcontract}
+For $1\le p\le2$ the distance $d_p(u,v)=\int|u^p-v^p|\,d\mu$ on nonnegative $L^p$ functions satisfies
+\[
+ d_p(\mathcal B_g u,\mathcal B_g v)\le \gamma_p d_p(u,v),
+ \qquad \gamma_p=2^{-p}(1+3^{p-1}).
+\]
+This constant is sharp and is less than one precisely in the interior of the indicated interval.
+\end{lemma}
+\begin{proof}
+Powers commute with maxima. Bound the absolute difference by the sum of the two branch differences. Doubling preserves measure and the odd branch samples the whole domain on a third of the addresses. This gives the estimate. For equality take $u,v$ equal to $6,4$ respectively on $0\bmod3$ and both 1 elsewhere. The affected even and odd branches strictly dominate on disjoint classes $0\bmod3$ and $5\bmod9$, respectively. Finally $\gamma_p$ is strictly convex with $\gamma_1=\gamma_2=1$.
+\end{proof}
+
+Use $p=3/2$, $\gamma=(1+\sqrt3)/(2\sqrt2)$ and $\delta=\gamma^{2/3}<2^{-1/32}$ since $\gamma^2<14/15$ and $(14/15)^{32}<1/8$. Applying the lemma with zero baseline yields
+\[
+ \int v_t\,d\mu\le\left(\int v_t^{3/2}\,d\mu\right)^{2/3}\le q^{-2/3}\delta^t.
+\]
+Thus $f_\infty=\sup_l f_l$ is in $L^{3/2}$ and is the unique fixed point up to null sets, by monotone passage to the limit and contraction. Write $F_{q,c}(r)=\int\min(r,f_\infty)\,d\mu$ for $1\le r\le\infty$.
+
+\begin{theorem}\label{thm:alltargets}
+With the notation of Theorem~\ref{thm:common}, uniformly in $1\le X\le H$, $q=3^h$ and $c$, put $A=Xq^{-2/3}$. Then
+\begin{align*}
+ U_{q,c}(X,H)&=XF_{q,c}(H/X)+O\left(B_J+(1+A)^{32/33}\log^2(2X)\right),\\
+ U_{q,c}(X,H)&\ll X(1+\log q)/q+B_J.
+\end{align*}
+In particular the union of all orbits starting at most $X=o(H)$ meets a vanishing fraction of $[1,H]$.
+\end{theorem}
+\begin{proof}
+For a length-$t$ word with $s$ odd inputs write $2^t y=3^s x+C$, $0\le C<2^t3^s$, and $M=3^s/2^t$. The exact endpoint condition is
+\[
+ 2^t y\equiv C+3^s c\pmod{q3^s},\qquad C/2^t<y\le MX+C/2^t.
+\]
+Indeed the recovered positive integer input has the required bits by reducing modulo 2 and stripping the first step repeatedly. Removing the real shift from both ends of this interval changes at most two members of the progression, even after clipping at $H$. The congruence retains $C$ unchanged. Stripping the last step gives precisely the recursion for $f_l$, the maximum of $M$ over compatible words through length $l$.
+
+Ternary cylinders are disjoint or nested. Keep the greatest height on each cylinder, clipping at $H/X$. Count its progression only between the greatest height on its proper ancestors (zero if absent) and its own height, scaled by $X$, whenever the latter is larger. These disjoint layers cost at most one rounding error each. The union through $l$ has size $X\int\min(H/X,f_l)\,d\mu+O(2^l)$. At time exactly $l$, without clipping, the number of states is $O(A\delta^l+2^l)$ by the same argument with $v_l$.
+
+Choose $l=\lfloor(32/33)\log_2\max(1,A)\rfloor$. The latter bound is $O((1+A)^{32/33})$. Count the first $K=2JL$ subsequent visits per state. All later targets belong to the same $D_H(K)$ by Theorem~\ref{thm:common}. Extending to all times therefore costs $O(K(1+A)^{32/33}+B_J)$. For $X\le\sqrt H$ the first term is absorbed by $B_J$, and otherwise $K\ll\log^2(2X)$. Replacing $f_l$ by $f_\infty$ costs $O(A\delta^l)$ by the geometric tail.
+
+Also $\int v_t\le1/q$ by the lemma at $p=1$. Sum this until $\delta^t\le q^{-1/3}$ and then use the geometric bound. Thus $F_{q,c}(\infty)\ll(1+\log q)/q$. For $q\le X^{1/16}$ the second error term is $O(X/q)$, since $X^{-1/33}q^{35/99}\log^2(2X)$ is bounded. Otherwise it is $O(B_J)$ since $92/99<\alpha$ by $\rho<7/11$ and $11^{99}>2^{92}7^{63}4^{36}$.
+\end{proof}
+
+The logarithm is necessary for most starting classes. Put $m=\lfloor h/4\rfloor$. The endpoint residues modulo $q$ for all words through length $m$ are distinct outside at most $2\cdot24^m=o(q)$ exceptional starting classes. Indeed clear denominators to $2^m$. For two different slopes the coefficient of $c$ in the difference is nonzero of magnitude at most $6^m$, bounding the number of solutions modulo $q$. Equal slopes force equal lengths and odd counts. The scaled carries are then distinct and less than $6^m\le q$, since the first odd position is the valuation at 2 of the carry and its term can be removed recursively. There are fewer than $2\cdot4^m$ pairs. On the nonexceptional classes at least half the words at each time have $s\le t/2$, so their slopes are at most 1. Each contributes $1/(q2^t)$ on its own cylinder even with the cap $r=1$. Hence $F_{q,c}(r)\ge(m+1)/(2q)$. Taking $H=X=q^{40}$ disproves a uniform bound $O(X/q+B_J)$.
+
+For $q=1$, integrating to depth 24 and bounding the omitted mass by prefix counts gives $1.554528\le F_{1,0}(\infty)\le1.627803$. This is a computational enclosure for a limiting coefficient. The proof and reproducible calculations are in \texttt{Ternary-height-operator.md}. The Lean module \texttt{HeightOperator} proves the finite sum inequality in power coordinates for a permuted triple copy and one odd lookup, including a normalized bound $29/30$ for the $3/2$ weights. The identification of the ternary indexing, analytic estimates and all-time theorem are paper arguments. The term $B_J$ can accommodate an entire exceptional orbit when a congruence isolates a single seed.
 
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.

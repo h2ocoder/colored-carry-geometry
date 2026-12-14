@@ -6,9 +6,30 @@ settled for global letter permutations. No literature priority claimed.
 
 ## Current priorities
 
+### Bounded starting classes and target exclusion
+
+The operator follow-up now has a [uniform all-time bound and profile](Ternary-height-operator.md). The [common return image](Height-and-return-images.md) is the residual term. Keep the following questions in priority order.
+
+1. **Control mergers across windows.** Try to beat the entropy exponent for the common return image by counting distinct endpoints after two consecutive windows. Test a joint constraint on the carried ternary address and the next dyadic prefix. Distinct admissible starts alone are insufficient by the confined CRT construction. A strict reduction in the exponent, even on a restricted family, would affect the range where the pooled theorem gives an asymptotic.
+2. **Separate deep targets by origin.** Bound the intersection of the late image with histories reachable from a specified starting progression. First target an improvement for $X$ just below $B_J$. A bound independent of $H$ for each fixed seed would already resolve divergence. A contraction for two functions using the same baseline supplies no such bound.
+3. **Formal verification.** Instantiate the finite weighted maximum inequality at ternary residues, then prove disjoint layer counting with an error per word and the shared-tail depth inequality for a partial return map. Axiom audit and replay must still pass.
+4. **Cycle problem.** Combine the capped common image with restrictions on the sparse higher runs in the concurrent [defect bound](Sparse-expansion-defects.md). A lower bound on peak height by itself does not exclude a cycle. Continue to seek an upper bound or an independent arithmetic contradiction.
+
+**Checks and failures.** The [return-depth record](../experiments/return_depth_results.json) shows why removing excursions loses genuine visits. Ordinary mean distance and the power-two distance can be preserved exactly. Most sufficiently fine starting classes require a logarithmic factor in the all-time bound. The power-contraction residual at depth 24 gives a weaker numerical enclosure than counting strictly expanding prefixes. The latter only prunes unrestricted starting classes in the current calculation. Commands appear in both notes. Run the offline logic check with Node from the repository root.
+
+~~~sh
+node experiments/check_visit_explorer.cjs
+cd lean
+lake build
+lake env lean Audit.lean
+lake env leanchecker -v ColoredCarry
+~~~
+
+### Other scalar work
+
 See [STATUS](STATUS.md) for the current queue, verification scope and CI logs. The next question is whether the fixed-window loss in the signed trace can be made effective on legal trajectories. Keep the dimension fixed when using Evertse. The elementary height comparison gives no such uniform loss. The scalar question needs a reason forcing the excluded configurations, particularly when the surplus is large.
 
-**Operator follow-up.** Quantify reachable target sets for a fixed congruence with a bounded interval of lifts. The unrestricted support theorem fails to distinguish individual seeds. Test whether sublinear height windows or a sequence of compatible refinements give a genuinely new restriction beyond the existing shift bound. For formalization, connect the centered contrast to the CRT counting bijection and verify the ordered-color version.
+**Residue averaging.** Connect the centered contrast to the CRT counting bijection and verify the ordered-color version in Lean. Keep this separate from the extremal height operator.
 
 ## Results by iteration
 
