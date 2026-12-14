@@ -1,0 +1,126 @@
+{
+  "invariants": {
+    "lattice_points": 19881,
+    "invariant_fibers": 5041,
+    "divisibility_checks": 198810
+  },
+  "cells": [
+    {
+      "k": 3,
+      "s": 2,
+      "D": -1,
+      "prime_power_factors": [],
+      "binary_rotation_classes": 1,
+      "binary_words": 3,
+      "colorings": 27,
+      "marked_scalar_points": 3,
+      "counts_mod": {
+        "1": 27
+      },
+      "words_by_joint_count": {
+        "9": 3
+      },
+      "norm_hits": 27,
+      "norm_only_false_positives": 0,
+      "polarity_counts": {
+        "1": 18,
+        "-1": 9
+      }
+    },
+    {
+      "k": 5,
+      "s": 3,
+      "D": 5,
+      "prime_power_factors": [
+        5
+      ],
+      "binary_rotation_classes": 2,
+      "binary_words": 10,
+      "colorings": 270,
+      "marked_scalar_points": 0,
+      "counts_mod": {
+        "5": 0
+      },
+      "words_by_joint_count": {
+        "0": 10
+      },
+      "norm_hits": 0,
+      "norm_only_false_positives": 0,
+      "polarity_counts": {}
+    },
+    {
+      "k": 8,
+      "s": 5,
+      "D": 13,
+      "prime_power_factors": [
+        13
+      ],
+      "binary_rotation_classes": 7,
+      "binary_words": 56,
+      "colorings": 13608,
+      "marked_scalar_points": 0,
+      "counts_mod": {
+        "13": 96
+      },
+      "words_by_joint_count": {
+        "0": 40,
+        "6": 16
+      },
+      "norm_hits": 192,
+      "norm_only_false_positives": 96,
+      "polarity_counts": {
+        "1": 48,
+        "-1": 48
+      }
+    },
+    {
+      "k": 11,
+      "s": 7,
+      "D": -139,
+      "prime_power_factors": [
+        139
+      ],
+      "binary_rotation_classes": 30,
+      "binary_words": 330,
+      "colorings": 721710,
+      "marked_scalar_points": 11,
+      "counts_mod": {
+        "139": 33
+      },
+      "words_by_joint_count": {
+        "0": 319,
+        "3": 11
+      },
+      "norm_hits": 99,
+      "norm_only_false_positives": 66,
+      "polarity_counts": {
+        "-1": 33
+      }
+    },
+    {
+      "k": 19,
+      "s": 12,
+      "D": -7153,
+      "prime_power_factors": [
+        23,
+        311
+      ],
+      "binary_rotation_classes": 2652,
+      "binary_words": 50388,
+      "colorings": 26778249108,
+      "marked_scalar_points": 0,
+      "counts_mod": {
+        "23": 50638971,
+        "311": 271890,
+        "7153": 1482
+      },
+      "words_by_joint_count": {
+        "0": 50141,
+        "6": 247
+      },
+      "pooled_independence_prediction": 514.1572090714752,
+      "conditional_on_word_independence_prediction": 510.98220122271334,
+      "joint": 1482
+    }
+  ]
+}
