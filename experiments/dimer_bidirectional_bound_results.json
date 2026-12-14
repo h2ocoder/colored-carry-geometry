@@ -1,0 +1,13 @@
+{
+  "b_excluded_through": 370,
+  "W_floor": "325099228",
+  "W_upper": "325200000",
+  "s0": "137500000000",
+  "starts": 41667,
+  "circuits": 1986,
+  "endpoint": 1986,
+  "forward": 1986,
+  "backward": 1986,
+  "maxU": 7,
+  "maxV": 6
+}
