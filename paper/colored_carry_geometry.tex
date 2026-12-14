@@ -18,11 +18,11 @@
 \definecolor{tealfig}{HTML}{147D73}\definecolor{violetfig}{HTML}{7556AB}\definecolor{orangefig}{HTML}{BD7024}
 \title{\textbf{Colored Carries and the Geometry of Periodic Points\\in an Eisenstein Extension of the Collatz Map}}
 \author{Working manuscript for the Collatz research project\\\small Author attribution to be confirmed}
-\date{December 13, 2026 \quad\textbullet\quad Draft 0.1}
+\date{December 14, 2026 \quad\textbullet\quad Draft 0.2}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. These results give a geometric refinement of the classical rational-cycle criterion, not a proof of the Collatz conjecture.
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. We prove eventual periodicity for rational points in binary fibers of Hausdorff dimension below one and classify rationality-preserving letter permutations. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. These results give a geometric refinement of the classical rational-cycle criterion, not a proof of the Collatz conjecture.
 \end{abstract}
 \noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
 
@@ -188,12 +188,169 @@ Assign odd positions in $S$ to color $1$ and the others to color $\omega$. The f
 \end{proof}
 The density $2^{s-k}$ of allowable residue classes does not guarantee an allowable split in the finite interval $[1,n-1]$. For $n=27$, for example, 26 initial positive splits reduce to two after 24 steps and to zero after 25 steps; the scalar orbit first falls below 27 only at step 59. These facts can be reproduced by keeping the set of live first coordinates: at an odd scalar step send $a$ to $(3a+(a\bmod2))/2$, and at an even scalar step keep only even $a$ and halve it. Thus the assertion that a nondegenerate two-color lift always survives until the first drop is false.
 
+\section{Critical dimension of a binary fiber}
+Extend \eqref{eq:map} to $\E_2=\Z_2[\omega]$, with distance $2^{-k}$
+when $k$ is the largest depth of agreement modulo $2^k\E_2$ (distance
+zero for equal points). Call a state rational if both coordinates are
+rational, hence have a common positive odd denominator. For $c\in\mathcal A$
+put $m_0=1$ and $m_c=3$ for $c\ne0$. Each inverse branch
+$y\mapsto(2y-c)/m_c$ is a similarity of ratio $1/2$ onto the class of
+$c$ modulo 2. Thus the full itinerary map $Q$ identifies length-$k$
+cylinders with residue classes modulo $2^k$. Completeness gives a unique
+point for every infinite word. This is the four-letter analogue of
+scalar parity coding \cite{bernstein}. In particular an eventually
+periodic full code forces eventual periodicity of the state.
+
+\begin{theorem}[Critical dimension]
+Let $X_w$ consist of points with binary itinerary $w$, recording only
+whether the correction is nonzero. Write $s_k$ for the number of ones
+among the first $k$ digits. Then
+\[
+ d=\dim_H X_w=\liminf_{k\to\infty}\frac{s_k}{k}\log_2 3.
+\]
+If $d<1$, every rational point of $X_w$ is eventually periodic.
+\end{theorem}
+\begin{proof}
+There are $3^{s_k}$ allowed depth-$k$ cylinders. For $t$ above the stated
+lower limit their total $t$-cost tends to zero along a subsequence.
+For positive $t$ below it, independent uniform choices at the ones give
+each allowed cylinder mass $3^{-s_k}\le C 2^{-kt}$ for a fixed $C$.
+Any nonempty set of positive diameter lies in a cylinder of that diameter,
+and singletons have zero mass in this case. Summing over any cover proves
+the lower bound, with dimension zero automatic when the lower limit vanishes.
+
+Put $S_k=s_k\log 3-k\log 2$. Choose $0<\eta<(1-d)\log 2$.
+Then $S_k+\eta k$ is unbounded below. At each of its infinitely many
+strict record minima $n$, one has $S_n-S_j\le-\eta(n-j)$ for $0\le j\le n$.
+Iterating the affine rule with corrections $c_i$ gives, in the real
+coordinate max norm,
+\[
+ z_n=e^{S_n}z_0+\tfrac12\sum_{i=0}^{n-1}c_i e^{S_n-S_{i+1}},
+ \qquad
+ \|z_n\|_\infty\le e^{-\eta n}\|z_0\|_\infty+
+ \frac{1}{2(1-e^{-\eta})}.
+\]
+For $z_0\in q^{-1}\E$ with $q$ odd, each selected numerator
+$m_{c_i}qz_i+qc_i$ is even in $\E$. All record states therefore lie
+in a bounded subset of the same discrete lattice. Two coincide.
+\end{proof}
+
+The integer formulation used in Lean asks for some fixed integer $K>0$
+such that for every $C,N\in\mathbb N$ there is $n\ge N$ with
+$C(K+1)^n3^{s_n}<(2K)^n$. Indeed the logarithm of the ratio without
+$C$ is $S_n+n\log(1+1/K)$. For $d<1$ choose $K$ making this tilt
+smaller than $(1-d)\log 2$. Conversely $C=1$ gives
+$d\le1-\log_2(1+1/K)<1$. Neither argument handles equality.
+
+\section{Complementary parities and symbolic symmetry}
+For rational scalar trajectories $x_i,y_i$ with odd denominators,
+assume exactly one is odd at every time. If neither repeats, each
+eventually leaves every bounded interval by discreteness. When both
+magnitudes exceed one, with $x_i$ odd, we have
+\[
+ |x_{i+1}y_{i+1}|\le(3+1/|x_i|)|x_i y_i|/4<|x_i y_i|.
+\]
+The other case is symmetric. The products lie in a fixed discrete
+lattice, so one orbit repeats. Complementation transfers eventual
+periodicity of its parity word to the other. Scalar parity coding is
+injective by the same inverse-branch argument, so both orbits repeat.
+
+\begin{theorem}[Letter permutations]
+Among the $24$ maps $Q^{-1}\sigma Q$ obtained by permuting individual
+letters, exactly the six fixing zero take every rational state to a
+rational state.
+\end{theorem}
+\begin{proof}
+The permutations fixing zero are generated by rotation and conjugation,
+the Weyl group of the $A_2$ weight lattice with weights
+$(2a-b,2b-a,-a-b)/3$ for $a+b\omega$. They act integrally and commute
+with $F$. Suppose $\sigma(c)=0$ for a nonzero $c$, and choose another
+nonzero letter $e\ne c$. In the basis $(c,e)$ consider the two lattice
+points with coordinates $(1,-2)$ and $(-2,1)$. On $a+b=-1$ parities
+are opposite and the formula becomes
+\[
+ (a,-1-a)\longmapsto(U(a),-1-U(a)),\qquad
+ U(a)=(3a+(a\bmod 2))/2.
+\]
+The positive coordinate grows strictly, so neither full code is eventually
+periodic. Their letters are exchanged at every time. After relabeling,
+both codes use only $0$ and $\sigma(e)$, hence lie on the scalar axis
+$\Z_2\sigma(e)$ by inverse iteration. Their scalar parities are
+complementary. If both images were rational the preceding descent would
+make both codes eventually periodic, a contradiction.
+\end{proof}
+This gives a pair of witnesses with at least one irrational image for
+each excluded permutation. It does not identify which one. On the scalar
+axis, rationality of the parity complement of a given rational point is
+equivalent to eventual periodicity of that point. The reverse implication
+uses the rational affine fixed point of a periodic block and rational
+inverse branches for its prefix. Thus requiring this preservation on all
+positive integers would already assume eventual periodicity, leaving
+cycle exclusion separate.
+
+\subsection{A finite obstruction for simultaneous approximations}
+The infinite descent alone gives no explicit precision bound. We derive
+one for the two witnesses above, allowing any positive integer $a$ in
+place of $1$. Put $a_i=U^i(a)$. Let scalar starts $x/q,y/r$, with
+integer numerators and positive odd denominators, realize the first $L$
+parities of $(a_i)$ and their complements respectively. Keep the
+denominators fixed and denote the evolving numerators by $x_i,y_i$.
+
+\begin{theorem}[Simultaneous height bound]\label{thm:precision}
+Suppose $1\le m\le L$ and $2^{L-m}>a_m-a$. Set $n=m-1$ and
+\[
+ B_q(n)=\prod_{j=1}^n\left(1+\frac{q}{3(2\lceil j/2\rceil-1)}\right).
+\]
+Then
+\[
+ |xy|\ge\frac{(4/3)^n}{B_q(n)B_r(n)},\qquad
+ n<60\max(|x|,|y|,q,r).
+\]
+\end{theorem}
+\begin{proof}
+If $x_i=x_j$ for $0\le i<j\le m$, the two line tails agree in parity
+for $L-j$ steps. At each such step their difference is multiplied by
+$3/2$, so $2^{L-j}$ divides $a_j-a_i$. This contradicts
+$0<a_j-a_i\le a_m-a<2^{L-m}$. The same argument works for $y$ since
+complementation preserves equality of bits. Thus each list through
+time $m$ is repetition-free. Neither list contains zero through time
+$n$, as zero is fixed.
+
+At an $x$-odd step the product of absolute numerators grows by at most
+$(3/4)(1+q/(3|x_i|))$, and symmetrically at a $y$-odd step.
+Among distinct signed odd integers each absolute value occurs at most
+twice. Sorting the odd magnitudes therefore bounds the correction
+product by $B_q(n)B_r(n)$. Since $|x_ny_n|\ge1$, this proves the first
+inequality.
+
+Write $H_*=\max(|x|,|y|,q,r)$. Since $2\lceil j/2\rceil-1\ge j/2$,
+\[
+ B_q(n)\le\prod_{j=1}^n(1+q/j)=\binom{n+q}{q}
+ \le (17/16)^n17^q,
+\]
+using the degree-$q$ term of
+$(1+1/16)^{n+q}$. Hence
+$(7/6)^n\le ((4/3)(16/17)^2)^n\le H_*^2 17^{2H_*}$.
+Now $(7/6)^5>2$, $H_*^2\le4^{H_*}$ and $2^{12}>4\cdot17^2$,
+so $n\ge60H_*$ is impossible.
+\end{proof}
+
+Since $a_m+1\le(3/2)^m(a+1)$, any positive $m\le L$ with
+$3^m(a+1)\le2^L$ suffices. For fixed $a,q,r$ the binomial bounds
+are polynomial in $n$, so the required numerator product grows at
+least exponentially in $L$ for the largest such $m$. The estimate
+concerns the pair, with no individual irrationality conclusion.
+For $a=1$ the first three bits are $101$, also realized by the scalar
+cycle $1,2,1,2$. This rules out assuming distinctness over the full
+prefix. Even at complementary steps strict contraction can fail at
+small heights, as the pair $(1,2)$ simply swaps.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
 A possible further direction is to bound zero-sum subset counts or the geometry of extremal integral candidates uniformly as $k$ grows, in a way that incorporates real height and not just modular data. For the scalar no-cycle problem the required vertex exclusion remains $D\nmid H$ for every relevant nontrivial positive word. The nonexistence of divergent scalar orbits is a separate unresolved problem. Neither is implied by the results here.
 
-\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The experiments were rerun for this draft; the proofs are mathematical arguments and have not been formalized in Lean. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
+\paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. Lean kernel replay covers the subcritical implication in fixed odd denominator coordinates, the expanding line, complementary scalar periodicity and the obstruction to simultaneous rational realization of the two parity streams. The dimension calculation, identification of the symbolic action and Theorem~\ref{thm:precision} are paper proofs. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
 
 \begin{thebibliography}{9}\small
 \bibitem{terras} R.~Terras, A stopping time problem on the positive integers, \emph{Acta Arithmetica} 30 (1976), 241--252. \href{https://doi.org/10.4064/aa-30-3-241-252}{doi:10.4064/aa-30-3-241-252}.

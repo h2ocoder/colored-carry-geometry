@@ -1,0 +1,58 @@
+{
+  "line_pairs": 576,
+  "prefixes": {
+    "tests": 24550,
+    "integer_sample": [
+      {
+        "length": 8,
+        "m": 4,
+        "x": 89,
+        "y": 122,
+        "product_lower_ceiling": 1
+      },
+      {
+        "length": 16,
+        "m": 9,
+        "x": 29785,
+        "y": -5510,
+        "product_lower_ceiling": 2
+      },
+      {
+        "length": 32,
+        "m": 19,
+        "x": 317355097,
+        "y": 1750592122,
+        "product_lower_ceiling": 14
+      },
+      {
+        "length": 64,
+        "m": 39,
+        "x": -7991542890257288103,
+        "y": 4816204395649165946,
+        "product_lower_ceiling": 2669
+      }
+    ]
+  },
+  "counterexamples": {
+    "no_strict_drop_q1_r1": [
+      1,
+      2,
+      2
+    ],
+    "no_strict_drop_q3_r1": [
+      1,
+      2,
+      3
+    ],
+    "repeat_before_end": [
+      3,
+      0,
+      [
+        1,
+        2,
+        1,
+        2
+      ]
+    ]
+  }
+}
