@@ -2,6 +2,18 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Heterogeneous repeated motifs and position-sensitive bounds (14 December 2026)
+
+[Proof](Heterogeneous-motif-position-bounds.md), [exact script](../experiments/motif_position_bound.js), [observed output](../experiments/motif_position_bound_results.json). Under single even runs, any expanding motif M of C_a labels a>=2 has affine map (Nx+c)/D, N=3^S, D=2^k, 0<c<=L=N-D. For t repeats, D^t(Lz+c)=N^t(Lx+c), D^t|Lx+c. With Q=tS and H=log(6(x+1)), (t-log_2 3)S log2<=H and H(z)<=H+(log_2 3-1)Q log2. Uniform (q,h) with Q log2<=qH, H(z)<=hH are (5,4) for t>=2, (15/7,16/7) for t>=3, (5/4,7/4) for t>=8. No restriction on motif length, label size or internal alternation. The stronger t>=3 pair for t=2 is unproved; sample did not refute it. No analogous uniform clock for arbitrary t=1 follows from this argument.
+
+Retain positions rather than a common global forward penalty: with i the expanding stretch and p the preceding exceptional-block count, insert empty B slots and bound their start heights by f(i,p)H_* and following block starts by g(i,p)H_*, where f=min(mu^(i-1+p)h^p,nu^(b+1-i)), g=min(mu^(i+p)h^p,nu^(b+1-i)). Since s<5V/2+3Q, the maximal weight K_pos of a monotone path from (1,0) to (b,d), with node weights 5f/4 and horizontal weights 9qg/2, gives s<K_pos H_* for at most d blocks. It is monotone in b,d and computable by exact O(b*d) DP. This improves prior bounds for the same constant-label/singleton classes as well as permitting heterogeneous repeated motifs.
+
+Using the existing determinant-gap/transcendence implication for b<=705 and K_pos<=4e15 with published verification through 2^71, the raw minimum b for d<=1,2,5,10,15,20 motifs repeated at least twice is 706,680,601,470,340,209; for at least three repeats (also arbitrary multiplicities of constant-label higher blocks) 706,700,652,572,492,412; for at least eight repeats 706,706,676,620,565,509. Combine any weaker raw bound with the general single-even-run bound 165. External inputs not re-executed. One heterogeneous repeated motif with only two copies still requires b>=706.
+
+Executed 331 heterogeneous motifs, 2979 integral blocks, 66474 actual complete runs, 993 long-block checks; DP agrees with 1844 enumerated allocations on 120 small grids, 532 exact grid evaluations and all bracket/tail assertions passed. Preliminary floating-point DP agreed but is not the certificate. The stronger t=2 constants had no counterexample in this finite sample and remain unproved. Repeated affine-word divisibility and dimer propagation are prior art; novelty of this combination unestablished.
+
+Initial head 4de97936, actual CI 49373033286 job 151950733894 reread: 1054 jobs, 792 audited declarations, allowed axioms only, lint skipped. No push workflow at initial head; no Lean/workflow changes from 587d279 to it. No new Lean source changes or kernel verification in this pass. Manuscript updated without compiling this revision, concurrent paired-window and critical-dimension/product results preserved. Next improve t=2 via joint prefix/carry constraints or charge unrepeated motifs by arithmetic anchors; also investigate exact mixed (q,h) positional allocations. Both scalar problems remain open, no new divergence result.
+
 ## Two-window checkpoint on 14 December 2026
 
 **Both scalar problems remain open.** The [paired-window note](Paired-windows.md) and manuscript §12 give a paper proof of a strict power saving. Independent review is needed, especially of the grouping in §5 and the external Diophantine input.
