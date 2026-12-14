@@ -2,6 +2,12 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Simultaneous reduced-shift clocks (14 December 2026)
+
+[Proof](Joint-shift-anchors.md), [exact experiment](../experiments/joint_shift_anchors.js), [output](../experiments/joint_shift_anchors_results.json). Fix a finite dictionary of expanding single-even motifs and A=10. At an actual positive integer interface y after t copies of I and before u copies of J, the two anchors imply U=N_I^t divides q_I*y+m_I and V=D_J^u divides q_J*y+m_J. Apply the dimension-two p-adic Subspace Theorem (Evertse, Notes, Thm 11.1.2) to (y,1): the product of independent local forms at infinity, 2, 3 is <=y/(UV). Each exceptional rational line contains at most one such vector. Thus log(UV)<=(1+epsilon)log y+C uniformly for fixed dictionary, with C ineffective, and C=0 for sufficiently large y. For equal shifts UV divides q*y+m exactly. In the dimer case the valley charge is u_i log3+v_i log8 and the peak charge v_i log9+u_(i+1)log4; analogous heterogeneous formulas in note. No new explicit cycle exclusion. CRT reconstruction realizes actual positive segments with y<=UV for sufficiently large incoming t, proving the leading exponent optimal for open segments. Not a cycle counterfamily.
+
+Executed 20,736 integral interfaces, 587,520 complete runs and 1,645,056 odd steps, no assertion failures. Of 18,432 distinct-shift cases, 56 violate (UV)^4<=y^5, including y=256472363717 for C2^8 then C5^4. Thus the ineffective exceptional threshold cannot be silently dropped. Prior nonlocal dimer dual-anchor concentration work credited (rStation 190, Nov 21 2026); application novelty not established. Initial head 3c88621 contained concurrent three-window results; no Lean/workflow changes versus built 3337ceb. Actual run 49392665881 job 152020778799: 1056 build jobs and 822 audited declarations, lint skipped. No new Lean verification. Manuscript paragraph integrated but not compiled in this pass. Neither scalar problem resolved.
+
 ## Three observations on an individual trajectory (14 December 2026)
 
 **Both scalar problems remain open.** See [the research note](Three-windows.md), manuscript §13 and [reproduction commands](Three-windows.md#6-reproduction-and-next-questions). The following updates supersede the earlier paired-window cutoff and exponent.
