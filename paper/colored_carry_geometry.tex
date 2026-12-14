@@ -1017,6 +1017,28 @@ If $b\le705$ and $K(b,d)<C=4\cdot10^{15}$, the first determinant bracket in the 
 
 The certificate \texttt{sparse\_expansion\_defects.js} uses rational upper bases $317/300$, $631/500$ and $8/5$. It shows that for at most $d=0,1,2,5,10,20,40$ higher tokens, respectively, $b$ must be at least $706,706,699,656,588,459,210$. The $d=0$ case recovers the concurrent ranked dimer result; the other bounds address larger classes. The full proof, table and executed local checks are in \texttt{Sparse-expansion-defects.md}. No new Lean verification or claim of novelty is made. The method does not exclude unrestricted higher-token counts or longer even runs.
 
+\subsection{Charging repeated higher-label blocks rather than tokens}
+The preceding sparse-defect bound can instead count maximal blocks of identical higher labels. For $a\ge3$, set $N=3^a$, $D=2^{a+1}$, $L=N-D$, $c=3^{a-1}-2^{a-1}$. For a legal normalized segment $C_a^t$ from $x>0$ to $z>0$, its affine recurrence gives
+\[
+ D^t(Lz+c)=N^t(Lx+c),\qquad D^t\mid Lx+c.
+\]
+Since $Lx+c\le 3^a(x+1)$, this yields $(t-\eta)a\log2\le H(x)$, with $\eta=\log_2 3<8/5$ and $H(x)=\log(6(x+1))$. The first token separately gives $a\log2\le H(x)$. Writing $Q_0=at$, for $t=1,2$ use the first clock; for $t\ge3$ use $t/(t-\eta)\le15/7$, and for $t\ge8$ use $t/(t-\eta)\le5/4$. As $z+1\le(N/D)^t(x+1)$, these imply $Q_0\log2\le qH(x)$ and $H(z)\le hH(x)$ for $(q,h)=(15/7,16/7)$ at arbitrary multiplicity, or $(5/4,7/4)$ when every multiplicity is at least eight. The singleton pair $(1,8/5)$ recovers the preceding result. The naive singleton clock fails for a legal $C_6^2$ at $x=245$, and the singleton height factor $8/5$ fails for $C_{14}^2$ at $x=849237$.
+
+Now let $d$ count maximal same-label higher blocks, not individual higher tokens, and retain $b,V,Q$ as before. With $\mu=\log_8 9$, $\nu=\log_3 4$, set $w_i=\min(\mu^{i-1},\nu^{b+1-i})$, $W_b=\sum_iw_i$, $M_b=\max_iw_i$, $G=\mu(\mu h)^d$. As each expanding stretch with $d_i$ higher blocks has at most $d_i+1$ maximal $B$ chains, the same forward/backward argument bounds every event start in stretch $i$ by $G w_i H_*$, with $H_*=H(y_{\min})$. Charging primary and extra $B$ chains separately gives $V\log8\le G(W_b+dM_b)H_*$ and $Q\log2\le qGdM_bH_*$. The exact cycle-product argument still gives $s<5V/2+3Q$. Therefore
+\[
+ s<K H_*,\qquad K=G\left(\tfrac54 W_b+
+ \left(\tfrac54+\tfrac92 q\right)d M_b\right).
+\]
+The previous determinant-gap and transcendence certificate applies when $b\le705$ and $K\le4\cdot10^{15}$. Exact rational upper bounds on $K$ yield, for example, the following lower bounds on $b$ in the single-even-run class, with at most $d$ higher blocks:
+\[
+\begin{array}{c|rrrrrr}
+d&1&2&5&10&15&20\\\hline
+\text{arbitrary multiplicity}&704&678&608&498&391&286\\
+t\ge8\ \text{in every higher block}&706&694&644&566&489&415
+\end{array}
+\]
+In particular, arbitrary repetition of one higher label does not remove the near-dimer exclusion. The repeated-block affine divisibility identity is prior art (see rStation Collatz paper~161, \url{https://rstation.ai/problems/collatz/papers/161}); this extension uses it jointly with the single-token clock. The exact certificate \texttt{repeated\_expansion\_blocks.js} also checked 1,104 integral blocks containing 13,800 complete runs, and verified the displayed counterexamples. See \texttt{Repeated-expansion-blocks.md} for details. The proof depends on the same external verification and transcendence inputs; the extension is not kernel-verified and does not handle unbounded block count or general even-run patterns.
+
 \section{Averaging residues and excluding individual visits}
 
 \subsection{A deterministic exclusion}
