@@ -1,3 +1,4 @@
 import ColoredCarry.Entropy
 import ColoredCarry.Symbolic
 import ColoredCarry.CompanionBound
+import ColoredCarry.ParityCoding

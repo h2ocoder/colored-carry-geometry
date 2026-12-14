@@ -40,7 +40,11 @@ Re-fetched actual CI job 151410539313 logs for successful run 49217280747: 8,962
 
 [Experiment](../experiments/companion_period_bound.py), [output](../experiments/companion_period_bound_results.json): actually executed locally using Python integer/Fraction arithmetic, 165,026 marked primitive low-density words through length 19 and the 32 prior frequency-surviving T_r cycles (the prior full JSON). All checks passed. The generic stronger assertion r>=2k is false for T_5 cycle (1,4,2), period 3, one odd state. This is not a counterexample to the positive-integral-original companion restriction. Prior literature: Belaga 2003 already supplies the perigee and ratio bounds and coprimality. No novelty claim. The manuscript source has been revised but not compiled.
 
-[Candidate Lean module](../lean/ColoredCarry/CompanionBound.lean) contains rank-factor inequalities, the exact exponent and bit-bound consequences, and the conditional numerical comparison; actual new CI result pending. The ranked product identity and external premises remain outside this module.
+[Lean module](../lean/ColoredCarry/CompanionBound.lean) contains rank-factor inequalities, the exact exponent and bit-bound consequences, and the conditional numerical comparison. [Run 49225301875](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49225301875) at bb4ecc6 completed successfully: actual job 151436143059 logs show 8,963 build jobs and 135 declarations audited, all within the standard allowlist. Its four printed theorems have no sorryAx dependency. The ranked product identity and external premises remain outside this module.
+
+## Scalar parity coding bridge
+
+Candidate [ParityCoding.lean](../lean/ColoredCarry/ParityCoding.lean) formalizes the elementary direction of finite scalar parity coding: for fixed odd q, equal first n parity digits of two T_q numerator orbits imply 2^n divides their difference. Infinite parity agreement therefore implies equality. A repeat in one of two complementary rational numerator orbits transfers to the same two indices of the other, and the already verified product-descent theorem gives eventual periodicity of both. This is an exact discrete version of the classical parity conjugacy implication, not a new solution of the rationality problem. No new CI result claimed yet.
 
 ## Backlog in priority order
 
