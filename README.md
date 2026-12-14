@@ -1,0 +1,79 @@
+# Colored Carry Geometry
+
+**Colored Carries and the Geometry of Periodic Points in an Eisenstein Extension of the Collatz Map**
+
+An AI-assisted working research manuscript exploring periodic points of a three-color extension of the shortened Collatz map. It grew out of the [Collatz research project](https://github.com/h2ocoder/collatz). The results are mathematical proofs on paper and reproducible finite computations, not a proof of the Collatz conjecture. Independent review, a fuller novelty check, and confirmation of author attribution are still needed.
+
+[LaTeX source](paper/colored_carry_geometry.tex) · [Experiment](experiments/colored_carry_experiments.py) · [Results](experiments/colored_carry_results.json)
+
+![Two exact carry triangles: boundary and interior periodic points](media/carry-triangles.svg)
+
+A typeset PDF and PNG can be generated from the included source and figure script (see Reproduce below).
+
+## Main result
+
+Let $\omega=e^{2\pi i/3}$ and let $F$ be the map on the Eisenstein integers $\mathbb Z[\omega]$ which halves points congruent to zero modulo 2, and otherwise applies $(3z+u)/2$, with $u\in\{1,\omega,\omega^2\}$ the representative congruent to $z$ modulo 2.
+
+Fix a binary itinerary of length $k$ with $s>0$ nonzero positions $j_0<\cdots<j_{s-1}$. Set
+
+$$h_i=3^{s-1-i}2^{j_i},\qquad H=\sum_i h_i,\qquad D=2^k-3^s.$$
+
+Partition the weights into the three labeled correction colors, with sums $A,B,G$ (so $A+B+G=H$). The unique rational periodic candidate is
+
+$$z=\frac{(A-G)+(B-G)\omega}{D}.$$
+
+Its barycentric coordinates in the triangle with vertices $H/D$, $\omega H/D$, and $\omega^2H/D$ are $(A/H,B/H,G/H)$. Each coloring gives a distinct candidate. It is an actual lattice periodic point with the prescribed itinerary precisely when
+
+$$A\equiv B\equiv G\pmod{|D|}.$$
+
+- **Vertices:** monochromatic words, corresponding to scalar periodic points.
+- **Open edges:** two-color words, which project onto scalar periodic orbits. If $D>0$, such an integral edge point implies a nontrivial positive scalar Collatz cycle.
+- **Interior:** three-color words, which may produce integral periodic points even when the same binary itinerary has no scalar periodic point.
+
+The manuscript also derives an exact subset-sum formula for the number of integral edge candidates, proves a cubic sector-polarity theorem, and proves that off-axis lattice trajectories cannot merge into the scalar axes. The two-color projection is a necessary implication, **not** an existence theorem for positive two-color cycles.
+
+## Exact examples
+
+| Binary itinerary | $D$ | Integral vertices | Integral open-edge points | Integral interior points |
+| --- | ---: | ---: | ---: | ---: |
+| `110` | -1 | 3 | 6 | 0 |
+| `11101010` | 13 | 0 | 0 | 6 |
+
+These are marked periodic points for the specific word, not counts of primitive cycles. The second row illustrates how three-color cycles can occur without a corresponding scalar periodic point. Its vertex denominator is 13 and total carry is 283, so no boundary point is integral.
+
+## Reproduce
+
+The core experiments use only the Python 3 standard library (Python 3.8+):
+
+```bash
+python3 experiments/colored_carry_experiments.py > reproduced.json
+diff -u experiments/colored_carry_results.json reproduced.json
+```
+
+The script exhaustively enumerates the stated cells, verifies every accepted word by direct iteration, and tests the finite two-color lift criterion. The recorded output was reproduced exactly during packaging.
+
+To rebuild the PDF, run the following with a standard LaTeX installation (including TikZ):
+
+```bash
+cd paper
+latexmk -pdf colored_carry_geometry.tex
+```
+
+The share figure is generated from exact word data; regenerate it with `python3 media/make_share_graphic.py` (requires matplotlib and numpy).
+
+## Status and scope
+
+- Draft 0.1 (December 13, 2026); mathematical review welcome.
+- Proofs in the manuscript have not been kernel-checked in Lean.
+- No claim of priority for the generalized map, affine certificates, or the classical cycle formula. The face classification and edge-count formula are the focus of this note.
+- Neither exclusion of nontrivial positive scalar cycles nor exclusion of divergent scalar orbits has been established.
+- The manuscript acknowledges AI assistance. Author attribution and licensing should be confirmed by the project owner before formal publication; this package does not select a license on their behalf.
+
+## Related literature
+
+- R. Terras, *A stopping time problem on the positive integers* (1976), [DOI](https://doi.org/10.4064/aa-30-3-241-252).
+- J. C. Lagarias, *The set of rational cycles for the 3x+1 problem* (1990), [DOI](https://doi.org/10.4064/aa-56-1-33-53).
+- S. Kionke, *A geometric approach to divergent points of higher dimensional Collatz mappings*, Monatsh. Math. 182 (2017), [arXiv](https://arxiv.org/abs/1511.05893).
+- M. Siegel and R. O'Dwyer, *Almost-Boundedness of Collatz-Type Maps on Number Rings via Archimedean Methods* (2026), [arXiv](https://arxiv.org/abs/2609.33018).
+
+The manuscript contains additional references.
