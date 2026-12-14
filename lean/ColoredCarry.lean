@@ -7,3 +7,4 @@ import ColoredCarry.DenominatorClock
 import ColoredCarry.GlobalClock
 import ColoredCarry.TotientBound
 import ColoredCarry.SuccessorCapacity
+import ColoredCarry.FiniteHeight
