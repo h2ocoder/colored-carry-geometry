@@ -18,3 +18,4 @@ import ColoredCarry.Valley
 import ColoredCarry.ValleyTrace
 import ColoredCarry.ResidueOperator
 import ColoredCarry.VisitPacking
+import ColoredCarry.HeightOperator
