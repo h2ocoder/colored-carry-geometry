@@ -9,3 +9,4 @@ reproduced.json
 *.fdb_latexmk
 *.synctex.gz
 .DS_Store
+/lean/.lake/

@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Basic.Finite.Prod
+import Mathlib.Data.Int.Interval
+import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
 
 /-!
 # The discrete core of the critical-dimension theorem
@@ -8,7 +13,6 @@ hypothesis is the exact integer-power form of a negative lower homogeneous
 growth exponent. The manuscript proves its equivalence to the dimension
 condition using elementary real analysis and the prefix-tree dimension formula.
 
-Status: candidate formalization; check with lake build. No sorry or new axiom.
 -/
 
 namespace ColoredCarry
@@ -100,7 +104,7 @@ theorem adjusted_eq (K : ℕ) (w : ℕ → Bool) (n : ℕ) :
   | zero => simp [adjusted,oddCount]
   | succ n ih =>
     rw [adjusted, ih, oddCount]
-    cases h : w n <;> simp [h,multiplier,pow_succ] <;> ring
+    cases w n <;> simp [multiplier,pow_succ] <;> ring
 
 theorem adjusted_pos (K : ℕ) (w : ℕ → Bool) (n : ℕ) :
     0 < adjusted K w n := by
@@ -197,7 +201,7 @@ theorem repeat_persists {z : Point} {i j : ℕ}
     orbit z (i+t) = orbit z (j+t) := by
   induction t with
   | zero => simpa using h
-  | succ t ih => simpa only [Nat.add_succ,orbit] using congrArg step ih
+  | succ t ih => exact congrArg step ih
 
 theorem finite_height_box (K : ℕ) : {z : Point | height z < K}.Finite := by
   have hf := (Set.finite_Icc (-(K : ℤ)) (K : ℤ)).prod

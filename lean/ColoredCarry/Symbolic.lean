@@ -10,7 +10,6 @@ four-symbol coding theorem, these are the discrete core of the
 rationality-preserving relabeling classification in the manuscript.
 
 No p-adic analytic or Hausdorff dimension API is assumed in this file.
-Status: candidate formalization; build with lake. No sorry or new axiom.
 -/
 
 namespace ColoredCarry
@@ -22,9 +21,11 @@ theorem expanding_line_step (a : ℤ) :
     step (a,-1-a) = (U a,-1-U a) := by
   rcases Int.emod_two_eq_zero_or_one a with ha | ha
   · have hb : (-1-a) % 2 = 1 := by omega
-    apply Prod.ext <;> simp [step,U,ha,hb] <;> omega
+    apply Prod.ext <;> simp [step,U,ha,hb]
+    omega
   · have hb : (-1-a) % 2 = 0 := by omega
-    apply Prod.ext <;> simp [step,U,ha,hb] <;> omega
+    apply Prod.ext <;> simp [step,U,ha,hb]
+    omega
 
 theorem U_increases {a : ℤ} (ha : 0 < a) : a < U a := by
   unfold U
@@ -73,14 +74,14 @@ def ScalarEventuallyPeriodic (q n : ℤ) : Prop :=
 theorem even_height {q n : ℤ} (hn : n % 2 = 0) :
     2 * (scalarStep q n).natAbs = n.natAbs := by
   have h : 2 * scalarStep q n = n := by
-    simp [scalarStep,hn] <;> omega
+    simp [scalarStep,hn]; omega
   have he := congrArg Int.natAbs h
   simpa [Int.natAbs_mul] using he
 
 theorem odd_height {q n : ℤ} (hq : q % 2 = 1) (hn : n % 2 = 1) :
     2 * (scalarStep q n).natAbs ≤ 3*n.natAbs+q.natAbs := by
   have h : 2 * scalarStep q n = 3*n+q := by
-    simp [scalarStep,hn] <;> omega
+    simp [scalarStep,hn]; omega
   calc
     2*(scalarStep q n).natAbs = (2*scalarStep q n).natAbs := by
       rw [Int.natAbs_mul]; rfl
@@ -168,7 +169,7 @@ theorem complementary_one_periodic {q r x y : ℤ}
     have hx' := hNx (N+t) (by dsimp [N]; omega)
     have hy' := hNy (N+t) (by dsimp [N]; omega)
     have he := complementary_product_drop hq hr (hpar (N+t)) hx' hy'
-    simpa only [P,Nat.add_succ,scalarOrbit] using he
+    exact he
   have hb : ∀ t, P t+t ≤ P 0 := by
     intro t
     induction t with
