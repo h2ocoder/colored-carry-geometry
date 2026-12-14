@@ -90,3 +90,17 @@ For $x=1/3,1/2$, the first 100 terms of $2\sum_{i\ge0} x^{2i+1}/(2i+1)$ enclose 
 Finally apply the one-target recurrence to the smallest node output to obtain $\log y_{\min}> s/(6C_M)$. Thus $(2s)^{-14}<\Lambda<1968\exp[-s/(6C_M)]$. At $s_*=10^{21}$, $s_* /(6C_M)>708$, whereas $14\log(2s_*)+\log1968<14\cdot50+8$. The difference increases for $s\ge s_*$ since $s_*>84C_M$. This contradicts the final row.
 
 Reproduce with `python3 experiments/valley_audit.py` and the two earlier Node programs. The rational certificate does not validate the imported theorems. The Lean modules verify individual arithmetic lemmas, not the cycle theorem.
+
+## Dimer corollary after the concurrent update
+
+The [bidirectional dimer argument](Bidirectional-dimer-bound.md) also benefits from the first and last determinant rows. This applies only to $A,C_2$ with no extra halvings. I reproduced the concurrent JavaScript record. Use its normalized valley $v=(y-1)/6$ and number $V$ of $C_2$ tokens. It gives $V>41s/100$ and $V\log8\le W_b\log(v_{\min}+1)$ using the two-sided height chain attributed there to rStation 71 v2, Lemma 3.
+
+Assume $b\le705$. Then $\Lambda<b/v_{\min}\le6\cdot705/(X-1)$, still smaller than the upper gap in the first row. Thus $s\ge397560349370386783$. By termwise monotonicity
+$$
+ W_b\le\sum_{i=0}^{704}\min\{(317/300)^i,(631/500)^{705-i}\}<2\cdot10^{15}.
+$$
+Consequently $\log(v_{\min}+1)>cs$ where $c=0.82/(2\cdot10^{15})$, using $\log8>2$. Already $cs>71\log3$. Since $v_{\min}\ge15$,
+$$
+ \Lambda < (16\cdot705/15)\exp(-cs)<6\cdot164/(3^{70}-1).
+$$
+The last row now gives $s>10^{21}$. This contradicts Lemma 12 since $cs>708$ at $10^{21}$ and $cs-14\log(2s)$ increases thereafter. Thus **at least 706 circuits** are necessary in the dimer restriction. The dimer section of the certificate verifies the modified comparisons. The improvement comes from changing the input bound on $s$, not a new height chain.

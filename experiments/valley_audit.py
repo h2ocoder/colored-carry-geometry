@@ -117,9 +117,29 @@ def certify():
                 brackets=rows, tail=tail, tail_exponent_floor=tail//(6*geo(M)))
 
 
+def dimer():
+    """Use the end brackets with the concurrent bidirectional height chain."""
+    m = 705
+    a, b = F(317, 300), F(631, 500)
+    assert 9**300 < 8**317 and 4**500 < 3**631
+    assert 9**(16*41)*3**(15*18) < 8**(16*41)*4**(15*18)
+    W = sum(min(a**i,b**(m-i)) for i in range(m))
+    assert W < 2*10**15
+    l2,u2 = logs(F(1,3))
+    _,u3 = logs(F(1,2))
+    _,_,p,q,_,t = BRACKETS[0]
+    assert F(6*m,X-1) < p*l2-q*u3
+    c = F(82,100)/(2*10**15)
+    assert 3*l2 > 2 and c*(q+t) > 71*u3
+    assert F(16*m,15*3**71) < F(6*M,3**70-1)
+    assert 16*m < 15*2**11 and c*10**21 > 708
+    return dict(excluded_through=m, W_ceiling=-(-W//1),
+                first_log_height_floor=(c*(q+t))//1)
+
+
 def step(n):
     return (3*n+1)//2 if n%2 else n//2
 
 
 if __name__ == '__main__':
-    print(json.dumps(dict(legacy=[legacy(1), legacy(2)], ranked=certify()), indent=2))
+    print(json.dumps(dict(legacy=[legacy(1), legacy(2)], ranked=certify(), dimer=dimer()), indent=2))

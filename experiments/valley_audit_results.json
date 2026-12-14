@@ -106,5 +106,10 @@
     ],
     "tail": 1000000000000000000000,
     "tail_exponent_floor": 1165
+  },
+  "dimer": {
+    "excluded_through": 705,
+    "W_ceiling": 990364246999458,
+    "first_log_height_floor": 162
   }
 }
