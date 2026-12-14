@@ -1,0 +1,70 @@
+{
+  "limit": 10000,
+  "budget": 2000,
+  "verified_seeds": 10000,
+  "checked_transitions": 557645,
+  "positive_complements": 3,
+  "negative_complements": 9997,
+  "max_even_before_entry": 68,
+  "max_even_seed": 6171,
+  "power_of_two_formula_checks": 500,
+  "general_clock_checks": 16445,
+  "examples": {
+    "1": {
+      "complement": "2",
+      "even_before_entry": 0,
+      "entry_steps": 0
+    },
+    "2": {
+      "complement": "1",
+      "even_before_entry": 0,
+      "entry_steps": 0
+    },
+    "3": {
+      "complement": "-4/9",
+      "even_before_entry": 2,
+      "entry_steps": 4
+    },
+    "4": {
+      "complement": "1/3",
+      "even_before_entry": 1,
+      "entry_steps": 1
+    },
+    "5": {
+      "complement": "-2/9",
+      "even_before_entry": 2,
+      "entry_steps": 3
+    },
+    "7": {
+      "complement": "-2344/243",
+      "even_before_entry": 5,
+      "entry_steps": 10
+    },
+    "8": {
+      "complement": "-1/9",
+      "even_before_entry": 2,
+      "entry_steps": 2
+    },
+    "16": {
+      "complement": "-11/27",
+      "even_before_entry": 3,
+      "entry_steps": 3
+    },
+    "27": {
+      "complement": "-6378476857984674337772/22876792454961",
+      "even_before_entry": 28,
+      "entry_steps": 69
+    },
+    "97": {
+      "complement": "-204111264320640774230410/617673396283947",
+      "even_before_entry": 31,
+      "entry_steps": 74
+    },
+    "871": {
+      "complement": "-56105705760010964410255142325550024/26588814358957503287787",
+      "even_before_entry": 47,
+      "entry_steps": 112
+    }
+  },
+  "unresolved": []
+}
