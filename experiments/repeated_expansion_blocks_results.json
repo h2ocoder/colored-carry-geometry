@@ -1,0 +1,81 @@
+{
+  "blocks": 1104,
+  "steps": 13800,
+  "long": 782,
+  "shortClockFailures": 5,
+  "oldHeightFailures": 1,
+  "firstClockFailure": {
+    "a": 6,
+    "t": 2,
+    "x": "245",
+    "y": "7958"
+  },
+  "firstHeightFailure": {
+    "a": 14,
+    "t": 2,
+    "x": "849237",
+    "y": "18093573146"
+  },
+  "thresholds": [
+    {
+      "d": 0,
+      "arbitrary": 706,
+      "long": 706,
+      "singleton": 706
+    },
+    {
+      "d": 1,
+      "arbitrary": 704,
+      "long": 706,
+      "singleton": 706
+    },
+    {
+      "d": 2,
+      "arbitrary": 678,
+      "long": 694,
+      "singleton": 699
+    },
+    {
+      "d": 3,
+      "arbitrary": 654,
+      "long": 677,
+      "singleton": 684
+    },
+    {
+      "d": 5,
+      "arbitrary": 608,
+      "long": 644,
+      "singleton": 656
+    },
+    {
+      "d": 10,
+      "arbitrary": 498,
+      "long": 566,
+      "singleton": 588
+    },
+    {
+      "d": 15,
+      "arbitrary": 391,
+      "long": 489,
+      "singleton": 522
+    },
+    {
+      "d": 20,
+      "arbitrary": 286,
+      "long": 415,
+      "singleton": 459
+    },
+    {
+      "d": 30,
+      "arbitrary": 81,
+      "long": 270,
+      "singleton": 333
+    },
+    {
+      "d": 40,
+      "arbitrary": 1,
+      "long": 125,
+      "singleton": 210
+    }
+  ]
+}
