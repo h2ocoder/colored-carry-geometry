@@ -1,10 +1,40 @@
 """Check the pooling of different incoming words in the far-pair estimate."""
 from collections import Counter, defaultdict
+from fractions import Fraction
 import json
 from paired_windows import word
 
 if not __debug__:
     raise RuntimeError("Run with assertions enabled.")
+
+
+def forced_splits(rows, b):
+    """Paths are represented by least-significant-bit first strings.
+    Undo the factors at one-child nodes. Total rescaled mass must be one.
+    """
+    prefixes = [{r % 2**j for r, _ in rows} for j in range(b+1)]
+    assert len(prefixes[-1]) == len(rows)
+    normalized = Fraction(0)
+    ordinary = Fraction(0)
+    hist = Counter()
+    for r,R in rows:
+        kept, raw = Fraction(1), Fraction(1)
+        forced = 0
+        for j in range(b):
+            x,y = (r>>j)&1, (R>>j)&1
+            w = Fraction(1,2) if x!=y else Fraction(63 if x else 37,100)
+            raw *= w
+            sibling = (r % (1<<(j+1)))^(1<<j)
+            if sibling in prefixes[j+1]:
+                kept *= w
+            else:
+                forced += 1
+        hist[forced] += 1
+        ordinary += raw
+        normalized += kept
+    assert normalized == 1
+    assert ordinary <= Fraction(63,100)**min(hist)
+    return min(hist)
 
 
 def audit(J, Q):
@@ -24,6 +54,7 @@ def audit(J, Q):
     codes = set()
     incoming = defaultdict(set)
     mass = Counter()
+    trees = defaultdict(list)
     total = diagonal = 0
     for (w, s), rows in groups.items():
         l = w.bit_count()
@@ -50,13 +81,16 @@ def audit(J, Q):
                 assert word(u0+shift,b,Q)[1]==r
                 assert word(v0+shift,b,Q)[1]==R
                 h, k = (r^R).bit_count(), (r&R).bit_count()
+                trees[key,block].append((r,R))
                 mass[key,block] += 100**h * 126**k * 74**(b-h-k)
     assert total*len(groups)>=len(chosen)**2
     assert diagonal==len(chosen)
     assert all(m<=(2*100)**b for m in mass.values())
+    hist = Counter(forced_splits(rows,b) for rows in trees.values())
     return dict(J=J, denominator=Q, representatives=len(chosen), groups=len(groups),
                 ordered_pairs=total, far_pairs=len(codes), pooled_keys=len(incoming),
-                periods=len(mass), keys_with_multiple_incoming_words=sum(len(v)>1 for v in incoming.values()),
+                periods=len(mass), forced_minima=dict(sorted(hist.items())),
+                keys_with_multiple_incoming_words=sum(len(v)>1 for v in incoming.values()),
                 largest_variety=max(map(len,incoming.values()),default=0))
 
 

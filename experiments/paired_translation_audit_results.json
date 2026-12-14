@@ -8,6 +8,12 @@
     "far_pairs": 162,
     "pooled_keys": 76,
     "periods": 123,
+    "forced_minima": {
+      "5": 3,
+      "6": 4,
+      "7": 22,
+      "8": 94
+    },
     "keys_with_multiple_incoming_words": 50,
     "largest_variety": 5
   },
@@ -20,6 +26,17 @@
     "far_pairs": 2714,
     "pooled_keys": 478,
     "periods": 1185,
+    "forced_minima": {
+      "3": 1,
+      "4": 3,
+      "5": 4,
+      "6": 12,
+      "7": 55,
+      "8": 88,
+      "9": 140,
+      "10": 229,
+      "11": 653
+    },
     "keys_with_multiple_incoming_words": 366,
     "largest_variety": 44
   },
@@ -32,6 +49,19 @@
     "far_pairs": 26172,
     "pooled_keys": 3052,
     "periods": 9246,
+    "forced_minima": {
+      "3": 4,
+      "4": 2,
+      "5": 16,
+      "6": 66,
+      "7": 136,
+      "8": 272,
+      "9": 514,
+      "10": 715,
+      "11": 971,
+      "12": 1443,
+      "13": 5107
+    },
     "keys_with_multiple_incoming_words": 2320,
     "largest_variety": 138
   },
@@ -44,6 +74,19 @@
     "far_pairs": 48776,
     "pooled_keys": 3570,
     "periods": 13338,
+    "forced_minima": {
+      "4": 8,
+      "5": 19,
+      "6": 67,
+      "7": 197,
+      "8": 390,
+      "9": 624,
+      "10": 751,
+      "11": 934,
+      "12": 1323,
+      "13": 2188,
+      "14": 6837
+    },
     "keys_with_multiple_incoming_words": 2936,
     "largest_variety": 175
   },
@@ -56,6 +99,17 @@
     "far_pairs": 3024,
     "pooled_keys": 548,
     "periods": 1313,
+    "forced_minima": {
+      "3": 2,
+      "4": 2,
+      "5": 7,
+      "6": 24,
+      "7": 47,
+      "8": 103,
+      "9": 159,
+      "10": 212,
+      "11": 757
+    },
     "keys_with_multiple_incoming_words": 400,
     "largest_variety": 35
   },
@@ -68,6 +122,16 @@
     "far_pairs": 3080,
     "pooled_keys": 536,
     "periods": 1337,
+    "forced_minima": {
+      "4": 3,
+      "5": 9,
+      "6": 24,
+      "7": 43,
+      "8": 119,
+      "9": 120,
+      "10": 294,
+      "11": 725
+    },
     "keys_with_multiple_incoming_words": 418,
     "largest_variety": 42
   }
