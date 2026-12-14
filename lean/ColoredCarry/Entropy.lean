@@ -1,0 +1,242 @@
+import Mathlib
+
+/-!
+# The discrete core of the critical-dimension theorem
+
+No logarithms or Hausdorff measure occur in this file. The subcritical
+hypothesis is the exact integer-power form of a negative lower homogeneous
+growth exponent. The manuscript proves its equivalence to the dimension
+condition using elementary real analysis and the prefix-tree dimension formula.
+
+Status: candidate formalization; check with lake build. No sorry or new axiom.
+-/
+
+namespace ColoredCarry
+
+abbrev Point := ℤ × ℤ
+
+def binaryOdd (z : Point) : Bool :=
+  decide (¬ (z.1 % 2 = 0 ∧ z.2 % 2 = 0))
+
+def multiplier (b : Bool) : ℕ := if b then 3 else 1
+
+def step (z : Point) : Point :=
+  if z.1 % 2 = 0 then
+    if z.2 % 2 = 0 then (z.1 / 2, z.2 / 2)
+    else (3 * z.1 / 2, (3 * z.2 + 1) / 2)
+  else
+    if z.2 % 2 = 0 then ((3 * z.1 + 1) / 2, 3 * z.2 / 2)
+    else ((3 * z.1 - 1) / 2, (3 * z.2 - 1) / 2)
+
+def orbit (z : Point) : ℕ → Point
+  | 0 => z
+  | n + 1 => step (orbit z n)
+
+def height (z : Point) : ℕ := max z.1.natAbs z.2.natAbs
+
+def code (z : Point) (n : ℕ) : Bool := binaryOdd (orbit z n)
+
+theorem multiplier_pos (b : Bool) : 0 < multiplier b := by
+  cases b <;> decide
+
+theorem step_equations (z : Point) :
+    ∃ c d : ℤ, c.natAbs ≤ 1 ∧ d.natAbs ≤ 1 ∧
+      2 * (step z).1 = (multiplier (binaryOdd z) : ℤ) * z.1 + c ∧
+      2 * (step z).2 = (multiplier (binaryOdd z) : ℤ) * z.2 + d := by
+  rcases z with ⟨a,b⟩
+  have ha01 := Int.emod_two_eq_zero_or_one a
+  have hb01 := Int.emod_two_eq_zero_or_one b
+  by_cases ha : a % 2 = 0 <;> by_cases hb : b % 2 = 0
+  · refine ⟨0,0,by decide,by decide,?_,?_⟩ <;>
+      simp [step,binaryOdd,multiplier,ha,hb] <;> omega
+  · refine ⟨0,1,by decide,by decide,?_,?_⟩ <;>
+      simp [step,binaryOdd,multiplier,ha,hb] <;> omega
+  · refine ⟨1,0,by decide,by decide,?_,?_⟩ <;>
+      simp [step,binaryOdd,multiplier,ha,hb] <;> omega
+  · refine ⟨-1,-1,by decide,by decide,?_,?_⟩ <;>
+      simp [step,binaryOdd,multiplier,ha,hb] <;> omega
+
+theorem coordinate_bound {x y d : ℤ} {m : ℕ}
+    (h : 2*y = (m : ℤ)*x+d) (hd : d.natAbs ≤ 1) :
+    2*y.natAbs ≤ m*x.natAbs+1 := by
+  calc
+    2*y.natAbs = (2*y).natAbs := by rw [Int.natAbs_mul]; rfl
+    _ = ((m : ℤ)*x+d).natAbs := by rw [h]
+    _ ≤ ((m : ℤ)*x).natAbs+d.natAbs := Int.natAbs_add_le _ _
+    _ ≤ m*x.natAbs+1 := by
+      rw [Int.natAbs_mul]
+      simpa using Nat.add_le_add_left hd (m*x.natAbs)
+
+theorem step_height (z : Point) :
+    2 * height (step z) ≤ multiplier (binaryOdd z) * height z + 1 := by
+  obtain ⟨c,d,hc,hd,ha,hb⟩ := step_equations z
+  have hA := coordinate_bound ha hc
+  have hB := coordinate_bound hb hd
+  have h1 : z.1.natAbs ≤ height z := le_max_left _ _
+  have h2 : z.2.natAbs ≤ height z := le_max_right _ _
+  have hA' := hA.trans (Nat.add_le_add_right
+    (Nat.mul_le_mul_left (multiplier (binaryOdd z)) h1) 1)
+  have hB' := hB.trans (Nat.add_le_add_right
+    (Nat.mul_le_mul_left (multiplier (binaryOdd z)) h2) 1)
+  unfold height
+  rcases le_total (step z).1.natAbs (step z).2.natAbs with h | h
+  · rw [max_eq_right h]
+    exact hB'
+  · rw [max_eq_left h]
+    exact hA'
+
+def oddCount (w : ℕ → Bool) : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => oddCount w n + if w n then 1 else 0
+
+/-- Integer numerator of the adjusted homogeneous growth product. -/
+def adjusted (K : ℕ) (w : ℕ → Bool) : ℕ → ℕ
+  | 0 => 1
+  | n + 1 => (K+1) * multiplier (w n) * adjusted K w n
+
+theorem adjusted_eq (K : ℕ) (w : ℕ → Bool) (n : ℕ) :
+    adjusted K w n = (K+1)^n * 3^oddCount w n := by
+  induction n with
+  | zero => simp [adjusted,oddCount]
+  | succ n ih =>
+    rw [adjusted, ih, oddCount]
+    cases h : w n <;> simp [h,multiplier,pow_succ] <;> ring
+
+theorem adjusted_pos (K : ℕ) (w : ℕ → Bool) (n : ℕ) :
+    0 < adjusted K w n := by
+  rw [adjusted_eq]
+  positivity
+
+/-- A single large-height step: absorb the bounded correction by K+1. -/
+theorem step_large {K x y m : ℕ} (hm : 1 ≤ m) (hK : K ≤ x)
+    (h : 2*y ≤ m*x+1) :
+    (2*K)*y ≤ ((K+1)*m)*x := by
+  have hmul : x ≤ m*x := by
+    simpa using Nat.mul_le_mul_right x hm
+  have hk : K ≤ m*x := hK.trans hmul
+  calc
+    (2*K)*y = K*(2*y) := by ring
+    _ ≤ K*(m*x+1) := Nat.mul_le_mul_left K h
+    _ = K*m*x+K := by ring
+    _ ≤ K*m*x+m*x := Nat.add_le_add_left hk _
+    _ = ((K+1)*m)*x := by ring
+
+/-- Shifted finite product inequality, with no division or real-valued logs. -/
+theorem tail_product_bound (w : ℕ → Bool) (h : ℕ → ℕ)
+    (K N : ℕ)
+    (hstep : ∀ i, 2*h (i+1) ≤ multiplier (w i)*h i+1)
+    (hlarge : ∀ i, N ≤ i → K ≤ h i) (t : ℕ) :
+    (2*K)^(N+t)*h (N+t)*adjusted K w N ≤
+      (2*K)^N*h N*adjusted K w (N+t) := by
+  induction t with
+  | zero => simp
+  | succ t ih =>
+    have hs := step_large (Nat.succ_le_iff.mpr (multiplier_pos (w (N+t))))
+      (hlarge (N+t) (by omega)) (hstep (N+t))
+    rw [Nat.add_succ]
+    calc
+      (2*K)^(N+t+1)*h (N+t+1)*adjusted K w N =
+          ((2*K)^(N+t)*((2*K)*h (N+t+1)))*adjusted K w N := by
+            rw [pow_succ]; ring
+      _ ≤ ((2*K)^(N+t)*(((K+1)*multiplier (w (N+t)))*h (N+t)))*
+            adjusted K w N :=
+          Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ hs)
+      _ = ((K+1)*multiplier (w (N+t)))*
+            ((2*K)^(N+t)*h (N+t)*adjusted K w N) := by ring
+      _ ≤ ((K+1)*multiplier (w (N+t)))*
+            ((2*K)^N*h N*adjusted K w (N+t)) :=
+          Nat.mul_le_mul_left _ ih
+      _ = (2*K)^N*h N*adjusted K w (N+t+1) := by
+          rw [adjusted]; ring
+
+/-- Exact arithmetic counterpart of a strictly negative lower growth exponent.
+The outer K fixes a single gap from the critical slope. The constants C and N
+are arbitrary, so there are arbitrarily late arbitrarily strong deficits. -/
+def Subcritical (w : ℕ → Bool) : Prop :=
+  ∃ K : ℕ, 0 < K ∧ ∀ C N : ℕ, ∃ n : ℕ, N ≤ n ∧
+    C * adjusted K w n < (2*K)^n
+
+theorem subcritical_returns (w : ℕ → Bool) (h : ℕ → ℕ)
+    (hstep : ∀ i, 2*h (i+1) ≤ multiplier (w i)*h i+1)
+    (hsub : Subcritical w) :
+    ∃ K : ℕ, 0 < K ∧ ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ h n < K := by
+  obtain ⟨K,hK,hdef⟩ := hsub
+  refine ⟨K,hK,?_⟩
+  intro N
+  by_contra hn
+  have hlarge : ∀ i, N ≤ i → K ≤ h i := by
+    intro i hi
+    by_contra hh
+    exact hn ⟨i,hi,by omega⟩
+  obtain ⟨n,hnN,hsmall⟩ := hdef ((2*K)^N*h N) N
+  obtain ⟨t,ht⟩ := Nat.exists_eq_add_of_le hnN
+  subst n
+  have hb := tail_product_bound w h K N hstep hlarge t
+  have hh : 1 ≤ h (N+t) := by
+    have hp := hlarge (N+t) (by omega)
+    omega
+  have ha : 1 ≤ adjusted K w N := by
+    have hp := adjusted_pos K w N
+    omega
+  have hleft : (2*K)^(N+t) ≤
+      (2*K)^(N+t)*h (N+t)*adjusted K w N := by
+    calc
+      (2*K)^(N+t) = (2*K)^(N+t)*1 := by simp
+      _ ≤ (2*K)^(N+t)*h (N+t) := Nat.mul_le_mul_left _ hh
+      _ = (2*K)^(N+t)*h (N+t)*1 := by simp
+      _ ≤ (2*K)^(N+t)*h (N+t)*adjusted K w N :=
+        Nat.mul_le_mul_left _ ha
+  exact (not_lt_of_ge (hleft.trans hb)) hsmall
+
+/-- A repeated integer state is the finite witness for eventual periodicity. -/
+def EventuallyPeriodic (z : Point) : Prop :=
+  ∃ i j : ℕ, i < j ∧ orbit z i = orbit z j
+
+theorem repeat_persists {z : Point} {i j : ℕ}
+    (h : orbit z i = orbit z j) (t : ℕ) :
+    orbit z (i+t) = orbit z (j+t) := by
+  induction t with
+  | zero => simpa using h
+  | succ t ih => simpa only [Nat.add_succ,orbit] using congrArg step ih
+
+theorem finite_height_box (K : ℕ) : {z : Point | height z < K}.Finite := by
+  have hf := (Set.finite_Icc (-(K : ℤ)) (K : ℤ)).prod
+    (Set.finite_Icc (-(K : ℤ)) (K : ℤ))
+  apply hf.subset
+  intro z hz
+  change height z < K at hz
+  have ha : z.1.natAbs < K := lt_of_le_of_lt (le_max_left _ _) hz
+  have hb : z.2.natAbs < K := lt_of_le_of_lt (le_max_right _ _) hz
+  change (-(K : ℤ) ≤ z.1 ∧ z.1 ≤ (K : ℤ)) ∧
+    (-(K : ℤ) ≤ z.2 ∧ z.2 ≤ (K : ℤ))
+  rcases Int.natAbs_eq z.1 with ha' | ha' <;>
+    rcases Int.natAbs_eq z.2 with hb' | hb' <;> omega
+
+theorem periodic_of_returns (z : Point) (K : ℕ)
+    (hr : ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ height (orbit z n) < K) :
+    EventuallyPeriodic z := by
+  classical
+  by_contra hn
+  have hinj : Function.Injective (orbit z) := by
+    intro i j he
+    rcases lt_trichotomy i j with h | h | h
+    · exact False.elim (hn ⟨i,j,h,he⟩)
+    · exact h
+    · exact False.elim (hn ⟨j,i,h,he.symm⟩)
+  have hf : ((orbit z) ⁻¹' {p : Point | height p < K}).Finite :=
+    Set.Finite.preimage hinj.injOn (finite_height_box K)
+  obtain ⟨N,hN⟩ := hf.bddAbove
+  obtain ⟨n,hnN,hnK⟩ := hr (N+1)
+  have hle : n ≤ N := hN (show n ∈ (orbit z) ⁻¹' {p : Point | height p < K} from hnK)
+  omega
+
+/-- The integer-power version of the critical fiber dimension theorem. -/
+theorem subcritical_eventuallyPeriodic (z : Point)
+    (hsub : Subcritical (code z)) : EventuallyPeriodic z := by
+  obtain ⟨K,_,hK⟩ := subcritical_returns (code z) (fun i => height (orbit z i))
+    (fun i => step_height (orbit z i)) hsub
+  exact periodic_of_returns z K hK
+
+#print axioms subcritical_eventuallyPeriodic
+
+end ColoredCarry
