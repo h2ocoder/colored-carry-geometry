@@ -1,0 +1,86 @@
+{
+  "shells": 97,
+  "checkedExponentPairs": 34322,
+  "quarterEndpoints": 7,
+  "maxPerShell": 1,
+  "maxBelow40": 1,
+  "examples": [
+    {
+      "j": 3,
+      "points": [
+        {
+          "y": "8",
+          "U": "9",
+          "V": "4",
+          "peak": true
+        }
+      ]
+    },
+    {
+      "j": 5,
+      "points": [
+        {
+          "y": "63",
+          "U": "9",
+          "V": "64",
+          "peak": false
+        }
+      ]
+    },
+    {
+      "j": 6,
+      "points": [
+        {
+          "y": "80",
+          "U": "81",
+          "V": "16",
+          "peak": true
+        }
+      ]
+    },
+    {
+      "j": 10,
+      "points": [
+        {
+          "y": "1215",
+          "U": "243",
+          "V": "64",
+          "peak": false
+        }
+      ]
+    },
+    {
+      "j": 11,
+      "points": [
+        {
+          "y": "4095",
+          "U": "9",
+          "V": "4096",
+          "peak": false
+        }
+      ]
+    },
+    {
+      "j": 12,
+      "points": [
+        {
+          "y": "6560",
+          "U": "6561",
+          "V": "16",
+          "peak": true
+        }
+      ]
+    },
+    {
+      "j": 17,
+      "points": [
+        {
+          "y": "262143",
+          "U": "27",
+          "V": "262144",
+          "peak": false
+        }
+      ]
+    }
+  ]
+}
