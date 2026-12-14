@@ -6,3 +6,4 @@ import ColoredCarry.IntegralComplement
 import ColoredCarry.DenominatorClock
 import ColoredCarry.GlobalClock
 import ColoredCarry.TotientBound
+import ColoredCarry.SuccessorCapacity
