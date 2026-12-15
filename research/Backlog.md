@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Packing scattered shell visits
+
+[Proof, checks and cycle restriction](Shell-excursion-packing.md). At floor L>=1024 the count of low starts with at most e high endpoints in the next m=bitlength(2L) steps is O(m sum_(k<=e) binom(m,k)2^k). Actual overlap multiplicity yields (e+1)(V-m)<=(e+1)A_m(e)+mH. Arbitrarily high upper excursions allowed, but no below-floor excursions.
+
+1. Extend the admissible-prefix count with a paid correction budget for below-floor states, or partition at true low minima. A correction bound using L after a below-floor excursion is invalid.
+2. Combine multiple shell scales with a single weighted charge per state/transition. Avoid treating separate bounds on overlapping windows as independent savings. Try to strengthen the necessary cycle distribution H>N/1026 using the known cycle product and exact valley constraints.
+3. Formalize finite interval partition, ambiguity spacing and the counting argument separately from external cycle estimates. Existing Lean checkpoint passes; this proof is not yet kernel verified.
+
 ## Narrow height shells
 
 [Proof and exact checks](Narrow-shell-balance.md). A contiguous distinct positive segment of range ratio <=3 has at most O(log^2 L) states, improved effectively to O(log L) at large L via the two-log bound. The logarithmic scale is sharp over growing seeds. No assumption on even runs.
