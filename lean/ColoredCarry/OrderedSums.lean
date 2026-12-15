@@ -58,6 +58,32 @@ theorem seven_reset (a b c d : ℤ) (ha : -7 ≤ a ∧ a ≤ 7)
     (-4 ≤ a ∧ a ≤ 4) ∧ (-8 ≤ b ∧ b ≤ 8) ∧ (-16 ≤ c ∧ c ≤ 16) ∧ d = 0 := by
   omega
 
+/-- A one-step gap followed by gaps of two and three resets three terms. -/
+theorem adjacent_three_reset (a b c : ℤ)
+    (ha : -3 ≤ a ∧ a ≤ 3)
+    (hb : -6 ≤ 2*b-3*a ∧ 2*b-3*a ≤ 6)
+    (hc : -12 ≤ 4*c-3*b ∧ 4*c-3*b ≤ 12)
+    (da : 2 ∣ a) (db : 4 ∣ b) (dc : 8 ∣ c) :
+    (-2 ≤ a ∧ a ≤ 2) ∧ (-4 ≤ b ∧ b ≤ 4) ∧ c = 0 := by omega
+
+/-- One reverse step in each phase interval. The previous difference
+is 2^gap times s. -/
+theorem reverse_four_bounds (s y e : ℤ) (he : -4 ≤ e ∧ e ≤ 4) :
+    (y = 3*s+e → -48 ≤ y → y ≤ 48 → -34 ≤ 2*s ∧ 2*s ≤ 34) ∧
+    (y = 9*s+e → -40 ≤ y → y ≤ 40 → -32 ≤ 8*s ∧ 8*s ≤ 32) ∧
+    (y = 9*s+e → -48 ≤ y → y ≤ 48 → -40 ≤ 8*s ∧ 8*s ≤ 40) ∧
+    (y = 3*s+e → -34 ≤ y → y ≤ 34 → -48 ≤ 4*s ∧ 4*s ≤ 48) := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
+
+/-- Two steps before a lone correction at the minimum. -/
+theorem minimum_exposure (x y e : ℤ) (hy : 2 ∣ y)
+    (he : e = 1 ∨ e = -1) (h : 4*y = 3*x + 4*e) : x % 8 = 4 := by
+  rcases he with hpos | hneg <;> omega
+
+#print axioms adjacent_three_reset
+#print axioms reverse_four_bounds
+#print axioms minimum_exposure
+
 #print axioms reverse_power
 #print axioms no_split
 #print axioms keep_order
