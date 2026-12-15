@@ -4150,7 +4150,7 @@ Put $C=n\log2-s\log3$ (natural logarithms) and $\tau=C/s$. The mechanical carry 
 \]
 The two-logarithm bound in Lagarias, \emph{Ternary expansions of powers of 2}, JLMS 79 (2009), Lemma 2.2(i), yields $C\ge(\log3)n^{-13.3}/1200$; $C\le s/(3L)$ gives $L=O(n^{14.3})$. At any fixed $K$, $KL\le n^{15}$ eventually. With $p=1/1024$, the elementary entropy bound gives $f(p)<62p$ and $15f(p)<1$. The edit-capacity inequality on the marked period gives $V(KL)/n\le1024 E/n+o(1)$, paying for wrapping starts. Take the limit superior at fixed $K$ and then let $K$ tend to infinity.
 \end{proof}
-These are necessary conditions, not a proof that a cycle must have a small edit budget or that an orbit must have many polynomial-height visits. The finite script \texttt{experiments/edit\_factor\_budget.js} enumerated the mechanical language to length ten and edit-and-cut languages to length eight, tested 2520 joint CRT systems, 160 lifted prefixes, and 1496 small-seed cases. Among 4488 tested joint budgets, none exceeded its exact language capacity; thus the experiments check the finite identities and charging, not the asymptotic sharpness. The new arguments are paper proofs, not Lean-verified; see \texttt{research/Edit-factor-packing.md}.
+These are necessary conditions, not a proof that a cycle must have a small edit budget or that an orbit must have many polynomial-height visits. The finite script \path{experiments/edit_factor_budget.js} enumerated the mechanical language to length ten and edit-and-cut languages to length eight, tested 2520 joint CRT systems, 160 lifted prefixes, and 1496 small-seed cases. Among 4488 tested joint budgets, none exceeded its exact language capacity; thus the experiments check the finite identities and charging, not the asymptotic sharpness. The new arguments are paper proofs, not Lean-verified; see \texttt{research/Edit-factor-packing.md}.
 
 \section{Shell crossings and the joint distribution of phase and residues}
 \label{sec:shellres}
@@ -4366,6 +4366,368 @@ proves an asymptotic restriction on the minimum in hypothetical
 primitive positive integer cycles using the published 2018
 Bondareva--Luchin--Salikhov linear form estimate and a weighted
 parity-word count. Neither scalar problem is resolved.
+
+\subsection{What remains after relabelling the observations}
+Write $r_w$ for the number of occurrences of each occupied trace $w$.
+With the two injective labels above, local coordinate permutations
+give exactly
+\[
+ \mathcal T=\sum_w\sum_{j=1}^{r_w} e_{w,j}\otimes e_{w,j}\otimes e_w .
+\]
+These are block direct summands at all three sites. Each block is an
+identity wire of dimension $r_w$ and a vector. By the compatible
+spectral functionals of~\cite{arithtensor}, the unit triangle value is
+\[
+ \tfrac32\log_2\sum_w r_w^{2/3}
+ =\log_2 V+\tfrac12 H_{2/3}((r_w/V)_w),
+ \qquad H_{2/3}(q)=3\log_2\sum_w q_w^{2/3}.
+\]
+Indeed exponentiating two thirds of the value in base two gives an
+additive functional with value $r^{2/3}$ on a dimension-$r$ wire.
+Thus the multiplicities alone suffice. Even an arbitrary lookup table
+with those multiplicities gives the same tensor up to relabelling.
+See \path{research/Tensor-normal-form.md} for exact and smoothed cost
+formulas and \path{research/Coarse-CRT.md} for a construction using
+three shorter residue labels.
+
+\section{A sharp exponent for complete traces}
+\label{sec:complete_trace}
+\begin{theorem}\label{thm:sharp_trace}
+Let $x,y$ be positive starts at most $H\ge2$, and put
+$l=\lceil\log_2 H\rceil$, $p=\log_3 2$. Suppose their complete
+traces through time $l$ agree modulo $m\ge5$ coprime to six, while
+$x_l\ne y_l$. Then $m=O(H^{1/(1+p)})$. This exponent is attained up
+to constants for infinitely many $H$ allowing composite moduli and
+arbitrary pairs of starts. With exactly two parity disagreements the
+bound improves to $O_\epsilon(H^{1/(3p)+\epsilon})$ and with at least
+three to $O_\epsilon(H^{2/(2+3p)+\epsilon})$ for every $\epsilon>0$.
+\end{theorem}
+\begin{proof}
+Equal parities for $l$ steps would imply $2^l\mid x-y$. At the
+first disagreement $t$ we have $m2^t\mid x-y$, so $2^t<H/m$.
+At every disagreement the two residue updates imply $m\mid2x_i+1$
+and $m\mid2y_i+1$. With just one disagreement the nonzero
+difference after it is divisible by $m2^{l-t-1}$. The state bound
+$x_j+1,y_j+1\le(3/2)^j(H+1)$ gives
+\[
+ m2^l<3^{t+1}(H+1)\le3(H+1)(H/m)^{1/p}.
+\]
+This gives the first exponent for one disagreement.
+
+For two or more, let $t,t+d$ be the first two positions, with $x_t$
+odd. Let $b$ be the gap from the second to the third, or to $l$ in
+the absence of a third. Count $s_0$ odd bits before $t$ and $s$
+strictly between $t$ and $t+d$. Set
+\[
+ a=(2x_t+1)/m,\quad c=(2y_t+1)/m,\quad A=3^s.
+\]
+The common affine prefix gives $3^{s_0}\mid a-c$ and
+$a,c\ll 3^{s_0}H/(m2^t)$, as its carry is at most $2^t3^{s_0}$.
+In the coordinate $z=2x+1$ the update is $2z'=3^{x\bmod2}z+1$.
+The gap carry $C$ is the same on both paths, since the first bit is
+absent from its suffix counts. It is odd and divisible by $m$.
+Summing $2^i$ times the power of three for the ones after $i$ gives
+$0<C\le3^d-2^d$ and $C<2^{d-s+1}3^s$ by moving all interior ones
+last. Hence $d>\log_3 m$, and also $b>\log_3 m$ if there is a third
+disagreement. Write
+\[
+ U=Aa,\quad V=Ac,\quad R=C/m,\qquad F=3U+R,\quad G=V+R .
+\]
+Both $F,G$ have exact dyadic valuation $d$ by the two endpoint
+quotients. Put $J=3F-G$ if $x_{t+d}$ is odd and $J=3G-F$ otherwise.
+Then $2^{d+b+1}\mid J$ by the common $b-1$ subsequent bits and
+residue agreement. Nonmerger gives $F\ne G$ and $J\ne0$.
+
+Use the Subspace Theorem in~\cite[Theorem 4]{evertse} on $(U,V,R)$.
+Take the independent lists $(U,V,R)$ at infinity, $(U,U-V,R)$ at
+three and $(F,J,R)$ at two. Their product of local absolute values
+satisfies
+\[
+ \Pi\ll \frac{H^2}{m^3}\frac{3^{s_0}}{4^t}
+             (3/4)^d2^{-b}
+ \le \frac{H^2}{m^3}(3/4)^{t+d}2^{-b}
+ \quad\text{up to an absolute factor}.
+\]
+Indeed the two powers $A$ cancel at three, with another saving
+$3^{-s_0}$. For exactly two disagreements $t+d+b=l$ yields
+$\Pi\ll H^{1/p}/m^3$. Otherwise the two gap bounds give
+$\Pi\ll H^2/m^{2+3p}$.
+
+Along any infinite sequence violating the respective power bound by
+a fixed positive exponent the product saves a power of $H$. The
+coordinates have polynomial size. Fixing the second orientation and
+passing to a subsequence gives a fixed nonzero integer relation
+among $F,G,R$. The coefficient of $R$ vanishes since $R$ is odd and
+$d\to\infty$. Thus $F:G=L:M$ with fixed coprime odd positive integers
+$L\ne M$. Set $P=3a-c$ and $Q=Lc-3Ma$. Then
+\[
+ AP=F-G,\qquad AQ=(M-L)R,\qquad v_2(P/Q)=d.
+\]
+Both integers are nonzero, with $|Q|\ll_{L,M}2^{d-s}/m$. In dimension
+two take $(P,Q)$ at infinity and two, and $(P,a-c)$ at three.
+These are fixed independent lists since the determinant from
+$(a,c)$ to $(P,Q)$ is $3(L-M)$. The product is at most
+\[
+ |PQ|\,2^{-d}3^{-s_0}\ll_{L,M} H/(m^2 2^{t+s}).
+\]
+Both multiple-disagreement thresholds exceed $1/2$, so this again
+saves a power. A fixed ratio $P:Q$ contradicts its unbounded dyadic
+valuation. Both exponents are strictly below $1/(1+p)$ before adding
+$\epsilon$, proving the uniform upper bound.
+
+For the lower bound take $t\ge2$, $q=3^t$, and $D=2^d$ with
+$d=\lceil\log_2 q\rceil+4$ or one larger. Choose $m$ odd in
+$[q/2,2q)$ satisfying $mD\equiv-1\bmod q$. For the smaller $d$ take
+the odd representative $m_0$ in $[1,2q)$. If $m_0<q/2$, double $D$
+and use $(m_0+q)/2$, adding $q$ if needed for oddness. Write
+$u=(1+mD)/q$. Choose $j=1$ or $3$ so $4\mid u-jm$ and set
+$A'=(u-jm)/2$, $B'=(u-3jm)/2$. Then $0<B'<A'\le D$,
+$A'$ even and $B'$ odd. At height $H=2^tD$, the starts
+$2^t A'-1,2^t B'-1$ have $t$ odd initial bits and differences
+$3^i2^{t-i}jm$ through $i=t$. Their next bits disagree and the new
+difference is $(q(3A'-B')-1)/2=m2^{d-1}$. The remaining $d-1$ bits
+agree and the output difference remains a nonzero multiple of $m$.
+Now $m\asymp q$ and $H\asymp q^{1+p}$.
+\end{proof}
+
+The upper bound needs no cap on later states. It gives no practical
+onset and the construction supplies no prime-only sharpness claim.
+For example $559,427$ agree modulo $11$ through ten steps with
+different outputs $3590,917$. See \path{research/Sharp-trace-exponent.md}
+for simultaneous prime bounds and \path{research/Sparse-sampled-traces.md}
+for a bounded number of samples under additional path hypotheses.
+
+\section{Transition tensors and closed modular walks}
+\label{sec:transition}
+For $m\ge5$ coprime to six let $a_i=x_i\bmod2$ and $r_i=x_i\bmod m$.
+Keep transition counts, including multiplicity, in the tensor
+\[
+ \mathcal A=\sum_{0\le i<n} e_{a_i}\otimes e_{r_i}\otimes e_{r_{i+1}}.
+\]
+The two slices $E,O$ have input rows and output columns. The only
+allowed destinations at $r$ are $f_0(r)=r/2$ and $f_1(r)=(3r+1)/2$,
+respectively. Write $e_r,o_r$ for the scalar counts on those two
+edges in this section. After columns are indexed by $f_0(r)$, the
+odd permutation is $F(r)=3r+1$. An alternating pair through a
+common output multiplies $2r+1$ by three. In contrast, comparing
+the blocks $01$ and $10$ gives $3r+2=3v+1\bmod m$. Each pair
+translates $3r$ by one. Every closed alternating walk of $k$ such
+pairs forces $m\mid k$, with the converse on unrestricted support.
+These alternating walks are relations among transitions, not time
+iteration of the integer dynamics.
+
+On each orbit $U$ of $F$ the determinant expansion must use the
+entire even or odd permutation. Up to an overall sign,
+\[
+ \det(sE+tO)=\prod_U\left(
+ s^{|U|}\prod_{r\in U}e_r+(-1)^{|U|-1}t^{|U|}\prod_{r\in U}o_r
+ \right).
+\]
+If input and output counts coincide for two lawful tensors, their
+odd-count difference is constant on each $U$. Indeed subtract the
+two equations for the output count $e_r+o_{F^{-1}(r)}$ and input
+count $e_r+o_r$. On every changed orbit each tensor therefore has
+one full permutation, possibly a different one. Their maximal
+complex contraction ranks agree. The projective root multiplicities,
+also invariant under invertible local maps, can still differ.
+
+\begin{theorem}[Two adjacent windows]\label{thm:neighbors}
+For $m=5$ the first and second 16-step windows from $2954041617$
+have equal input and output count vectors $(3,4,4,3,2)$, equal
+parity totals $(8,8)$, and squared Frobenius norm $38$. Their
+complex tensor ranks are $6$ and $5$. After reducing the integer
+entries modulo two, the largest matrix ranks under arbitrary
+contraction of the parity site in the $N$th tensor powers are
+$2^N$ and $4^N$, respectively.
+\end{theorem}
+\begin{proof}
+The intermediate and final states are $295737722,29607167$.
+Direct iteration and the preceding block expansion give
+\[
+\begin{array}{c|c|c}
+(e_r) & (o_r)&\det(sE+tO)\\ \hline
+(2,2,0,2,2)&(1,2,4,1,0)&-64s^4t\\
+(1,1,4,1,1)&(2,3,0,2,1)&-4s^5+48st^4.
+\end{array}
+\]
+An invertible combination gives rank at least five. Five simple
+projective roots suffice for rank five since we can reduce an
+invertible combination to the identity and diagonalize the other
+matrix with simple spectrum. Conversely a decomposition of length
+five must use bases at both residue sites. In those bases the pencil
+is diagonal and each root multiplicity equals the corresponding
+corank. The first pencil has multiplicity four and corank one at
+$s=0$. Adding a single odd entry at $(4,4)$ changes its determinant
+to $-64s^4t+8t^5$ with simple roots. Subtracting that entry gives
+the upper bound six. Modulo two the first tensor has two active
+input rows matched by the odd slice and the second has four matched
+by the even slice. These row bounds multiply and the indicated
+product contractions attain them.
+\end{proof}
+
+Both words return residue 2 to itself. Every finite concatenation of
+them occurs for a suitable seed, by dyadic coding and the Chinese
+remainder theorem. Thus a universal monotonicity claim for this
+local score would fail. See \path{research/Transition-witnesses.md}
+for the exact determinant-one scaling capacities, and
+\path{research/Transition-tensor.md} for overlapping observations.
+
+\subsection{A restriction from closure}
+Call a residue branching if the walk uses both outgoing labels there,
+even when the outputs coincide. Write $b$ for the number of branching
+residues, $V$ for the number of visited residues and $s$ for the
+number of odd steps. Put $W=n-s+s\log_2 3$, $L=\log_2 m$.
+
+\begin{theorem}\label{thm:two_branch}
+For a closed modular walk, $2W\le3L$ implies $b\le2$, and
+$3W+2\le4L$ implies $b\le1$. The complex tensor rank is between
+$V$ and $V+b$.
+\end{theorem}
+\begin{proof}
+Use the additive weight $w_P=|P|-s_P+s_P\log_2 3$ on words $P$
+with $s_P$ ones. Write $D_P=2^{|P|}-3^{s_P}$. The ordinary
+carry satisfies
+\[
+ C_{PQ}=3^{s_Q}C_P+2^{|P|}C_Q,\qquad
+ 0\le C_P\le2^{|P|-s_P}(3^{s_P}-2^{s_P})<2^{w_P},
+\]
+by moving the ones last. Its parity is the initial bit for nonempty
+words. If two loops $AS,BS$ at the same vertex start with different
+bits, with $A,B$ nonempty, compose them in either order and cancel
+the common final $S$. Then $m\mid C_{ASB}-C_{BSA}\ne0$ by parity.
+Hence $w_A+w_B+w_S>L$, charging the shared suffix only once.
+
+A second test uses loops $A,B$ joined by a nonempty directed path
+$P$ from the first to the second, starting differently from $A$.
+The loop equations and the affine formula for $P$ give $m\mid J$,
+where
+\[
+\begin{aligned}
+ J&=(3^{s_P}C_A+C_P D_A)D_B-2^{|P|}C_B D_A\\
+  &=-C_{APB}+2^{|B|}C_{AP}+3^{s_A}C_{PB}
+                  -3^{s_A}2^{|B|}C_P .
+\end{aligned}
+\]
+The first line is odd. The second has two terms of each sign,
+each of magnitude below $2^{w_A+w_B+w_P}$. Thus $w_A+w_B+w_P>L-1$.
+
+If three branching vertices exist, mark both outgoing labels once at
+each and cut the cyclic tour at the six marks. The six resulting
+nonempty paths form arrows on three vertices with indegree and
+outdegree two everywhere. Their total weight is $W$. At each
+vertex the two outgoing arrows have different first bits. Alternately
+colouring the cycles in the degree-two bipartite representation
+splits the arrows into two permutations. Connectivity leaves the
+following cases up to relabelling.
+\begin{enumerate}
+\item Two distinct transpositions give a bidirected path with end
+loops. Test each loop against the adjacent two-cycle. The two tests
+are disjoint, so $W>2L$.
+\item Two inverse three-cycles give a bidirected triangle. Test both
+incident two-cycles at each vertex to obtain $2W>3L$.
+\item For two identical three-cycles select the cheapest arrow on
+each side, of total weight $F\le W/2$. Switch one side at a time.
+By the shared-suffix test $F$ plus the alternative arrow exceeds $L$
+in each case. Thus $2W\ge W+2F>3L$.
+\item A transposition and a three-cycle give parallel arrows of
+weights $c,d$ with common return arrow of weight $f$, a loop at the
+remaining vertex and two further arrows. Let $t$ be the weight of
+the loop and these two further arrows. Testing the two short circuits
+and then the loop against the cheaper triangle gives $c+d+f>L$
+and $t+\min(c,d)>L$. Adding the first to twice the second yields
+$2W>3L$.
+\item For the identity and a three-cycle, apply the second test on
+each triangle arrow between its endpoint loops. The sum gives
+$2W-P>3L-3$ where $P\ge3$ is the triangle weight.
+\end{enumerate}
+For two marked branching vertices the four arrows are either two
+parallel pairs or two loops and a pair of crossing arrows. In the
+first case each triple costs more than $L$ by the shared-suffix
+test. In the second, two triples cost more than $L$ by the loop
+test and the other two more than $L-1$ by the joining-path test.
+In both cases $3W>4L-2$. Finally the state flattenings have $V$
+nonzero rows with disjoint supports by the two permutations. The
+$V+b$ occupied entries give the upper bound.
+\end{proof}
+
+When $m=D=2^n-3^s>1$ and $s>0$, a closed modular walk with these
+counts exists exactly when some positive integer cycle realizes them,
+allowing repetition. Indeed closure gives $D\mid C_w$, and
+$x=C_w/D$ has the specified word by dyadic coding. Conversely reduce
+an actual cycle. Every modular initial class then closes for the same
+word. The integer solution need not reduce to the chosen initial
+class. The condition on branching still permits directed simple
+cycles. See \path{research/Resonant-flow.md} for support estimates.
+
+\subsection{Recovering cyclic order from labelled counts}
+\begin{theorem}\label{thm:interlace}
+If $s/n\le631/1000$ and $m\ge3\cdot 2^{127n/128}$, the labelled
+integer transition counts of a single closed modular walk determine
+its parity word up to cyclic rotation.
+\end{theorem}
+\begin{proof}
+Suppose distinct vertices $u,v$ appear in alternating order $u,v,u,v$
+with opposite outgoing bits at the two marks of each vertex. The four
+arcs give $P,Q$ from $u$ to $v$ and $R,S$ back. Omitting $S$, the
+shared-suffix argument of Theorem~\ref{thm:two_branch} gives
+$m\mid C_{PRQ}-C_{QRP}\ne0$. Similarly for any omission the two
+arrows with the same direction can be used in either order around
+the remaining arrow. For words $A,B,C$ in that order,
+\[
+ C_{ABC}=3^{s_B+s_C}C_A+2^{|A|}3^{s_C}C_B+
+             2^{|A|+|B|}C_C .
+\]
+Each of the six terms from the two orders is at most $2^F$, where
+$1000F$ is linear in the four pairs of even and odd counts. The
+coefficient pairs for an omitted arc, an arc before the carry,
+the carry itself, and an arc after the carry are respectively
+$(0,0),(1000,1000),(1000,1585),(0,1585)$, since $3^{1000}<2^{1585}$.
+
+Select a largest exponent $F_j$ for each omission $j$. For each of
+the $6^4$ selections, the integer certificate in
+\path{experiments/interlace.py} tests the sixteen possible weights
+$w_j\in\{1000,1585\}$. Some choice satisfies
+\[
+ 128(369A+631B)<127000000\sum_jw_j ,
+\]
+where $A,B$ are the maxima over the four arcs of their weighted
+even and odd coefficients respectively. As $B\ge A$,
+\[
+ \frac{\sum w_jF_j}{\sum w_j}
+ \le \frac{(n-s)A+sB}{1000\sum w_j}
+ \le \frac{n(369 A+631B)}{10^6\sum w_j}<\frac{127n}{128}.
+\]
+Thus one difference has magnitude below $3\cdot2^{127n/128}$,
+contradicting its nonzero divisibility. This is a computer-assisted
+finite step using integer arithmetic.
+
+Here $W<1.37n$, so Theorem~\ref{thm:two_branch} leaves at most two
+branches. Away from them the next edge is forced. From a specified
+label at a branch the entire excursion to the next branch is fixed.
+With one branch the two excursion types together weigh more than $L$
+and cannot both occur twice. Their cyclic order is forced. With two
+branches project onto visits to them. Two or more runs of $u$ would
+permit selecting opposite bits of $u$ in different runs. Both arcs
+between them contain $v$, so opposite bits of $v$ can be selected
+across those arcs, contrary to the exclusion above. Thus each vertex
+has one run, consisting of its repeated return excursion and then a
+single crossing to the other vertex. The multiplicities fix the word.
+With no branches this is immediate.
+\end{proof}
+
+The theorem retains the named coordinates and edge counts. Modulo
+five the first eight steps from $151$ and $291$ have identical
+transition tensors and both close, yet the words $11100000$ and
+$11000010$ are not cyclic rotations. Neither example closes over the
+integers. The large-modulus theorem recovers order but does not
+establish existence or nonexistence of the required counts.
+
+\paragraph{Verification.}
+The Lean modules \texttt{TraceRecovery} and \texttt{Transition}
+verify finite recovery and alternating congruences. The sharp
+exponent, tensor geometry and closed-walk theorems are paper proofs
+with separate computations. The finite certificate in
+Theorem~\ref{thm:interlace} has not been formalized.
 
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
