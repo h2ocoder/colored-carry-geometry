@@ -4152,6 +4152,221 @@ The two-logarithm bound in Lagarias, \emph{Ternary expansions of powers of 2}, J
 \end{proof}
 These are necessary conditions, not a proof that a cycle must have a small edit budget or that an orbit must have many polynomial-height visits. The finite script \texttt{experiments/edit\_factor\_budget.js} enumerated the mechanical language to length ten and edit-and-cut languages to length eight, tested 2520 joint CRT systems, 160 lifted prefixes, and 1496 small-seed cases. Among 4488 tested joint budgets, none exceeded its exact language capacity; thus the experiments check the finite identities and charging, not the asymptotic sharpness. The new arguments are paper proofs, not Lean-verified; see \texttt{research/Edit-factor-packing.md}.
 
+\section{Shell crossings and the joint distribution of phase and residues}
+\label{sec:shellres}
+Here $Q=1$, $x_0,\ldots,x_{n-1}$ are distinct positive integer inputs,
+$x_n$ is the output, $p=\log_3 2$, $\theta_i=\{\log_3 x_i\}$, and
+$R\theta=\theta-p\bmod 1$. Write $a_i=x_i\bmod2$ and
+$b(\theta)={\bf1}_{[0,p)}(\theta)$. Let $X$ count changes of
+$\lfloor\log_3 x_i\rfloor$ on the $n$ steps. For an integer $h\le x<3h$,
+the even step leaves this shell exactly when $x<2h$, and the odd step
+leaves it exactly when $3x+1\ge6h$, equivalently $x\ge2h$.
+Consequently
+\[
+ X=\sum_{i<n}|a_i-b(\theta_i)|,\qquad
+ \theta_{i+1}=R\theta_i+\epsilon_i\bmod 1,\quad
+ \epsilon_i=a_i\log_3(1+1/(3x_i)),\qquad
+ \sum_{i<n}\epsilon_i\le\frac{1+\ln n}{3\ln3}.
+\]
+The last inequality follows by sorting the distinct positive inputs.
+
+\begin{theorem}[Quantitative joint law]\label{thm:shelljoint}
+For $m\ge2$ coprime to $6$, put $\rho=X/n+n^{-1/40}$.
+For sufficiently small $\rho$, uniformly in the starting integer, modulus
+and circular arc $I$,
+\[
+ \sum_{r\bmod m}\left|
+ \frac{\#\{0\le i<n:\theta_i\in I,\ x_i\equiv r\bmod m\}}n
+      -\frac{|I|}m\right|
+ \ll \sqrt m\,\exp\!\left(-\frac{c\log\log(1/\rho)}{m^2}\right)
+       +\frac1{\log(1/\rho)}
+\]
+for an absolute $c>0$. In particular $X=o(n)$ forces the product of
+Lebesgue measure and uniform residues for each fixed such $m$.
+The error also tends to zero if $m^2\log(2m)=o(\log\log(1/\rho))$.
+\end{theorem}
+
+\begin{proof}
+We give the estimates since a qualitative invariant-measure argument alone
+would give no range for growing moduli. We use the bound
+$q'\le1200q^{13.3}$ for successive convergent denominators of $p$
+from Lagarias~\cite[Lemma 2.2]{lagdigits}.
+First the empirical phase marginal has arc discrepancy $O(n^{-1/40})$.
+Indeed, divide into blocks of length $q$ with $q$ the largest convergent
+denominator at most $\sqrt n$. In a full block each phase is within
+$1/q+\sum_{\rm block}\epsilon_i$ of its corresponding point of a translated
+$q$-grid, by rational approximation. Counting grid points in enlarged
+and shrunken arcs and paying for the remainder gives discrepancy
+$O(1/q+q(1+\log n)/n)$. Here $q\gg n^{1/26.6}$.
+
+Smooth the joint empirical measure in phase by the probability density
+of the arc $[-\rho,\rho]$. Write $f(t)$ for the resulting vector of residue
+densities, $b_0(t)=\sum_r f_r(t)$ and
+$g(t)=f(t)-b_0(t){\bf1}/m$. Marginal discrepancy gives $b_0\ll1$,
+so $\|g(t)\|_2\ll1$. Let $P(t)$ permute the coordinates by
+$r\mapsto (3^{b(t)}r+b(t))/2\bmod m$. Then
+\[
+ \int\|g(Rt)-P(t)g(t)\|_2\,dt\ll\rho .
+\]
+Indeed, shifting the time sample by one costs at most $2/n$ in integrated
+$\ell^1$. Replacing the actual branches by the rotation rule costs
+$O(X/n)$ plus the fraction of phases within $\rho$ of $0$ or $p$, which
+is $O(\rho)$. Translating the smoothing arcs by the one-step errors costs
+$O(\sum_i\epsilon_i/(n\rho))$. Centering is orthogonal projection in
+$\ell^2$ commuting with permutations. Write $P_k(t)$ for the $k$-step
+product in chronological action order. Iteration and boundedness give
+\begin{equation}\label{eq:skewres}
+ \int\|g(R^kt)-P_k(t)g(t)\|_2^2\,dt\ll k\rho .
+\end{equation}
+
+For a large convergent denominator $q$, put $k=q-1$,
+$j=\lfloor\log_2(q/32)\rfloor$. The $k$-bit rotation code has cuts
+$\{ip\}$ for $0\le i\le k$. The $q$ cut points have gaps at most $3/q$
+by grid comparison, and spacing greater than $1/(2q)$ by best
+approximation and $\|q_{\rm prev}p\|_{\R/\Z}>1/(q+q_{\rm prev})$.
+Each dyadic cell $U$ at level $j$ has length between $32/q$ and $64/q$.
+Some same-level cell $V$ contains the translate under $R^k$ of a subarc
+of $U$ of length at least $16/q$. Even after omitting the two end cuts
+the largest gap is at most $9/q$. Thus we can take adjacent arcs
+$B_-,B_+$, each of length $1/(8q)$, immediately on opposite sides of
+one interior cut in that subarc. The products $P_\pm$ are constant
+almost everywhere on these arcs. Their words differ by one adjacent
+swap $10\leftrightarrow01$, since only a single intermediate floor in
+the telescoping description of the code changes. The two-step images
+are $(3r+1)/4$ and $(3r+2)/4$. Common prefix and suffix maps have unit
+slopes modulo $m$, so $P_-^{-1}P_+$ translates residues by a unit.
+For any zero-sum vector $v$ this gives
+\[
+ \|v\|_2\le m\|P_+v-P_-v\|_2
+\]
+by averaging all powers of that translation and telescoping.
+
+For a set $B$ of positive length let $g_B$ denote its mean.
+Let $D_j$ denote dyadic conditional expectation, $E_j=\|D_jg\|_{L^2}^2$,
+and $d_l=D_{l+1}g-D_lg$. For each of the chosen $B\subset U$,
+\[
+ |U|\|g_B-g_U\|_2^2\ll
+ \sum_{l\ge j}2^{-(l-j)/2}\int_B\|d_l(t)\|_2^2\,dt .
+\]
+In fact $d_l$ integrates to zero on full level-$l$ cells. At most two
+partial cells contribute, of total length at most $2^{1-l}$, giving
+the bound $2|U|2^{-l}|B|^{-2}\int_B\|d_l\|_2^2$ for its squared mean
+times $|U|$. Sum by Cauchy--Schwarz with geometric weights, using
+$|U|/|B|\le512$. The same argument applies in $V$ to $R^kB$.
+Bound each $\|P_\pm g_U-g_V\|_2$ by these two mean deviations and the
+mean residual in~\eqref{eq:skewres}. Sum the squares weighted by $|U|$.
+All chosen subarcs are disjoint, as are their translates. Hence
+\[
+ E_j\ll m^2\left(
+ \sum_{l\ge j}2^{-(l-j)/2}(E_{l+1}-E_l)+q\rho\right).
+\]
+
+Choose convergent denominators between $\log(1/\rho)$ and $1/\rho$,
+keeping one per distinct level $j_1<\cdots<j_K$. We have
+$K\gg\log\log(1/\rho)$ for small $\rho$: the next denominator is at most
+$1200q^{13.3}$, and denominators at least double every two steps.
+Put $H_i=E_{j_i}$ and $H_{K+1}=\|g\|_{L^2}^2\ll1$. With
+$a=2^{-1/2}$, grouping levels gives
+\[
+ H_i\le C m^2\left(\sum_{s=i}^K a^{s-i}(H_{s+1}-H_s)+2^{i-K+1}\right).
+\]
+Take $\lambda=1+c_0/m^2$ with $c_0>0$ sufficiently small, and
+$S=\sum_{i=1}^K\lambda^{-i}H_i$. Multiplication and summation give
+\[
+ S\le C m^2\left(
+ \frac{(\lambda-1)S-H_1+\lambda^{-K}H_{K+1}}{1-a\lambda}
+       +O(\lambda^{-K})\right).
+\]
+Here the numerator is the sum of the nonnegative increments with
+weights $\lambda^{-s}$. Absorbing the $S$ term yields
+$H_1\ll\lambda^{-K}$. On a union of complete level-$j_1$ cells,
+Cauchy--Schwarz bounds the integrated centered vector in $\ell^1$ by
+$\sqrt{mH_1}$. The two partial cells cost $O(1/\log(1/\rho))$ by
+bounded marginal density. Removing the smoothing and replacing the
+marginal arc mass by arc length cost $O(\rho)$ by the phase discrepancy.
+This proves the asserted bound.
+\end{proof}
+
+\begin{corollary}[The exceptional prime powers]\label{cor:mixedatoms}
+Suppose $X=o(n)$. For fixed $a\ge0$, $b\ge1$, put $h=\lceil b/p\rceil$.
+Modulo $2^a3^b$ the limiting law has exactly $a+h$ atoms. Each is
+specified by an arc of the phase partition with cuts $\{jp\}$,
+$1-h\le j\le a$, and has that arc's length as its mass. Conditional on
+any such atom, each fixed modulus coprime to $6$ is uniform.
+\end{corollary}
+\begin{proof}
+Outside $o(n)$ indices any fixed finite neighborhood of parity bits
+is the rotation code at the current phase. Indeed discard neighborhoods
+of crossings and endpoints, and neighborhoods with summed phase error
+above a fixed tolerance. Phases within that tolerance of the finite
+cut set have upper density bounded by a constant times the tolerance,
+which can then decrease to zero. The next $a$ bits specify exactly
+the dyadic residue. The previous $h$ bits have at least $b$ ones, so
+their affine formula specifies the ternary residue. The last $h-1$
+of them have $b-1$ or $b$ ones. In the former case the omitted bit is
+forced to be one, in the latter it is unnecessary. Conversely an odd
+step lands at $2\bmod3$ and an even step lands at $1\bmod3$ because
+the code has no consecutive zeros. Undo the steps, losing one power
+of $3$ per odd inverse and none per even inverse. Once $b$ ones have
+been read all remaining bits of the $h-1$ must be zero. Thus the
+residue pair determines exactly the concatenated $h-1+a$ bits. Their
+successive prefix sums recover the successive floors, which distinguish
+the $a+h$ arcs. Apply Theorem~\ref{thm:shelljoint} on those arcs.
+\end{proof}
+
+A fixed number of observed consecutive states therefore has a joint
+law determined by a single phase and an initial uniform residue for
+the coprime part. The states at successive times need not be independent.
+The hypothesis on $X$ has not been established on a hypothetical
+escaping path. These implications alone do not exclude escape.
+
+\section{Arithmetic tensor geometry of orbit observations}
+\label{sec:arithtensor}
+We record an application of the recent planar arithmetic
+tensor theorem~\cite{arithtensor}. For $V$ distinct inputs at most $H$,
+take length-$l$ future words, $l=\lceil\log_2 H\rceil$, and length-$d$
+past words each containing at least $\lceil\log_3 H\rceil$ ones.
+Assume both windows exist. The future and past words are separately
+injective, by divisibility of coincident-word start differences by
+$2^l$ and endpoint differences by $3^{\lceil\log_3 H\rceil}$, respectively.
+As a third observation use the complete future trace modulo $m$ coprime
+to six, including the terminal residue. For a fixed trace with $b$
+positions satisfying $m\mid2x+1$, there are at most $2^b$ compatible
+future words. Thus if $b\le B$ for the selected starts, the number $M$
+of different trace labels is at least $V/2^B$.
+
+Form the integer tensor of the three observations, placing its factors at
+the vertices of a unit equilateral triangle. Selecting one input per trace
+and projecting separately onto the corresponding future and past words
+restricts this tensor to $D_M=\sum_{j=1}^M e_j\otimes e_j\otimes e_j$.
+The cited preprint's planar spectral functionals take value
+$3\log_2 M/2$ on this diagonal. This gives a concrete robust target for
+lower bounds. Suppose after restriction $D_M=Z+G+E$, with dyadic
+denominators at most $2^b$ in $Z$ and $G$ divisible by $2^q$ entrywise.
+Set $\gamma=\log_2(1+3\|E\|_F/\sqrt M)+b/(b+q)<1$.
+If $Z$ is the sum of $K$ restrictions of products of wires of cost at
+most $W$ each, the finite two-error bound of~\cite{arithtensor} yields
+\[
+ W\ge \tfrac32\log_2 M-\tfrac32\log_2 K
+ -\frac{3\gamma\log_2 M+\tfrac32\log_2 3}{1-\gamma}.
+\]
+Indeed the diagonal has $M^3$ entries and the half-perimeter of the
+unit triangle is $3/2$. The factor restrictions are coordinate maps
+and cannot amplify the Frobenius norm. This application needs an
+independently forced low-cost representation with controlled errors for
+a contradiction. It does not supply that representation, and the trace
+modulus is separate from the divisibility modulus $2^q$ in the approximation.
+See \texttt{research/Arithmetic-tensor-observations.md} for the finite
+blind-position spacing bound, exact tests, and further discussion.
+The arithmetic tensor theorem is an external preprint result and
+this application is not independently kernel verified.
+
+The separate note \texttt{research/Weighted-shell-excursions.md}
+proves an asymptotic restriction on the minimum in hypothetical
+primitive positive integer cycles using the published 2018
+Bondareva--Luchin--Salikhov linear form estimate and a weighted
+parity-word count. Neither scalar problem is resolved.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
@@ -4178,5 +4393,7 @@ A possible further direction is to bound zero-sum subset counts or the geometry 
 \bibitem{marked} cassian\_mahler, \href{https://rstation.ai/problems/collatz/papers/190/v1}{Joint dual-anchor marked-run rigidity}, rStation 190 v1, Theorem 1, preprint.
 \bibitem{trace} konan108, \href{https://rstation.ai/problems/collatz/papers/300/v3}{Run-conditioned floors for the two-branch Collatz map}, rStation 300 v3, Section 5, preprint.
 \bibitem{tao} T.~Tao, Almost all orbits of the Collatz map attain almost bounded values, \emph{Forum Math. Pi} 10 (2022), e12. \href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}.
+\bibitem{lagdigits} J.~C.~Lagarias, Ternary expansions of powers of 2, \emph{J. London Math. Soc.} 79 (2009), 562--588, Lemma 2.2.
+\bibitem{arithtensor} OpenAI, Arithmetic tensor geometry, December 11, 2026 edition, preprint, \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{manuscript}, theorem on planar spectral functionals and the two-error bound.
 \end{thebibliography}
 \end{document}
