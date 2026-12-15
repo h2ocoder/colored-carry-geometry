@@ -45,6 +45,19 @@ The last column bounds the number of eligible integers even in the prescribed re
 
 At $(1539,971)$ the count of rooted words is $\binom{1107}{699}$. Here $167\mid D$ and $167^2\nmid D$. Testing modulo $D/167$ gives just one pair at each of $(u,v)=(338,361),(364,335)$ and zero at all other splits. Each of these two splits separately has more than $2^{1508}$ lattice pairs modulo 167. No pair survives both congruences. Those separate counts are for the relaxed rectangles. No claim is made that a word realizes a particular pair.
 
+## Decoding the two remaining points
+
+At $(1539,971)$ we can omit the factor 167 altogether. In each of the two nonempty rectangles modulo $D/167$, bisect the first coordinate and retain the half containing the unique point, using the exact count above. Once the first coordinate is fixed the second is the sole permitted residue representative in its interval. Decode both using [the inverse carry recursion](Rotation-gap.md).
+
+| Ones in the gaps | Bit lengths of the two proposed carries | Decodable carries | Full proposed carry modulo 167 |
+|---|---|---:|---:|
+| 338, 361 | 748, 766 | 0 of 2 | 73 |
+| 364, 335 | 765, 751 | 0 of 2 | 51 |
+
+Each of the four proposed carries fails decoding with its assigned length and weight. Thus no completion in the specified family passes even $D/167$. In particular none has reduced denominator dividing 167. The two nonzero residues in the last column independently recover the obstruction at the full modulus. This conclusion only concerns words with the indicated fixed positions, lengths and counts.
+
 ## Reproduction
 
 Run [gap_lattice.py](../experiments/gap_lattice.py) with Python 3.9 or newer and assertions enabled. It checks 24,906 rectangles against direct counts and 27,057 small completion tests against explicit words before the four larger certificates. The proof uses elementary integer identities and these finite computations. It is separate from the Lean verification. No argument forces one of these specified pairs of pieces in a general cycle.
+
+Run [gap_decode.py](../experiments/gap_decode.py) in the same directory as the preceding script and [rotation_gap.py](../experiments/rotation_gap.py) to reproduce the second table.
