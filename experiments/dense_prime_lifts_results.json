@@ -1,0 +1,102 @@
+{
+  "census": [
+    {
+      "Q": 1,
+      "length": 8,
+      "K": 13824,
+      "words": 219,
+      "with_high_fixed_factor": 59,
+      "first_lift_success": 204,
+      "maximum_shift": 1,
+      "maximum_bits": 22
+    },
+    {
+      "Q": 1,
+      "length": 10,
+      "K": 64000,
+      "words": 848,
+      "with_high_fixed_factor": 202,
+      "first_lift_success": 761,
+      "maximum_shift": 2,
+      "maximum_bits": 26
+    },
+    {
+      "Q": 1,
+      "length": 12,
+      "K": 110592,
+      "words": 3797,
+      "with_high_fixed_factor": 711,
+      "first_lift_success": 3531,
+      "maximum_shift": 3,
+      "maximum_bits": 29
+    },
+    {
+      "Q": 3,
+      "length": 8,
+      "K": 13824,
+      "words": 219,
+      "with_high_fixed_factor": 104,
+      "first_lift_success": 196,
+      "maximum_shift": 2,
+      "maximum_bits": 22
+    },
+    {
+      "Q": 3,
+      "length": 10,
+      "K": 64000,
+      "words": 848,
+      "with_high_fixed_factor": 385,
+      "first_lift_success": 733,
+      "maximum_shift": 3,
+      "maximum_bits": 26
+    },
+    {
+      "Q": 3,
+      "length": 12,
+      "K": 110592,
+      "words": 3797,
+      "with_high_fixed_factor": 1452,
+      "first_lift_success": 3438,
+      "maximum_shift": 3,
+      "maximum_bits": 29
+    }
+  ],
+  "obstruction": [
+    {
+      "n": 8,
+      "s": 5,
+      "initial_lifts_excluded": 41,
+      "minimum_seed_bits": 14
+    },
+    {
+      "n": 16,
+      "s": 10,
+      "initial_lifts_excluded": 145,
+      "minimum_seed_bits": 24
+    },
+    {
+      "n": 32,
+      "s": 20,
+      "initial_lifts_excluded": 545,
+      "minimum_seed_bits": 42
+    },
+    {
+      "n": 64,
+      "s": 40,
+      "initial_lifts_excluded": 2113,
+      "minimum_seed_bits": 76
+    },
+    {
+      "n": 108,
+      "s": 68,
+      "initial_lifts_excluded": 5941,
+      "minimum_seed_bits": 121
+    },
+    {
+      "n": 192,
+      "s": 121,
+      "initial_lifts_excluded": 18625,
+      "minimum_seed_bits": 207
+    }
+  ]
+}

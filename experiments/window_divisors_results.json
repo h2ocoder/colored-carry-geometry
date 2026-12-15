@@ -1,0 +1,95 @@
+{
+  "counts": {
+    "blocks": 87384,
+    "integer_endpoint_checks": 221,
+    "rotation_steps": 335089,
+    "unequal_counts": 736421,
+    "equal_counts": 163211,
+    "shared_pairs": 4581,
+    "returns_at_three": 936
+  },
+  "trajectories": [
+    {
+      "seed": 27,
+      "lag": 35,
+      "windows": 36,
+      "representatives": 22,
+      "odd_counts": 11,
+      "product": 1,
+      "max_cancelled": 1,
+      "first_use_lcm": 12267785575728101128329100037821124102874958622203309810915841244149289163813184159333109055619555869143514224458275,
+      "pair_gcd_product": 1,
+      "sum_distances": 2730
+    },
+    {
+      "seed": 192751,
+      "lag": 54,
+      "windows": 55,
+      "representatives": 26,
+      "odd_counts": 9,
+      "product": 35,
+      "max_cancelled": 7,
+      "first_use_lcm": 105548541449928250103368063322402887040696417194613034854952422673532786937007725344203341725024957976608155736248446331719554510433624228404631435,
+      "pair_gcd_product": 1,
+      "sum_distances": 6137
+    },
+    {
+      "seed": 837799,
+      "lag": 80,
+      "windows": 81,
+      "representatives": 45,
+      "odd_counts": 13,
+      "product": 66625,
+      "max_cancelled": 41,
+      "first_use_lcm": 4163155851932485937683733440274606915688127745857405574103496626878304104429054314145597396429173721948569798312244117306626972939731046248537503451208238995624821272846570759695677271808918588220491555546744753871749336762455981010414057951345625720651370403969634365156661947886882085969716890990784038143765,
+      "pair_gcd_product": 125,
+      "sum_distances": 27896
+    },
+    {
+      "seed": 79228162514264337593543950335,
+      "lag": 48,
+      "windows": 49,
+      "representatives": 1,
+      "odd_counts": 1,
+      "product": 79766442795397533152705,
+      "max_cancelled": 79766442795397533152705,
+      "first_use_lcm": 79766442795397533152705,
+      "pair_gcd_product": 1,
+      "sum_distances": 0
+    }
+  ],
+  "examples": [
+    {
+      "word": "10101010",
+      "lag": 4,
+      "cancellations": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "word": "011000110",
+      "lag": 6,
+      "cancellations": [
+        5,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "word": "00001111",
+      "lag": 4,
+      "cancellations": [
+        15,
+        1,
+        1,
+        1,
+        65
+      ]
+    }
+  ]
+}
