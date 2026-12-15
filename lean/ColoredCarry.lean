@@ -43,3 +43,4 @@ import ColoredCarry.EvenCharge
 import ColoredCarry.DropSum
 import ColoredCarry.DualSum
 import ColoredCarry.QuarterShift
+import ColoredCarry.OrderedSums
