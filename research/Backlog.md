@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Mechanical factor budgets: linear distance and extremal separation
+
+[Proof and checks](Mechanical-factor-budgets.md). The direct distinct-factor/Hamming-ball count supersedes the prior selected-lag asymptotic: positive density of polynomial low visits implies linear distance from any mechanical reference, with open end costs and no common floor. Cyclic anchor version gives liminf indexed displacement m/s>=1/257; sublinear m forces superpolynomial rational denominator at positive odd density. The weighted mechanical extremum plus phase quantile and shell capacity gives constant asymptotic relative deficit, even for unbounded total closing gap.
+
+1. Seek an independent argument forcing polynomially low visits on an individual fixed-seed long history, or low factor complexity of a genuine arithmetic reference. Do not confuse short program descriptions with low factor complexity.
+2. Try to bound the weighted defect distribution and relate the minimum deficit to independent lower minimum estimates. A constant separation below the classical rational extremum alone does not exclude cycles.
+3. Formalize the finite parity-factor injection, mechanical factor complexity and multiplicity budget independently of entropy and the external logarithm bound. Weighted suffix decomposition and phase quantile are separate finite lemmas. No new Lean verification.
+
 ## Open-path mechanical reference packing
 
 [Proof and tests](Open-mechanical-packing.md). A family of near-invariant mechanical translations forces one comparison with many double-low starts even if low visits have density below one half. Linear endpoints cost extra; rational closing points are not used. Low polynomial visits of positive density force linear-over-log Hamming defects from every rational mechanical reference, but neither low visits nor near-mechanical parity is forced.
