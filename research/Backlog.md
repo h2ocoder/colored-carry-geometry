@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the fixed-seed common residue cost (15 December 2026)
+
+1. [Common residue cost](Common-residue-cost.md) identifies the entire common odd divisor of shifted states in one exact gcd and bounds the seed cost of retaining a Mersenne modulus at the first non-unit halving. Try variable residue observations or modulus selection from actual consecutive valley endpoints; do not infer that a fixed orbit must preserve one residue, or charge a prime repeatedly on overlapping windows.
+2. The conditional cycle bound needs gcd(D,2^g-1)=1 and g>=2. Explore cancellation when this gcd is nontrivial or g=1, retaining the full denominator. The literature already excludes balanced binary halving words by rotation swaps; avoid duplicating that result.
+3. Formalize the shifted congruence and gcd identity if a local Lean build or CI can be checked. Keep the coherent valley and upper-exit problems active; no manuscript alteration was necessary.
+
 ## After the finite prime avoidance barrier (15 December 2026)
 
 1. [Prime avoidance](Finite-prime-avoidance.md) defeats forced positive rewards for fixed selected divisors at near-critical mean, even with arbitrarily long above-start integer stretches and large rational cycles. Attack the least lift and the growing full denominator, or force a restriction on exponents using a single fixed seed. The construction uses exponents 1 and 1+h and a band depending exponentially on h; do not assume it rules out narrow-band or fixed-small-exponent approaches.
