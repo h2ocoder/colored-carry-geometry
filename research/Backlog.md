@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the extended fixed-endpoint gate (15 December 2026)
+
+1. [Extended suffix](Endpoint-suffix-extension.md) shows that thousands of genuine reverse odd inversions and the original prime gate can coexist with the same incorrect forward branch. The sufficient modulus threshold is explicit but near the full length. Seek a forced upper bound on the unmatched middle for one fixed pair, using actual cut heights or carry defects rather than merely growing the modulus.
+2. Preserve the successful inverse-lift build; check the concurrent bounded-realization lemma's actual logs before calling it verified. Do not reimplement the same generic lemma.
+3. The excursion charge and individual-trajectory contraction remain separate obligations. Test whether any stronger height/frequency restriction exceeds the existing overlap-aware mass bound.
+
 ## After the displaced endpoint test (15 December 2026)
 
 1. [The 430-bit test](Endpoint-defect.md) can recover a candidate pair and still fail to enforce even the next parity. Use the same decoded pair through successive growing dyadic and ternary moduli. Seek a bound on how long both matches can persist before one excludes the proposed displacement. Rechoosing the pair as the moduli grow defeats this test.
