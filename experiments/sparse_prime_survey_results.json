@@ -1,0 +1,35 @@
+{
+  "primes_below": 10000,
+  "number_of_primes": 1229,
+  "bases_3_mod_4": 619,
+  "signed_weight_limit": 4,
+  "parity_precision": 560,
+  "nodes_by_weight": [
+    1238,
+    13910,
+    266774,
+    4017066
+  ],
+  "total_nodes": 4298988,
+  "max_crossing_by_weight": [
+    89,
+    254,
+    436,
+    549
+  ],
+  "small_value_checks": 2975,
+  "sharp_uniform_maximum": 549,
+  "maximizing_bases_and_witnesses": [
+    {
+      "base": 8311,
+      "exponent": "474284397516047136454971863002527217290049200348156580971282673518190035009011711",
+      "terms": [
+        "-2^0",
+        "-2^27",
+        "+2^194",
+        "+2^268"
+      ]
+    }
+  ],
+  "individual_certificates_sha256": "4c1d6eb07147356b42ec6b9222b23f2ac7b8335e52f769cbac274120e465709b"
+}
