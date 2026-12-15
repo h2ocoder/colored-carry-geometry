@@ -1,4 +1,5 @@
 import ColoredCarry.DualSum
+import Mathlib.Algebra.CharP.Lemmas
 
 /-! Local arithmetic in the proof of distinct sums in a narrow cycle.
 The normalization has odd states and digit corrections 1 or 3.
@@ -89,5 +90,70 @@ theorem minimum_exposure (x y e : ℤ) (hy : 2 ∣ y)
 #print axioms keep_order
 #print axioms four_reset
 #print axioms seven_reset
+
+/-- A first nonzero difference for three sums needs a variable digit.
+If the following time is forced, the next difference would be odd. -/
+theorem isolated_three_reset (a b m : ℤ) (ha : -3 ≤ a ∧ a ≤ 3)
+    (hm : m = 1 ∨ m = 3) (h : 2*b = m*a) (hb : 2 ∣ b) :
+    a = 0 := by
+  rcases hm with rfl | rfl <;> omega
+
+/-- P records the two triples of offsets, with multiplicity. -/
+def shiftDifference {R : Type*} [CommRing R] (X : R) (a b c d e f : ℕ) : R :=
+  (X^a + X^b + X^c) - (X^d + X^e + X^f)
+
+/-- A finite shift relation can be dilated by a prime. For the application,
+take X to be the polynomial variable over the prime field and L the additive
+functional reading the parity bit at each monomial. Only shifts up to
+(p-1)*D must satisfy the original relation. -/
+theorem prime_shift {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime] [CharP R p]
+    {M : Type*} [AddCommGroup M] (L : R →+ M) (X : R)
+    (a b c d e f D : ℕ)
+    (ha : a ≤ D) (hb : b ≤ D) (hc : c ≤ D) (hd : d ≤ D) (he : e ≤ D) (hf : f ≤ D)
+    (h : ∀ t : ℕ, t ≤ (p-1)*D →
+      L (X^t * shiftDifference X a b c d e f) = 0) :
+    L (shiftDifference X (a*p) (b*p) (c*p) (d*p) (e*p) (f*p)) = 0 := by
+  let P := shiftDifference X a b c d e f
+  have iter : ∀ k t : ℕ, t+k*D ≤ (p-1)*D → L (X^t * P^(k+1)) = 0 := by
+    intro k
+    induction k with
+    | zero =>
+      intro t ht
+      simpa only [zero_add, pow_one] using h t (by simpa using ht)
+    | succ k ih =>
+      intro t ht
+      rw [Nat.succ_mul] at ht
+      have step (j : ℕ) (hj : j ≤ D) : L (X^t * P^(k+1) * X^j) = 0 := by
+        rw [mul_right_comm, ← pow_add]
+        exact ih (t+j) (by omega)
+      rw [pow_succ P (k+1), ← mul_assoc]
+      change L (X^t * P^(k+1) * ((X^a + X^b + X^c) - (X^d + X^e + X^f))) = 0
+      rw [mul_sub, mul_add, mul_add, mul_add, mul_add]
+      simp only [map_sub, map_add, step a ha, step b hb, step c hc, step d hd,
+        step e he, step f hf, add_zero, sub_self]
+  have hp : 0 < p := (Fact.out : p.Prime).pos
+  have hz := iter (p-1) 0 (by simp)
+  rw [Nat.sub_add_cancel hp, pow_zero, one_mul] at hz
+  unfold P shiftDifference at hz
+  rw [sub_pow_char, add_pow_char, add_pow_char, add_pow_char, add_pow_char] at hz
+  simpa only [shiftDifference, pow_mul] using hz
+
+/-- Lifting the modular conclusion for a three-bit count. -/
+theorem lift_count (a b p : ℤ) (ha : 0 ≤ a ∧ a ≤ 3) (hb : 0 ≤ b ∧ b ≤ 3)
+    (hp : 3 < p) (h : p ∣ a-b) : a = b := by
+  obtain ⟨k,hk⟩ := h
+  rcases lt_trichotomy k 0 with hn | hz | hp'
+  · have hm := mul_le_mul_of_nonneg_left (show k ≤ -1 by omega) (show 0 ≤ p by omega)
+    rw [mul_neg_one] at hm
+    omega
+  · rw [hz, mul_zero] at hk
+    omega
+  · have hm := mul_le_mul_of_nonneg_left (show 1 ≤ k by omega) (show 0 ≤ p by omega)
+    rw [mul_one] at hm
+    omega
+
+#print axioms isolated_three_reset
+#print axioms prime_shift
+#print axioms lift_count
 
 end ColoredCarry.OrderedSums
