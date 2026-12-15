@@ -2,6 +2,16 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Crossing the consecutive-choice threshold (15 December 2026)
+
+[Signed sums and nine positions](Nine-signs.md) · [Logarithmic gap](Signed-pade.md) · [Rational bounds](Entropy-bridge.md) · [Dependent counts](Renyi-bound.md).
+
+The paper argument gives **maximum greater than 4.501 times minimum** for a nontrivial positive cycle of the shortened map, using the previously stated finite verification premise. This passes 4.5, where consecutive variable digits become possible. The same ceiling excludes integral closure for words with at least one odd step, final contraction and all proper nonempty prefix multipliers in (1, 4.501], except 10.
+
+The difference two steps before exposure of the minimum must equal 4 modulo 8. Nine earlier digit positions give a split. Thirteen frequent histories allow signs that distinguish a large family of four-term sums. At most twelve frequent histories constrain three-term sums too strongly. Independent [Python](../experiments/nine_signs_results.txt) and [C++](../experiments/nine_signs_cpp_results.txt) programs agree on the finite test. The geometric, analytic and counting arguments require review. General cycle exclusion and divergence remain open.
+
+The [Lean build and axiom audit](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49640450640/job/152885612236) at 20911c5 passed with 1,475 declarations audited. The [three new local lemmas](../lean/ColoredCarry/OrderedSums.lean) verify the three-term reset, the arithmetic for the four rows of the reverse bounds, and the congruence at the minimum. The passage from cycle geometry to these hypotheses, the enumeration, the logarithmic estimates and the information bounds are outside Lean.
+
 ## Fixed endpoints and the height at the cut (15 December 2026)
 
 [Precision budget](Precision-budget.md) gives a sufficient test at the exceptional counts after the prime and target filters. At most 83 missing steps suffice when the genuine reverse segment stays above the floor and starts at most five times the endpoint. A symbolic false match can still have 7,316,841,831 genuine reverse steps and fail forward step 246. The proof uses a reproduced finite inverse cover. [Lean CI](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49635195007) passed 1,087 jobs and audited 1,465 declarations including bounded displacement realization. The cut estimate and construction are outside Lean.

@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the nine-position test (15 December 2026)
+
+1. [Signed sums](Nine-signs.md) cross the first adjacent-choice boundary. The next bottleneck is the loss in the two information bounds as the variable interval widens. Examine attainable adjacent counts jointly, using the fact that the second digit cannot exceed the first. In the sparse case bound the actual size of the triple sumset for each surviving family instead of allowing all 364 unordered triples.
+2. Formalize the reverse induction across a full period and the finite signed support test. Audit the [signed Padé argument](Signed-pade.md) separately, especially the residue positivity and scaling. The local Lean lemmas alone do not prove the range bound.
+3. A history used to prevent a collision of sums is not a forbidden parity substring. Seek a direct restriction on realizable words outside the multiplier band, keeping the [full-denominator obstruction](Clock-resultants.md) distinct.
+
 ## After the height test (15 December 2026)
 
 1. [Precision budget](Precision-budget.md) shifts the question to a joint bound on gap and height. For one decoded pair, seek a cut with $2^g z/y\le 2^{86}(1-n/(3X))$ or reject the candidate. Apply this to a specified family of candidate words before assuming a trajectory. On an already genuine path a touching cut is automatic and gives no descent.

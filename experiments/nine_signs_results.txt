@@ -1,0 +1,5 @@
+gaps, multiplier exponents and caps [(3, 2, 40), (3, 2, 32), (2, 1, 48), (3, 2, 40), (3, 2, 32), (2, 1, 48), (3, 2, 40), (3, 2, 32), (3, 2, 32)]
+example (2, 1, 2, 1, 2) survivors [[-40, -32, -24, -16, 16, 24, 32, 40], [16, 24], [20, 24, 32], [24], []]
+number accepted 1038429
+max candidate count, closed degree, clique 163 75 6
+attained by (64, [68, 64, 151, 211, 147, 215])

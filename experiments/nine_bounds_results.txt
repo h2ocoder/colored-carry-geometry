@@ -1,0 +1,6 @@
+Rotation 11847 fraction in .3752 .37521 oscillation below 10
+Rotation 6325 fraction in .3693 .36931 oscillation below 10
+Rotation 3414 fraction in .005821 .005822 oscillation below 10
+Reverse bounds, three-term reset and nine disjoint phase bands passed
+Three-sum slack at log2 period 4000000 exceeds 46322 bits
+Signed tuple lower bound > 4L-110, total correlation < 60 bits

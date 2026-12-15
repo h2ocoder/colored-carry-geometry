@@ -1,0 +1,5 @@
+log(lcm) checked for 2000..9999, constants checked for d >= 10000
+Integral kernel < 0.00397448, residue majorant 53 * 8103^k
+For n > 2^4096, positive gap > n^(-4.18), cycle minimum < n^5.18 / 3
+For n >= 2^1000000, positive gap > n^(-4.13), cycle minimum < n^5.13 / 3
+Independent expansions agree for k = 1..12
