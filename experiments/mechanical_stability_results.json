@@ -1,0 +1,23 @@
+{
+  "words": 13723,
+  "nonprimitive_skipped": 106,
+  "ordered_position_checks": 154473,
+  "loss_checks": 13723,
+  "anchored_carry_caps": 58139,
+  "rotation_checks": 304752,
+  "anchored_agreement_checks": 17046,
+  "eligible": 2084,
+  "certificates": 2084,
+  "exact_exclusions": 41,
+  "max_length": 2048,
+  "near_resonant_words": 2498,
+  "anchored_best_improves_global_bound": 1468,
+  "small_hamming_large_index_displacement": {
+    "n": 12,
+    "s": 6,
+    "w": "111010101000",
+    "v": "101010101010",
+    "m": 5,
+    "r": 2
+  }
+}
