@@ -44,7 +44,7 @@ Let $p(k)$ count distinct cyclic factors of length $k$ and let $f,r$ be nonnegat
 $$
  \frac{Q s}{3\lambda}\max\big(e^\lambda(3/2)^f,\,2^r\big)\le 2^k
  \quad\Longrightarrow\quad p(k)\ \ge\ \min(n,1+f+r).
-$
+$$
 
 Indeed, from the true minimum the first $f$ forward steps have raw multipliers at most $(3/2)^f$ and total correction at most $e^\lambda$ within one turn. Going backwards, each step increases the numerator by at most a factor two. Thus the starts from $r$ positions before the minimum through $f$ after it lie below $2^k$ and have pairwise different length-$k$ factors at distinct positions modulo $n$. If the window covers a full turn, use one representative per position, at most one turn away.
 
