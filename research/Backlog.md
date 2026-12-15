@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Arithmetic grammar-height
+
+[Proof and finite checks](Grammar-height.md). A direct necessary lower bound on the run-length straight-line grammar size of an individual positive trajectory, even when arbitrary even runs are allowed and powers are free. It also applies to primitive periods. Short program descriptions and short reusable grammars are inequivalent; the legal growing word family makes that obstruction explicit.
+
+1. Try replacing the worst-case prefix height by a sharper actual-height potential and controlling all first-use events through the arithmetic clocks. Seek a superlogarithmic grammar lower bound under specific height regimes.
+2. Look for a genuine arithmetic upper bound or an alternative incompatible observable for histories whose length greatly exceeds the starting bit length. The large-seed witness family does not settle this regime.
+3. Formalize the affine power divisibility and first-use counting separately, then the complete grammar traversal bound. No new kernel check claimed. Neither scalar problem resolved.
+
 ## Effective repeat-compressed recurrence
 
 [Proof and checks](Effective-compressed-recurrence.md). Fixed compressed budget now admits an explicit cutoff, with no bound on individual labels or repeat multiplicities. The geometric shift truncation charges at most one additional cut per base. The inequality is necessary for two consecutive identical paired windows at distinct states, not for every orbit.
