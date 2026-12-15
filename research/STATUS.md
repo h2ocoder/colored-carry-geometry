@@ -2,6 +2,12 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Sparse mixed-modulus unsigned-gap observations (15 December 2026)
+
+[Paper proof](Sparse-gap-CRT.md) · [equal-modulus census](../experiments/sparse_gap_crt.js) · [varying-modulus census](../experiments/sparse_gap_variable_moduli.js). For length L>=2 and k>=3, combine all gap residues modulo 2^k with gap residues modulo varying m_t coprime to six. Let N=2^(k+L), M=lcm(m_t), g_ij=gcd(m_i,m_j). The exact overlap costs are K0=lcm_(i<j)(g_ij/gcd(g_ij,3^(j-i)-1)), K1=lcm_(i<j, j-i odd)g_ij. Every realized record has at most two classes modulo NM; exactly 4M/K0+4M/K1 records have two. Each parity path is solved by affine inversion and generalized CRT. Two adjacent samples modulo M have precisely the same fibers as the complete odd-modulus gap trace, namely eight pairs. One sample or disjoint prime samples leave 8M pairs; even-lag samples cannot resolve the alternating exceptional phases. For ordinary integer starts when both costs equal M, the first collision apart from 1,2 is at B-1,B with B=M*2^(k+2 floor(L/2)-1). This is an exact joint count, not an independence model or a forced recurrence argument.
+
+Executed 1,488,000 representatives, 200 equal-modulus grids, 1,080 schedules, 10,320,000 insertions, 80,832 paired-record checks and 77,632 BigInt step comparisons; separately 943,488 representatives on 144 varying-modulus grids and 11,424 pair checks. All assertions passed. Actual CI job 152718426014 reread: 1,078 build jobs and 1,257 audited declarations, lint skipped. No new Lean verification; no manuscript/Lean edits. Classical finite parity coding credited, novelty unestablished. Both scalar problems remain open. Next force a sparse arithmetic relation on one trajectory independently of observing its entire record; pay the shared-prime overlap cost once.
+
 ## Unsigned changes as orbit fingerprints (15 December 2026)
 
 [Exact fingerprints](Orbit-fingerprint.md) · [Modular decoder](Gap-decoder.md) · [Lean source](../lean/ColoredCarry/OrbitFingerprint.lean) · [Build and audit](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49593876528/job/152718426014).
