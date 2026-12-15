@@ -1770,6 +1770,87 @@ For each time class modulo $2J$ partition into $K$-row lists. Discard incomplete
 
 For example the oscillation condition holds on $[N,2N]$ for any hypothetical trajectory with $\log_2 x_t=t^\theta(1+o(1))$, $0<\theta<1$, compared with a shift at most $N$, taking $J=\lceil 2(3N)^\theta\rceil$. The total height ratio may grow without bound. The theorem does not assert existence of such a trajectory. For the full mean estimate without an oscillation condition, frequent drops of a fixed fraction of the bit length followed by recoveries remain an obstruction to this proof. See \texttt{Agreement-budget.md} for finite tests and a symbolic example separating the mismatch theorem from first-disagreement bounds.
 
+\section{Rigidity of paired projective windows}
+\label{sec:projectivewindows}
+For the single-even-run normalization above, let a maximal expanding word have
+map $M(x)=(Nx+c)/D$, $N=3^S$, $D=2^K$, and shift
+$p=c/(N-D)=m/q\in(1/3,1]$. The integers $c,m,q$ are prime to six.
+At a valley $y$ after $A^u$ and its next peak $z=M(y)$ before $A^v$,
+define $r_y=y/p$ and $r_z=-z/p-1$. Assume the contractions are maximal
+with expanding complete runs on their other sides. If either coordinate
+is written $a/b$ in lowest terms, $b>0$, then its arithmetic clocks are
+exact:
+\[
+\begin{array}{c|cc}
+ & v_3(a)&v_2(a+b)\\ \hline
+r_y&u&K\\
+r_z&S&2v
+\end{array}
+\]
+Indeed the initial state of a contraction is $2\bmod 3$ (the output of
+an expanding complete run), and its terminal state is odd (the next
+odd run has length at least two). Thus $v_3(y)=u$ and $v_2(z)=2v$.
+The identity $D(qz+m)=N(qy+m)$ gives the other two valuations
+because $qy+m$ is prime to three and $qz+m$ is odd. Reduction
+of the fractions loses no factors of two or three.
+
+\begin{theorem}[Paired-window carry content]
+Two integral windows of consecutive fully flanked maximal expanding
+stretches with the same sequence of paired projective coordinates
+differ on their normalized endpoints and carries by a common positive
+rational scale $\lambda=h/k$ in lowest terms. If their endpoints differ,
+then $h,k\ge5$, both prime to six, and $k$ divides the greatest common
+divisor of the carries in the first window, while $h$ divides that
+in the second. In particular a window with carry content one cannot
+have a distinct integral realization.
+If a nonempty paired record occurs $L\ge2$ consecutive times in a
+nonperiodic orbit or at distinct starting states of a primitive cycle,
+the first and last carry contents $g_0,g_{L-1}$ satisfy
+\[
+k^{L-1}\mid g_0,\qquad h^{L-1}\mid g_{L-1},
+\qquad \min(g_0,g_{L-1})\ge5^{L-1}.
+\]
+\end{theorem}
+\begin{proof}
+The paired data determine $S,K$ and the intervening contraction lengths
+by the exact clocks. The actual expansion endpoint ratio is
+$z/y=(-r_z-1)/r_y$, while each contraction ratio is $3^v/4^v$.
+Thus the ratio between corresponding endpoints of two windows is
+constant. In $Dz-Ny=c$, both coefficients are fixed, so the carries
+scale by the same ratio; the shifts do as well. Since every carry is
+prime to six, $h,k$ are prime to six and divide the respective
+contents as stated. The shift bounds give $1/3<\lambda<3$.
+If $\lambda\ne1$, neither $h$ nor $k$ can equal one, since the
+smallest nontrivial positive integer prime to six is five.
+In consecutive copies of a record even the contraction to the next
+copy is determined by the last peak clock. Thus the ratio between
+successive initial valleys is constant; the carries in copy $j$ are
+$\lambda^j$ times the first carries. Distinct initial states imply
+$\lambda\ne1$. Integrality of the first and last carries gives the
+power divisibilities and the bound.
+\end{proof}
+
+A primitive cycle of $b$ alternating expansion/contraction circuits
+therefore has a paired projective record of minimal cyclic period $b$:
+a smaller period would give $\lambda^{b/d}=1$ for a positive scale,
+hence identical starting states. This does not imply injectivity of
+individual projective coordinates. Indeed $C_3C_2$ and $C_2C_3$,
+with respective carries $61,67$ and common $N=243,D=128$, have
+fully flanked integral realizations with normalized valleys
+$9209841,10115727$ and peaks $17484308,19204076$, respectively.
+Both give the pair $(17362815,-32962221)$. The corresponding scalar
+seeds are $65492203$ and $47956039$ with complete run labels
+$(2,1,3,2,1,2)$ and $(3,1,2,3,1,3)$; every even run in these
+displayed segments has length one. An exact BigInt search of seeds
+$1$ through $10^6$ found no distinct-value coordinate collision
+within a single seed's orbit among $116775$ qualifying visits,
+but found one cross-seed peak collision among $3152$ classes.
+These finite observations do not exclude single-orbit collisions.
+The carry-content constraint is independent of the small shift
+denominator assumption used in projective packing, but no universal
+upper bound on carry content has been established. The general
+cycle and divergence questions remain open.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
