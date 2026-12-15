@@ -1892,6 +1892,58 @@ not arbitrary windows. See \texttt{Consecutive-pair-determinant.md}
 for the longer-copy refinement and the executed counterfamily tests.
 The general cycle and divergence questions remain open.
 
+\subsection{Logarithmic separation of consecutive records}
+Under the preceding determinant condition put
+$\lambda=h/k=c'/c$, $R=A_0N/(B_0D)$, $e=|\lambda-1|$ and
+$d=\Delta/(A_0Nk)$. Since $g\le |c'-c|$ and $c<N$,
+\[
+ 0<d\le g^2/(5A_0Nc)\le e^2/(5A_0),\qquad \lambda=R(1+d).
+\]
+Also $d<1/5$ and $\lambda>1/3$, so $R>1/4$, which gives
+$v<2S+5$ using $(4/3)^2>3/2$ and $(4/3)^5>4$.
+In particular $K+2v<12S$. For $e\le1/2$ the displayed relations
+give $|\log R|\le3e$ and $|R-1|\le2e$.
+The general irrationality bound for $\log_3 2$ in Lagarias,
+\emph{Ternary expansions of powers of 2}, J. London Math. Soc.
+79 (2009), 562--588, Lemma 2.2(i), \href{https://arxiv.org/abs/math/0512006}{arXiv:math/0512006},
+implies $|\log R|>1/(1200(12S)^{14})$. Thus necessarily
+$e>1/(3600(12S)^{14})$, including the case $e>1/2$.
+
+If the two words share an expanding prefix of slope $P$ and the
+common full slope is $W=N/D$, their normalized carries differ by
+at most $(2/3)(1/P-1/W)$, because the remaining suffix shifts lie
+in $(1/3,1]$. Dividing by $c/N>(1-1/W)/3$ gives $e\le2/P$.
+Consequently $P<7200(12S)^{14}$ and the shared prefix contains
+only $O(\log S)$ odd steps.
+
+A second application requires no common prefix: if both first
+labels are at least $a\ge4$, the shift formula for a first label
+of slope $R_a=3^a/2^{a+1}$ and the suffix shift bound imply
+$e\le9(2/3)^a$. Taking $a=\lceil S/3\rceil$ excludes every
+$S\ge1100$ by the preceding logarithmic measure, using exact
+integer comparisons at $1100,1101,1102$ and induction in steps
+of three. For $24\le S<1100$ the necessary
+$|R-1|\le18(2/3)^a$ is checked at the two contraction lengths
+straddling $R=1$, for every admissible label count. The exact
+certificate checks 202109 clock groups; the largest surviving
+$S$ is 60.
+
+For two-label words $(j,S-j)$ the explicit carry is
+$3^{S-1}-2^S+3^{S-j-1}2^{j-1}$. Hence for $S\ge6$ and
+both first labels at least $a$ the sharper $e\le(2/3)^a$ holds.
+With the sharper slope test only 21 finite groups require
+determinant checks, comprising 1890 ordered distinct-carry pairs.
+None satisfies $0<5\Delta\le g$. Thus there are no consecutive
+distinct paired-record repetitions for two-label motifs with
+both first labels at least $\lceil S/3\rceil$, at any scale.
+This also excludes the unbounded-content reversal family
+above from having that recurrence property. See
+\texttt{Logarithmic-projective-gap.md} and
+\texttt{repeated\_prefix\_gap.py}. This result uses an external
+Diophantine bound and an executed finite certificate, not Lean.
+Arbitrary small-first-label motifs, general cycles and divergence
+remain open.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
