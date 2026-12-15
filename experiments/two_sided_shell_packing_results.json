@@ -1,0 +1,142 @@
+{
+  "base_threshold_checks": 289,
+  "exact_power_threshold_checks": 38,
+  "largest_floor_bits": 257,
+  "sampled_windows": 157655,
+  "constructed_lift_windows": 2199,
+  "qualified_windows": 364,
+  "qualified_with_below_floor": 216,
+  "qualified_with_both_excursions": 100,
+  "exact_prefix_checks": 16896,
+  "maximum_ambiguities": 1,
+  "capacity_checks": 34,
+  "first_below_return": {
+    "L": "1024",
+    "e": 1,
+    "outside": 1,
+    "states": [
+      "2038",
+      "1019",
+      "1529",
+      "2294",
+      "1147",
+      "1721",
+      "2582",
+      "1291",
+      "1937",
+      "2906",
+      "1453",
+      "2180",
+      "1090"
+    ]
+  },
+  "distinct_segments": 8979,
+  "replayed_states": 536434,
+  "adaptive_scans": 26934,
+  "good_starts": 492162,
+  "bad_starts": 51,
+  "disjoint_blocks": 56480,
+  "covered_states": 799544,
+  "distinct_endpoint_charges_per_scan": 523656,
+  "packing_checks": 107736,
+  "largest_charge_example": {
+    "seed": "6375",
+    "N": 128,
+    "Y": "1280",
+    "X": "131072",
+    "q": 8,
+    "V": 77,
+    "B": 0,
+    "short": 0,
+    "good": 77,
+    "blocks": 7,
+    "covered": 108,
+    "endpoints": 83
+  },
+  "sample_rows": [
+    {
+      "L": "1024",
+      "m": 12,
+      "e": 1,
+      "qualified": 3,
+      "below": 3
+    },
+    {
+      "L": "1025",
+      "m": 12,
+      "e": 1,
+      "qualified": 3,
+      "below": 3
+    },
+    {
+      "L": "2048",
+      "m": 13,
+      "e": 1,
+      "qualified": 2,
+      "below": 1
+    },
+    {
+      "L": "4096",
+      "m": 14,
+      "e": 1,
+      "qualified": 3,
+      "below": 1
+    },
+    {
+      "L": "8192",
+      "m": 15,
+      "e": 1,
+      "qualified": 4,
+      "below": 0
+    },
+    {
+      "L": "16384",
+      "m": 16,
+      "e": 2,
+      "qualified": 46,
+      "below": 26
+    },
+    {
+      "L": "32768",
+      "m": 17,
+      "e": 2,
+      "qualified": 10,
+      "below": 7
+    },
+    {
+      "L": "65536",
+      "m": 18,
+      "e": 2,
+      "qualified": 6,
+      "below": 5
+    },
+    {
+      "L": "131072",
+      "m": 19,
+      "e": 2,
+      "qualified": 2,
+      "below": 2
+    },
+    {
+      "L": "1048576",
+      "m": 22,
+      "e": 2,
+      "qualified": 3,
+      "below": 2
+    },
+    {
+      "L": "16777216",
+      "m": 26,
+      "e": 3,
+      "qualified": 0,
+      "below": 0
+    },
+    {
+      "L": "1073741824",
+      "m": 32,
+      "e": 4,
+      "qualified": 0,
+      "below": 0
+    }
+  ]
+}
