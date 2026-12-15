@@ -2480,6 +2480,101 @@ For $Q=1$, the 18-bit seed $192751$ stays strictly above its start for the next 
 
 Lean checks the finite integer overlap inequality and the normalized split and squared affinity identities for integer weights as specified in the accompanying modules. The local period theorem, \eqref{eq:placement}, estimates on real weights and asymptotic conclusions are paper arguments.
 
+\section{Arithmetic height and reusable parity grammars}
+This section concerns the scalar shortened map and has no
+single-even-run or projective recurrence hypothesis.
+For a nonempty word $U$ of length $\ell$ let
+$F_U(x)=(Nx+c)/D$, where $N=3^s$, $D=2^\ell$.
+Both scalar branches satisfy $F(x)+1\le(3/2)(x+1)$ on
+nonnegative real inputs, so $c\le3^\ell-2^\ell$.
+If a positive integer segment legally follows $U^t$ from $x$
+to $z$, then
+\[
+ D^t((N-D)z+c)=N^t((N-D)x+c).
+\]
+The coprimality of $N,D$ implies $D^t\mid((N-D)x+c)$.
+Unless the base already returns to its starting state, this
+integer is nonzero, and consequently
+\[
+ t\ell\le\log_2(x+1)+\ell\log_2 3.
+\]
+This is the classical periodic-shadow divisibility argument.
+
+A run-length straight-line grammar is an acyclic graph of
+rules, each a terminal bit, binary concatenation, or a power
+$U^t$ with $t\ge2$. Let $g$ count reachable rules, without
+charging for the sizes of the power exponents. This model
+agrees up to constant factors with the usual rule-size
+convention; see Navarro, Olivares and Urbina,
+\emph{Generalized Straight-Line Programs} (2024),
+arXiv:2404.07057.
+
+\begin{theorem}[Arithmetic grammar-height bound]
+For a legal positive scalar segment of $n\ge1$ steps with
+distinct states, beginning at $x_0$, any such grammar for
+its parity word satisfies
+\[
+ n\le(2^g-1)\log_2(x_0+1).
+\]
+The same bound holds for a whole primitive positive cycle,
+with distinct states before its return.
+\end{theorem}
+\begin{proof}
+Traverse the grammar depth first in chronological order.
+A first visit to a concatenation processes its two children.
+A first visit to a power processes its base once and skips
+the remaining copies. A later visit to a completed rule
+skips its entire expansion. Put $h=\log_2(x_0+1)$ and
+let $P$ be the actual prefix length consumed.
+A terminal increases $P$ by one, and a reuse by at most $P$.
+For a first power closure with starting prefix length $P_0$
+and base length $\ell$, the current $P=P_0+\ell$.
+The starting log height is at most $h+P_0$; the preceding
+divisibility estimate gives $t\ell\le h+P_0+2\ell$.
+Hence the new prefix length is at most $h+2P$.
+Each of these three events at most doubles $h+P$.
+
+With $a$ terminals, $c$ concatenations and $p$ powers,
+there are $2c+p$ child calls and $g-1$ first discoveries
+apart from the root. Thus the total number of terminal,
+reuse and power closure events is
+$a+(2c+p-g+1)+p=g-a+1\le g$.
+Therefore $h+n\le2^g h$.
+On a primitive cycle every power base has length less than
+the period and so cannot return to its starting state.
+The same argument applies to the whole period.
+\end{proof}
+
+For a fixed seed, a nonrepeating infinite positive trajectory
+would therefore require grammar size at least
+$\log_2 n-O(1)$. This does not follow merely from an ordinary
+program size bound. To see the distinction, concatenate all
+$k$-bit words in lexicographic order, encoding $0$ as $1110$
+and $1$ as $1101$. The resulting word $W_k$ has length
+$4k2^k$ and at least $2^k$ distinct length-$4k$ factors.
+A grammar with $g$ rules has at most $g(m-1)$ distinct
+length-$m$ factors for $m\ge2$: assign each occurrence to a
+lowest rule where it crosses a child boundary. For a power
+whose base is shorter than $m$, count starting phases
+modulo its base length instead. Each rule contributes at
+most $m-1$ factors. Thus $g(W_k)\ge2^k/(4k-1)$ despite
+an ordinary program of size $O(\log k)$.
+
+The parity-cylinder bijection realizes each $W_k$ on infinitely
+many positive integer lifts. The affine slopes at distinct
+times differ by unique prime factorization, so only finitely
+many lifts can have a repeated state within the segment.
+Both codewords have all nonempty prefix slopes greater than
+one, hence every realized segment stays above its seed.
+This is a finite family with changing, large seeds, not an
+infinite divergent orbit. It refutes a general inference
+from short ordinary programs to small reusable grammars,
+but not a prospective upper bound for histories much longer
+than their initial bit lengths. The exact experiments
+\texttt{grammar\_height.js} replay 2,827 legal segments and
+10,637 nonzero power divisibilities. The theorem is not
+kernel-verified. Neither scalar problem is resolved.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
