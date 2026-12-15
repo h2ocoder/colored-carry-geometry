@@ -16,7 +16,8 @@ def constants():
     assert 3**6309 < 2**10000 and 3**631 > 2**1000
     assert 2**9500 * 6309**6309 * 3691**3691 > 10000**10000
     assert 2**949 * 631**631 * 369**369 < 1000**1000
-    assert 631**5 < 16*369**5  # lambda < .8
+    assert 631**50 < 2**39*369**50  # lambda < .78
+    assert F(78, 100)*F(64, 100) < F(1, 2)
     assert 2*631*369 > 460000
     assert 3**68 > 2**107      # .68 log2(3) > 1.07
     assert F(17, 16) < F(107, 100)
@@ -41,8 +42,10 @@ def constants():
     assert 64*F(801, 800)+16 < 81
     assert full - F(8, 10)*F(64, 100)*tiny > cut
     assert (a + F(51, 1000)/2**16)*(1-tiny)**64 < a-cut
-    assert 55*tiny + 40*tiny*(a-55*tiny) > 34*tiny + F(2, 800*64)
-    return dict(repeated_levels=64, late_saving=str(55*tiny), penalty_upper=str(penalty), high_saving_lower=str(high),
+    assert F(559, 10)*tiny - tiny/2 > 55*tiny
+    assert F(7, 10)*(a-55*tiny) > F(65, 100) == 1-F(7, 10)/2
+    assert tiny + F(7, 10)*F(2, 800*64) < 40*tiny
+    return dict(residue_density_power="13/20", repeated_levels=64, late_saving=str(55*tiny), penalty_upper=str(penalty), high_saving_lower=str(high),
                 low_saving_lower=str(low), survival_saving_lower=str(full))
 
 

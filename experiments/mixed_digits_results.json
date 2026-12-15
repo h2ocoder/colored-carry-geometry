@@ -1,5 +1,6 @@
 {
   "constants": {
+    "residue_density_power": "13/20",
     "repeated_levels": 64,
     "late_saving": "11/200000",
     "penalty_upper": "801/122360000",

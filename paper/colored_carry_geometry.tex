@@ -3995,7 +3995,7 @@ A word at this count weighs $2^{-\alpha n+\lambda(s-pn)}$. For the second claim 
 \]
 Hence $s\ge pn-p\eta J-O_Q(1)$. For the first claim, starts up to $2^{.94J}$ cost at most that number, absorbed even with the factor $M^{-2}$. Above that threshold replace $h$ and the initial $2^J$ in this display by $x$. This gives $s\ge pn-O_Q(1)$. In particular the lemma applies in both cases.
 
-For clarity, $.6309<p<.631$, $.949<\alpha<.95$, $\lambda<.8$ and $q>.46$. Since $e^{8(.46)R/169}>1900$ and $\log 2>.69$, the base-two logarithm of the last factor in the mass bound is at most
+For clarity, $.6309<p<.631$, $.949<\alpha<.95$, $\lambda<.78$ and $q>.46$. Since $e^{8(.46)R/169}>1900$ and $\log 2>.69$, the base-two logarithm of the last factor in the mass bound is at most
 \[
  \frac{12n}{1900\cdot 4R\cdot .69}<.0000066J+O(1).
 \]
@@ -4039,18 +4039,29 @@ all terms are $O_Q(2^{(\alpha-.0000552)J})$. There are $O(J^{64})$ terms. This f
 \end{proof}
 
 \begin{corollary}\label{cor:mixedpair}
-Fix any one trajectory or the set of all periodic numerators. Count distinct $x$ there with $|x|\le H$. At lag $n=J+\lceil J/800\rceil$, for every allowed $M\le2^{d/64}$ and every set $\mathcal B$ of ordered residue pairs modulo $M$,
+Fix one trajectory or the set of all periodic numerators. Let $V$ be the set of distinct states $x$ there with $|x|\le H$. At lag $n=J+\lceil J/800\rceil$, for every allowed $M\le2^{d/64}$ and every set $\mathcal B$ of ordered residue pairs modulo $M$, put $\theta=|\mathcal B|/M^2$. Then
 \[
- \#\{x:(x\bmod M,T_Q^n x\bmod M)\in\mathcal B\}
- \ll_Q H^{\alpha-.000034}\frac{|\mathcal B|}{M^2}.
+ \#\{x\in V:(x\bmod M,T_Q^n x\bmod M)\in\mathcal B\}
+ \ll_Q H^\beta \theta^{.65}.
 \]
-In particular if at most $b$ output residues are allowed per input residue, the upper bound is $O_Q(H^{\alpha-.000034} b/M)$.
+In particular if at most $b$ output residues are allowed per input residue, the upper bound is $O_Q(H^\beta (b/M)^{.65})$.
 \end{corollary}
 \begin{proof}
-For one pair use Theorem~\ref{thm:mixedseeds} except at starts with a visit below $h=2^{(1-.00004)J}$ through time $n$. For periodic states every fixed forward shift is injective. On a nonrepeating orbit it is injective as well. On an eventually periodic orbit separate the periodic part and omit at most the final $n$ transient starts, so no other transient start crosses into the cycle at these shifts. Thus at most $O_Q(n+ (n+1)h^\beta)$ starts need be added by Corollary~\ref{cor:mixedlate}. This fits even the single-pair bound since $.000055+.00004\beta>.000034+2/(800\cdot64)$. Sum over the allowed pairs.
+Assume $\theta>0$. Put $u=\log_2(1/\theta)/J$ and $\eta=10^{-6}+.7u$. We have $u\le 2d/(64J)$, so $\eta<.00004$ for large $J$. Use the proof of Theorem~\ref{thm:mixedseeds} with this $\eta$ for paths staying at magnitude at least $h=2^{(1-\eta)J}$. Since $\lambda<.78$ and $p<.64$, $\lambda p<.5$. Summing over the allowed pairs costs at most
+\[
+ \ll_Q n^2 \theta 2^{(\alpha-.0000559+.5\eta)J}
+ \ll_Q H^\beta \theta^{.65}.
+\]
+Indeed $.0000559-.5\cdot10^{-6}>.000055$ and $1-.5(.7)=.65$.
+
+Charge the starts with a lower visit through time $n$ only once for the entire set $\mathcal B$. For periodic states every fixed forward shift is injective. On a nonrepeating orbit it is injective as well. On an eventually periodic orbit separate the periodic part and omit at most the final $n$ transient starts, so no other transient start crosses into the cycle at these shifts. Thus by Corollary~\ref{cor:mixedlate} the additional count is
+\[
+ O_Q(n+(n+1)h^\beta)\ll_Q H^\beta\theta^{.65},
+\]
+since $.7\beta>.65$ and $\theta\ge2^{-2d/64}$.
 \end{proof}
 
-For example, agreement of the two endpoints modulo $M$ selects $M$ pairs. This is a deterministic upper bound on a count of states. It does not force any prescribed fraction of a sparse orbit to agree or disagree. One must account separately for selecting a modulus or a different rule at different starts.
+For example, agreement of the two endpoints modulo $M$ selects $M$ pairs. The resulting bound is $O_Q(H^\beta M^{-.65})$. It does not force any prescribed fraction of a sparse orbit to agree or disagree. One must account separately for selecting a modulus or a different rule at different starts.
 
 \subsection{A joint limit for the start and endpoint}
 
