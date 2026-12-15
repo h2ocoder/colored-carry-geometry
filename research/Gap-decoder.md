@@ -121,3 +121,5 @@ python3 dyadic_audit.py
 [The decoder](../experiments/gap_decoder.py) checks 245,264 input classes, 21,288 small records including invalid ones, and 296,448 pair comparisons. [The independent census](../experiments/dyadic_audit.py) checks 2,452,500 residue classes on 415 grids, including odd denominator parameters 1, 3, 5, 23 and 101. The algorithm rejects inconsistent records and reports residue classes when no finite start bound is given.
 
 The modular classification is a paper proof with exact tests. The [Lean development](../lean/ColoredCarry/OrbitFingerprint.lean) verifies the untruncated two-step and minimum-gap statements. It does not certify the modular count or its decoder.
+
+[record_check.cpp](../experiments/record_check.cpp) independently enumerates all 8,388,608 positive representatives for the twenty-step example. Sorting the complete sixty-bit records gives 8,388,592 singleton classes and eight pairs. It also verifies the unique example and each predicted pair. Use the compile command at the top of the file.
