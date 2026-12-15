@@ -1,0 +1,11 @@
+{
+  "enumerated_words": 1581,
+  "unordered_pairs_tested_one_orientation": 76136,
+  "least_positive_determinants": 76136,
+  "determinants_at_most_g_over_5": 0,
+  "prefix_tail_checks": 1085232,
+  "ratio_tail_checks": 542616,
+  "ternary_nonvanishing_checks": 542616,
+  "largest_S": 1099,
+  "seeded_trials": 250
+}
