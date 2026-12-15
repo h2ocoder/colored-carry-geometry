@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Deterministic phase and reciprocal budget
+
+[Proof and checks](Phase-reciprocal-budget.md). A single common phase modulo log3 forces uniform base-three mantissa distribution on distinct positive integer segments; the reciprocal telescope converts higher-shell visits into a penalty on the correction budget, not a descent sign. Balanced rational cycles meet those real constraints but their full denominator is explained by the classical unit-swap obstruction. This class exclusion is known, not a new proof of Collatz.
+
+1. Seek a quantitative extension of the rotation/unit-swap gcd obstruction to genuinely unbalanced words with sparse, controlled prefix defects. Check existing work on sparse block sums and single transpositions before claiming novelty. A bound on phase discrepancy alone does not force cyclic balance.
+2. Combine exact closing-denominator cancellation with the phase/reciprocal budget; use the balanced rational family as a deliberate test that any proposed observable detects integrality rather than just small real drift. Keep the fixed-small-seed backlog active.
+3. Formalize finite grid counting and the reciprocal telescope or unit-swap identity when practical; existing Lean build passes, new results are paper proofs. Do not remove the boundary term on open segments or treat cyclic windows as independent. Both scalar problems open.
+
 ## Two-sided shell packing and adaptive dispersion
 
 [Proof, checks and limits](Two-sided-shell-packing.md). Paid below-shell excursions remove the common-floor restriction for e<=m/8. Disjoint adaptive blocks charge endpoints only once across scales. At a positive density of polynomially low visits, one logarithmic lag has linearly many substantial height displacements. The displacements may have either sign; no descent or cycle exclusion follows.
