@@ -53,11 +53,12 @@ The family $0^{n-s-1}1^s0$ with $Q=1$ has last gap $3^s(2u+1)$ for lift index $u
 | [Fixed count](../experiments/fixed_count_cuts.py) · [output](../experiments/fixed_count_cuts_results.json) | 188,244 centered starts over 2,250 count paths. Digit magnitude six attained. All 1,048,554 nonzero words at lengths 2 through 19 checked for rotation and denominator counts. Dynamic counts at five moduli through length 192, with direct enumeration through length 11. |
 | [Prefix barriers](../experiments/prefix_barrier_cuts.py) · [output](../experiments/prefix_barrier_cuts_results.json) | At length 16 the three-interval residuals were 3 and 9 for counts 10 and 11. Checked actual representatives through length 18 at the first supercritical count. At width 108 and count 68, modulo 385, maximum relative error was below $3.45\cdot10^{-9}$ without the test and $4.31\cdot10^{-9}$ with it. |
 | [Dense lifts](../experiments/dense_prime_lifts.py) · [output](../experiments/dense_prime_lifts_results.json) | 9,728 cases at lengths 8, 10, 12 for $Q=1,3$ and $3s\ge n$. 8,863 succeeded on the first lift and all by offset three. Verified the lower-bound obstruction through the first 5,941 lifts at length 108 and 18,625 at length 192. |
+| [Small seeds](../experiments/small_seed_cuts.py) · [output](../experiments/small_seed_cuts_results.json) | Of the positive starts below $2^{20}$, exactly 41 have 69 odd steps in 108 steps and no value below the start. All 41 pass the prefix multiplier test, including 192751. The carries occupy 39 residues modulo 385 with two colliding pairs. |
 
-Run at the repository root with Python assertions enabled. The four outputs were rerun and compared byte for byte.
+Run at the repository root with Python assertions enabled. The five outputs were rerun and compared byte for byte.
 
 ~~~sh
-for t in window_divisors fixed_count_cuts prefix_barrier_cuts dense_prime_lifts
+for t in window_divisors fixed_count_cuts prefix_barrier_cuts dense_prime_lifts small_seed_cuts
 do
   python3 -B "experiments/$t.py" > "/tmp/$t.json" || exit 1
   diff -u "experiments/$t"_results.json "/tmp/$t.json" || exit 1
@@ -73,3 +74,6 @@ lake env leanchecker -v ColoredCarry
 ## 5. What would change the conclusion?
 
 An endpoint modulus in the proven range removes a predictable fraction of candidate words even after a full set of reasonably frequent prefix tests. To exclude a cycle, one needs control of the extreme event where all factors cancel together. To exclude divergence, one needs an arithmetic restriction on the very sparse words selected by starts of bit length much shorter than the observation time. The theorem requires mass at least $\exp(-n^{1/10})$ and does not justify either inference. A specific next test is to reverse the endpoint equation with a small-height bound and compare the surviving suffixes against the fixed-count model, paying for every chosen residue.
+
+
+**Initial small-seed test.** At $(n,s)=(108,69)$ the full multiplier class hits all 385 residues. Restricting to starts below $2^{20}$ leaves 41 words, so at least 344 missing residues are automatic. For comparison, 41 independent uniform draws would have $820/385$ expected colliding pairs. The observed two collisions provide no evidence of a further arithmetic saving. This comparison assumes independence only in the benchmark. Zero carry modulo 385 is absent, but it is not required by no descent. Next test families with many more starts per residue and a target forced in advance by the endpoint equation.

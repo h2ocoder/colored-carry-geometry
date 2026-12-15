@@ -1,0 +1,83 @@
+{
+  "n": 108,
+  "s": 69,
+  "M": 385,
+  "full_count": 379495289246317252823144219400,
+  "full_multiplier_survivors": 12889454614422529463270057028,
+  "full_residues": 385,
+  "small_seed_census": [
+    {
+      "seed_bound_exclusive": 16384,
+      "no_descent_count": 0,
+      "multiplier_survivors": 0,
+      "distinct_carry_residues": 0,
+      "colliding_pairs": 0,
+      "zero_residue": 0
+    },
+    {
+      "seed_bound_exclusive": 65536,
+      "no_descent_count": 3,
+      "multiplier_survivors": 3,
+      "distinct_carry_residues": 3,
+      "colliding_pairs": 0,
+      "zero_residue": 0
+    },
+    {
+      "seed_bound_exclusive": 262144,
+      "no_descent_count": 11,
+      "multiplier_survivors": 11,
+      "distinct_carry_residues": 11,
+      "colliding_pairs": 0,
+      "zero_residue": 0
+    },
+    {
+      "seed_bound_exclusive": 1048576,
+      "no_descent_count": 41,
+      "multiplier_survivors": 41,
+      "distinct_carry_residues": 39,
+      "colliding_pairs": 2,
+      "zero_residue": 0
+    }
+  ],
+  "final_histogram": {
+    "6": 1,
+    "10": 1,
+    "18": 1,
+    "27": 1,
+    "28": 1,
+    "30": 2,
+    "50": 1,
+    "56": 1,
+    "59": 1,
+    "72": 1,
+    "82": 1,
+    "84": 1,
+    "97": 1,
+    "117": 1,
+    "118": 1,
+    "130": 1,
+    "144": 1,
+    "153": 1,
+    "156": 1,
+    "162": 1,
+    "175": 1,
+    "184": 1,
+    "185": 1,
+    "190": 2,
+    "203": 1,
+    "210": 1,
+    "233": 1,
+    "236": 1,
+    "237": 1,
+    "248": 1,
+    "255": 1,
+    "292": 1,
+    "312": 1,
+    "315": 1,
+    "321": 1,
+    "322": 1,
+    "336": 1,
+    "352": 1,
+    "363": 1
+  }
+}
