@@ -1,0 +1,22 @@
+{
+  "sparse_carry_words": 10945,
+  "all_label_count_single_cut_checks": 65210,
+  "two_label_S_cutoff": 100,
+  "two_label_unordered_pairs": 152096,
+  "two_label_ordered_determinants": 304192,
+  "two_label_gcd_max": "1853015893884545",
+  "determinants_at_most_g_squared": 0,
+  "compression": {
+    "distinct_pairs": 250,
+    "positive_determinants_at_most_g_squared": 0,
+    "divisibility_candidates": 0,
+    "max_expanded_term_count": 12288,
+    "max_odd_count": 2142
+  },
+  "open_window_checks": {
+    "open_windows": 80,
+    "repeated_blocks_checked": 479,
+    "raw_runs": 3017,
+    "multistretch_determinant_pivots": 243
+  }
+}
