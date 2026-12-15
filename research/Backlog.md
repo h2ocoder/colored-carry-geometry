@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the shared progression (15 December 2026)
+
+1. [The common suffix bound](Shared-lifts.md) retains the stride and forbidden index class within a 56+14 window. The maximizing offset still varies freely between prefixes. Couple the parent and both child progressions by a common initial representative. Compare the weighted sum to the present maximum before making any further density deduction.
+2. The first survivor now needs $m<2343\cdot2^{60}$. Closing the remaining gap requires more than the present cyclic loss. Test whether the high-cost constraints persist on an individual open trajectory after explicitly paying the two boundary terms of the redistributed cost.
+3. [EvenCharge.lean](../lean/ColoredCarry/EvenCharge.lean) proves monotonicity and exact closure in shifted coordinates. Formalize the stronger remaining-tail subtraction in Shift-floor (2) and the finite weighted recurrence separately.
+
 ## After redistributing the cyclic cost (15 December 2026)
 
 1. [The shortest surviving pair](Odd-density.md) has $(n,s)=(114208327604,72057431991)$ and $2^{71}\lambda/n\approx0.1139341$. At the verified floor, (1) would rule it out if $E/n$ were forced above $1.8205-12(0.1139340)=0.453292$. The [65-step refinement](Cyclic-weights.md) restricts $m$ to below $2376\cdot2^{60}$ for this pair. Try keeping the exact ternary residue from one block to the next, or proving a loss from the same lifts having to satisfy both ends of a window.

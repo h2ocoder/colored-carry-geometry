@@ -2,6 +2,12 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Common lifts through a 70-step window (15 December 2026)
+
+[Proof](Shared-lifts.md) · [Exact experiment](../experiments/shared_lifts.py) · [Results](../experiments/shared_lifts_results.txt). A 56-step prefix fixes one progression of possible 14-step suffixes, with one common excluded class modulo three. Using the same external floor as below, the paper bound improves to **$2^{71}\lambda/n<0.1243$**. Thus $19i<20j$ and $i\le j$ below 2,294,606,412,671. Four additional exclusions leave 115 candidate periods through $2^{41}$. The shortest survivor still has period 114,208,327,604 and would require $m<2343\cdot2^{60}$. This sufficient verification target remains beyond the reported range.
+
+[Lean CI](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49620970237/job/152815821552) verified the shifted carry identity, prefix monotonicity and exact return equation. The period count uses separate exact integer checks. Neither general cycle exclusion nor escape is settled.
+
 ## Odd density, heights and period exclusions (15 December 2026)
 
 [Cyclic weights](Cyclic-weights.md) · [Base proof](Odd-density.md) · [Exact period census](../experiments/cyclic_weights.py) · [All seven script outputs](../experiments/cycle_restriction_results.txt)

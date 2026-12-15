@@ -464,6 +464,38 @@ $(K+2)/(9\cdot2^{K-1})$ for all discards proves the claim since
 each shell input costs less than $1/(9\cdot2^k)$.
 \end{proof}
 
+\paragraph{A shared progression inside a cycle window.}
+For a nontrivial primitive positive cycle of $T_1$ let $m$ be its minimum,
+$n$ its length and $s$ its odd count. Under the external verification
+premise $m\ge 2^{71}$, the paper argument and exact certificate in
+\texttt{Shared-lifts.md} and \texttt{shared\_lifts.py} give
+\[
+ 0<2^{71}(n\ln2-s\ln3)/n<0.1243.
+\]
+Here is the counting step. In a fixed starting interval, inputs sharing
+a 56-bit parity prefix with $a$ odd steps lie in a progression
+$x_0+2^{56}q$. Their time-56 states have the form $y_0+3^a q$
+with the same index $q$. If the interval admits at most $U$ consecutive
+lifts and $f$ bounds the nonnegative weight of the remaining 14 steps
+as a function of their starting residue modulo $2^{14}$, the total
+suffix weight for that prefix is at most
+\[
+ \max_{z\bmod 2^{14},\,e\bmod3}
+ \sum_{\substack{0\le q<U\\ q\not\equiv e\pmod3}} f(z+3^a q).
+\]
+Indeed one common residue of $q$ is forbidden since the cycle avoids
+multiples of three. The maximizing translation must serve all suffixes.
+The cited calculation combines this estimate with a cost summed over
+cyclic rotations. It still admits the count pair
+$(114208327604,72057431991)$ and requires $m<2343\cdot2^{60}$
+for that pair. The calculation has no Lean certificate.
+
+Independently, in the coordinate $x+1$ the cleared carry starts at
+$A_0=0$ and updates to $3A_j$ on odd inputs and $A_j+2^j$ on even
+inputs. Thus $A_j/3^{s_j}$ is nondecreasing, and exact return forces
+$A_n=(2^n-3^s)(x+1)$. These identities and the cross-multiplied prefix
+inequality are formalized in \texttt{EvenCharge.lean}.
+
 \paragraph{A sharper exponent for the visit count.}
 Let $\rho=\log_3 2$ and $\alpha=-\rho\log_2\rho-(1-\rho)\log_2(1-\rho)
 \simeq0.949956$. For a distinct segment, a nonrepeating orbit, or
@@ -914,7 +946,7 @@ Hence every fixed cluster count admits an effective period bound; since $b\le s$
 
 For two clusters, $u_L=\max(u_1,u_2)$ and $u_S=\min(u_1,u_2)$ give both valleys the stronger lower bound $5\cdot3^{u_L}r^{u_S}\ge5(3/2)^U$. Thus $\Lambda<(2/5)(2/3)^{s/6}$ and Rhin gives $s<1800$, by $5\cdot3^{300}>2\cdot2^{300}3600^{14}$ and monotonicity beyond $1800$. For each $6\le s<1800$, $s+4\le k\le2s-2$, put $N=3^s$, $D=2^k$, $E=D-N>0$, and $L=\lceil5(3/2)^{\max(2,2k-3s)}\rceil$. Necessarily $y_{\min}\ge L$ and $Ey_{\min}^2<N(2y_{\min}+1)$ by the two-factor multiplier. The executed exact check in \texttt{coherent\_valley\_propagation.js} retains only $(s,k)=(10,16),(17,27),(29,46),(41,65)$, with candidate normalized minimum intervals $[12,18]$, $[17,51]$, $[38,79]$, $[86,173]$, respectively. All 156 distinct candidate original minima $6y+1$ directly reach $1$. This excludes two clusters without a separate odd-count bound. The proof of Lemma~12 in \cite{sdw} itself uses a verified minimum via Lemma~8.
 
-More generally, use Hercher (JIS 26 (2023), Art.\ 23.3.5, Corollary 29) and Bařina (J.\ Supercomputing 81 (2025), 810) for the published nontrivial-cycle bound $s\ge s_0=137500000000$. If $b\le71$, exact rational comparison gives $\alpha<101/80$ and $C_b<59000000=C$. The preceding inequality implies $s/(6C)<14\log(2s)+\log(71/5)$, impossible for $s\ge s_0$: at $s_0$ the left side exceeds $385.2$ and the right side is less than $385.2$ by $2s_0<2^{39}$, $\log2<0.7$, $\log(71/5)<3$; their difference increases thereafter. Consequently every nontrivial positive integer cycle with single even runs must have at least 72 maximal contracting stretches, using the stated external premises. This is not a bound on the usual number of ordinary local minima or on general cycles. The related two-branch long-run floor literature (rStation paper 300, v3) warrants comparison before any novelty claim. These paper proofs and executed finite certificates are not kernel-verified. See \texttt{Coherent-valley-propagation.md}.
+More generally, use Hercher (JIS 26 (2023), Art.\ 23.3.5, Corollary 29) and Ba\v{r}ina (J.\ Supercomputing 81 (2025), 810) for the published nontrivial-cycle bound $s\ge s_0=137500000000$. If $b\le71$, exact rational comparison gives $\alpha<101/80$ and $C_b<59000000=C$. The preceding inequality implies $s/(6C)<14\log(2s)+\log(71/5)$, impossible for $s\ge s_0$: at $s_0$ the left side exceeds $385.2$ and the right side is less than $385.2$ by $2s_0<2^{39}$, $\log2<0.7$, $\log(71/5)<3$; their difference increases thereafter. Consequently every nontrivial positive integer cycle with single even runs must have at least 72 maximal contracting stretches, using the stated external premises. This is not a bound on the usual number of ordinary local minima or on general cycles. The related two-branch long-run floor literature (rStation paper 300, v3) warrants comparison before any novelty claim. These paper proofs and executed finite certificates are not kernel-verified. See \texttt{Coherent-valley-propagation.md}.
 
 \paragraph{Bidirectional bound in the dimer restriction.}
 Further restrict the single-even-run class to $A=10$ and $B=110$, the partial $H$ map of Yolcu--Aaronson--Heule. Write its circuits as $B^{v_i}A^{u_{i+1}}$, with $b$ circuits, $U=\sum_i u_i$, $V=\sum_i v_i$, $s=U+2V$ and $k=2U+3V$. The normalized valleys satisfy $y_i\ge15$. The exact cluster product gives
