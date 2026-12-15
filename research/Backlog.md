@@ -4,6 +4,15 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Near-mechanical denominator bounds
+
+[Proof and checks](Near-mechanical-denominators.md). An exact bound on G=gcd(H,D) from common parity runs of two rotations gives a quantitative sparse-defect exclusion beyond cyclic balance, also for noncoprime clocks. A two-bit defect can have partial cancellation, so the old full-coprimality conclusion does not generalize unchanged.
+
+1. Combine the denominator bound with the minimum-cycle product and coherent valley constraints; seek a true arithmetic upper bound on defect width/count, not a consequence inferred from phase uniformity.
+2. Try several lag partitions with a single explicit multiplicity charge, or exploit actual carry spread instead of a worst-case envelope. Do not multiply dyadic and ternary divisibility costs from the same run.
+3. Return to small-seed open paths: study the exact initial-height congruence in conjunction with endpoint carry intervals. Periodic-point denominators of observed words need not be denominators of the states themselves.
+4. Formalize the elementary rotation/cap/mismatch argument when build tooling is available; the asymptotic two-log input is external. Both scalar problems remain open.
+
 ## Deterministic phase and reciprocal budget
 
 [Proof and checks](Phase-reciprocal-budget.md). A single common phase modulo log3 forces uniform base-three mantissa distribution on distinct positive integer segments; the reciprocal telescope converts higher-shell visits into a penalty on the correction budget, not a descent sign. Balanced rational cycles meet those real constraints but their full denominator is explained by the classical unit-swap obstruction. This class exclusion is known, not a new proof of Collatz.
