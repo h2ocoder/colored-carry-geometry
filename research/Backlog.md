@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Logarithmic projective separation (14 December 2026)
+
+[New result](Logarithmic-projective-gap.md): a distinct consecutive paired-record repetition forces a polynomial lower gap in the carry ratio and allows only O(log S) common expanding-prefix odd steps. Both first labels >=ceil(S/3) force S<=60; for two-label words this class is fully excluded at all scales. The earlier reversal counterfamily cannot recur with identical paired records, though it still refutes unconditional small carry content.
+
+1. For arbitrary motifs beginning with small labels, estimate the spread of effective shifts using fixed-count normalized carry intervals; avoid assuming their ratio approaches one.
+2. Tighten or exhaust the residual clock groups S<=60 for more than two labels using carry interval and gcd filters, rather than enumerating all heights. Do not claim all such motifs are excluded yet.
+3. Formalize the elementary determinant-to-gap and prefix-slope bounds in Lean separately from the published irrationality measure. Preserve the existing verified Lean checkpoint. Both scalar questions remain open.
+
 ## Consecutive paired record: new obstruction and corrected target
 
 [Determinant and counterfamily](Consecutive-pair-determinant.md). An unconditional height-independent common carry gcd bound is false: two adjacent fully flanked expanding motifs of two labels each can share content 3^m-2^m, even with all central endpoints divisible by it. Replace the prior proposed bound by one conditioned on recurrence and determinant near-cancellation.
