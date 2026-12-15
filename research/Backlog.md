@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Effective repeat-compressed recurrence
+
+[Proof and checks](Effective-compressed-recurrence.md). Fixed compressed budget now admits an explicit cutoff, with no bound on individual labels or repeat multiplicities. The geometric shift truncation charges at most one additional cut per base. The inequality is necessary for two consecutive identical paired windows at distinct states, not for every orbit.
+
+1. Improve the very large effective cutoff via early-cut rational approximation, exact determinant and suffix congruences; seek a tractable special class with a complete exclusion.
+2. Investigate which recurrence or compression bounds, if any, are forced by arithmetic on a single trajectory. Cube-free and high-complexity words prevent a purely combinatorial inference.
+3. Formalize the elementary compressed approximation and its error/height estimates in Lean separately from the imported Matveev bound. Neither scalar problem resolved.
+
 ## Effective prefix-gap bound
 
 [Proof and observed checks](Effective-prefix-gaps.md). Two distinct consecutive paired-window copies satisfy an effective bound on expanded label counts using ternary nonvanishing, rational prefix truncation, Matveev and rotated-arc floors. Unlike fixed-dimensional S-unit finiteness, the explicit inequality also constrains growing expanded complexity. The fixed compressed-budget result remains stronger for unbounded repeat exponents.
