@@ -2,6 +2,10 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Shared endpoints on a single odd-return set (15 December 2026)
+
+[Proof and limits](Merged-endpoint-budget.md) · [Experiment](../experiments/merged_budget.py) · [Output](../experiments/merged_budget_results.txt). Grouping 20-bit prefixes by odd count and ternary endpoint, with one common suffix, reduces the collective bound above 3 times 2^123 from 0.016392 to **0.014167**. This gives a conditional drop when the homogeneous multiplier is at most 1/1.0144 on a distinct segment of eligible inputs. No forced drop or universal cycle conflict. [Lean CI](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49614167102/job/152791367004) verified the translated interval and abstract image count. The dynamical bound remains a paper proof with exact arithmetic.
+
 ## Database predicates and Lean (15 December 2026)
 
 [Query model](Collatz-questions.md#from-a-database-question-to-a-lean-statement) · [Lean module](../lean/ColoredCarry/RuleQueries.lean) · [Build and audit](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49614465246/job/152792437734).

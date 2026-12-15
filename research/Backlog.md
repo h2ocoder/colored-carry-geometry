@@ -4,6 +4,11 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the merged endpoint count (15 December 2026)
+
+1. [The key at one cut determines every later key](Merged-endpoint-budget.md). A fixed cut can only improve the constant. For a growing cut, track the occupied ternary lifts conditional on the same suffix. Test whether a positive proportion of surviving keys must merge over successive blocks, or exhibit large families avoiding that loss. Do not reset the ternary residue at block boundaries.
+2. For a specified primitive clock or fixed seed, try forcing an equal-return collision via the actual rotated valley congruences. The shifted 305/307 pair is an explicit exclusion, with no proof both states occur. Keep this separate from average occupancy and the conditional 1.0144 drop criterion.
+
 ## After floor-conditioned shared budgets (15 December 2026)
 
 1. [Joint prefix DP](Floor-conditioned-budget.md) refines the shared-target injection while retaining the floor and charging the finite terminal boundary. Test further improvements with incoming congruences on the SAME high-frequency words or intermediate low-height visits, with explicit shared charges; do not multiply the marginal exclusions.

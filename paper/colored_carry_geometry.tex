@@ -411,6 +411,59 @@ Equation~\eqref{eq:tail} bounds all partial sums of the absolute errors.
 No input is zero, so exponentiating gives the limit.
 \end{proof}
 
+\paragraph{An effective bound for high positive inputs.}
+For $T=T_1$ let $F$ take an odd input to the odd part of $3x+1$.
+Let $S$ consist of odd positive integers coprime to three above
+$L=3\cdot 2^{123}$. Suppose $F$ maps $S$ injectively into itself,
+or $S$ is a finite segment of consecutive distinct odd returns.
+Then the following paper bound holds:
+\[
+ \sum_{x\in S}\log(1+1/(3x))<0.014167.
+\]
+In particular a distinct positive segment with these odd inputs and
+$2^n\ge 1.0144\cdot 3^{s_n}$ drops strictly, by $e^u\le(1-u)^{-1}$
+for $0\le u<1$. There is no argument here forcing this hypothesis.
+
+\begin{proof}
+Put $K=123$, $c=3+1/L$, $X=3\cdot 2^{k+1}$ for $k\ge K$,
+and $j=\max\{i:c^i<2^k\}$. For a finite segment set aside its last
+$k+1$ odd inputs (or all if shorter). Among remaining starts up to $X$,
+those taking more than $k$ shortened steps to reach $F^j(x)$ inject
+below $X/2$ since $F^j(x)\le xc^j/2^{k+1}$. Hence the count in
+$(X/2,X]$ is bounded by the discarded count plus a capacity for the
+other starts up to $X$. Their length $k+1$ parity words start odd,
+have $a_{k+1}\ge j+1$ odd inputs, and satisfy $Xc^{a_t}>L2^t$ for
+every prefix with $a_t$ odd inputs, since even intermediates are
+at least the next odd return.
+
+Cut at $h=20$. With $b=a_h$, $m=3^b$, write
+$2^h y=mx+C$ for $y=T^h(x)$. Here $0\le C/m<2^h<L$
+by summing $2^i/3^{a_{i+1}}$ over odd positions $0\le i<h$.
+At fixed $b$, $y$ determines $x$ on these starts since its odd part
+is $F^b(x)$. Moreover $0<2^h y-mL<mX$, so $y$ remains
+distinguishable modulo $3m2^{k+1-h}$. For each fixed suffix,
+$y$ is fixed modulo $2^{k+1-h}$. Group eligible prefixes by
+$(b,C\bmod m)$. Within a group $2^h y$ has just three possible
+lifts modulo $3m$, with the lift $C\bmod 3m$ forbidden for each
+prefix by $3\nmid x$. Thus charge two when all forbidden lifts agree
+and three otherwise. By coprimality this counts the union of possible
+residues for that suffix. Continue each group weight through the
+remaining bits by adding the two predecessor counts at each odd count
+and deleting entries failing the prefix tests.
+
+Write $D_k$ for the resulting terminal sum after the odd-count cutoff.
+The exact calculation in \texttt{merged\_budget.py} gives
+$\sum_{k=K}^{512}D_k/(9\cdot2^k)<0.014166564541$.
+For larger $k$, $j\ge\lfloor0.6309k\rfloor$ since
+$3.0001^{6309}<2^{10000}$. Each full word has two unit representatives
+up to $X$, so the weighted shell bound before discards is at most
+$2(4/3)^k(5/3)^{-j}/9\le(10/27)(0.967)^k$
+by weighting suffixes of length $k$ by $(5/3)$ per odd bit.
+The tail costs less than $0.000000374890$. Adding
+$(K+2)/(9\cdot2^{K-1})$ for all discards proves the claim since
+each shell input costs less than $1/(9\cdot2^k)$.
+\end{proof}
+
 \paragraph{A sharper exponent for the visit count.}
 Let $\rho=\log_3 2$ and $\alpha=-\rho\log_2\rho-(1-\rho)\log_2(1-\rho)
 \simeq0.949956$. For a distinct segment, a nonrepeating orbit, or
