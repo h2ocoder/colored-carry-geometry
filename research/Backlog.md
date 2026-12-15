@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Consecutive paired record: new obstruction and corrected target
+
+[Determinant and counterfamily](Consecutive-pair-determinant.md). An unconditional height-independent common carry gcd bound is false: two adjacent fully flanked expanding motifs of two labels each can share content 3^m-2^m, even with all central endpoints divisible by it. Replace the prior proposed bound by one conditioned on recurrence and determinant near-cancellation.
+
+1. For two consecutive single-motif paired copies, use Delta=4^v D h-3^v N k >0 and Delta | gcd(c,c') with Delta<=g/5. The exact finite sieve excludes all S<=20 with no height cutoff. Seek a deterministic lower gap using actual same-clock carry words, rather than arbitrary rational approximants.
+2. Extend the determinant approach to multi-motif records by accounting for intermediate A lengths and the total affine carry. Avoid treating the counterfamily as a repeated-record witness; it proves only unbounded content.
+3. Formalize swap difference, affine prefix integrality, and determinant divisibility as separate elementary Lean lemmas; no kernel claim before successful audit. An even number L of consecutive single-motif copies forces both extreme carries >=5^L. Neither scalar problem is resolved.
+
 ## Current priorities
 
 ### Parity agreement and height changes
