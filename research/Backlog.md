@@ -4,6 +4,13 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Existence tests after the closure theorem (15 December 2026)
+
+1. Formalize the repeated-factor divisibility and the two-sided height window from [Mixed blocks](Mixed-blocks.md). The numerical proof can use a rational upper bound on the minimum and the recursion on $x+Q$ to bound forward growth. Keep the assumption about mixed block cuts separate.
+2. Test whether words that evade the height window can also pass simultaneous prime-power restrictions. Prioritize a deterministic constraint on the same word. The [38-bit near miss](Pooled-lifts.md) and both [exact join tables](Clock-join.md) are controls. Preserve the short $1,2$ cycle and its powers.
+3. Investigate bounds on the primitive trace in [Clock join](Clock-join.md). The target $P(n,s)<n$ for $n>2$ is equivalent to excluding nontrivial cycles. Establish a proper subcase before extrapolating. Ordinary concentration or almost-everywhere estimates leave exceptional words possible.
+4. Explore the variable-layout problem without imposing a two-size cut. Find a structural reason to force repeats in the height-controlled region, or a complementary exclusion for words with many different factors. The [equal-block result](Block-clock.md) and [collision counts](Distinct-lifts.md) are tools, with different hypotheses.
+
 ## Next steps after changing the tensor (15 December 2026)
 
 1. Formalize the shared-suffix and joining-path inequalities in [the branching proof](Resonant-flow.md) and replay the [integer certificate](../experiments/interlace.py) in Lean. Check the distinction between a cyclic word and the arbitrary initial modular lift.
