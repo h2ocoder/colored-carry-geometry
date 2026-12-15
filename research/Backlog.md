@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the finite prime avoidance barrier (15 December 2026)
+
+1. [Prime avoidance](Finite-prime-avoidance.md) defeats forced positive rewards for fixed selected divisors at near-critical mean, even with arbitrarily long above-start integer stretches and large rational cycles. Attack the least lift and the growing full denominator, or force a restriction on exponents using a single fixed seed. The construction uses exponents 1 and 1+h and a band depending exponentially on h; do not assume it rules out narrow-band or fixed-small-exponent approaches.
+2. [Pair entropy gap](Pair-entropy-gap.md) improves the asymptotic coefficient below .18728 using a published concavity theorem. Seek an effective bound at the existing cutoff; separately attack successive upper exits using their shared endpoints. Do not infer descent from a residence-time bound.
+3. Formalize the residue -1 invariance and the affine lift when practical; retain the existing successful Lean CI and audit.
+
 ## After the grouped-pair entropy saving (15 December 2026)
 
 1. [Weighted-pair entropy](Weighted-pair-entropy.md) gives a strict loss without assuming independence of adjacent counts. Improve the conservative explicit constant using Poisson-binomial marginal probabilities; test three-category adjacent choices and whether a common-orbit block invariant survives consecutive variable times.

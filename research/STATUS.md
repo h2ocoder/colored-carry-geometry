@@ -2,6 +2,10 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Prime avoidance and stronger weighted entropy (15 December 2026)
+
+[Finite prime avoidance](Finite-prime-avoidance.md) proves arbitrarily long above-start integer prefixes and arbitrarily high positive rational cycles with near-critical mean halvings and no visits to any selected fixed finite prime family (coprime to six for the rational construction). The integer lift varies with length; rational closure is not integer closure. Exact checker passed 1,000 open odd steps at modulus 1705 and three rational examples up to 3,001 steps. [Stronger pair entropy](Pair-entropy-gap.md) uses published Shepp–Olkin concavity and a two-collision relative entropy bound to replace the previous gap by 1/320, giving limiting residence exponent below .18728. Exact rational comparisons passed. No new Lean or manuscript change. Previous actual CI job 152902375217 passed 1,219 jobs and audited 1,517 declarations; no push run returned for b481907. Upper exits, exact integrality, and individual fixed-seed descent remain open.
+
 ## Grouped-pair entropy saving (15 December 2026)
 
 The [weighted-pair entropy note](Weighted-pair-entropy.md) gives a strict asymptotic improvement to the open-stretch exponent for every fixed $4<R<4.5$: subtract $2^{-23}(\log_3(R/3)-(1-2\beta))$ from the previous coefficient, where $\beta=1-\log_3 2$. The limiting coefficient as $R$ approaches 4.5 is below .18736211 (previous coefficient above it). This is a conservative paper proof using the existing four-pool injection and a joint entropy loss; the finite deadline is unchanged. [Exact checker](../experiments/weighted_pair_entropy.py) passed all 625 count comparisons and rational constant checks. No new Lean claim or manuscript change. Actual previous CI job 152902375217 reports 1,219 build jobs and 1,517 declarations within the axiom allowlist; lint and leanchecker skipped, and no run was returned for the newer notes-only head. Upward exits and universal descent remain open.
