@@ -1,0 +1,21 @@
+{
+  "base_solutions": 55,
+  "changed_choice": 12,
+  "example": {
+    "word": [
+      1,
+      4,
+      2
+    ],
+    "residues": [
+      2,
+      0,
+      1
+    ],
+    "lift": [
+      1,
+      9900,
+      52138
+    ]
+  }
+}
