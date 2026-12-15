@@ -34,6 +34,11 @@ function check(){
  inspect(grammar("10"),[1n,2n,1n],"primitive cycle");
  for(let k of [32,128,512]){let w="1110".repeat(k);inspect(grammar(w),realize(w),"repeated expanding base")}
  let w="10".repeat(128),a=replay(1n,w);A(new Set(a.slice(0,-1)).size===2&&w.length>4,"nonprimitive exception");
+ // Reverse copies charge odd inputs, not length: 0^64 from 2^64.
+ let zeros=replay(1n<<64n,"0".repeat(64));A(zeros[63]===2n&&zeros[64]===1n&&fl3(zeros[63]-zeros[64])===0,"reverse length counterexample");
+ // On the primitive 10 cycle, the two weighted budgets are 2 and 1, but E=2.
+ A(examples.find(e=>e.tag==="primitive cycle").forward.weighted_floor+examples.find(e=>e.tag==="primitive cycle").reverse.weighted_floor>2,"do not add budgets");
+
  return {segments,steps,forward_copies:forwardCopies,reverse_copies:reverseCopies,forward_events:forwardEvents,reverse_events:reverseEvents,overlapping_copy_events:overlapCopies,range_checks:rangeChecks,low_visit_checks:lowVisitChecks,low_visit_windows:lowVisitWindows,strict_universal_bound_improvements:strictImprovement,max_weighted_forward_approx:maxWeightedForward,max_weighted_reverse_approx:maxWeightedReverse,max_steps:maxN,max_copy_length:maxCopy,examples};
 }
 console.log(JSON.stringify(check(),null,2));
