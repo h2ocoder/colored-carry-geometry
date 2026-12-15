@@ -2,6 +2,10 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Grouped-pair entropy saving (15 December 2026)
+
+The [weighted-pair entropy note](Weighted-pair-entropy.md) gives a strict asymptotic improvement to the open-stretch exponent for every fixed $4<R<4.5$: subtract $2^{-23}(\log_3(R/3)-(1-2\beta))$ from the previous coefficient, where $\beta=1-\log_3 2$. The limiting coefficient as $R$ approaches 4.5 is below .18736211 (previous coefficient above it). This is a conservative paper proof using the existing four-pool injection and a joint entropy loss; the finite deadline is unchanged. [Exact checker](../experiments/weighted_pair_entropy.py) passed all 625 count comparisons and rational constant checks. No new Lean claim or manuscript change. Actual previous CI job 152902375217 reports 1,219 build jobs and 1,517 declarations within the axiom allowlist; lint and leanchecker skipped, and no run was returned for the newer notes-only head. Upward exits and universal descent remain open.
+
 ## Prime dilation and the frequency of high positions (15 December 2026)
 
 [Cycle theorem](Dilated-sums.md) · [Open path](Escape-time.md) · [Shared period bound](Adaptive-period.md) · [Prime examples](Prime-fragments.md).
