@@ -67,6 +67,8 @@ For all sufficiently large $n$, Theorem 16.4 produces $\gg 2^{H_2(p)n}n^{-3/2}$ 
 
 The first script also checks all lags through half the word on two true positive integer stretches. For 8,192 steps the least $M$ was 1,837 and the fitted gain on the whole word was at most 19 bits at every tested lag. For 16,384 steps the corresponding bounds were 3,744 and 22 bits. These are integer upper certificates using $6309/10000<p<6310/10000$ by powering and $D_2(q\Vert p)\le(q-p)^2/(p(1-p)\ln 2)\le7(q-p)^2$ by $\ln z\le z-1$. The short rational-weight experiments use $16/25$ so that $\gamma=24/25$ exactly.
 
+**A smaller seed.** The selection script also exhausts all 14-bit and 18-bit starts for horizons $6J,10J,12J$. Among 131,072 starts with 18 bits, five stayed strictly above the start through 108 steps. Three also had exactly 69 odd inputs, distinct states and $M\ge108/16$ at every lag through 54. Seed **192751** ends at 495598 at step 108. Every tested lag has at least 23 flags, yet fitting the selected probability gains at most **two bits** on that word. The script proves the bound with integer powers at both endpoints of the interval enclosing $p$, using log concavity of the Bernoulli likelihood. It independently replays the witness and compares earlier bits directly. The first descent below the seed comes at step 116, to 156811. Neither height range provided a strict survivor at $10J$ or $12J$. This finite check does not settle what happens when duration divided by starting bit length tends to infinity.
+
 ## 5. Reproduction and verification
 
 Run from the repository root with Python assertions enabled.

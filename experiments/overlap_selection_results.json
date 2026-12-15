@@ -1,41 +1,103 @@
 {
-  "tests": 2696,
-  "windows": 89680,
-  "sparse": 833,
-  "strict_fitted_gain": 2665,
-  "fair_gain": 1919,
-  "fair_loss": 748,
-  "fair_tie": 29,
-  "examples": [
+  "selection": {
+    "tests": 2696,
+    "windows": 89680,
+    "sparse": 833,
+    "strict_fitted_gain": 2665,
+    "fair_gain": 1919,
+    "fair_loss": 748,
+    "fair_tie": 29,
+    "examples": [
+      {
+        "seed": 837799,
+        "J": 31,
+        "lag": 1,
+        "visits": 300,
+        "total_ones": 5522,
+        "selected": 4336,
+        "selected_ones": 2394,
+        "fair_improves": true
+      },
+      {
+        "seed": 837799,
+        "J": 31,
+        "lag": 2,
+        "visits": 300,
+        "total_ones": 5522,
+        "selected": 3928,
+        "selected_ones": 2458,
+        "fair_improves": false
+      },
+      {
+        "seed": 837799,
+        "J": 31,
+        "lag": 3,
+        "visits": 300,
+        "total_ones": 5522,
+        "selected": 3979,
+        "selected_ones": 2266,
+        "fair_improves": true
+      }
+    ]
+  },
+  "long_prefix": [
     {
-      "seed": 837799,
-      "J": 31,
-      "lag": 1,
-      "visits": 300,
-      "total_ones": 5522,
-      "selected": 4336,
-      "selected_ones": 2394,
-      "fair_improves": true
+      "J": 14,
+      "steps": 84,
+      "tested": 8192,
+      "strict_above": 1,
+      "strict_and_critical": 0,
+      "distinct_and_dense_among_these": 0
     },
     {
-      "seed": 837799,
-      "J": 31,
-      "lag": 2,
-      "visits": 300,
-      "total_ones": 5522,
-      "selected": 3928,
-      "selected_ones": 2458,
-      "fair_improves": false
+      "J": 14,
+      "steps": 140,
+      "tested": 8192,
+      "strict_above": 0,
+      "strict_and_critical": 0,
+      "distinct_and_dense_among_these": 0
     },
     {
-      "seed": 837799,
-      "J": 31,
-      "lag": 3,
-      "visits": 300,
-      "total_ones": 5522,
-      "selected": 3979,
-      "selected_ones": 2266,
-      "fair_improves": true
+      "J": 14,
+      "steps": 168,
+      "tested": 8192,
+      "strict_above": 0,
+      "strict_and_critical": 0,
+      "distinct_and_dense_among_these": 0
+    },
+    {
+      "J": 18,
+      "steps": 108,
+      "tested": 131072,
+      "strict_above": 5,
+      "strict_and_critical": 3,
+      "distinct_and_dense_among_these": 3,
+      "witness": 192751,
+      "end": 495598,
+      "ones": 69,
+      "lags": 54,
+      "min_M": 23,
+      "first_descent": [
+        116,
+        156811
+      ],
+      "fitted_gain_bits_at_most": 2
+    },
+    {
+      "J": 18,
+      "steps": 180,
+      "tested": 131072,
+      "strict_above": 0,
+      "strict_and_critical": 0,
+      "distinct_and_dense_among_these": 0
+    },
+    {
+      "J": 18,
+      "steps": 216,
+      "tested": 131072,
+      "strict_above": 0,
+      "strict_and_critical": 0,
+      "distinct_and_dense_among_these": 0
     }
   ]
 }

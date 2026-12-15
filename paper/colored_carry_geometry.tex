@@ -2255,7 +2255,12 @@ Consider the list of all laws using one lag $d\le n/2$ and a fixed conditional w
 
 Realize each surviving word by positive lifts in its dyadic cylinder. Each pair of times through $n$ forbids at most one lift for equality since their affine slopes are different by unique factorization. Among the first $1+\binom{n+1}2$ lifts starting at or above $2^n$ one avoids all repeats. The prefix bound and positivity give the height claims.
 \end{proof}
-These examples have starting bit length $n+O(\log n)$. They leave open the arithmetic of a much longer history from a small seed. Lean checks the finite integer overlap inequality and the normalized split and squared affinity identities for integer weights as specified in the accompanying modules. The local period theorem, \eqref{eq:placement}, estimates on real weights and asymptotic conclusions are paper arguments.
+These examples have starting bit length $n+O(\log n)$. They leave open the arithmetic of a much longer history from a small seed.
+
+\paragraph{A small-seed check.}
+For $Q=1$, the 18-bit seed $192751$ stays strictly above its start for the next 108 steps, ending at $495598$. There are 69 odd inputs. Each of the 54 lags through half the length gives $M\ge23$ and $M D_2(U/M\Vert p)\le2$ bits. Indeed the likelihood denominator $p^U(1-p)^{M-U}$ is bounded below by the smaller endpoint value on $[6309,6310]/10000$ by log concavity. The script \texttt{overlap\_selection.py} checks the endpoint inequalities by integer powers. The first descent below the seed is at step 116, to $156811$.
+
+Lean checks the finite integer overlap inequality and the normalized split and squared affinity identities for integer weights as specified in the accompanying modules. The local period theorem, \eqref{eq:placement}, estimates on real weights and asymptotic conclusions are paper arguments.
 
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
