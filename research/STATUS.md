@@ -2,6 +2,10 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Floor-conditioned shared odd-clock budget (15 December 2026)
+
+[Proof](Floor-conditioned-budget.md) · [Exact experiment](../experiments/floor_conditioned_budget.py) · [Output](../experiments/floor_conditioned_budget_results.txt). Retaining every prefix floor in the same high-odd-count word reduces the collective logarithmic gap bound above L=3*2^123 from 0.018747 to 0.016392 (about 12.6%). For finite distinct odd segments above L, discard the last k+1 odd inputs before the scale-k injection and pay their whole geometric boundary cost; the same bound holds with no future-floor assumption. This yields an explicit distortion factor <1.017 on one actual distinct segment of three-unit inputs, conditional on the floor, and a floor-dependent bound tending to one on a hypothetical escaping tail. At the earlier 38-digit clock the upper count of actual cycles becomes <1.90e36, still compatible with one. Checked 15,874 words, 29,724 starts and 7,105 shell inequalities across 530 finite paths. Initial guessed bound <0.012 failed; corrected exact certificate passed. No new Lean claim: actual CI at d80d7813 (job 152718426014) succeeded with 1,078 jobs and 1,257 declarations audited; no Lean/workflow changes in compared commits; lint skipped. Manuscript unchanged. Neither scalar question is settled.
+
 ## Questions, rule identity and compatibility (15 December 2026)
 
 [Question model](Collatz-questions.md) · [Rule generator and proofs](Inverse-rules.md) · [Conditional obstruction from a dependency](Seven-adic-rule.md).
