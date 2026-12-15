@@ -1,0 +1,27 @@
+{
+  "convergent_certificates": 8,
+  "segments": 1117,
+  "states": 91724,
+  "largest_segment": 512,
+  "phase_grid_arc_checks": 428400,
+  "discrepancy_and_budget_checks": 1785,
+  "reciprocal_moment_checks": 1117,
+  "positive_shell_penalty_checks": 1115,
+  "high_states": 88791,
+  "rational_cycles": [
+    {
+      "period": 65,
+      "odd": 41,
+      "denominator_bits": 59,
+      "minimum_floor": "867",
+      "range_milli": 2950
+    },
+    {
+      "period": 485,
+      "odd": 306,
+      "denominator_bits": 476,
+      "minimum_floor": "72058",
+      "range_milli": 2993
+    }
+  ]
+}
