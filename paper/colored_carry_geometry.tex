@@ -3211,6 +3211,95 @@ limitations. A divergent orbit must leave each such shell
 quickly, but can return after excursions; the local bound
 does not settle either scalar problem.
 
+\subsection{Packing scattered shell visits with a lower floor}
+The contiguous-shell argument can be relaxed to allow arbitrary upper
+excursions. Let $L\ge1024$ be integral, $m=\lceil\log_2(2L+1)\rceil$,
+and $B=(1+1/(3L))^m$. A window of $m$ steps starts in $[L,3L]$
+and has all states at least $L$. Call an endpoint at time $j$,
+$1\le j\le m$, exceptional if it exceeds $3L$.
+
+\begin{theorem}
+The number of distinct integer starts of such windows with at most
+$e$ exceptional endpoints is at most
+\[
+ A_m(e)=4(12m+1)\sum_{k=0}^e {m\choose k}2^k
+ \qquad(0\le e\le m).
+\]
+\end{theorem}
+\begin{proof}
+Write $s_j$ for the prefix odd count. At each nonexceptional
+endpoint the homogeneous height satisfies
+$L/B\le x_0 3^{s_j}/2^j\le3L$.
+For each time $j$, the admissible intervals for the starting
+height have at most three candidates $s_j$ intersecting
+$[L,3L]$: the candidate multipliers range from $1/(3B)$ to $3$,
+with ratio $9B<27$. Partition at all interval endpoints, keeping
+singleton boundary cells. There are at most $12m+1$ cells
+and the admissible sets are constant on each cell.
+
+Since $m\ge12$ and $L\ge2^{m-2}$, Bernoulli's inequality gives
+$B-1\le m/(3L+1-m)<2^{-\lfloor m/2\rfloor}$.
+The last comparison follows from
+$m(2^{\lfloor m/2\rfloor}+1)<3\cdot2^{m-2}$,
+checked at $m=12,13$ and propagated by increments of two.
+There are at most two admissible counts at each time. If there
+are two, the smaller homogeneous height belongs to $[L/B,L]$.
+Two such ambiguous positions at distance $d\le\lfloor m/2\rfloor$
+would have smaller heights in ratio $3^k/2^d\in[1/B,B]$.
+Here $k>0$ because $B<2$. The powers are unequal; either the
+ratio or its reciprocal is at least $1+2^{-d}$, a contradiction.
+Thus there are at most two ambiguous positions in a cell.
+
+Choose the cell and the set of $k\le e$ exceptional endpoints.
+Specify one new parity bit at each exceptional endpoint and
+the prefix count at every other endpoint, beginning at $s_0=0$.
+At most two nonexceptional positions require a binary choice.
+There are at most $2^{k+2}$ resulting words, discarding
+impossible transitions. Sum over choices. Each parity word
+determines the start modulo $2^m$, and $2L<2^m$, so it
+determines at most one integer start in the shell.
+\end{proof}
+
+For $N$ distinct states all at least $L$, let $V$ be the number
+in $[L,3L]$, and $H=N-V$. At most $m$ low starts lack a full
+window, and at most $A_m(e)$ of the others have at most $e$
+exceptional endpoints. Each remaining start charges at least
+$e+1$ high endpoints, each of which occurs in at most $m$
+windows. Therefore
+\[
+ (e+1)(V-m)\le(e+1)A_m(e)+mH.
+\]
+For a primitive cycle use cyclic windows, with no end correction.
+This counts overlapping observations by their actual multiplicity.
+It permits arbitrarily high excursions but no below-floor excursions.
+For $e=\lfloor pm\rfloor$ with $0<p\le1/2$,
+$A_m(e)\le4(12m+1)2^{m(H_2(p)+p)}$, by the standard
+Bernoulli lower-tail counting bound.
+
+Using the published cycle inputs of the preceding subsection,
+$N\ge2^{36}$ and $L<2^{14}N^{15}$ for a nontrivial primitive
+positive cycle with minimum $L$. Take $p=1/512$; then
+$H_2(p)+p<3/128$. With $t=\lceil\log_2N\rceil\ge36$,
+$m\le16+15t$ and
+\[
+ \frac{A_m(e)}{N}<
+ 16(193+180t)2^{-t/2}<\tfrac12.
+\]
+The last expression decreases for $t\ge36$ and is less than
+one half at 36. Since $e+1>m/512$, the cyclic bound yields
+$H>N/1026$. In particular more than one in 1026 states of a
+nontrivial primitive cycle must exceed three times its minimum.
+This is only a necessary distribution bound, conditional on
+the cited published estimates, not a general cycle exclusion.
+
+The exact experiment \texttt{shell\_excursion\_packing.js}
+checks the admissibility intervals, real-cell boundaries,
+arithmetic threshold, and multiplicity bound, including actual
+returns after upper excursions. See the proof note
+\texttt{Shell-excursion-packing.md} for the finite results and
+the corrected sampling stride. No kernel verification of this
+new theorem is claimed.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
