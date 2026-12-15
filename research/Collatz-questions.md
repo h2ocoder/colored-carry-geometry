@@ -95,6 +95,47 @@ There are 204 starts, 4,806 recorded visits and 378 distinct integer states. Eac
 
 The builder checks every question, the affine forms and ten entire proper inverse layers through depth ten, and verifies that invalid example writes fail. The SQLite length and magnitude limits keep intermediate arithmetic exact. They are implementation choices. The Python rule generator uses arbitrary-precision integers.
 
+## From a database question to a Lean statement
+
+Suppose we ask whether the set of admitted targets determines whether a path can return. The [Lean translation](../lean/ColoredCarry/RuleQueries.lean) uses a relation over all positive integers. The SQLite sample helps find examples. The theorems quantify over the mathematical domain.
+
+| Database language | Lean meaning here |
+| --- | --- |
+| A proposed path | A `Pattern` has a positive length and forward parity labels. The inverse word is read backward. |
+| A row with a path, target and ancestor | `Segment p y x` says that starting at $x$ follows the labels and reaches $y$ in that many steps. |
+| Project away the ancestor, retaining positive inputs coprime to three | `Admits p y` asserts that such an $x$ exists. |
+| Require the ancestor and target to be the same positive integer | `HasReturn p` asserts that some $y$ realizes `Segment p y y`. |
+| A functional dependency from retained columns to an answer | `Determines key question` means equal keys always imply logically equivalent answers. |
+| A counterexample to a dependency | Two rows agree on the proposed key and disagree on the answer. |
+
+The order of operations matters. Projecting to admitted targets loses the ancestor. The equality test for a return depends on the relationship between the two ends. With a single path and target the ancestor is unique, but two different paths can admit exactly the same targets and produce different ancestors.
+
+~~~lean
+theorem admission_does_not_determine_return :
+    ¬ Determines Admits HasReturn
+
+theorem returnKey_determines_return :
+    Determines returnKey HasReturn
+~~~
+
+These are theorem signatures in the `ColoredCarry.RuleQueries` namespace. The first uses DO and DOD as witnesses. The second works for every nonempty pattern. In the SQL notation $Qx+B=Py$, the pair $(P-Q,B)$ suffices because a positive return is equivalent to $B=(P-Q)y$ for some positive integer $y$. The equivalence uses the existing parity realization theorem, which reconstructs the actual integer steps from the endpoint equation.
+
+The general theorem `determines_iff_lookup` says exactly when a predicate on keys alone can answer a question. This logical existence theorem does not promise an efficient algorithm. The two-column result proves sufficiency, with no minimality claim. The query concerns any positive return, including the known return at 1 and repetitions of shorter periods. The database engine and the SQL parser are outside this formalization.
+
+The [Lean build and axiom audit](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49614465246/job/152792437734) at `a5670df` compiled the new module and audited 1,313 project declarations. Only the allowed standard axioms were reported.
+
+To test a proposed key in the finite sample, group by its columns and look for both answers within a group. For example, the following finds nine mixed groups of nonempty words through length ten.
+
+~~~sql
+SELECT code, COUNT(*) AS paths, COUNT(return_target) AS returning
+FROM path_form
+WHERE word <> ''
+GROUP BY code
+HAVING COUNT(return_target) > 0 AND COUNT(return_target) < COUNT(*);
+~~~
+
+Finding a verified pair can refute a proposed dependency. If the sample contains no pair, the universal implication remains a proof obligation.
+
 ## What to study next
 
 A new column earns its place if it distinguishes two objects that previously looked identical **and** changes the answer to a named question. DO and DOD show why we need a path identity for closure. The ten-step example shows why we need a shared target for branch compatibility. A useful next query is to group paths by everything currently measured and find the shortest two paths in a group that disagree on a property we care about. Each such pair gives a test for the next version of the schema.
