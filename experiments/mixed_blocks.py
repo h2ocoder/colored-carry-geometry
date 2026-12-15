@@ -91,6 +91,7 @@ def long_example():
     # From the true minimum, all starts with raw slope <= 2^804
     # have numerator below 2^1054 when Q=1.
     assert s < 3*lower*(1-upper)*2**250
+    assert 3**1374 < 2**(804+1374) and 804+1374+1==2179<n
     A,B=3**665,2**1054
     a,b=3**306,2**485
     L,R=A-B,b-a
