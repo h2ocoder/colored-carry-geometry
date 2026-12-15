@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After sparse mixed-modulus gap recovery (15 December 2026)
+
+1. [Exact joint CRT overlap](Sparse-gap-CRT.md) distinguishes extra modulus bits from phase discrimination. Two adjacent observations of each prime power are sufficient to recover the same fibers as a complete odd-modulus gap trace; disjoint primes or even-lag observations need not resolve the exceptional phases. Use the two lcm costs rather than multiplying overlapping tests.
+2. Seek a forced sparse gap-residue relation at low states of the SAME trajectory, or an independently justified upper bound on the heights of repeated records. Arbitrary observed residues do not give free information or deterministic contraction. Test proposed relations against arbitrary finite parity lifts.
+3. Formalize the local gap recurrence and parity-change relation first, then the CRT compatibility step and count; the new theorem depends on the previous dyadic eight-pair classification, which is not yet Lean-verified. Preserve passing build and the earlier trace-period and rotation-gap work.
+
 ## After unsigned orbit fingerprints (15 December 2026)
 
 1. Formalize the [low-bit decoder](Gap-decoder.md) after [the Lean inversion](../lean/ColoredCarry/OrbitFingerprint.lean). Start with the relation between parity changes and the observed low bit, then derive the exceptional classes. Include the first separating step for the 4,194,303 and 4,194,304 example as a regression test.
