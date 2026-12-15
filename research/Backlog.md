@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Open-path mechanical reference packing
+
+[Proof and tests](Open-mechanical-packing.md). A family of near-invariant mechanical translations forces one comparison with many double-low starts even if low visits have density below one half. Linear endpoints cost extra; rational closing points are not used. Low polynomial visits of positive density force linear-over-log Hamming defects from every rational mechanical reference, but neither low visits nor near-mechanical parity is forced.
+
+1. Seek a nonmechanical family with many near-invariant shifts, supplied by actual arithmetic constraints (including prime observations), and use the same intersection count. Pay for the description of the reference; a word chosen from its own trace cannot give free contraction.
+2. Try to bound positive accumulated parity excess from a fixed seed independently of the parity-reference closeness. Sparse errors may accumulate large offsets over long intervals; phase uniformity alone cannot exclude them.
+3. Formalize finite intersection counting, mechanical shift bound and no-wrap agreement certificate when Lean is available. Keep general cycle and divergence questions open.
+
 ## Mechanical extremum stability via anchored agreements
 
 [Proof and checks](Mechanical-extremum-stability.md). The local anchor cap removes the global prefix discrepancy cost at a pair of unmoved indexed odd positions. The necessary m=Omega(n/log n) concerns indexed displacement, not Hamming distance. In near-resonant integer cycles this gives a relative Omega(1/log n) deficit in the classical upper bound on the minimum. This does not force near-extremality.
