@@ -1,0 +1,182 @@
+{
+  "odd_primes_under_10000": 1228,
+  "maps": [
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      -1
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      7,
+      1
+    ]
+  ],
+  "single_prime_comparisons": 54032,
+  "mixed_power_comparisons": 8000,
+  "matches_t1": {
+    "1": 611,
+    "2": 313,
+    "3": 169,
+    "4": 58,
+    "5": 46,
+    "6": 17,
+    "7": 8,
+    "8": 1,
+    "9": 4,
+    "10": 1
+  },
+  "matches_t2": {
+    "3": 636,
+    "4": 307,
+    "5": 142,
+    "6": 73,
+    "7": 39,
+    "8": 17,
+    "9": 5,
+    "10": 5,
+    "11": 2,
+    "12": 1,
+    "14": 1
+  },
+  "p13": [
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      32,
+      12
+    ],
+    [
+      64,
+      13
+    ],
+    [
+      128,
+      14
+    ]
+  ],
+  "binary_trees": [
+    {
+      "p": 3,
+      "q": 5,
+      "fixed_steps": 3,
+      "continuations_per_rule": 128
+    },
+    {
+      "p": 7,
+      "q": 17,
+      "fixed_steps": 6,
+      "continuations_per_rule": 128
+    },
+    {
+      "p": 13,
+      "q": 41,
+      "fixed_steps": 8,
+      "continuations_per_rule": 128
+    },
+    {
+      "p": 29,
+      "q": 109,
+      "fixed_steps": 3,
+      "continuations_per_rule": 128
+    },
+    {
+      "p": 43,
+      "q": 191,
+      "fixed_steps": 4,
+      "continuations_per_rule": 128
+    },
+    {
+      "p": 97,
+      "q": 509,
+      "fixed_steps": 3,
+      "continuations_per_rule": 128
+    }
+  ],
+  "same_past": [
+    {
+      "rule": [
+        3,
+        1
+      ],
+      "incoming_newest_first": [
+        2,
+        2
+      ],
+      "fixed_steps": 8,
+      "continuations": 16
+    },
+    {
+      "rule": [
+        3,
+        -1
+      ],
+      "incoming_newest_first": [
+        1,
+        1
+      ],
+      "fixed_steps": 8,
+      "continuations": 16
+    },
+    {
+      "rule": [
+        5,
+        1
+      ],
+      "incoming_newest_first": [
+        4,
+        1
+      ],
+      "fixed_steps": 9,
+      "continuations": 16
+    },
+    {
+      "rule": [
+        7,
+        1
+      ],
+      "incoming_newest_first": [
+        3,
+        3
+      ],
+      "fixed_steps": 8,
+      "continuations": 16
+    }
+  ]
+}

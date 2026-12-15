@@ -1,0 +1,115 @@
+{
+  "small_first_drops": [
+    [
+      3,
+      2
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      13,
+      1
+    ],
+    [
+      15,
+      4
+    ],
+    [
+      17,
+      1
+    ],
+    [
+      19,
+      2
+    ],
+    [
+      21,
+      1
+    ],
+    [
+      23,
+      3
+    ],
+    [
+      25,
+      1
+    ],
+    [
+      27,
+      37
+    ],
+    [
+      29,
+      1
+    ],
+    [
+      31,
+      35
+    ]
+  ],
+  "integer_cases": 25000,
+  "returns": [
+    {
+      "coefficient": 2,
+      "distinct_constants": 23,
+      "largest": 41093,
+      "max_valuation": 3,
+      "repeated_primes": {
+        "5": 3
+      },
+      "max_valuation_marked_primes": 1,
+      "all_avoid_709": true
+    },
+    {
+      "coefficient": 3,
+      "distinct_constants": 126,
+      "largest": 35064509,
+      "max_valuation": 3,
+      "repeated_primes": {
+        "5": 3,
+        "13": 2,
+        "19": 2,
+        "31": 2
+      },
+      "max_valuation_marked_primes": 2,
+      "all_avoid_709": true
+    },
+    {
+      "coefficient": 4,
+      "distinct_constants": 700,
+      "largest": 26869601333,
+      "max_valuation": 5,
+      "repeated_primes": {
+        "5": 5,
+        "7": 3,
+        "11": 2,
+        "13": 4,
+        "17": 2,
+        "19": 2,
+        "23": 3,
+        "29": 2,
+        "31": 2,
+        "41": 2,
+        "53": 2,
+        "61": 2,
+        "89": 2
+      },
+      "max_valuation_marked_primes": 4,
+      "all_avoid_709": true
+    }
+  ]
+}
