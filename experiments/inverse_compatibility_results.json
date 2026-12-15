@@ -1,0 +1,532 @@
+{
+  "exhaustive": {
+    "patterns": 192,
+    "primitive_marked_rational": 13413,
+    "integral_marked": 2
+  },
+  "samples": {
+    "27,17": {
+      "tests": 480,
+      "counts": [
+        480,
+        360,
+        205,
+        196,
+        0
+      ],
+      "unique": 76,
+      "capped": 0
+    },
+    "65,41": {
+      "tests": 560,
+      "counts": [
+        560,
+        419,
+        322,
+        319,
+        0
+      ],
+      "unique": 48,
+      "capped": 0
+    },
+    "149,94": {
+      "tests": 560,
+      "counts": [
+        560,
+        467,
+        359,
+        357,
+        0
+      ],
+      "unique": 52,
+      "capped": 45
+    },
+    "317,200": {
+      "tests": 560,
+      "counts": [
+        560,
+        490,
+        380,
+        379,
+        0
+      ],
+      "unique": 35,
+      "capped": 148
+    },
+    "485,306": {
+      "tests": 560,
+      "counts": [
+        560,
+        560,
+        407,
+        407,
+        0
+      ],
+      "unique": 10,
+      "capped": 292
+    },
+    "1539,971": {
+      "tests": 560,
+      "counts": [
+        560,
+        560,
+        418,
+        418,
+        0
+      ],
+      "unique": 10,
+      "capped": 322
+    },
+    "2593,1636": {
+      "tests": 560,
+      "counts": [
+        560,
+        560,
+        434,
+        433,
+        0
+      ],
+      "unique": 25,
+      "capped": 334
+    }
+  },
+  "examples": {
+    "27,17:decode": {
+      "n": 27,
+      "s": 17,
+      "P": "111",
+      "S": "100",
+      "independent": true,
+      "joint": 4,
+      "envelope": 3,
+      "solutions": [],
+      "before": [
+        1,
+        149
+      ],
+      "after": [
+        29,
+        149
+      ],
+      "modulus": 72,
+      "residues": [
+        23,
+        47
+      ]
+    },
+    "27,17:join": {
+      "n": 27,
+      "s": 17,
+      "P": "11110",
+      "S": "10100",
+      "independent": true,
+      "joint": 0,
+      "envelope": 0,
+      "solutions": [],
+      "before": [
+        1,
+        149
+      ],
+      "after": [
+        37,
+        149
+      ],
+      "modulus": 864,
+      "residues": [
+        527,
+        815
+      ]
+    },
+    "27,17:envelope": {
+      "n": 27,
+      "s": 17,
+      "P": "1101",
+      "S": "1100",
+      "independent": true,
+      "joint": 1,
+      "envelope": 0,
+      "solutions": [],
+      "before": [
+        1,
+        149
+      ],
+      "after": [
+        45,
+        149
+      ],
+      "modulus": 432,
+      "residues": [
+        11,
+        155
+      ]
+    },
+    "65,41:decode": {
+      "n": 65,
+      "s": 41,
+      "P": "111",
+      "S": "000",
+      "independent": true,
+      "joint": 100,
+      "envelope": 93,
+      "solutions": [],
+      "before": [
+        1,
+        1199
+      ],
+      "after": [
+        87,
+        1199
+      ],
+      "modulus": 24,
+      "residues": [
+        23,
+        7
+      ]
+    },
+    "65,41:join": {
+      "n": 65,
+      "s": 41,
+      "P": "11111010",
+      "S": "01001000",
+      "independent": true,
+      "joint": 0,
+      "envelope": 0,
+      "solutions": [],
+      "before": [
+        1,
+        1199
+      ],
+      "after": [
+        121,
+        1199
+      ],
+      "modulus": 6912,
+      "residues": [
+        6175,
+        1567
+      ]
+    },
+    "65,41:envelope": {
+      "n": 65,
+      "s": 41,
+      "P": "110111",
+      "S": "111000",
+      "independent": true,
+      "joint": 1,
+      "envelope": 0,
+      "solutions": [],
+      "before": [
+        1,
+        1199
+      ],
+      "after": [
+        152,
+        1199
+      ],
+      "modulus": 5184,
+      "residues": [
+        3547,
+        91
+      ]
+    },
+    "149,94:decode": {
+      "n": 149,
+      "s": 94,
+      "P": "110",
+      "S": "100",
+      "independent": true,
+      "joint": 93,
+      "envelope": 88,
+      "solutions": [],
+      "before": [
+        1,
+        3357
+      ],
+      "after": [
+        167,
+        3357
+      ],
+      "modulus": 72,
+      "residues": [
+        59,
+        11
+      ]
+    },
+    "149,94:join": {
+      "n": 149,
+      "s": 94,
+      "P": "110110111110",
+      "S": "101000100100",
+      "independent": true,
+      "joint": 0,
+      "envelope": 0,
+      "solutions": [],
+      "before": [
+        1,
+        3357
+      ],
+      "after": [
+        227,
+        3357
+      ],
+      "modulus": 995328,
+      "residues": [
+        362747,
+        694523
+      ]
+    },
+    "149,94:envelope": {
+      "n": 149,
+      "s": 94,
+      "P": "110111",
+      "S": "111000",
+      "independent": true,
+      "joint": 1,
+      "envelope": 0,
+      "solutions": [],
+      "before": [
+        1,
+        3357
+      ],
+      "after": [
+        186,
+        3357
+      ],
+      "modulus": 5184,
+      "residues": [
+        3547,
+        91
+      ]
+    },
+    "317,200:decode": {
+      "n": 317,
+      "s": 200,
+      "P": "11111",
+      "S": "10000",
+      "independent": true,
+      "joint": 89,
+      "envelope": 88,
+      "solutions": [],
+      "before": [
+        1,
+        12857
+      ],
+      "after": [
+        198,
+        12857
+      ],
+      "modulus": 288,
+      "residues": [
+        287,
+        95
+      ]
+    },
+    "317,200:join": {
+      "n": 317,
+      "s": 200,
+      "P": "111110111110",
+      "S": "110001110000",
+      "independent": true,
+      "joint": 0,
+      "envelope": 0,
+      "solutions": [],
+      "before": [
+        1,
+        12857
+      ],
+      "after": [
+        259,
+        12857
+      ],
+      "modulus": 2985984,
+      "residues": [
+        2982047,
+        991391
+      ]
+    },
+    "317,200:envelope": {
+      "n": 317,
+      "s": 200,
+      "P": "110110111111",
+      "S": "101001010000",
+      "independent": true,
+      "joint": 1,
+      "envelope": 0,
+      "solutions": [],
+      "before": [
+        1,
+        12857
+      ],
+      "after": [
+        367,
+        12857
+      ],
+      "modulus": 995328,
+      "residues": [
+        663803,
+        251
+      ]
+    },
+    "485,306:decode": {
+      "n": 485,
+      "s": 306,
+      "P": "11111111",
+      "S": "10000010",
+      "independent": true,
+      "joint": 29,
+      "envelope": 29,
+      "solutions": [],
+      "before": [
+        2,
+        99831
+      ],
+      "after": [
+        1234,
+        99831
+      ],
+      "modulus": 6912,
+      "residues": [
+        1279,
+        3583
+      ]
+    },
+    "485,306:join": {
+      "n": 485,
+      "s": 306,
+      "P": "111111110111",
+      "S": "011010000010",
+      "independent": true,
+      "joint": 0,
+      "envelope": 0,
+      "solutions": [],
+      "before": [
+        2,
+        99831
+      ],
+      "after": [
+        1294,
+        99831
+      ],
+      "modulus": 995328,
+      "residues": [
+        208639,
+        540415
+      ]
+    },
+    "1539,971:decode": {
+      "n": 1539,
+      "s": 971,
+      "P": "11110111",
+      "S": "11001000",
+      "independent": true,
+      "joint": 32,
+      "envelope": 32,
+      "solutions": [],
+      "before": [
+        1,
+        330911
+      ],
+      "after": [
+        1347,
+        330911
+      ],
+      "modulus": 20736,
+      "residues": [
+        16111,
+        2287
+      ]
+    },
+    "1539,971:join": {
+      "n": 1539,
+      "s": 971,
+      "P": "111101110111",
+      "S": "001111001000",
+      "independent": true,
+      "joint": 0,
+      "envelope": 0,
+      "solutions": [],
+      "before": [
+        1,
+        330911
+      ],
+      "after": [
+        1602,
+        330911
+      ],
+      "modulus": 2985984,
+      "residues": [
+        2843119,
+        852463
+      ]
+    },
+    "2593,1636:decode": {
+      "n": 2593,
+      "s": 1636,
+      "P": "11110110",
+      "S": "11110000",
+      "independent": true,
+      "joint": 19,
+      "envelope": 19,
+      "solutions": [],
+      "before": [
+        1,
+        583560
+      ],
+      "after": [
+        1740,
+        583560
+      ],
+      "modulus": 62208,
+      "residues": [
+        47471,
+        5999
+      ]
+    },
+    "2593,1636:join": {
+      "n": 2593,
+      "s": 1636,
+      "P": "111101101101",
+      "S": "100011110000",
+      "independent": true,
+      "joint": 0,
+      "envelope": 0,
+      "solutions": [],
+      "before": [
+        1,
+        583560
+      ],
+      "after": [
+        1928,
+        583560
+      ],
+      "modulus": 2985984,
+      "residues": [
+        1105007,
+        2100335
+      ]
+    },
+    "2593,1636:envelope": {
+      "n": 2593,
+      "s": 1636,
+      "P": "111111101000",
+      "S": "010001011000",
+      "independent": true,
+      "joint": 1,
+      "envelope": 0,
+      "solutions": [],
+      "before": [
+        1,
+        583560
+      ],
+      "after": [
+        1973,
+        583560
+      ],
+      "modulus": 995328,
+      "residues": [
+        663679,
+        127
+      ]
+    }
+  }
+}
