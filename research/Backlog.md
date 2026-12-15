@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Geometric crossing codes and canonical phase
+
+[Proof and exact tests](Geometric-crossing-codes.md). The actual base-three shell walk bounds substitution-and-cut cost to a piecewise fixed-slope mechanical reference with a uniform sublinear error. Polynomial low visits force linear crossings; hypothetical near-extremal cycle families require positive crossing density. On a nonrepeating path, the visit bound supplies convergence to a canonical phase and sparse boundary errors, but not sparse crossings.
+
+1. Formalize the finite shell-bit identity, exact terminal-phase floor formula, and finite discrepancy/charge inequality in Lean; do not mark the irrationality and asymptotic inputs verified.
+2. Seek a restriction on consecutive up/down crossings from parity residue and mantissa constraints. Pair geometric near-returns (with the common-floor condition) with factor-conditioned CRT rather than treating distinct crossings as independent.
+3. Test whether return/valley restrictions force any polynomially low visits or relation at the mixed-frequency lag. Critical odd frequency alone only balances the directions, not the crossing rate. Avoid treating quantitative near-return separation as a forced return.
+
 ## Edit-robust factor budgets and jointly charged congruences
 
 [Proof and checks](Edit-factor-packing.md). Positive-density polynomially low visits force linear edit-and-boundary cost even relative to arbitrary piecewise mechanical references. For cycles the ratio to the mechanical extremal minimum is at most 3072 times the limiting cost fraction. Joint prime observations within a factor admit exact generalized CRT counts; marginal multiplication can err in either direction. Both scalar problems remain open.
