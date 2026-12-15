@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Next steps after changing the tensor (15 December 2026)
+
+1. Formalize the shared-suffix and joining-path inequalities in [the branching proof](Resonant-flow.md) and replay the [integer certificate](../experiments/interlace.py) in Lean. Check the distinction between a cyclic word and the arbitrary initial modular lift.
+2. Derive a restriction on the existence of connected balanced tables at $D=2^n-3^s$ independently of enumerating words. [Order recovery](Interlacing.md) constrains possible tours once counts are known. A general simple cycle still passes. Investigate two noninterlaced branches and shorter moduli. Any multiple-modulus obstruction must use one word at every modulus.
+3. Study correlations across different windows for a single bounded seed. [Adjacent witnesses](Transition-witnesses.md) rule out a universal monotone rank or capacity rule on arbitrary windows. The [control at 45](Transition-tensor.md) also shows why reporting maximum one-step contraction rank alone misses real differences. Separate field reduction, joint time windows and coordinate-invariant statements.
+4. Review the two Subspace Theorem applications in [sharp trace recovery](Sharp-trace-exponent.md) and the signed subsum argument in [sparse sampling](Sparse-sampled-traces.md). Determine whether prime-only or same-orbit sharpness holds. Do not extend the lower construction to either without proof.
+5. The original unconditional low-cost hope must account for the exact [normal form](Tensor-normal-form.md). Further arithmetic tensor comparisons need an independently forced upper bound on the same tensor at the same placements and a specified class of maps. Earlier entries below are dated research history.
+
 ## Pooled trace-period lattice: next steps
 
 [Trace-period-lattice.md](Trace-period-lattice.md) establishes a deterministic simultaneous bound \(\log B=O(n/\log\log n)\) on all proper-period prime-power components of a hypothetical primitive positive integer cycle. Almost all logarithmic mass of \(D=2^n-3^s\) must lie in full-period prime-power components. Next: derive an independently forced arithmetic tensor upper bound or a closing-carry restriction on those full-period components; test rational counterexamples before asserting an integer-specific obstruction. For open paths, exploit the fixed-lag carry bound without imposing future height caps or assuming eventual periodicity. The finite gcd identities are candidates for Lean formalization, not yet certified.
