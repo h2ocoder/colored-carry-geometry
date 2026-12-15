@@ -7,7 +7,8 @@ All logs are natural unless a base is shown.
 [Exact experiment](../experiments/prime_index_meetings.py) ·
 [Counts](../experiments/prime_index_meetings_results.json) ·
 [Prime parents](Prime-parent-modes.md) ·
-[Inverse depth](Inverse-residue-depth.md)
+[Inverse depth](Inverse-residue-depth.md) ·
+[Tree spectrum](Matula-spectrum.md) · [Prime support along one path](Prime-witness-count.md)
 
 ## A local freedom and a long separation
 

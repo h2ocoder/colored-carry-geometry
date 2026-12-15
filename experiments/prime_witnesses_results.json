@@ -1,0 +1,53 @@
+{
+  "starts": 65536,
+  "slots": 10,
+  "exp_t": 16,
+  "parity_classes": 1024,
+  "counts": {
+    "candidate_coordinates": 9024,
+    "windows_with_odd_slot": 65472,
+    "kept_pair_coordinates": 57890,
+    "pairs_checked": 237155,
+    "pairs_sharing_witness": 18363,
+    "pairs_sharing_multiple_primes": 217
+  },
+  "example": {
+    "starts": [
+      4150,
+      60470
+    ],
+    "pivot": 5,
+    "A": 1,
+    "z": [
+      3503,
+      51023
+    ],
+    "modulus": 55,
+    "shared_coordinates": 7,
+    "shared_primes": 2
+  },
+  "prime_example": {
+    "limit": 1000000,
+    "modulus": 35840,
+    "residue": 5303,
+    "primes_with_word": 156,
+    "matching_prime_and_index": [
+      [
+        5303,
+        703
+      ],
+      [
+        41143,
+        4305
+      ],
+      [
+        148663,
+        13726
+      ],
+      [
+        757943,
+        60819
+      ]
+    ]
+  }
+}
