@@ -1,5 +1,7 @@
 {
   "constants": {
+    "repeated_levels": 64,
+    "late_saving": "11/200000",
     "penalty_upper": "801/122360000",
     "high_saving_lower": "5425709/152950000000",
     "low_saving_lower": "7614833/204800000000",

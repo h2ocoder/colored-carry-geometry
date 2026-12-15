@@ -35,7 +35,14 @@ def constants():
     high = full - F(8, 10)*F(64, 100)*F(4, 100000)
     low = F(949, 1000)*F(4, 100000)-F(51, 1000)/2**16
     assert full > F(54, 10**6) and min(high, low) > F(34, 10**6)
-    return dict(penalty_upper=str(penalty), high_saving_lower=str(high),
+    a = F(949, 1000)
+    tiny = F(1, 10**6)
+    cut = F(552, 10**7)
+    assert 64*F(801, 800)+16 < 81
+    assert full - F(8, 10)*F(64, 100)*tiny > cut
+    assert (a + F(51, 1000)/2**16)*(1-tiny)**64 < a-cut
+    assert 55*tiny + 40*tiny*(a-55*tiny) > 34*tiny + F(2, 800*64)
+    return dict(repeated_levels=64, late_saving=str(55*tiny), penalty_upper=str(penalty), high_saving_lower=str(high),
                 low_saving_lower=str(low), survival_saving_lower=str(full))
 
 
