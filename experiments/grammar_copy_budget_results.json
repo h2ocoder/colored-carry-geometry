@@ -1,0 +1,115 @@
+{
+  "segments": 1983,
+  "steps": 97541,
+  "forward_copies": 41580,
+  "reverse_copies": 41580,
+  "forward_events": 45435,
+  "reverse_events": 45435,
+  "overlapping_copy_events": 6522,
+  "range_checks": 83160,
+  "low_visit_checks": 21040,
+  "low_visit_windows": 324085,
+  "strict_universal_bound_improvements": 1982,
+  "max_weighted_forward_approx": 10.003532767295837,
+  "max_weighted_reverse_approx": 10.499205827713013,
+  "max_steps": 2048,
+  "max_copy_length": 2044,
+  "examples": [
+    {
+      "tag": "seed 27",
+      "n": 70,
+      "seed_bits": 5,
+      "peak_bits": 13,
+      "forward": {
+        "events": 39,
+        "weighted_floor": 8,
+        "rules": 40
+      },
+      "reverse": {
+        "events": 39,
+        "weighted_floor": 7,
+        "rules": 40
+      }
+    },
+    {
+      "tag": "seed 703",
+      "n": 108,
+      "seed_bits": 10,
+      "peak_bits": 17,
+      "forward": {
+        "events": 53,
+        "weighted_floor": 8,
+        "rules": 54
+      },
+      "reverse": {
+        "events": 53,
+        "weighted_floor": 9,
+        "rules": 54
+      }
+    },
+    {
+      "tag": "primitive cycle",
+      "n": 2,
+      "seed_bits": 1,
+      "peak_bits": 2,
+      "forward": {
+        "events": 2,
+        "weighted_floor": 2,
+        "rules": 3
+      },
+      "reverse": {
+        "events": 2,
+        "weighted_floor": 1,
+        "rules": 3
+      }
+    },
+    {
+      "tag": "repeated expanding base",
+      "n": 128,
+      "seed_bits": 129,
+      "peak_bits": 155,
+      "forward": {
+        "events": 5,
+        "weighted_floor": 1,
+        "rules": 6
+      },
+      "reverse": {
+        "events": 5,
+        "weighted_floor": 0,
+        "rules": 6
+      }
+    },
+    {
+      "tag": "repeated expanding base",
+      "n": 512,
+      "seed_bits": 513,
+      "peak_bits": 610,
+      "forward": {
+        "events": 5,
+        "weighted_floor": 1,
+        "rules": 6
+      },
+      "reverse": {
+        "events": 5,
+        "weighted_floor": 0,
+        "rules": 6
+      }
+    },
+    {
+      "tag": "repeated expanding base",
+      "n": 2048,
+      "seed_bits": 2049,
+      "peak_bits": 2437,
+      "forward": {
+        "events": 5,
+        "weighted_floor": 1,
+        "rules": 6
+      },
+      "reverse": {
+        "events": 5,
+        "weighted_floor": 0,
+        "rules": 6
+      }
+    }
+  ]
+}
