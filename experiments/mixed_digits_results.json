@@ -1,0 +1,98 @@
+{
+  "constants": {
+    "penalty_upper": "801/122360000",
+    "high_saving_lower": "5425709/152950000000",
+    "low_saving_lower": "7614833/204800000000",
+    "survival_saving_lower": "13693/244720000"
+  },
+  "swap_checks": 12291,
+  "stats": {
+    "blocks": 1134,
+    "frequency_paths": 42336,
+    "digits": 615888,
+    "collisions_with_first": 178
+  },
+  "finite_collisions": [
+    {
+      "n": 6,
+      "s": 2,
+      "j": 0,
+      "t": 0,
+      "counts": [
+        1,
+        1
+      ],
+      "K": 1,
+      "M": 1,
+      "Q": 1,
+      "first": [
+        -1,
+        0
+      ],
+      "second": [
+        0,
+        0
+      ],
+      "digits": [
+        0
+      ],
+      "U": 63,
+      "V": -64,
+      "ratio": "7/64"
+    },
+    {
+      "n": 6,
+      "s": 2,
+      "j": 0,
+      "t": 0,
+      "counts": [
+        1,
+        1
+      ],
+      "K": 1,
+      "M": 1,
+      "Q": 1,
+      "first": [
+        -1,
+        0
+      ],
+      "second": [
+        1,
+        0
+      ],
+      "digits": [
+        0
+      ],
+      "U": 126,
+      "V": -128,
+      "ratio": "7/64"
+    },
+    {
+      "n": 6,
+      "s": 4,
+      "j": 2,
+      "t": 2,
+      "counts": [
+        1,
+        1
+      ],
+      "K": 1,
+      "M": 1,
+      "Q": 1,
+      "first": [
+        -1,
+        0
+      ],
+      "second": [
+        0,
+        0
+      ],
+      "digits": [
+        0
+      ],
+      "U": -81,
+      "V": 80,
+      "ratio": "5/81"
+    }
+  ]
+}
