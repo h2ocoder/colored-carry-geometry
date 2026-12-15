@@ -1,0 +1,15 @@
+{
+  "pairs": 182,
+  "identical_carry_pairs": 12,
+  "event_intervals": 2752,
+  "first_base_prefix_checks": 2730,
+  "infinite_base_checks": 2774,
+  "unit_approximation_checks": 8,
+  "ratio_tail_checks": 2752,
+  "nonvanishing_checks": 1547,
+  "gaps_at_least_100": 389,
+  "largest_S": 7800,
+  "largest_combined_budget": 28,
+  "largest_expanded_label_count": 2700,
+  "expanded_cut_savings": 34464
+}
