@@ -31,3 +31,4 @@ import ColoredCarry.WindowDivisors
 import ColoredCarry.MixedDigits
 import ColoredCarry.ShellCrossing
 import ColoredCarry.TraceRecovery
+import ColoredCarry.Transition
