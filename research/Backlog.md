@@ -232,3 +232,10 @@ integers therefore repackages the periodicity problem. Global failure
 on the expanding line does not refute preservation on that axis.
 Neither this failure nor the finite estimates exclude positive cycles
 or prove that every positive scalar orbit is subcritical.
+
+### Variable-shift projective packing (14 December 2026)
+
+- [x] Transport alternating contraction/expansion anchors to common rational coordinates, prove weighted determinant packing and test exact CRT interfaces. See [proof and limitations](Variable-shift-packing.md).
+- [ ] Bound the number of visits to one projective coordinate along a single primitive orbit rather than over all possible motif dictionaries. The B/C3 collision shows injectivity is false for general open segments.
+- [ ] Find a decomposition ensuring reduced denominators q<=H^delta at enough relevant endpoints, or a different bound that charges large denominators to independent arithmetic information. The B^v C3 counterfamily prevents assuming universal small denominators.
+- [ ] Formalize rational determinant divisibility and the weighted antichain product in Lean; separately compile the latest manuscript. Neither general scalar question is resolved.
