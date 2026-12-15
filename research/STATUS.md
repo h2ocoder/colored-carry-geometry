@@ -2,6 +2,15 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Rotation differences and partial-word exclusions (15 December 2026)
+
+[Rotation gap](Rotation-gap.md) · [Three-bit graph](Context-order.md) · [Shape and interval tests](Valley-price.md) · [Two free gaps](Gap-lattice.md) · [Limits of partial tests](Near-prime.md).
+
+* The [common-prefix lemma](../lean/ColoredCarry/PrefixGap.lean) identifies one integer multiplier for both the initial power of two and terminal power of three. The [rotation identity](../lean/ColoredCarry/RotationGap.lean) and divisibility equivalences passed [CI with 1,218 audited declarations](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49590470640/job/152706132921). Other results in this update are paper arguments and exact checks.
+* At a gap of length $a$ with $b$ ones, the difference between rotation carries has additive order $Q/\gcd(Q,2^a-3^b)$ modulo $D$. For a primitive word with some repeated three-bit context, using all differences within equal contexts loses at most a factor of five. The exceptional graph cannot support a mixed return with $Q$ dividing five. Hence the yes/no decision is exact for $n>8$ under $D,s>0$. Full carries are required. This is an equivalent test, with no proof that a within-group difference always survives.
+* At $(65,41)$ two positioned copies of 01111001 leave 49 bits free. The 320 eligible carries all fail decoding. At $(2593,1636)$ the two-gap check rules out a family of $\binom{1865}{1176}$ completions without enumerating them. Neither pair of specified patterns has been forced generally.
+* For any prescribed finite list of prime powers coprime to six there are primitive rational returns with full passage at those primes, short distinguishing factors and an unbounded minimum. The passing divisor has asymptotically as many bits as $D$, yet its ratio to $D$ tends to zero. Even the fixed-slot interval matching relaxation can miss nonintegrality. This limits inference from restricted tests.
+
 ## Existence of a nontrivial positive cycle (15 December 2026)
 
 [Lean closure theorem](../lean/ColoredCarry/ResonantClosure.lean) · [Exact counts over divisors](Clock-join.md) · [Mixed blocks and the cycle minimum](Mixed-blocks.md) · [Equal blocks](Block-clock.md)
