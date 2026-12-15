@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Arithmetic copy budgets and upper fiber exponent
+
+[Proof and tests](Arithmetic-copy-budgets.md). Actual prefix-range bounds on copy length and reverse suffix-range bounds on copied odd counts replace worst-case affine growth. In particular critical odd-frequency convergence forces superlogarithmic grammar growth, and positive density of polynomially low visits forces Omega(n/log n), even with high excursions.
+
+1. Investigate if arithmetic constrains the minimal reusable grammar from ABOVE in long histories from fixed seeds, or if a different observable produces an incompatible budget. Do not infer a small grammar from short simulation program size.
+2. Try local range estimates that do not charge a historical maximum forever; a copy can have a high earlier source, so current height alone is invalid. Reverse traversal charges only odd counts and the two budgets cannot be added without extra justification.
+3. Formalize shared-factor endpoint divisibility and the finite grammar traversal/counting argument. No new kernel verification. Neither scalar problem resolved.
+
 ## Arithmetic grammar-height
 
 [Proof and finite checks](Grammar-height.md). A direct necessary lower bound on the run-length straight-line grammar size of an individual positive trajectory, even when arbitrary even runs are allowed and powers are free. It also applies to primitive periods. Short program descriptions and short reusable grammars are inequivalent; the legal growing word family makes that obstruction explicit.
