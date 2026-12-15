@@ -4,6 +4,11 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After unsigned orbit fingerprints (15 December 2026)
+
+1. Formalize the [low-bit decoder](Gap-decoder.md) after [the Lean inversion](../lean/ColoredCarry/OrbitFingerprint.lean). Start with the relation between parity changes and the observed low bit, then derive the exceptional classes. Include the first separating step for the 4,194,303 and 4,194,304 example as a regression test.
+2. Investigate repeated low-bit records along one orbit. A repeat at small height forces equality or a trivial phase, but existence of such a repeat is unresolved. Test whether the overlap of observations supplies more than the corresponding parity prefix. The record count is exact and gives no independence assumption.
+
 ## After the rotation invariant (15 December 2026)
 
 1. For a putative primitive positive integer cycle, target a **nonzero within-group difference** modulo $D$ using [the three-bit graph](Context-order.md). The [rotation formula](Rotation-gap.md) gives the exact denominator defect once a word is specified. Recovering it is different from proving it must be nontrivial. Check any proposed local criterion against [the near-critical family](Near-prime.md).
