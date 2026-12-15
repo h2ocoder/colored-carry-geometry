@@ -38,6 +38,17 @@ $$
 $$
 Thus any positive integer cycle at this pair must have distinct next 1,054 bits at **all** starts where $3^{s_t}/2^t\le2^{804}$. If there is a repeat, at least one of the two states exceeds $2^{1054}$, and its raw multiplier from the minimum exceeds $2^{804}$. The first conclusion also follows directly from positivity and the nonzero difference divisible by $2^{1054}$.
 
+### An explicit window with no block hypothesis
+
+Let $p(k)$ count distinct cyclic factors of length $k$ and let $f,r$ be nonnegative integers. For **any** primitive positive cycle we have
+$
+ \frac{Q s}{3\lambda}\max\big(e^\lambda(3/2)^f,\,2^r\big)\le 2^k
+ \quad\Longrightarrow\quad p(k)\ \ge\ \min(n,1+f+r)
+$
+Indeed, from the true minimum the first $f$ forward steps have raw multipliers at most $(3/2)^f$ and total correction at most $e^\lambda$ within one turn. Going backwards, each step increases the numerator by at most a factor two. Thus the starts from $r$ positions before the minimum through $f$ after it lie below $2^k$ and have pairwise different length-$k$ factors at distinct positions modulo $n$. If the window covers a full turn, use one representative per position, at most one turn away.
+
+For the numerical pair, take $Q=1$, $k=1054$, $f=1374$, $r=804$. Since $3^{1374}<2^{1374+804}$, all **2,179 consecutive starts** in this window have distinct next 1,054 bits. This holds without the cut used below. It is a necessary lower bound on complexity and allows many words.
+
 ## 2. Two block sizes with freely varying internal patterns
 
 Assume a cyclic cut into $u$ expanding blocks of type $U$ and $v$ contracting blocks of type $V$, in any order. Each occurrence may be a **different word**. Write
