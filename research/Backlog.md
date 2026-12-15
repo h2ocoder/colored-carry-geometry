@@ -1,4 +1,4 @@
-# Research log and backlog — 14 December 2026
+# Research log and backlog — 15 December 2026
 
 Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee was integrated locally in 8d4347a. The earlier isolated work is now integrated on the research branch, together with concurrent checkpoint b239ac7. Earlier notes describe the state
 when written. The symbolic question in §6 of the entropy note is now
@@ -38,12 +38,20 @@ settled for global letter permutations. No literature priority claimed.
 
 ## Current priorities
 
+### Individual comparisons across overlapping windows (15 December 2026)
+
+[Manuscript §16 and research note](Overlapping-mismatches.md) account for repeated observations. Polynomially many low visits relative to the height scale give a mismatch bound proportional to their number at logarithmic lags. The affine dynamics can still grow while the probability affinity falls.
+
+1. **Test placement under long arithmetic histories.** For $n\gg\log_2 x_0$, first restrict to starts with no descent below $x_0$ in the observed segment. Can the carry congruence across many blocks force a lag or another causal selection with $M D_2(U/M\Vert p)$ proportional to $n$? Charge the choice of any selector. The 18-bit seed 192751 gains at most two bits from each individual lag through 54 over its first 108 steps. Theorem 16.4 rules out an argument using only the odd count, prefix lower bounds and dense mismatches at the scale of the starting bit length.
+2. **Price excursions at larger lags.** When $d/J$ grows, the recovery vector has norm exponential in $d$ while the dyadic saving is exponential only in $J$. Seek a separate bound on eligible histories before extending the dimension or changing clocks. Test the repeated upper-convergent words from §13.
+3. **Check and formalize.** Independently review the two-sided phase choice and the last-coordinate test in Theorem 16.2. Formalize the injection of error chains at lag $kd$ into at most $k$ copies of the lag-$d$ links, and the integer conditional-weight version of (25). Keep the ineffective asymptotic threshold separate from finite examples.
+
 ### Parity agreement and height changes
 
 [The new results](Agreement-budget.md) remove the residence requirement for the mismatch count. The mean common-prefix estimate still has a local oscillation hypothesis. Consult §14 of the manuscript for precise quantifiers.
 
 1. **Frequent deep excursions.** When many length-$J$ intervals lose or regain a positive fraction of $J$ height bits, the normalized carries between aligned observations may be exponential. Bound their aggregate contribution, or find actual counterfamilies to the unrestricted mean estimate. The two-copy symbolic construction identifies a failure of the first-disagreement test only.
-2. **Use mismatch positions, not just their number.** To strengthen the paired mass bound, control how much new information is charged at mismatches that occur in overlapping windows. A mismatch count growing faster than $\log N$ is still compatible with a divergent orbit. No fixed positive frequency is available.
+2. **Updated in §16.** The overlap and polynomial-visit results above apply at logarithmic lags. For unrestricted height growth a positive frequency remains unproved. Seek a constraint on the conditional odd count at selected positions.
 3. **Cycle rotations.** Seek an upper bound on the least rotation distance for arithmetic reasons particular to integral cycles. Generic binary words can have large distance at every shift. Test against varying-denominator examples before combining with Corollary 14.4. Determine whether the same method controls families with prescribed sparse shift defects quantitatively.
 4. **Audit and formalize.** Review the two different bases on a minimal subspace in Theorem 14.1, including zero coordinates and all-even runs. Formalize the cut rank inequality and greedy basis selection next. Verify the fixed-exponent alignment argument in Theorem 14.5 separately. Making the number of mismatches a growing dimension directly is unjustified.
 
