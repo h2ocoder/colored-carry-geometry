@@ -1,0 +1,20 @@
+{
+  "segments": 1496,
+  "states": 89825,
+  "reference_checks": 1496,
+  "shift_pairs": 198930,
+  "selected_pairs": 5559,
+  "agreement_checks": 106125,
+  "height_cap_checks": 87346,
+  "nontrivial_certificates": 2359,
+  "max_n": 1024,
+  "wrap_counterexample": {
+    "seed": 3,
+    "word": "110001",
+    "i": 5,
+    "j": 0,
+    "ell": 2,
+    "difference": 2
+  },
+  "noncoprime": 572
+}
