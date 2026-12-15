@@ -1,0 +1,76 @@
+{
+  "segments": 2827,
+  "synthetic": 320,
+  "primitive_cycles": 1,
+  "power_checks": 10637,
+  "reuse_checks": 51267,
+  "event_checks": 67393,
+  "total_steps": 171414,
+  "max_steps": 8192,
+  "max_grammar_rules": 538,
+  "max_seed_bits": 8193,
+  "max_repetition_count": 12,
+  "max_duration_over_seed_bits": 14,
+  "high_complexity": [
+    {
+      "k": 2,
+      "steps": 32,
+      "seed_bits": 33,
+      "distinct_factors": 14,
+      "grammar_lower_bound": 2,
+      "constructed_rules": 14
+    },
+    {
+      "k": 3,
+      "steps": 96,
+      "seed_bits": 97,
+      "distinct_factors": 34,
+      "grammar_lower_bound": 4,
+      "constructed_rules": 32
+    },
+    {
+      "k": 4,
+      "steps": 256,
+      "seed_bits": 257,
+      "distinct_factors": 74,
+      "grammar_lower_bound": 5,
+      "constructed_rules": 42
+    },
+    {
+      "k": 5,
+      "steps": 640,
+      "seed_bits": 641,
+      "distinct_factors": 154,
+      "grammar_lower_bound": 9,
+      "constructed_rules": 94
+    },
+    {
+      "k": 6,
+      "steps": 1536,
+      "seed_bits": 1537,
+      "distinct_factors": 314,
+      "grammar_lower_bound": 14,
+      "constructed_rules": 154
+    },
+    {
+      "k": 7,
+      "steps": 3584,
+      "seed_bits": 3585,
+      "distinct_factors": 634,
+      "grammar_lower_bound": 24,
+      "constructed_rules": 306
+    },
+    {
+      "k": 8,
+      "steps": 8192,
+      "seed_bits": 8193,
+      "distinct_factors": 1274,
+      "grammar_lower_bound": 42,
+      "constructed_rules": 538
+    }
+  ],
+  "nonprimitive_cycle_counterexample": {
+    "steps": 128,
+    "rules": 4
+  }
+}
