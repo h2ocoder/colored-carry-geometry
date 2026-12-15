@@ -2,6 +2,10 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Fixed endpoints and the height at the cut (15 December 2026)
+
+[Precision budget](Precision-budget.md) gives a sufficient test at the exceptional counts after the prime and target filters. At most 83 missing steps suffice when the genuine reverse segment stays above the floor and starts at most five times the endpoint. A symbolic false match can still have 7,316,841,831 genuine reverse steps and fail forward step 246. The proof uses a reproduced finite inverse cover. [Lean CI](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49635195007) passed 1,087 jobs and audited 1,465 declarations including bounded displacement realization. The cut estimate and construction are outside Lean.
+
 ## Extended fixed-endpoint gate (15 December 2026)
 
 [Paper proof](Endpoint-suffix-extension.md) · [Exact checker](../experiments/endpoint_suffix_extension.py) · [Output](../experiments/endpoint_suffix_extension_results.txt). With the same fixed pair and the same incorrect step 246, a genuine reverse suffix now has 23,263 steps and 10,000 odd inversions; the symbolic first-contraction word satisfies the every-246 excursion condition and a combined 16,212-bit congruence. No full word was enumerated. Conversely at these counts and the bounded candidate pair, a nonzero carry defect is strictly smaller than 2^(n+32). With the original prime cube gate, a boundary modulus 2^k 3^b >= 2^(n-84) suffices for exact realization. No forced matching length follows. [CI at a50893b](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49634660963/job/152864901613) passed 1,087 jobs and audited 1,460 declarations, including the inverse-lift lemmas; lint skipped. Concurrent generic bounded-realization lemma at 38822aa has separate CI. Numeric and symbolic conclusions are paper proofs with exact checks, not kernel verified.

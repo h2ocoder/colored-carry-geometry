@@ -1,0 +1,7 @@
+cover leaves 26948336 classes 45753584909922
+genuine suffix length 7316841831 with 3471000000 odd steps
+product modulus has at least 5501405202 bits
+wrong step 246 actual destination 58667186602537578146
+low cut: at most 83 unchecked steps; touching mismatch above 2^150
+symbolic normalized carry cap 5675559754/3 sufficient budget 86
+words 4094 fixed pairs tested 36846 overlapping matches 867

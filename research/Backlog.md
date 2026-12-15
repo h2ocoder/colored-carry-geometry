@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the height test (15 December 2026)
+
+1. [Precision budget](Precision-budget.md) shifts the question to a joint bound on gap and height. For one decoded pair, seek a cut with $2^g z/y\le 2^{86}(1-n/(3X))$ or reject the candidate. Apply this to a specified family of candidate words before assuming a trajectory. On an already genuine path a touching cut is automatic and gives no descent.
+2. Test a restriction on the intermediate peak using both ends of a single excursion. The long false match spends enormous homogeneous growth in the unchecked middle. Bound the loss from this excursion only once against the existing weighted charge. Check also the zero-displacement case for a primitive return.
+3. The generic bounded-realization lemma has now passed CI and audit. The finite cover proves existence of inverse paths, with no typicality assumption and no constraint on the inverse path selected by a particular integer.
+
 ## After the extended fixed-endpoint gate (15 December 2026)
 
 1. [Extended suffix](Endpoint-suffix-extension.md) shows that thousands of genuine reverse odd inversions and the original prime gate can coexist with the same incorrect forward branch. The sufficient modulus threshold is explicit but near the full length. Seek a forced upper bound on the unmatched middle for one fixed pair, using actual cut heights or carry defects rather than merely growing the modulus.
