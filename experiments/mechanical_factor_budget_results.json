@@ -1,0 +1,25 @@
+{
+  "factor_budget": {
+    "words": 13674,
+    "rotated_carries": 292433,
+    "anchored_positions": 49143,
+    "exact_budget_tests": 103175,
+    "integer_hypothesis_tests": 37592,
+    "integer_hypothesis_exclusions": 3960,
+    "integer_hypothesis_nonvacuous_budget_exclusions": 158,
+    "reference_factor_tests": 27348,
+    "largest_n": 2048
+  },
+  "weighted_rotation": {
+    "weighted_rotation_checks": 500,
+    "nonvacuous_bounds": 445,
+    "largest_length": 700
+  },
+  "open_paths": {
+    "open_cases": 13782,
+    "open_states": 793162,
+    "open_budget_checks": 41966,
+    "eligible_low_starts": 352988,
+    "largest_n": 1024
+  }
+}
