@@ -1,0 +1,6 @@
+actual first drop 246 58667186602537578146
+reverse steps, odd steps, ancestor bits 23263 10000 7480
+reverse high states, max high gap 23259 5
+chunks, bridge length, bridge odds 57998836 46603 34080
+combined modulus bits 16212
+nonzero defect bound 2^(N+32); sufficient boundary product 2^(N-84)
