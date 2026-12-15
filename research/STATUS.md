@@ -2,6 +2,14 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Questions, rule identity and compatibility (15 December 2026)
+
+[Question model](Collatz-questions.md) · [Rule generator and proofs](Inverse-rules.md) · [Conditional obstruction from a dependency](Seven-adic-rule.md).
+
+* The SQLite model separates observed traces from certificates assembled across starts. Of 204 starts, 54 incomplete prefixes can be completed from the recorded graph. The 2,047 inverse words through depth ten have 813 canonical ternary predicates. DO and DOD share code 12 but disagree on integer closure.
+* For individual paths any incompatible family has a witness of at most three, including proper floors and a common cap. For selected groups the matrix on sibling triples is $J_3-I_3$ and arbitrary finite downward-closed compatibility patterns can be synthesized. For **complete** groups by first odd position a sweep through depth 27 found 1,654,063 minimal pairs, 1,900 minimal triples and no larger conflicts. The complete-group arity question remains open.
+* If inverse rows all give the same nonzero translation modulo seven and the row dependency holds through the specified levels, closure is impossible. This is a conditional restriction on one proposed path. There is no argument forcing those hypotheses. No new Lean verification or global cycle or escape theorem.
+
 ## A shared ternary digit and a bound across disjoint cycles (15 December 2026)
 
 [Proof](Shared-targets.md) · [Exact checks](../experiments/shared_targets.py). At $m\equiv23\bmod36$, separate maxima for two groups of eight-step unit ancestors give 11 together with the all-even path. Enforcing the same next ternary digit reduces the bound to 10, attained with all earlier states above 167. That target drops to 122 after 29 steps.
