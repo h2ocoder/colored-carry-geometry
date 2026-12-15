@@ -2,6 +2,10 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Open-window growth without cyclic cancellation (15 December 2026)
+
+[Proof](Open-window-charge.md) · [Exact checks](../experiments/open_window_charge.js) · [Output](../experiments/open_window_charge_results.txt). The exact identity `2(4T(x)+1)=3^a(4x+2)` gives a common growth correction on both branches. Paying the leading weighted-window boundary (345) and the 69 missing terminal starts extends the shared-lift bound to a distinct open segment: for at least 114,208,327,604 inputs, with floor between 2^71 and 2376*2^60 and no multiples of three, non-descent requires m lambda/N < 0.130316. No proof forces such a gap on an escaping orbit. Paper proof; old mass reused, exponent and new arithmetic checked; no new Lean claim.
+
 ## Common lifts through a 70-step window (15 December 2026)
 
 [Proof](Shared-lifts.md) · [Exact experiment](../experiments/shared_lifts.py) · [Results](../experiments/shared_lifts_results.txt). A 56-step prefix fixes one progression of possible 14-step suffixes, with one common excluded class modulo three. Using the same external floor as below, the paper bound improves to **$2^{71}\lambda/n<0.1243$**. Thus $19i<20j$ and $i\le j$ below 2,294,606,412,671. Four additional exclusions leave 115 candidate periods through $2^{41}$. The shortest survivor still has period 114,208,327,604 and would require $m<2343\cdot2^{60}$. This sufficient verification target remains beyond the reported range.

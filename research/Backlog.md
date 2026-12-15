@@ -4,6 +4,11 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the open-window charge (15 December 2026)
+
+1. [Shifted growth](Open-window-charge.md) removes the cyclic reciprocal cancellation and pays finite overlap boundaries. Seek a length/floor-scaled transfer estimate rather than a fixed band, and independently force a sufficient homogeneous gap on a single escaping trajectory. Do not infer it from averages over lifts.
+2. Formalize the parity-independent integer identity and finite telescoping product; keep the analytic weighted bound separate. The common-prefix progression coupling and cycle exclusions remain independent priorities.
+
 ## After the shared progression (15 December 2026)
 
 1. [The common suffix bound](Shared-lifts.md) retains the stride and forbidden index class within a 56+14 window. The maximizing offset still varies freely between prefixes. Couple the parent and both child progressions by a common initial representative. Compare the weighted sum to the present maximum before making any further density deduction.
