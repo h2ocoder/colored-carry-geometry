@@ -51,7 +51,7 @@ theorem least_gap {q m : ℤ} (S : ℤ → Prop) (hq : 0 < q) (ho : q % 2 = 1)
   have hpval : gap q p = m := by omega
   have hmval : 2 * gap q m = m+q := by omega
   by_cases le : m ≤ q
-  · refine ⟨m, ⟨p,sp,hpval⟩, ?_, by rw [if_pos le]⟩
+  · refine ⟨m, ⟨p,sp,hpval⟩, ?_, by split <;> omega⟩
     intro x h
     have h₁ := hl x h
     have h₂ := hl _ (hc _ h)
