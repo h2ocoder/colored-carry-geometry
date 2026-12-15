@@ -1,0 +1,8 @@
+{
+  "open_two_window_examples": 150,
+  "rotated_floor_checks": 416,
+  "raw_complete_runs": 5824,
+  "maximal_endpoint_checks": 832,
+  "total_slope_nonvanishing_checks": 1996,
+  "largest_first_window_expanding_odd_count": 157
+}
