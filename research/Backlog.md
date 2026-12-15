@@ -239,3 +239,10 @@ or prove that every positive scalar orbit is subcritical.
 - [ ] Bound the number of visits to one projective coordinate along a single primitive orbit rather than over all possible motif dictionaries. The B/C3 collision shows injectivity is false for general open segments.
 - [ ] Find a decomposition ensuring reduced denominators q<=H^delta at enough relevant endpoints, or a different bound that charges large denominators to independent arithmetic information. The B^v C3 counterfamily prevents assuming universal small denominators.
 - [ ] Formalize rational determinant divisibility and the weighted antichain product in Lean; separately compile the latest manuscript. Neither general scalar question is resolved.
+
+### Paired-projective window rigidity (14 December 2026)
+
+- [x] Recover exact valuations at maximal interfaces; prove paired-window scale/content rigidity and exponential content cost of consecutive repetitions. See [proof and finite search](Projective-window-rigidity.md).
+- [x] Refute universal paired-coordinate injectivity via two fully flanked maximal integral expanding motifs. No single-orbit collision observed in seeds through one million, which does not prove single-orbit injectivity.
+- [ ] Bound the common carry content across consecutive heterogeneous expanding stretches, or find a decomposition with carry content one sufficiently often. Compare repeated subwindows in a primitive cycle; full cyclic period locking does not rule out local repeated patterns.
+- [ ] Formalize the exact valuations and coprime scale lemmas in Lean. Preserve existing CI and distinguish finite checks from kernel proofs. Neither scalar problem solved.
