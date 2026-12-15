@@ -2,6 +2,14 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Unsigned changes as orbit fingerprints (15 December 2026)
+
+[Exact fingerprints](Orbit-fingerprint.md) · [Modular decoder](Gap-decoder.md) · [Lean source](../lean/ColoredCarry/OrbitFingerprint.lean) · [Build and audit](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49593876528/job/152718426014).
+
+* The smallest unsigned change on a positive rational cycle recovers its minimum and therefore identifies the primitive orbit up to rotation. Two ordered exact unsigned gaps determine a positive starting state except for the two phases of the trivial cycle. Lean checked the inversion and two-gap results, with 1,257 declarations audited.
+* With only the low $k$ bits of each of $L$ numerator changes on a fixed positive odd denominator, every valid record corresponds to at most two input classes modulo $2^{k+L}$. For $k$ at least three and $L$ at least two, exactly eight records have two classes. The first distinguishing index can be computed directly. For positive integer starts through 8,388,608, 22 three-bit observations suffice and 21 do not, ignoring the pair 1 and 2. The sharp threshold is proved in the modular note, separate from Lean.
+* Four programs check the examples and formulas, including an independent census of all 8,388,608 inputs at length twenty. These results decode observations and constrain repeated windows. They do not force recurrence or a return to 1.
+
 ## Rotation differences and partial-word exclusions (15 December 2026)
 
 [Rotation gap](Rotation-gap.md) · [Three-bit graph](Context-order.md) · [Shape and interval tests](Valley-price.md) · [Two free gaps](Gap-lattice.md) · [Limits of partial tests](Near-prime.md).
