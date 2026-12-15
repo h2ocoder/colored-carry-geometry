@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the seven-term obstruction (15 December 2026)
+
+1. [Ordered sums](Ordered-sums.md) use a simultaneous maximum to expose a unique digit in a difference of sums. At normalized phase width $1-\log_3 2$ and above, consecutive variable times can first occur. Characterize whether a carry arriving from a preceding variable time can cancel that exposed digit, accounting for the ordering of all participating starts. A larger range admits that gap, so the present proof stops there.
+2. For [clock resultants](Clock-resultants.md), replace the Hadamard estimate on one matrix by bounds on common factors of two determinants at adjacent approximants. The sparse-height range already has a lower bound on the size of the remaining denominator. The challenge is to show that some factor survives for dense height patterns, including words with multiple levels.
+3. Formalize the normalized trajectory construction, rotation geometry and sum entropy inequalities beyond the verified local carry bounds. Check the two-integral denominator proof independently of the optional preprint inputs.
+
 ## After ordering open prefixes (15 December 2026)
 
 1. [First possible failure](Open-prefix.md) has counts (10439860591,6586818670). Its two endpoints would be uniquely close. Use $2^k e=B(w)-(2^k-3^s)x$ together with the ordering of every proper pair to constrain the least lift and displacement e jointly. A large lower bound on distances between other states alone leaves small positive e possible.

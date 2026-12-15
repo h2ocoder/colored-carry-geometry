@@ -1,0 +1,5 @@
+psi bound checked from 6200 to 19999 and external constants thereafter
+Integral, denominator, sign-margin and coefficient constants checked
+A = 187/20 H = 843/250 base-window log2 upper bound below 4093183 /1000
+A = 1047/200 H = 3697/1000 base-window log2 upper bound below 4095483 /1000
+A = 1010864753/200000000 H = 931/250 base-window log2 upper bound below 4091879 /1000

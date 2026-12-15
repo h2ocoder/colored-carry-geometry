@@ -2,6 +2,14 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Seven-term sums and a word-dependent divisor (15 December 2026)
+
+[Main argument](Ordered-sums.md) · [Finite ranges](Finite-band.md) · [Two-integral estimate](Pade-height-cap.md) · [Determinants](Clock-resultants.md).
+
+Using the externally verified floor $2^{71}$ in the finite range, every nontrivial positive integer cycle of the shortened map must have maximum greater than **4.19 times its minimum**. Through period $2^{4096}$ more than one input in 10,000 exceeds 5.251 times the minimum. Above that period a narrow range would force all seven-element subsets of a large cluster to have distinct sums. Their entropy exceeds what the normalized parity digits can encode. This also rules out integral closure for every word with positive odd count, final contraction and all proper nonempty multipliers in $(1,4.19]$, except 10. The four-term variant gives a limiting ratio at least $9/2$ using the published asymptotic logarithm bound. Its effective moving margin uses an additional preprint premise.
+
+A separate determinant for words with a unique minimum in centered heights forces uncancelled factors of $D$ and gives quantitative lower bounds on the remaining denominator in narrower families. At $(114208327604,72057431991)$ the $3^{1.01}$ prefix cap forces more than $0.61n$ bits in the reduced denominator. [Lean CI](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49631986039/job/152855297012) passed for [the local arithmetic](../lean/ColoredCarry/OrderedSums.lean), with 1,435 audited declarations. The complete range and determinant proofs are on paper with exact Python checks. Neither general cycle exclusion nor descent follows.
+
 ## Ordering and high open prefixes (15 December 2026)
 
 [Proof and premises](Open-prefix.md) · [Exact checks](../experiments/open_prefix.py) · [Output](../experiments/open_prefix_results.txt). Above the floor $28\cdot10^{18}$ all pairs fewer than 10,439,860,591 shortened steps apart are ordered by their homogeneous multiplier and separated by more than 2,680,000,000. At that first possible failure length the endpoint displacement must lie in $[0,1120000000)$. Extending the length bound for coefficient stopping failures to smaller starts uses Rozier and Terracol, Corollary 5.4.
