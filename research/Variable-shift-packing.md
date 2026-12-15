@@ -29,7 +29,7 @@ Assume b_i<=B and select distinct rational coordinates with P_i=U_i V_i>R B^2. T
     product_i (P_i/b_i^2)
       <= R^(h-1) (U_h/b_h)(V_1/b_1).
 
-Indeed for each consecutive pair, U_i V_(i+1) divides Delta_(i,i+1) and is less than R b_i b_(i+1). Multiply these h-1 inequalities and cancel all internal denominator factors. For h=1 the assertion is equality. This is stronger than simply using B^2 in every cross-modulus estimate. Do not assume the same antichain if only P_i>R b_i^2 individually; unequal denominators invalidate that shortcut.
+Indeed for each consecutive pair, U_i V_(i+1) divides Delta_(i,i+1) and is less than R b_i b_(i+1). Multiply these h-1 inequalities and cancel all internal denominator factors. For h=1 the assertion is equality. This is stronger than simply using B^2 in every cross-modulus estimate. Do not assume the same antichain if only P_i>R b_i^2 individually; unequal denominators invalidate that shortcut. For an explicit abstract anchor counterexample take R=2, r_1=3/1, U_1=3,V_1=4, r_2=81/47, U_2=81,V_2=128. Their distance is 60/47<2, both satisfy P_i>2 b_i^2, yet their exponents are comparable. These are rational anchors, not asserted Collatz interfaces.
 
 ## 3. Effective scarcity with slowly growing denominators
 
