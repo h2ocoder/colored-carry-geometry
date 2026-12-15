@@ -45,3 +45,4 @@ import ColoredCarry.DualSum
 import ColoredCarry.QuarterShift
 import ColoredCarry.OrderedSums
 import ColoredCarry.EndpointDefect
+import ColoredCarry.InverseLift
