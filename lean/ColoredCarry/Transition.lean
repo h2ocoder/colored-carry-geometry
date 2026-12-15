@@ -169,4 +169,72 @@ theorem no_short_swap_cycle (m : ℤ) (x : ℕ → ℤ) (k : ℕ)
   intro hc
   exact (not_le_of_gt hm) (Int.le_of_dvd (by omega) (swap_cycle m x k h hc))
 
+/-- Odd m permits the prescribed two-bit lifts of any residue class.
+The exact support uses integer inputs without trajectory restrictions. -/
+theorem swap_edge_iff (m x y : ℤ) (hm : m%2 = 1) :
+    SwapEdge m x y ↔ m ∣ 3*x+1-3*y := by
+  refine ⟨swap_edge m x y,?_⟩
+  intro h
+  have hm4 : (m*m)%4 = 1 := by
+    have hr : m%4 = 1 ∨ m%4 = 3 := by omega
+    rcases hr with e|e <;> rw [Int.mul_emod,e] <;> decide
+  have lift4 (a b : ℤ) : ∃ z : ℤ, m ∣ a-z ∧ z%4 = b%4 := by
+    refine ⟨a+(b-a)*(m*m),⟨(a-b)*m,by ring⟩,?_⟩
+    rw [Int.add_emod,Int.mul_emod,hm4,mul_one]
+    omega
+  obtain ⟨u,hx,hu4⟩ := lift4 x 2
+  obtain ⟨v,hy,hv4⟩ := lift4 y 1
+  have hu : u%2 = 0 := by omega
+  have hv : v%2 = 1 := by omega
+  have ha := twice_even u hu
+  have hc := twice_odd v hv
+  have hu' : T u%2 = 1 := by omega
+  have hv' : T v%2 = 0 := by omega
+  refine ⟨u,v,hu,hu',hv,hv',hx,?_,?_⟩
+  · have hb := twice_odd (T u) hu'
+    have hd := twice_even (T v) hv'
+    let d := T (T u)-T (T v)
+    have h4 : m ∣ 4*d := by
+      rw [show 4*d = (3*x+1-3*y)-3*(x-u)+3*(y-v) by unfold d; omega]
+      exact dvd_add (dvd_sub h (dvd_mul_of_dvd_right hx _)) (dvd_mul_of_dvd_right hy _)
+    have hq : m*m - 4*(m*m/4) = 1 := by omega
+    have he : m*(m*d)-(m*m/4)*(4*d) = d := by
+      calc
+        m*(m*d)-(m*m/4)*(4*d) = (m*m - 4*(m*m/4))*d := by ring
+        _ = d := by rw [hq,one_mul]
+    have hh : m ∣ m*(m*d)-(m*m/4)*(4*d) :=
+      dvd_sub (dvd_mul_right _ _) (dvd_mul_of_dvd_right h4 _)
+    rw [he] at hh
+    exact hh
+  · rw [← neg_sub]
+    exact dvd_neg.mpr hy
+
+/-- For full support with m coprime to six, every starting class
+admits a closed walk of k pairs exactly when m divides k. -/
+theorem swap_cycle_iff (m a : ℤ) (k : ℕ) (hm : m%2 = 1) (ht : m%3 ≠ 0) :
+    (∃ x : ℕ → ℤ, x 0 = a ∧ (∀ i < k, SwapEdge m (x i) (x (i+1))) ∧
+      m ∣ x k-x 0) ↔ m ∣ (k:ℤ) := by
+  constructor
+  · rintro ⟨x,_,h,hc⟩
+    exact swap_cycle m x k h hc
+  · intro hk
+    have hr : ∃ r : ℤ, m ∣ 1-3*r := by
+      by_cases h : m%3 = 1
+      · exact ⟨-(m/3),1,by omega⟩
+      · exact ⟨m/3+1,-1,by omega⟩
+    obtain ⟨r,hr⟩ := hr
+    refine ⟨fun i => a+r*(i:ℤ),by simp,?_,?_⟩
+    · intro i _
+      apply (swap_edge_iff m _ _ hm).mpr
+      change m ∣ 3*(a+r*(i:ℤ))+1-3*(a+r*((i+1:ℕ):ℤ))
+      rw [show 3*(a+r*(i:ℤ))+1-3*(a+r*((i+1:ℕ):ℤ)) = 1-3*r by
+        push_cast
+        ring]
+      exact hr
+    · change m ∣ a+r*(k:ℤ)-(a+r*((0:ℕ):ℤ))
+      rw [show a+r*(k:ℤ)-(a+r*((0:ℕ):ℤ)) = r*(k:ℤ) by
+        push_cast
+        ring]
+      exact dvd_mul_of_dvd_right hk r
+
 end ColoredCarry.Transition
