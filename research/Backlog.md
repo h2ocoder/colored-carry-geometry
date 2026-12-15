@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the grouped-pair entropy saving (15 December 2026)
+
+1. [Weighted-pair entropy](Weighted-pair-entropy.md) gives a strict loss without assuming independence of adjacent counts. Improve the conservative explicit constant using Poisson-binomial marginal probabilities; test three-category adjacent choices and whether a common-orbit block invariant survives consecutive variable times.
+2. Retain the separate upper-exit/return problem; an improved residence-time exponent by itself does not prove descent. Check exact shared endpoint constraints and pay each block only once.
+3. Formalize finite weighted-pair decoding and entropy lemmas separately when practical, with passing CI and axiom audit. The existing local weighted_pair lemma does not verify the new entropy transfer.
+
 ## After the weighted dilation argument (15 December 2026)
 
 1. [Escape time](Escape-time.md) leaves an upward exit possible. Normalize the first exit above $4.499999m$ and the next return from above. Use the exact integer endpoint and common suffix constraints to test whether repeated upper exits force a lower exit. A bound on the duration of each visit by itself cannot do this.
