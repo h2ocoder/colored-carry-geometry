@@ -25,7 +25,7 @@ function run(){
  A(amb<=2,"actual ambiguity");ambMax=Math.max(ambMax,amb);survivors++;if(bad)highWindows++;if(returned){returnWindows++;if(firstReturn===null)firstReturn={L:String(L),start:String(xs[0]),bad,states:xs.map(String)}}
  return bad}
  let scanRows=[];
- for(const L of cfgs){const c=cfg(L),counts=Array(c.m+1).fill(0);let stride=L<=4096n?1n:(L/2048n);for(let x=L;x<=3n*L;x+=stride){floors++;let xs=[x];for(let j=0;j<c.m;j++)xs.push(step(xs.at(-1)));const k=check(c,xs);if(k!==null)counts[k]++}
+ for(const L of cfgs){const c=cfg(L),counts=Array(c.m+1).fill(0);let stride=L<=4096n?1n:((L/2048n)|1n);for(let x=L;x<=3n*L;x+=stride){floors++;let xs=[x];for(let j=0;j<c.m;j++)xs.push(step(xs.at(-1)));const k=check(c,xs);if(k!==null)counts[k]++}
  let cumulative=0;for(let e=0;e<=c.m;e++){cumulative+=counts[e];A(BigInt(cumulative)<=cap(c.m,e),"packing");}
  scanRows.push({L:String(L),m:c.m,survivors:counts.reduce((a,b)=>a+b),zero:counts[0],one:counts[1],two:counts[2]});
  }
@@ -41,7 +41,14 @@ function run(){
  }
  // Rational entropy certificate: H_2(1/256)+1/256 < 11/256 follows from ln2>1/2 and -ln(1-p)<=p/(1-p).
  // Check the exponent and one concrete finite e=1 cost.
- A(15*11<256,"cycle exponent");A(cap(12,1)===4n*145n*25n,"capacity formula");
- return {threshold_checks:thresholdChecks,largest_floor_bits:maxFloorBits,candidate_cells:cellTotal,cell_position_checks:cellChecks,maximum_ambiguous_positions:ambMax,seed_windows:floors,floor_surviving_windows:survivors,with_high_excursions:highWindows,with_returns:returnWindows,exact_path_count_checks:stepChecks,first_return:firstReturn,distinct_floor_segments:disjointChecks,eligible_low_starts:lowStarts,high_endpoint_window_charges:charges,high_states_counted_per_floor:allHigh,coverage_inequality_checks:coverageChecks,max_sampled_low_fraction_per_mille:maxDensityNumerator,sample_rows:scanRows.filter((_,i)=>i===0||i>=33)};
+ A(15*11<256,"asymptotic cycle exponent");A(cap(12,1)===4n*145n*25n,"capacity formula");
+ let cycleBoundChecks=0;
+ for(let t=36;t<=256;t++){
+  const m=16+15*t;
+  // Bound 4(12m+1)*2^(3m/128) using a rounded-up exponent.
+  A(4n*BigInt(12*m+1)*p2(Math.ceil(3*m/128))<p2(t-2),"cycle half-capacity bound");
+  cycleBoundChecks++;
+ }
+ return {cycle_bound_checks:cycleBoundChecks,threshold_checks:thresholdChecks,largest_floor_bits:maxFloorBits,candidate_cells:cellTotal,cell_position_checks:cellChecks,maximum_ambiguous_positions:ambMax,seed_windows:floors,floor_surviving_windows:survivors,with_high_excursions:highWindows,with_returns:returnWindows,exact_path_count_checks:stepChecks,first_return:firstReturn,distinct_floor_segments:disjointChecks,eligible_low_starts:lowStarts,high_endpoint_window_charges:charges,high_states_counted_per_floor:allHigh,coverage_inequality_checks:coverageChecks,max_sampled_low_fraction_per_mille:maxDensityNumerator,sample_rows:scanRows.filter((_,i)=>i===0||i>=33)};
 }
 console.log(JSON.stringify(run(),null,2));
