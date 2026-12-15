@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Mechanical extremum stability via anchored agreements
+
+[Proof and checks](Mechanical-extremum-stability.md). The local anchor cap removes the global prefix discrepancy cost at a pair of unmoved indexed odd positions. The necessary m=Omega(n/log n) concerns indexed displacement, not Hamming distance. In near-resonant integer cycles this gives a relative Omega(1/log n) deficit in the classical upper bound on the minimum. This does not force near-extremality.
+
+1. Seek a coherent valley or reciprocal-product upper bound on the *weighted* displacement loss, or a stronger extremal comparison that remains useful when delta approaches one. Do not assume the centered-prefix minimum is the state minimum.
+2. For actual open paths from small seeds, seek an anchored agreement cap using the observed states instead of the rational closing point. The denominator of the closing word is not the state's denominator. Continue the prime-observation and correlated-window backlog.
+3. Formalize the indexed dominance, local cap and union bound if Lean tooling is available. Do not assert that m and Hamming distance are interchangeable or that the asymptotic logarithmic-form estimate has been kernel verified.
+
 ## Near-mechanical denominator bounds
 
 [Proof and checks](Near-mechanical-denominators.md). An exact bound on G=gcd(H,D) from common parity runs of two rotations gives a quantitative sparse-defect exclusion beyond cyclic balance, also for noncoprime clocks. A two-bit defect can have partial cancellation, so the old full-coprimality conclusion does not generalize unchanged.
