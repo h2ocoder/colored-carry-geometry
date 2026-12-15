@@ -1,0 +1,76 @@
+{
+  "seeds": 1000000,
+  "runs": 21789169,
+  "interfaces": 116775,
+  "exactValuations": 233550,
+  "orbitCollisionSeeds": 0,
+  "distinctCollisionPairs": 0,
+  "first": [],
+  "maxMultiplicity": 1,
+  "globalCollisionExamples": [
+    {
+      "first": {
+        "type": "peak",
+        "y": "52460",
+        "r": "-98901/1",
+        "u": 1,
+        "S": 5,
+        "K": 7,
+        "m": "61",
+        "q": "115",
+        "index": 3
+      },
+      "second": {
+        "type": "peak",
+        "y": "57620",
+        "r": "-98901/1",
+        "u": 1,
+        "S": 5,
+        "K": 7,
+        "m": "67",
+        "q": "115",
+        "index": 3
+      }
+    }
+  ],
+  "globalMaxMultiplicity": 2,
+  "pairedEdges": 14475,
+  "pairedClasses": 530,
+  "pairedDistinctCollisions": 0,
+  "explicitPairedCollision": [
+    {
+      "seed": "65492203",
+      "labels": [
+        2,
+        1,
+        3,
+        2,
+        1,
+        2
+      ],
+      "Y": "9209841",
+      "Z": "17484308",
+      "rv": "17362815",
+      "rp": "-32962221",
+      "c": "61"
+    },
+    {
+      "seed": "47956039",
+      "labels": [
+        3,
+        1,
+        2,
+        3,
+        1,
+        3
+      ],
+      "Y": "10115727",
+      "Z": "19204076",
+      "rv": "17362815",
+      "rp": "-32962221",
+      "c": "67"
+    }
+  ],
+  "globalDistinctCollisionPairs": 1,
+  "globalClasses": 3152
+}
