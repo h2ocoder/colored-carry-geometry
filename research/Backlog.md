@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the question model (15 December 2026)
+
+1. [Compare equal rule keys](Collatz-questions.md) for different closure answers. When adding a derived attribute, supply two examples separated by that attribute and identify the question that changes. Keep observations, bounded searches and proofs distinct.
+2. [Complete first-O groups](Inverse-rules.md) have no minimal conflicts larger than three through depth 27. Seek a structural proof or a counterexample. The selected-group construction rules out proving this solely from the sibling matrix or arbitrary score masks.
+3. Test whether a necessary property of cycle gap data forces any of the [shared-key dependencies](Seven-adic-rule.md). The current theorem is conditional. Trace explicit counterexamples to any proposed dependency with the last required level omitted.
+
 ## After the collective cycle bound (15 December 2026)
 
 1. [Shared targets](Shared-targets.md) gives a finite cost for all cycles above the minimum threshold. The interval argument allows a different injective assignment on each scale. Test whether requiring the same odd-return permutation on overlapping scales reduces the cost for a single specified $(n,s)$, with explicit control of how many times each input is used.
