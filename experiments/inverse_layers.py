@@ -132,6 +132,24 @@ def near_minimum(y, d, r):
                     yield x, "".join(reversed(bits))
 
 
+def unit_tree_bound(depth, digits=7):
+    """Bound every unit-only inverse layer via residues modulo 3**digits."""
+    assert digits >= 2
+    m = 3**digits
+    smaller = m//3
+    doubles = {i: 2*i % m for i in range(m) if i % 3}
+    lifts = {}
+    for i in doubles:
+        if i % 9 in (2, 8):
+            a = ((2*i-1)//3) % smaller
+            lifts[i] = (a, a+smaller, a+2*smaller)
+    counts = dict.fromkeys(doubles, 1)
+    for _ in range(depth):
+        counts = {i: counts[doubles[i]] + (max(counts[j] for j in lifts[i])
+                                          if i in lifts else 0) for i in doubles}
+    return counts
+
+
 def check():
     checked = paths = bins = repetitions = 0
     for ordinary, y in product((False, True), (1, 2, 3, 5, 7, 11, 27)):
@@ -204,6 +222,19 @@ def check():
     survivors = bound(512, 323, 8)[2]*minima
     assert 10**75*survivors < 115*rows[323]
     print("upper bound on surviving words for the example period", survivors)
+    # The three lifts are alternatives for one parent, not three new paths.
+    for digits in range(2, 5):
+        for depth in range(9):
+            counts = unit_tree_bound(depth, digits)
+            for y in range(1, 3**(digits+1)):
+                if y % 3:
+                    actual = sum(x % 3 != 0 for x, w in layer(y, depth))
+                    assert actual <= counts[y % (3**digits)]
+    unit_cap = max(unit_tree_bound(512).values())
+    assert unit_cap < 102*10**63
+    assert 10**20 * minima * unit_cap < sum(rows)
+    print("all odd counts, unit cap, words before, words after at most",
+          unit_cap, sum(rows), minima*unit_cap)
 
 
 if __name__ == "__main__":
