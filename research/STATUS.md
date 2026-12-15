@@ -2,6 +2,15 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Prime observations of individual branches (15 December 2026)
+
+**Both scalar problems remain open.** [Research note, proofs and recorded experiments](Prime-cuts.md) · [offline trace explorer](../experiments/prime_cuts.html) · [manuscript §18](../paper/colored_carry_geometry.tex).
+
+* The full trace modulo odd $M$ leaves $2^{b_M}$ compatible parity words, with $b_M$ the number of inputs where $M\mid 2x_i+Q$. Combining primes uses intersections. On the first 108 steps from 192751, the traces modulo 5, 35 and 385 leave 20, 4 and 0 blind decisions. Initial residues alone leave all parity words possible over the lifts.
+* In the independent-bit ensemble the number of blind positions has a Poisson limit for $n/M\to\tau<\infty$ with $M\to\infty$ coprime to $6Q$. For a product of primes through $y$ excluding divisors of $6Q$, full recovery has a transition near $y=\log n$ in natural logs. The prime-start version takes the starting prime sample limit first. These are paper results about averages.
+* On any $n$ distinct positive states the multiplicative rank of the branch differences is $\gg_Q(\log n)^{3/2}/\log\log n$. Theorems 18.4 and 18.6 give distinct prime and prime-power witnesses in almost all short windows. Theorem 18.7 shows every finite word admits such exclusive primes with a sufficiently large lift. These deterministic bounds and the obstruction are paper proofs.
+* Five exact scripts reproduced. [Lean](../lean/ColoredCarry/PrimeCuts.lean) checks the finite branch, carry, divisibility and product lemmas. [Actual CI log at 1ed2ccb](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49470304763/job/152288679462) shows 1,060 build jobs and 938 audited declarations. Local kernel replay passed on 29 modules.
+
 ## Arithmetic copy budgets and critical-exponent complexity (14 December 2026)
 
 [Proof and limitations](Arithmetic-copy-budgets.md), [exact script](../experiments/grammar_copy_budget.js), [results](../experiments/grammar_copy_budget_results.json). For identical length-l parity factors with s odd bits, starting-state differences are divisible by 2^l and endpoint differences by 3^s. Both differences nonzero on distinct segments and primitive cycles, including overlapping copies. Chronological first-use grammar traversal has E=g-a+1 literal/copy events, with a terminal rules; each copy length <= floor(log2 running range). Hence sum_i 1/H_i<=E with H_i=max(1,floor(log2 prefix range)), and n<=a+(E-a)H_(n-1). Reverse traversal gives sum_i b_i/K_i<=E, b_i odd indicator, K_i=max(1,floor(log3 suffix endpoint range)). Cannot add both with one budget (primitive 10 counterexample); cannot charge total reverse length (all-even counterexample).

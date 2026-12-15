@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Prime observations and the cost of a trace (15 December 2026)
+
+[Results, audit and limitations](Prime-cuts.md). Every parity word of length $n$ has a lift of $n+O_Q((\log n)^2)$ bits with an exclusive prime at every position. The existence of these witnesses alone cannot force a growing word to turn down.
+
+1. **Long histories from a small starting integer.** For $n/\log x_0$ large, ask which residues are already forced by a candidate return or endpoint equation. Charge the modulus, any choice among primes and every observed time. The target is a saving relative to the conditional count before the additional arithmetic constraint. Supplying an entire trace for free would be circular.
+2. **Uniform prime-start ranges.** In the main prime sample experiment, 108 steps at modulus 385 showed a sizeable deviation from the fixed-depth prime limit. Work first in a range where distribution in progressions of modulus $2^nM$ is available. Keep this separate from the deterministic problem.
+3. **Audit and formalize.** Check the cumulative return estimate, the removal of fixed factors from affine lifts and the rank argument. Formalize the finite trace bijection via CRT and the strict diagonal dominance criterion. Ask whether the $O_Q((\log n)^2)$ extra bits can be reduced to $O_Q(\log n)$, testing the all-zero obstruction as well as a growing word.
+
 ## Arithmetic copy budgets and upper fiber exponent
 
 [Proof and tests](Arithmetic-copy-budgets.md). Actual prefix-range bounds on copy length and reverse suffix-range bounds on copied odd counts replace worst-case affine growth. In particular critical odd-frequency convergence forces superlogarithmic grammar growth, and positive density of polynomially low visits forces Omega(n/log n), even with high excursions.
