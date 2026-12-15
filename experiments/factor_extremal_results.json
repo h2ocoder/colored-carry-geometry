@@ -1,0 +1,39 @@
+{
+  "cyclic_words": 3203,
+  "cyclic_states": 71313,
+  "extremal_checks": 15849,
+  "strict_extremal_bounds": 11,
+  "integer_conditional_budget_exclusions": 2164,
+  "crt_cases": 3096,
+  "crt_starts": 8775,
+  "crt_near_starts": 349,
+  "crt_strict_capacity_reductions": 1612,
+  "open_cases": 1477,
+  "largest_period": 1024,
+  "diagonal_counterexample": {
+    "word": "10101010",
+    "modulus": 5,
+    "starts_and_ends": [
+      [
+        257,
+        82
+      ],
+      [
+        513,
+        163
+      ],
+      [
+        769,
+        244
+      ],
+      [
+        1025,
+        325
+      ],
+      [
+        1281,
+        406
+      ]
+    ]
+  }
+}
