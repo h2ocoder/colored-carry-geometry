@@ -14,8 +14,8 @@ inversions. The exact [checker](../experiments/endpoint_suffix_extension.py)
 replays every inverse edge using the forward map. It gives length 23,263,
 an ancestor of 7,480 bits, and every reverse intermediate strictly above y
 and prime to three. For reverse prefixes of length t with b odd inversions,
-\(2^t>3^b\); moreover \(2^t>6\cdot3^b\) for every t from 5 through 23,263
-(the counted high states and maximum gap certify this). The total
+\(2^t>3^b\); moreover \(2^t>6\cdot3^b\) at 23,259 of the 23,263 positive reverse
+positions, with gaps at most five (including the initial gap), and at the final reverse position. The total
 homogeneous multiplier exceeds 5/6 by the rational log certificate, so
 these last positions have forward prefix multipliers above five.
 
