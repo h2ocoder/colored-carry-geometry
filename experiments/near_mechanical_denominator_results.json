@@ -1,0 +1,27 @@
+{
+  "primitive_positive_words": 13641,
+  "nonprimitive_skipped": 108,
+  "rotation_checks": 264361,
+  "dyadic_gap_checks": 86194,
+  "ternary_endpoint_checks": 86194,
+  "denominator_checks": 13641,
+  "positive_clock_noncoprime_words": 2606,
+  "large_words": 132,
+  "max_length": 2048,
+  "reference_distance_at_most_two": 1044,
+  "exact_bound_excludes_integrality": 2635,
+  "balanced_reference_words": 55,
+  "partial_cancellation_example": {
+    "n": 6,
+    "s": 2,
+    "w": "011000",
+    "reference": "001001",
+    "r": 2,
+    "b": 2,
+    "M": 4,
+    "best": 1,
+    "D": "55",
+    "G": "5",
+    "Q": "11"
+  }
+}
