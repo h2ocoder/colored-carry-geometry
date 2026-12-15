@@ -3725,6 +3725,131 @@ Indeed the sorted multiset of residues $sj\bmod n$ has $\gcd(s,n)$ copies of eac
 
 Consequently positive-density polynomial-height visits force $r=\Omega(n/\log n)$, uniformly over these mechanical references. If $r=o(n/\log n)$, almost all visits exceed any fixed polynomial in $n$. For subcritical reference clocks $3^s\le 2^n$, let $b_i$ be the excess of actual over reference prefix count at time $i$. Using $(1+1/(3x))^2\le1+1/x$ for positive integers, distinctness bounds the squared correction product by $n+1$. The reference prefix count is at most $is/n+1$, so $x_i^2\le9x_0^2 3^{2\max(0,b_i)}(n+1)$. At fixed seed, sparse substitution errors therefore require large positive prefix excess at almost all visits; no independent upper bound on that excess is proved. The $\sqrt n$ distance scale obtained by substituting $b_i\le r$ is already related to stronger irrational Sturmian finite-error results in \href{https://rstation.ai/problems/collatz/papers/84}{rStation preprint 84}; novelty of this scattered-visit bound is unestablished. The proof and exact experiments are recorded in \texttt{research/Open-mechanical-packing.md}. In particular the observed word $110001$ from seed 3 refutes dropping the open boundary charge. The new proof is not kernel verified and neither scalar conjecture follows.
 
+\subsection{Mechanical factor budgets and a uniform extremal deficit}
+The preceding selected-lag result admits a stronger counting argument.
+For distinct positive integer inputs $x_i$, compare their length-$n$ parity
+word to any length-$n$ mechanical factor $v$ of arbitrary slope and
+intercept, at Hamming distance $r$. Let $V$ count inputs at most $H\ge2$,
+put $\ell=\lceil\log_2 H\rceil\le n$, and let
+\[
+ P_\ell(e)=(\ell+1)\sum_{k=0}^e\binom{\ell}{k}.
+\]
+At most $\ell-1$ low starts lack a full length-$\ell$ observed factor.
+All other low starts have distinct parity factors, since agreement
+would make their nonzero state difference divisible by $2^\ell$.
+The number of reference factors is at most $\ell+1$: varying the
+mechanical intercept partitions the unit interval at the at most
+$\ell$ floor discontinuities. Thus at most $P_\ell(e)$ actual factors
+at low starts have at most $e$ mismatches. All remaining eligible
+starts charge at least $e+1$ mismatch positions, each of which is
+charged at most $\ell$ times. Consequently
+\[
+ (e+1)(V-\ell+1-P_\ell(e))\le\ell r.
+\]
+For a general reference one may substitute its length-$\ell$ factor
+complexity for $\ell+1$. If $H\le n^A$ and $V\ge cn$ for fixed
+positive $A,c$, choose $p>0$ with $A H_2(p)<1$ and
+$e=\lfloor p\ell\rfloor$. The binomial entropy bound gives
+$P_\ell(e)=o(n)$, hence $\liminf r/n\ge pc$.
+This is linear, improving the preceding $\Omega(n/\log n)$ scale.
+It is uniform over mechanical references chosen even after observing
+the path, not a proof that low visits or small reference distance
+are forced. The fixed-seed subcritical prefix-excess consequence
+above thus holds under the weaker assumption $r=o(n)$.
+
+For a primitive positive-clock rational word, with $D=2^n-3^s>0$,
+$G=\gcd(H_i,D)$, $Q=D/G$ and $\delta=D/2^n$, use distinct integer
+numerators $H_i/G$, whose common-factor differences also satisfy the
+dyadic divisibility (the odd correction is $Q$).
+In the centered-minimum alignment let $m$ count displaced indexed
+odd positions and $r$ be Hamming distance. There are $s-m$ anchors,
+with numerators at most $sQ/\delta$. Take
+$\ell$ to be the bit length of $\lfloor sQ/\delta\rfloor$.
+The same proof with cyclic factors pays no boundary charge, so
+\[
+ (e+1)(s-m-P_\ell(e))\le \ell r\le 2\ell m.
+\]
+The published irrationality measure for $\log_3 2$ (Lagarias,
+\emph{Ternary expansions of powers of 2}, JLMS 79 (2009),
+Lemma 2.2(i), \url{https://deepblue.lib.umich.edu/bitstream/handle/2027.42/135390/jlms0562.pdf?sequence=1})
+gives $\delta\ge(\log3)n^{-13.3}/2400$.
+For $Q=1$, $\ell\le14.3\log_2 n+O(1)$.
+Taking $p=1/128$, $e=\lfloor p\ell\rfloor$ gives $P_\ell(e)=o(n)$
+because $14.3 H_2(p)<1$. Since $s\ge n/2$ on positive integer cycles,
+\[
+ \liminf m/s\ge 1/257
+\]
+on any hypothetical unbounded family of primitive positive integer
+cycles. This is an indexed displacement bound, not a general linear
+Hamming lower bound. If $m\le s/2$, the same inequality also makes
+$r$ linear. For $Q\le n^A$ with any fixed $A$, choose a smaller $p$
+using $\ell\le(14.3+A)\log_2 n+O(1)$; in particular sublinear $m$
+at positive odd density requires superpolynomial reduced denominator.
+
+There is also a fixed relative gap below the classical upper
+mechanical extremum, without assuming a near-resonant total clock.
+Write $C=n\log 2-s\log3>0$, $\tau=C/s$, and let $F$ be the carry of the
+upper mechanical reference. With $t_k=\lfloor kn/s\rfloor$, its
+exact weighted expression is
+\[
+ \frac{F}{D}
+ =\frac{W_f}{3(e^\tau-1)},\qquad
+ W_f=\frac{\sum_{k=0}^{s-1} e^{k\tau}2^{-\{kn/s\}}}
+ {\sum_{k=0}^{s-1} e^{k\tau}}.
+\]
+As $s\to\infty$ and $\tau\to0$, $W_f\to1/(2\log2)$ even if $C$ is
+unbounded. Indeed any suffix of the phases $\{kn/s\}$ of length
+$M$ has discrepancy at most $d_q+q/M$, where
+$d_q=2/q+2q|n/s-a/q|$ for a fixed coprime approximation $a/q$
+to $\log_2 3$. Decompose any nondecreasing weighted sum into
+nonnegative multiples of suffix sums. For geometric weights the
+extra discrepancy is at most
+$q(1-e^{-\tau})/(1-e^{-C})\le q(\tau+1/s)$.
+Taking arbitrarily good fixed approximants after the limit gives
+weighted equidistribution, hence the displayed limit for $W_f$.
+In an unbounded family of distinct positive integer cycles their
+minima $L$ tend to infinity by disjointness; the cycle identity gives
+$\tau\le1/(3L)$, so
+\[
+ (C/n)(F/D)\longrightarrow 1/(6\log3).
+\]
+The same irrationality measure gives
+$L\le 400 n^{14.3}/\log3$. Apply the common-floor shell packing
+bound above with exceptional proportion $p_s=1/140$ and
+$m_{\rm shell}$ the bit length of $2L$. Its capacity is $o(n)$ since
+$14.3(H_2(p_s)+p_s)<1$ (use $\log_2 140<29/4$, $1/\log2<3/2$).
+The cyclic charge gives $\liminf h\ge1/141$ for
+$h=\#\{i:x_i>3L\}/n$.
+
+Finally refine the reciprocal envelope using the phase quantile.
+If phases $\theta_i=\{\log_3(x_i/L)\}$ have circular discrepancy $D_n$,
+any selected fraction $h$ contributes to the average of
+$3^{-\theta_i}$ at least
+$\int_{1-h}^1 3^{-u}\,du-(2/3)D_n$: the selected count below phase
+$u$ is at least $n\max(0,u+h-1-D_n)$, and integrate the layer cake.
+The high inputs lose at least two thirds of this selected envelope
+in $L/x_i$. The full envelope average is at most
+$2/(3\log3)+(2/3)D_n$, and the cycle reciprocal telescope gives
+$C\le\sum_i 1/(4x_i)$. Thus
+\[
+ LC/n\le 1/(6\log3)-(3^h-1)/(18\log3)+(5/18)D_n.
+\]
+The deterministic phase theorem gives $D_n\to0$. Combining with the
+mechanical extremum limit yields
+\[
+ \limsup \frac{L}{F/D}\le
+ 1-\frac{3^{1/141}-1}{3}\approx0.99739266.
+\]
+This is a uniform asymptotic relative deficit, not a period
+exclusion; no claim of a stronger bound than every published
+cycle estimate. The calculations and limitations are in
+\texttt{research/Mechanical-factor-budgets.md}. Exact checks
+include 13,674 primitive positive-clock words, 103,175 cyclic
+budget tests, 13,782 open path/reference/height instances,
+41,966 open budget checks and 500 weighted discrepancy checks.
+The new results are paper proofs, not kernel verified. Neither
+general scalar problem is resolved.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
