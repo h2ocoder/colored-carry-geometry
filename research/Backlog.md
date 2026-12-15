@@ -4,6 +4,11 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After floor-conditioned shared budgets (15 December 2026)
+
+1. [Joint prefix DP](Floor-conditioned-budget.md) refines the shared-target injection while retaining the floor and charging the finite terminal boundary. Test further improvements with incoming congruences on the SAME high-frequency words or intermediate low-height visits, with explicit shared charges; do not multiply the marginal exclusions.
+2. Use the explicit tail distortion factor in a conditional drop test on a fixed actual trajectory; seek an independently forced low homogeneous multiplier. A better collective bound alone cannot defeat a sufficiently small positive closing gap. Preserve existing critical dimension and complementary product results.
+
 ## After the question model (15 December 2026)
 
 1. [Compare equal rule keys](Collatz-questions.md) for different closure answers. When adding a derived attribute, supply two examples separated by that attribute and identify the question that changes. Keep observations, bounded searches and proofs distinct.
