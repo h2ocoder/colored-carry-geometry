@@ -4,6 +4,10 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Pooled trace-period lattice: next steps
+
+[Trace-period-lattice.md](Trace-period-lattice.md) establishes a deterministic simultaneous bound \(\log B=O(n/\log\log n)\) on all proper-period prime-power components of a hypothetical primitive positive integer cycle. Almost all logarithmic mass of \(D=2^n-3^s\) must lie in full-period prime-power components. Next: derive an independently forced arithmetic tensor upper bound or a closing-carry restriction on those full-period components; test rational counterexamples before asserting an integer-specific obstruction. For open paths, exploit the fixed-lag carry bound without imposing future height caps or assuming eventual periodicity. The finite gcd identities are candidates for Lean formalization, not yet certified.
+
 ## Arithmetic tensor geometry: next proof obligations
 
 [Observation tensor](Arithmetic-tensor-observations.md), [joint phase law](Shell-residue-law.md), [weighted cycles](Weighted-shell-excursions.md). Explore the December 2026 arithmetic tensor geometry and adelic comparison theorems with explicit hypothesis checking.
