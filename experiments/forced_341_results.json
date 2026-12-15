@@ -1,0 +1,47 @@
+{
+  "thresholds": {
+    "lower": "200391/100000",
+    "extinction": 82346,
+    "root": 239,
+    "upper": "2003919/1000000",
+    "blocks": [
+      {
+        "steps": 31867,
+        "halvings": 50508,
+        "sha256": "69fa103ae82a690d6e1107e46304503faa40be7493bfa3cae5e3fc4d4d2b131d"
+      },
+      {
+        "steps": 15601,
+        "halvings": 24727,
+        "sha256": "6c27a3c61b199457614716432e795a49f9585c4d0b5249b8c4b62bed16872589"
+      }
+    ]
+  },
+  "last_exponent": 1,
+  "hit_and_still_in_band": true,
+  "small_starts": {
+    "depth": 24,
+    "words": 256,
+    "candidates": 68,
+    "maximum_below_1001": [
+      8,
+      71
+    ],
+    "maximum_below_cutoff": [
+      28,
+      96485827655
+    ]
+  },
+  "band": [
+    2003,
+    1000
+  ],
+  "forced_by_step": 11125,
+  "witness_steps": 11124,
+  "halvings": 17631,
+  "start_mod_341": 154,
+  "last_mod_341": 227,
+  "start_bits": 17642,
+  "start_sha256_hex": "87b0c49a80b198d0b35c749be07e892afe64d7b0b99e7f217e6ed534133f3c10",
+  "peak_over_start_millionths": 2002919
+}

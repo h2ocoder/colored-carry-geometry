@@ -1,0 +1,95 @@
+{
+  "modulus": 1152646495,
+  "stages": [
+    {
+      "p": 5,
+      "vertices_checked": 4,
+      "simple": 1,
+      "branching": 1,
+      "retained_vertices": 2
+    },
+    {
+      "p": 7,
+      "vertices_checked": 12,
+      "simple": 1,
+      "branching": 2,
+      "retained_vertices": 6
+    },
+    {
+      "p": 11,
+      "vertices_checked": 60,
+      "simple": 1,
+      "branching": 2,
+      "retained_vertices": 33
+    },
+    {
+      "p": 13,
+      "vertices_checked": 396,
+      "simple": 2,
+      "branching": 4,
+      "retained_vertices": 196
+    },
+    {
+      "p": 17,
+      "vertices_checked": 3136,
+      "simple": 8,
+      "branching": 2,
+      "retained_vertices": 830
+    },
+    {
+      "p": 19,
+      "vertices_checked": 14940,
+      "simple": 3,
+      "branching": 3,
+      "retained_vertices": 6822
+    },
+    {
+      "p": 23,
+      "vertices_checked": 150084,
+      "simple": 22,
+      "branching": 2,
+      "retained_vertices": 6515
+    },
+    {
+      "p": 31,
+      "vertices_checked": 195450,
+      "simple": 16,
+      "branching": 0,
+      "retained_vertices": 0
+    }
+  ],
+  "words": {
+    "1": {
+      "simple_components": 36,
+      "fixed_point": "-1"
+    },
+    "111122112222": {
+      "simple_components": 2,
+      "fixed_point": "-6647/2263"
+    },
+    "11112222222222": {
+      "simple_components": 1,
+      "fixed_point": "19670617/11994247"
+    },
+    "2": {
+      "simple_components": 15,
+      "fixed_point": "1"
+    }
+  },
+  "limits": {
+    "11112222222222": {
+      "p": 19,
+      "limit": 48
+    },
+    "111122112222": {
+      "p": 31,
+      "limit": 63
+    }
+  },
+  "bounds": {
+    "transient": 1255,
+    "constant_pieces": 9,
+    "other_steps": 1349,
+    "runs": 1353
+  }
+}

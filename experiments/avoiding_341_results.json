@@ -1,0 +1,269 @@
+{
+  "base": 263,
+  "A": {
+    "word": "11221212122211221212212121221212212122122112212121222",
+    "steps": 53,
+    "halvings": 84,
+    "residues": [
+      263,
+      54,
+      252,
+      104,
+      334,
+      331,
+      78,
+      288,
+      131,
+      197,
+      148,
+      26,
+      105,
+      158,
+      67,
+      221,
+      166,
+      79,
+      230,
+      175,
+      302,
+      312,
+      298,
+      309,
+      123,
+      263,
+      54,
+      126,
+      180,
+      100,
+      331,
+      156,
+      32,
+      280,
+      250,
+      273,
+      69,
+      52,
+      295,
+      102,
+      162,
+      207,
+      311,
+      126,
+      180,
+      50,
+      246,
+      270,
+      235,
+      6,
+      180,
+      50,
+      123,
+      263
+    ],
+    "argmin": [
+      41,
+      65
+    ],
+    "argmax": [
+      9,
+      13
+    ],
+    "actions": {
+      "11": [
+        1,
+        0
+      ],
+      "31": [
+        22,
+        26
+      ],
+      "7": [
+        5,
+        5
+      ]
+    }
+  },
+  "B": {
+    "word": "11221212122122121221212212122112212121222",
+    "steps": 41,
+    "halvings": 65,
+    "residues": [
+      263,
+      54,
+      252,
+      104,
+      334,
+      331,
+      78,
+      288,
+      131,
+      197,
+      148,
+      26,
+      210,
+      243,
+      12,
+      189,
+      142,
+      43,
+      203,
+      323,
+      144,
+      23,
+      35,
+      197,
+      148,
+      52,
+      295,
+      102,
+      162,
+      207,
+      311,
+      126,
+      180,
+      50,
+      246,
+      270,
+      235,
+      6,
+      180,
+      50,
+      123,
+      263
+    ],
+    "argmin": [
+      29,
+      46
+    ],
+    "argmax": [
+      9,
+      13
+    ],
+    "actions": {
+      "11": [
+        8,
+        7
+      ],
+      "31": [
+        13,
+        6
+      ],
+      "7": [
+        3,
+        3
+      ]
+    }
+  },
+  "multiplier_width": "5559060566555523/2251799813685248",
+  "examples": [
+    {
+      "a": 1,
+      "b": 1,
+      "order": "AB",
+      "steps": 94,
+      "halvings": 149,
+      "denominator_bits": 143,
+      "minimum_truncated": "2119.64197324",
+      "maximum_truncated": "5210.84269940",
+      "ratio_truncated": "2.45835983",
+      "numerator": 14323764635554284580232086859252693073743841713,
+      "denominator": 6658797337875234031939788887132653648015943,
+      "integer_passages": [
+        {
+          "rotation": 82,
+          "steps": 20,
+          "word": "11221212122211221212",
+          "halvings": 31,
+          "start": 1002055559239,
+          "least_later": 1015726868551,
+          "largest": 2407648873601,
+          "last": 1626998043109
+        },
+        {
+          "rotation": 82,
+          "steps": 93,
+          "word": "112212121222112212121222112212122121212212122121221221122121212221122121212212212122121221212",
+          "halvings": 147,
+          "start": 58476645599564718637149050868492169441197058119,
+          "least_later": 58598880152937108716093936265164477545124096071,
+          "largest": 142717031692152101317409524661533324981797583265,
+          "last": 77241336284394466161869944433163106796672478055
+        }
+      ]
+    },
+    {
+      "a": 331,
+      "b": 61,
+      "order": "ABAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABAAAAABAAAAAABA",
+      "steps": 20044,
+      "halvings": 31769,
+      "denominator_bits": 31763,
+      "minimum_truncated": "515030.07358768",
+      "maximum_truncated": "1280303.08341369",
+      "ratio_truncated": "2.48588024"
+    }
+  ],
+  "narrow": {
+    "small": {
+      "depth": 24,
+      "words": 256,
+      "candidates": 68,
+      "maximum_below_1001": [
+        8,
+        71
+      ],
+      "maximum_below_cutoff": [
+        28,
+        96485827655
+      ]
+    },
+    "lower": {
+      "start_at_least": 100000000000,
+      "ratio": "490671/200000",
+      "extinction": 95596
+    },
+    "upper": {
+      "root": 125,
+      "width": "24533649/10000000",
+      "ratio": "490673/200000",
+      "A": {
+        "steps": 31867,
+        "halvings": 50508,
+        "actions": {
+          "11": [
+            3,
+            3
+          ],
+          "31": [
+            6,
+            26
+          ],
+          "7": [
+            3,
+            4
+          ]
+        },
+        "sha256": "095f277ea996ab352ab8630c37d679d026e919105f40a7a62fca9b988333fb20"
+      },
+      "B": {
+        "steps": 15601,
+        "halvings": 24727,
+        "actions": {
+          "11": [
+            2,
+            7
+          ],
+          "31": [
+            24,
+            8
+          ],
+          "7": [
+            5,
+            2
+          ]
+        },
+        "sha256": "0e5244e677806fdc64e39f519bf9e7928625e08847d1706eaad3ddc28e47e33b"
+      }
+    }
+  }
+}
