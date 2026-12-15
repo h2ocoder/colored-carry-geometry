@@ -92,9 +92,35 @@ Let L and U be the smallest and largest states of the orbit, C=q log 2-a log 3. 
 
     (s_j-ja/q) log 3 - (j/q) C + C_j,
 
-where 0<=C_j<=C. Therefore U/L<3 exp(C). The minimum is odd because an even step halves and an odd step increases a positive rational. In particular C>=log(1+1/(3L)), so L>=1/[3(exp(C)-1)]. Choosing convergents from below gives C->0 and L->infinity. Hence the real phase and reciprocal constraints permit positive primitive rational cycles at arbitrarily large minima, with range ratio at most 3+o(1). This does not claim an infinite family of integer cycles. In fact the two explicit rational examples checked here have nontrivial reduced denominators: periods 65 and 485, minima with integer parts 867 and 72058, reduced denominator bit lengths 59 and 476, range ratios <2.951 and <2.994. They are actual rational cycles, not positive integer cycles. Their integrality failure is precisely the remaining kind of obstruction that prime cancellation must explain. The general family argument does not establish nonintegrality for every convergent. Do not use these examples to falsify a theorem relying on distinct positive integers or a specific integer divisibility condition.
+where 0<=C_j<=C. Therefore U/L<3 exp(C). The minimum is odd because an even step halves and an odd step increases a positive rational. In particular C>=log(1+1/(3L)), so L>=1/[3(exp(C)-1)]. Choosing convergents from below gives C->0 and L->infinity. Hence the real phase and reciprocal constraints permit positive primitive rational cycles at arbitrarily large minima, with range ratio at most 3+o(1). This does not claim an infinite family of integer cycles. In fact the two explicit rational examples checked here have nontrivial reduced denominators: periods 65 and 485, minima with integer parts 867 and 72058, reduced denominator bit lengths 59 and 476, range ratios <2.951 and <2.994. They are actual rational cycles, not positive integer cycles. Their integrality failure is precisely the remaining kind of obstruction that prime cancellation must explain. The real family argument alone does not establish nonintegrality for every convergent; the separate unit-swap proof in section 5 does. Do not use these examples to falsify a theorem relying on distinct positive integers or a specific integer divisibility condition.
 
-## 5. Executed tests and next target
+
+## 5. Exact integrality obstruction for the mechanical family (known theorem, independent proof)
+
+The mechanical counterfamily in section 4 satisfies an exact prime obstruction: every primitive nonconstant cyclic balanced binary word has full reduced closing denominator. This is an independent unit-swap proof of a known class exclusion, not a new Collatz class exclusion. Related prior art: Halbeisen and Hungerbühler, *Optimal bounds for the length of rational Collatz cycles*, Acta Arith. 78 (1997), 227--239, https://doi.org/10.4064/aa-78-3-227-239 ; Kevin Knight, *Collatz high cycles do not exist*, Discrete Math. 349 (2026), article 114812, https://doi.org/10.1016/j.disc.2025.114812 ; Reutenauer, *From Christoffel Words to Markoff Numbers*, ch. 15 (2018), https://doi.org/10.1093/oso/9780198827542.003.0016 . The November 2026 online manuscript at https://rstation.ai/problems/collatz/papers/4/v1 also explicitly discusses full coprimality and single-transposition exclusions. These related statements were found in the literature search; no third-party Lean audit or full-paper comparison is claimed.
+
+**Classification.** For a cyclic balanced binary word of length n and s ones, every cyclic factor of length j has count floor(js/n) or ceil(js/n): the average over starts is js/n and all counts differ by at most one. If d=gcd(s,n)>1, length n/d factors all have the same count; adjacent factor differences give period n/d, so a primitive word has gcd(s,n)=1. For 0<s<n and gcd=1, let S_j be the prefix count and b_j=n S_j-sj for 0<=j<n. These integers have distinct residues mod n and differ pairwise by less than n, so they fill n consecutive integers. Writing M=max b_j, one gets 0<=M<n and S_j=floor((sj+M)/n). Thus the primitive word is a mechanical word of intercept M/n. The intercept words
+
+    w_j(i)=floor(((j+1)s+i)/n)-floor((js+i)/n), 0<=i<n
+
+are all rotations of the intercept-zero word, by invertibility of s mod n. For i=0,...,n-2, increasing i by one changes the floor of (js+i)/n at exactly one index 1<=j<n and leaves the floors at 0,n unchanged. Hence the two successive words differ by one adjacent swap 01 <-> 10.
+
+**Unit swap.** Write D=2^n-3^s (signed) and H(w) for the ordinary carry. Moving first bit b to the end produces w' with 2H(w')=3^b H(w)+bD, so gcd(H,|D|) is constant across rotations since gcd(D,6)=1. Swapping 01 with 10 at positions j,j+1 changes H by exactly +/-2^j 3^k, where k is the number of later odd bits. For two adjacent-intercept rotations the common gcd divides this unit and D, so is one. This proves
+
+    gcd(H(w), |2^n-3^s|)=1
+
+for every primitive nonconstant cyclic balanced word, without any real-height or transcendence estimate. A positive integer cycle needs D>0 and full cancellation, hence D=1. For n>=3 this would give 3^s=7 mod 8, impossible. The only nonconstant possibility n=2,s=1 is the trivial 1,2 cycle. A primitive integer state cycle has primitive parity word: a repeated parity block would give an iterate of one real affine map with positive slope not equal to one, which can return only at its fixed point. Constant words give no positive cycle. Thus cyclic balance is completely excluded for nontrivial primitive integer cycles.
+
+This identifies the denominator obstruction for ALL members of the rational mechanical family of section 4 except the trivial cycle, not just the two sampled examples. There is also a strict range sharpening: for a convergent a/q<p, C<log(3)/q and each cyclic factor count excess is <=1-1/q, so log(U/L)<log 3. These rational cycles have unbounded minima yet stay within a factor strictly less than three. The phase budget alone cannot distinguish them from integers; the unit-swap denominator argument can. The challenge is to quantify prime cancellation in genuinely unbalanced words without assuming their rotations can be reduced to one unit swap.
+
+Executed the separate exact test:
+
+    node experiments/mechanical_denominator.js > reproduced-mechanical.json
+    diff -u experiments/mechanical_denominator_results.json reproduced-mechanical.json
+
+All 1965 coprime clock pairs through n=80, 105388 intercept rotations, 103423 adjacent-swap unit identities passed; 1242 positive clock pairs had exactly one denominator-one case. Exhaustive nonconstant words through n=12 yielded 8030 primitive words, 450 cyclic balanced words, of which 374 primitive and 76 nonprimitive; all classification and denominator assertions passed. These are finite checks; the short proof above handles arbitrary n. Neither proof nor tests have been added to Lean.
+
+## 6. Executed tests and next target
 
 Run from the repository root:
 
@@ -105,4 +131,4 @@ The exact BigInt function was executed before commit, certifying eight coprime r
 
 CI starting checkpoint 4943c31 (run 49475010441 job 152304345954) was re-read: 1062 build jobs, 986 audited declarations in the standard allowlist, lint skipped. Head 17000a03 has no push run and no Lean/workflow changes from the checkpoint. Local lean/lake unavailable. No new Lean files; manuscript updated without compilation. Both general scalar problems remain open.
 
-Next: use the mechanical rational cycles as a deliberate test of a proposed new integrality statistic. The phase bound is deterministic and holds on individual trajectories but contains no denominator information. Try to combine it with the exact closing-denominator/carry quotient or with denominator-sensitive constraints on low-height visits. Do not infer contraction from phase uniformity alone; uniform phase holds for the rational counterfamilies too.
+Next: extend the exact unit-swap obstruction from cyclic balance to controlled nonbalanced defects, using the prime-cancellation machinery and testing genuinely unbalanced words. The phase bound holds on individual trajectories but contains no denominator information. No theorem forces balanced or near-balanced words on a candidate integer orbit. Do not infer contraction from phase uniformity alone; uniform phase holds for the rational counterfamilies too.
