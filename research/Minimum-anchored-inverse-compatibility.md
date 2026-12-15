@@ -84,3 +84,7 @@ The rules exclude a pattern only after specified windows have been forced. The m
 ## Follow-up: full-prefix barrier capacity
 
 [Inverse-ballot-compatibility.md](Inverse-ballot-compatibility.md) proves an additional logarithmic saving for near-critical incoming paths and for forward minimum candidates, and establishes sharpness of the relaxed prefix language. It does not remove the need for a shared-state incompatibility theorem.
+
+## Prime starts, indices and the inverse tree
+
+[Prime-index meetings](Prime-index-meetings.md) studies how long the orbits of an index and its prime remain disjoint, even with different clocks. [Prime-parent modes](Prime-parent-modes.md) gives a four-prime obstruction and its multiplicative character expansion. [Inverse residue depth](Inverse-residue-depth.md) gives an explicit logarithmic odd-depth construction and a Fourier formula for a bounded family of legal paths from each fixed odd target coprime to three. Each note links its checks. General primality of ancestors and the two scalar Collatz questions remain open here.

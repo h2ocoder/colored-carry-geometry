@@ -1,0 +1,229 @@
+{
+  "coverage_by_index": {
+    "1000": {
+      "all": [
+        14,
+        1000
+      ],
+      "even": [
+        7,
+        500
+      ],
+      "odd": [
+        7,
+        500
+      ],
+      "prime": [
+        2,
+        168
+      ]
+    },
+    "10000": {
+      "all": [
+        145,
+        10000
+      ],
+      "even": [
+        66,
+        5000
+      ],
+      "odd": [
+        79,
+        5000
+      ],
+      "prime": [
+        18,
+        1229
+      ]
+    },
+    "100000": {
+      "all": [
+        1415,
+        100000
+      ],
+      "even": [
+        679,
+        50000
+      ],
+      "odd": [
+        736,
+        50000
+      ],
+      "prime": [
+        143,
+        9592
+      ]
+    },
+    "1000000": {
+      "all": [
+        13851,
+        1000000
+      ],
+      "even": [
+        6800,
+        500000
+      ],
+      "odd": [
+        7051,
+        500000
+      ],
+      "prime": [
+        1122,
+        78498
+      ]
+    }
+  },
+  "examples": [
+    {
+      "n": 2,
+      "p": 3,
+      "index_time": 0,
+      "prime_time": 4,
+      "first_common": 2
+    },
+    {
+      "n": 3,
+      "p": 5,
+      "index_time": 1,
+      "prime_time": 0,
+      "first_common": 5
+    },
+    {
+      "n": 4,
+      "p": 7,
+      "index_time": 0,
+      "prime_time": 9,
+      "first_common": 4
+    },
+    {
+      "n": 5,
+      "p": 11,
+      "index_time": 0,
+      "prime_time": 6,
+      "first_common": 5
+    },
+    {
+      "n": 6,
+      "p": 13,
+      "index_time": 2,
+      "prime_time": 3,
+      "first_common": 5
+    },
+    {
+      "n": 12,
+      "p": 37,
+      "index_time": 3,
+      "prime_time": 11,
+      "first_common": 5
+    },
+    {
+      "n": 37,
+      "p": 157,
+      "index_time": 5,
+      "prime_time": 15,
+      "first_common": 11
+    },
+    {
+      "n": 102,
+      "p": 557,
+      "index_time": 5,
+      "prime_time": 17,
+      "first_common": 29
+    },
+    {
+      "n": 157,
+      "p": 919,
+      "index_time": 19,
+      "prime_time": 77,
+      "first_common": 20
+    },
+    {
+      "n": 6344,
+      "p": 63317,
+      "index_time": 48,
+      "prime_time": 34,
+      "first_common": 20
+    }
+  ],
+  "horizon_multipliers": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "meeting_grid": [
+    {
+      "lo": 1000,
+      "hi_exclusive": 2000,
+      "pairs": 1000,
+      "common_by_kd": [
+        3,
+        43,
+        149,
+        288
+      ],
+      "prime_indices": 135,
+      "common_by_kd_prime_indices": [
+        2,
+        10,
+        27,
+        40
+      ]
+    },
+    {
+      "lo": 10000,
+      "hi_exclusive": 20000,
+      "pairs": 10000,
+      "common_by_kd": [
+        7,
+        134,
+        863,
+        2371
+      ],
+      "prime_indices": 1033,
+      "common_by_kd_prime_indices": [
+        1,
+        13,
+        78,
+        244
+      ]
+    },
+    {
+      "lo": 100000,
+      "hi_exclusive": 200000,
+      "pairs": 100000,
+      "common_by_kd": [
+        13,
+        535,
+        5615,
+        19466
+      ],
+      "prime_indices": 8392,
+      "common_by_kd_prime_indices": [
+        0,
+        32,
+        450,
+        1615
+      ]
+    },
+    {
+      "lo": 500000,
+      "hi_exclusive": 1000000,
+      "pairs": 500000,
+      "common_by_kd": [
+        22,
+        1261,
+        20931,
+        85652
+      ],
+      "prime_indices": 36960,
+      "common_by_kd_prime_indices": [
+        1,
+        72,
+        1379,
+        6006
+      ]
+    }
+  ],
+  "sampled_ratio_assertions": 1081
+}
