@@ -1,0 +1,90 @@
+{
+  "binary_words": 8190,
+  "balanced_words": 860,
+  "binary_factor_length_checks": 90114,
+  "shell_windows": 1275457,
+  "distinct_shell_windows": 1275394,
+  "distinct_window_step_charges": 3202618,
+  "criterion_windows": 1275411,
+  "criterion_windows_at_least_m_steps": 43379,
+  "actual_factor_length_checks": 3190313,
+  "unbalanced_shell_windows": 0,
+  "core_runs": 1658153,
+  "forced_repeat_checks": 62,
+  "longest_sampled_distinct_or_periodic_steps": 64,
+  "longest_example": {
+    "start": "1",
+    "end": "1",
+    "minimum": "1",
+    "maximum": "2",
+    "m": 1
+  },
+  "first_wide_unbalanced": {
+    "states": [
+      "3",
+      "5",
+      "8",
+      "4",
+      "2"
+    ],
+    "word": "1100"
+  },
+  "constructed_witnesses": [
+    {
+      "n": 8,
+      "seed_bits": 12,
+      "max_bits": 13,
+      "range_ratio_floor_1e6": 2849499,
+      "word_balanced": true
+    },
+    {
+      "n": 16,
+      "seed_bits": 21,
+      "max_bits": 22,
+      "range_ratio_floor_1e6": 2847660,
+      "word_balanced": true
+    },
+    {
+      "n": 32,
+      "seed_bits": 38,
+      "max_bits": 39,
+      "range_ratio_floor_1e6": 2886507,
+      "word_balanced": true
+    },
+    {
+      "n": 64,
+      "seed_bits": 71,
+      "max_bits": 72,
+      "range_ratio_floor_1e6": 2925888,
+      "word_balanced": true
+    },
+    {
+      "n": 128,
+      "seed_bits": 136,
+      "max_bits": 137,
+      "range_ratio_floor_1e6": 2965807,
+      "word_balanced": true
+    },
+    {
+      "n": 256,
+      "seed_bits": 265,
+      "max_bits": 266,
+      "range_ratio_floor_1e6": 2978219,
+      "word_balanced": true
+    },
+    {
+      "n": 512,
+      "seed_bits": 522,
+      "max_bits": 523,
+      "range_ratio_floor_1e6": 2996934,
+      "word_balanced": true
+    },
+    {
+      "n": 1024,
+      "seed_bits": 1035,
+      "max_bits": 1036,
+      "range_ratio_floor_1e6": 2996934,
+      "word_balanced": true
+    }
+  ]
+}
