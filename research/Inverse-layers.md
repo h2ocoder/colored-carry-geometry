@@ -101,6 +101,16 @@ At the [example period and odd count](Reverse-anchor.md), the [forward prefix co
 
 For scale, count the length-512 words with 323 odd inversions that pass just the inequalities $2^i>3^{r_i}$ at every reverse prefix. Start the count at one at $(0,0)$, sum the counts from $(i-1,j)$ and $(i-1,j-1)$ and zero the result when $2^i\le3^j$. There are more than $1.916\cdot10^{142}$ such words. The exact ratio of the upper bound to this count is below $1.15\cdot10^{-73}$. This fraction concerns a specified set of binary words. No probability measure on cycles is asserted. Other odd counts are possible, and even the upper bound for this one count is large.
 
+### Removing the restriction on the number of odd steps
+
+A separate finite count includes **all** $r$ simultaneously. For any unit $y$ and any depth, bound the number of paths with no multiple of three by a function of $y\bmod M$ where $M=3^7$. Set $F_0(a)=1$ on the unit residues. At the next depth begin with the doubling count $F_j(2a\bmod M)$. Only for $a\equiv2,8\bmod9$ add
+$
+ \max_{b\equiv(2a-1)/3\bmod (M/3)} F_j(b)
+$
+over the three lifts modulo $M$. This defines $F_{j+1}(a)$. Induction proves the upper bound. The actual odd predecessor has a single residue among those three. Taking a maximum allows the most favorable one for each branch. This count even allows intermediate values below the proposed minimum.
+
+The exact calculation gives $\max_a F_{512}(a)<1.02\cdot10^{65}$. Multiply by the same upper bound on minima. At the specified period and total odd count, fewer than $3.74\cdot10^{133}$ incoming length-512 words can qualify across **all** minima and all local odd counts. The earlier prefix-inequality recurrence, now summed over its final row, gives more than $3.83\cdot10^{153}$ words. So the fraction left is below $10^{-20}$ even with the local odd count unrestricted. This compares two finite sets of words. It gives no exclusion of the period as a whole.
+
 ## Local compatibility and actual closure
 
 For a nonempty word with $r>0$ set $\Delta=(P-Q)y-B$. It closes exactly if $\Delta=0$. Thus it has a positive integer fixed point exactly if $P>Q$ and $P-Q$ divides $B$. Test proper prefixes separately for a primitive return. For DDOOODO the would-be fixed point is $103/47$, ruling out integer closure at any target.
