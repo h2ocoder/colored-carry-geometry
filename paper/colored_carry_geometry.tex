@@ -22,7 +22,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator gives an asymptotic count of targets reached from a bounded starting class. Pairing adjacent parity windows and applying a two-term inequality of Evertse saves a fixed power over the single-window entropy bound. Three correlated observations give a stronger late-visit bound and a conditional recovery theorem for individual states. We also give a lower bound on parity mismatches without a height floor and apply it to all nontrivial rotations of primitive cycle words. Frequent polynomially bounded visits force a positive fraction of parity mismatches at every logarithmic lag. The resulting contraction of a probability affinity need not imply descent. We derive an averaged Poisson law for ambiguities in prime residue traces and prove that in almost every short window each branch difference has a prime divisor absent from the other positions. We bound prime cancellation across overlapping windows and give a distribution law for rational cycle denominators under simultaneous prefix count restrictions. Neither scalar problem is settled here.
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator gives an asymptotic count of targets reached from a bounded starting class. Pairing adjacent parity windows and applying a two-term inequality of Evertse saves a fixed power over the single-window entropy bound. Three correlated observations give a stronger late-visit bound and a conditional recovery theorem for individual states. We also give a lower bound on parity mismatches without a height floor and apply it to all nontrivial rotations of primitive cycle words. Frequent polynomially bounded visits force a positive fraction of parity mismatches at every logarithmic lag. The resulting contraction of a probability affinity need not imply descent. We derive an averaged Poisson law for ambiguities in prime residue traces and prove that in almost every short window each branch difference has a prime divisor absent from the other positions. We bound prime cancellation across overlapping windows and give a distribution law for rational cycle denominators under simultaneous prefix count restrictions. A joint Fourier estimate for the starting height and the carry gives an upper bound $O(H^{\alpha-0.000055})$ on distinct visits up to height $H$, where $\alpha$ is the binary entropy of $\log_3 2$. Neither scalar problem is settled here.
 \end{abstract}
 \noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
 
@@ -3222,7 +3222,7 @@ $1\le j\le m$, exceptional if it exceeds $3L$.
 The number of distinct integer starts of such windows with at most
 $e$ exceptional endpoints is at most
 \[
- A_m(e)=4(12m+1)\sum_{k=0}^e {m\choose k}2^k
+ A_m(e)=4(12m+1)\sum_{k=0}^e \binom{m}{k}2^k
  \qquad(0\le e\le m).
 \]
 \end{theorem}
@@ -3435,7 +3435,7 @@ a count error at most twice the distance times $q$, plus two.
 For the circular arc discrepancy $D_N$ of the $N$ inputs,
 disjoint complete blocks and the remainder therefore give
 \[
- D_N\le {2\over q}+2q|p-a/q|+{2qC\over N\log3}+{q\over N}.
+ D_N\le \frac{2}{q}+2q|p-a/q|+\frac{2qC}{N\log3}+\frac{q}{N}.
 \]
 For a cycle use all cyclic block starts, dividing by the actual
 multiplicity $q$; each edge occurs $q-1$ times, even if $q>N$.
@@ -3460,14 +3460,14 @@ $F_i-L/x_i>2/9$ on the $H$ higher inputs and is equal to
 $L/x_i$ on the remaining inputs. Integrate the arc
 discrepancy using $F_i=1/3+\int_{\theta_i}^1(\log3)3^{-u}\,du$:
 \[
- {LR\over N}\le {2\over3\log3}+{2D_N\over3}-{2H\over9N}.
+ \frac{LR}{N}\le \frac{2}{3\log3}+\frac{2D_N}{3}-\frac{2H}{9N}.
 \]
 The reciprocal increment is $1/x_i$ on an even step and
 $-1/(3x_i)-2/(3x_i(3x_i+1))$ on an odd step. Telescoping
 gives $O\le3(R-B)/4$. Since $C\le O/3$,
 \[
- \boxed{\quad {LC\over N}\le {1\over6\log3}
-       +{D_N\over6}-{H\over18N}-{LB\over4N}.\quad}
+ \boxed{\quad \frac{LC}{N}\le \frac{1}{6\log3}
+       +\frac{D_N}{6}-\frac{H}{18N}-\frac{LB}{4N}.\quad}
 \]
 The boundary term is indispensable on open segments. On a
 cycle $B=0$ and $C=N\log2-s\log3$. With the certified
@@ -3475,7 +3475,7 @@ approximant $a/q=79335/125743$, the cyclic discrepancy bound
 at $L\ge 2^{40}$ gives $D_N<36/10^6$, using
 $C/N\le1/(3L)$ and $\log3>1$. As $2/(3\log3)<607/1000$,
 \[
- L(\log2-(s/N)\log3)+{H\over18N}<0.15176 .
+ L(\log2-(s/N)\log3)+\frac{H}{18N}<0.15176 .
 \]
 All higher layers pay one common reciprocal penalty.
 This is a necessary condition, not a cycle exclusion;
@@ -3526,7 +3526,7 @@ real counterfamily without extending to unbalanced words.
 Exact experiments in \texttt{phase\_reciprocal\_budget.js}
 replayed 91,724 inputs, including two nonintegral rational
 cycles, with 428,400 grid-arc checks.
-The companion \texttt{mechanical\_denominator.js} checked
+The script \path{mechanical_denominator.js} checked
 105,388 rotations and 103,423 unit-swap identities, and
 exhaustively classified primitive balanced nonconstant words
 through length 12. See \texttt{Phase-reciprocal-budget.md}
@@ -3843,12 +3843,248 @@ mechanical extremum limit yields
 This is a uniform asymptotic relative deficit, not a period
 exclusion; no claim of a stronger bound than every published
 cycle estimate. The calculations and limitations are in
-\texttt{research/Mechanical-factor-budgets.md}. Exact checks
+\path{research/Mechanical-factor-budgets.md}. Exact checks
 include 13,674 primitive positive-clock words, 103,175 cyclic
 budget tests, 13,782 open path/reference/height instances,
 41,966 open budget checks and 500 weighted discrepancy checks.
 The new results are paper proofs, not kernel verified. Neither
 general scalar problem is resolved.
+
+\section{A height restriction past the parity coding length}\label{sec:mixed}
+
+The first $J$ parity bits label the $2^J$ possible starting residues bijectively. Counting longer words without a height test includes many starts outside the box. We use a Fourier variable for the position of the representative and a second one for the carry modulo an odd integer. Throughout, $Q$ is fixed, positive and odd, $T_Q$ is the shortened numerator map, and
+\[
+ p=\log_3 2,\quad \alpha=H_2(p),\quad
+ \lambda=\log_2(p/(1-p)),\quad J=\lceil\log_2 H\rceil .
+\]
+Here $H\ge 4$ is a height bound. We write $C(w)$ for the carry denoted by $H(w)$ in Section~\ref{sec:windowcuts}, so $2^nT_Q^n x=3^s x+Q C(w)$.
+
+\begin{theorem}\label{thm:mixedvisits}
+For the ordinary and return images of $[-H,H]\cap\Z$ defined in Sections~\ref{sec:visitpacking} and \ref{sec:paired}, and $k\ge18J$,
+\[
+ |R_H(k)|\ll_Q H^{\alpha-0.000034},\qquad
+ |D_H(k)|\ll_Q H^{\alpha-0.000033}.
+\]
+The latter bound holds for the number of distinct visits on any one trajectory, and for the union of all periodic numerators in the box. There is no limit on the lengths of excursions. The same conclusions hold in the positive box.
+\end{theorem}
+
+There is also a direct bound for starting integers. Put
+\[
+ d=\lceil J/800\rceil,\qquad n=J+d,\qquad M\le 2^{d/64},\qquad \gcd(M,6Q)=1 .
+\]
+Allow $M=1$. Prescribe $x\equiv a$ and $T_Q^nx\equiv b\bmod M$.
+\begin{theorem}\label{thm:mixedseeds}
+Among $1\le x\le H$ with these residues, the number satisfying $T_Q^i x\ge x$ for $1\le i\le n$ is
+\[
+ \ll_Q M^{-2} H^{\alpha-0.000054}.
+\]
+Among $|x|\le H$ with the same residues, the number satisfying
+$|T_Q^i x|\ge 2^{(1-0.00004)J}$ throughout $0\le i\le n$ is
+$\ll_Q M^{-2} H^{\alpha-0.000034}$.
+\end{theorem}
+
+These are upper bounds. Neither gives a relative frequency among the actual survivors. The constants are ineffective through Evertse's two-term inequality. We prove the seed estimates first.
+
+\subsection{A phase for the starting integer}
+
+For a word of length $n$ and count $s$, let $r$ be its unique starting residue modulo $2^n$ and put
+\[
+ z=(r-a)M^{-1}\bmod 2^n,\qquad
+ r=-Q\,3^{-s}C(w)\bmod 2^n .
+\]
+Take $0\le a<M$. An actual start in the box with residue $a$ gives $z\equiv (x-a)/M\bmod 2^n$. Its distance to zero modulo $2^n$ is at most $2^J/M+1$. The endpoint condition fixes a single $C(w)\bmod M$ at each $s$. For large $J$ the box has width less than $2^n$, so each word need only be counted once.
+
+Write $e(t)=\exp(2\pi\mathrm{i}t)$. For frequencies $k\in\Z$, $l\in\Z/M\Z$ consider the character
+\[
+ e\left(kz/2^n+l C(w)/M\right).
+\]
+Let $S_j$ count the ones before position $j$, numbered from zero. At a mixed pair starting at $j$, changing $10$ to $01$ adds $2^j3^{s-S_j-1}$ to the carry. The change in the argument of $e$ is the following phase modulo one, which we define also for unmixed pairs:
+\begin{equation}\label{eq:mixedphase}
+ h_j\equiv
+ -\frac{Q k [ (M3^{S_j+1})^{-1}]_{2^{n-j}}}{2^{n-j}}
+ +\frac{l\,2^j3^{s-S_j-1}}{M}\pmod 1.
+\end{equation}
+Brackets denote a modular residue. Negative powers in the second term use the inverse modulo $M$, and that term is omitted for $M=1$. Take centered representatives in $[-1/2,1/2)$. In a sequence of disjoint successive pairs, with $b_j=S_{j+2}-S_j$, put
+\[
+ D_j=4h_j-3^{b_j}h_{j+2}\in\{-6,\ldots,6\}.
+\]
+Integrality follows from \eqref{eq:mixedphase}. The digit uses two consecutive pair phases. The last pair in a block supplies only a phase.
+
+\begin{lemma}\label{lem:mixedseparation}
+For all sufficiently large $J$ the internal digits in any such block determine $(k,l)$ among $|k|\le M2^d$, $l\bmod M$, given the initial count and ordered pair counts, provided the count $B$ summed over the transitions is at least $.68d$ and the first position $j$ satisfies $n-j\ge 2d$.
+\end{lemma}
+\begin{proof}
+Let $j$ be the first position. For two equal digit records put $t=M2^{n-j}(h_j-h'_j)\in\Z$. Subtracting the equal-digit equations and telescoping gives $3^B\mid t$, since 4 is a unit at 3 and the common denominator $M2^{n-j}$ clears every phase in the block. Also $|t|<M2^{n-j}$. With $\Delta k=k-k'$ we have
+\[
+ U=M3^{S_j+1}t,\qquad V=-QM\Delta k-U,\qquad 2^{n-j}\mid V .
+\]
+If $\Delta k=0$, the difference of phases has denominator dividing $M$, so $2^{n-j}\mid t$. Since $3^B>M$, we get $t=0$ and $l=l'$ by invertibility modulo $M$.
+
+Otherwise $U\ne0$, as $2^{n-j}>QM|\Delta k|$ for large $J$. Indeed $2^{2d}>2QM^2 2^d$. Also $V\ne0$ since $3^B>2QM^2 2^d$ and $U+V=-QM\Delta k\ne0$.
+
+For $R(u)=|u|/(2^{v_2(u)}3^{v_3(u)})$ and $W=\max(|U|,|V|)$, apply \cite[Theorem 2, (13)--(14)]{evertse} to these two nonzero integers over $\Q$ with places $\infty,2,3$, distinguished place $\infty$, and exponent $10^{-6}$. All nonempty subsums are nonzero. As in Section~\ref{sec:paired},
+\[
+ c W^{-10^{-6}}
+ \le \frac{R(U)R(V)|U+V|}{W}
+ \le \frac{M|t|}{3^B}\frac{QM|\Delta k|}{2^{n-j}}
+ \le 2Q M^4 2^d 3^{-B}.
+\]
+Here $W\le2^{4n}$ for large $J$, and $n\le801d$. But $.68\log_2 3>1.07$, and $1.07-17/16>4\cdot801\cdot10^{-6}$. The upper bound therefore contradicts the lower bound eventually.
+\end{proof}
+
+\subsection{Summing the costs without independent windows}
+
+Write $q=2p(1-p)$ and $\rho_j=\min(|h_j|,1/4)$. Conditional on all pair counts in independent Bernoulli-$p$ bits, the mixed pairs have independent fair orders. Averaging the character over them costs the product
+\[
+ Z=\prod_j|\cos(\pi h_j)|^{\mathbf 1_{b_j=1}},
+\]
+where a factor is one at an unmixed pair. In forward order $h_j$ is known before reading $b_j$ with $s$ treated as a fixed parameter. Thus
+\begin{equation}\label{eq:mixedmart}
+ \mathbb E\left[Z^2\exp\left(8q\sum_j\rho_j^2\right)\right]\le1 .
+\end{equation}
+Indeed $1-q\sin^2(\pi h_j)\le\exp(-8q\rho_j^2)$ by the chord bound for sine on $[0,\pi/4]$ and monotonicity up to $\pi/2$. The expectation here is taken before imposing a count constraint.
+
+For each nonzero digit, $1\le4\rho_j+9\rho_{j+2}$. This follows from the digit equation when neither phase is clipped and is automatic otherwise. Cauchy--Schwarz gives
+\[
+ \mathbf 1_{D_j\ne0}\le 52\rho_j^2+117\rho_{j+2}^2 .
+\]
+Thus the support size of the internal digits is at most $169\sum_j\rho_j^2$. Every interior phase is charged at most twice with total coefficient 169.
+
+\begin{lemma}\label{lem:mixedmass}
+With independent Bernoulli-$p$ bits, for every $s\ge .62n$,
+\[
+ \sum_{|k|\le M2^d}\sum_{l\bmod M}
+ \left|\mathbb E\left[\mathbf 1_{S_n=s}\,
+ e(kz/2^n+lC(w)/M)\right]\right|
+ \le n(1+12e^{-8qR/169})^{n/(4R)},\qquad R=350
+\]
+for all sufficiently large $J$.
+\end{lemma}
+\begin{proof}
+Split immediately after the $\lfloor s/2\rfloor$-th one, and sum over its at most $n$ possible cut times. For a fixed cut the conditions on the two parts are separate counts and a prescribed last bit in the first part. The character factors up to a constant of modulus one, by $C(uv)=3^{s(v)}C(u)+2^{|u|}C(v)$ with counts fixed. On either part of length $m$, pair from the left excluding the prescribed bit, leaving at most one extra singleton. Use the prescribed incoming count in the phase formula, also on paths outside the count event. Denote the constrained expectation for this part by $F(k,l)$, the event by $A$. The event is measurable from pair counts and singletons. Averaging orders, then using \eqref{eq:mixedmart} and Cauchy--Schwarz, gives
+\[
+ |F(k,l)|^2\le(\mathbb E[\mathbf 1_A Z])^2
+ \le\mathbb E\left[\mathbf 1_A\exp\left(-8q\sum_j\rho_j^2\right)\right].
+\]
+
+Freeze a count path in $A$. In each part ignore any pairs in the final $2d$ positions of the whole word, including a pair straddling that cutoff. Greedily take successive disjoint blocks. Use transitions until at least $.68d$ ones are covered, then reserve the following pair as the terminal phase. Each block consumes at most $.68d+4$ ones. Both parts have at least $.31n-O(1)$ ones and $350(.68d+4)+2d+O(1)<.31n$ for large $J$, so there are $R$ blocks. Their lengths in transitions $L_t$ sum to at most $m/2$. This choice depends on the counts only and occurs after the expectation bound.
+
+For a block with $u_t$ nonzero digits, its energy is at least $u_t/169$. H\"older's inequality over the frequency rectangle, followed by Lemma~\ref{lem:mixedseparation}, now gives
+\[
+ \sum_{k,l}\exp\left(-8q\sum_j\rho_j^2\right)
+ \le \prod_{t=1}^R \left(\sum_{k,l} e^{-8q R u_t/169}\right)^{1/R}
+ \le (1+12e^{-8qR/169})^{m/(2R)} .
+\]
+Indeed the sum in each block is bounded by summing over all signed digit vectors of length $L_t$. Take expectations to bound the squared norm of $F$. Cauchy--Schwarz in $(k,l)$ for the product of the two parts and summation over cut times prove the claim.
+\end{proof}
+
+\subsection{From restricted seeds to all returns}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixedseeds}]
+Let $K=\lfloor M2^d/8\rfloor$. On $\|z/2^n\|\le (2^J/M+1)/2^n$ the function
+\[
+ K^{-2}\left|\sum_{j=0}^{K-1} e(jz/2^n)\right|^2
+\]
+is bounded below by an absolute positive constant for large $J$, by the sine formula. Its Fourier coefficients are at most $1/K$. Multiplying by the character expansion of the required carry residue costs $1/M$ per frequency. Lemma~\ref{lem:mixedmass} thus bounds the Bernoulli mass of eligible words at fixed $s\ge .62n$ by
+\[
+ \ll n M^{-2}2^{-d}(1+12e^{-8qR/169})^{n/(4R)} .
+\]
+A word at this count weighs $2^{-\alpha n+\lambda(s-pn)}$. For the second claim of Theorem~\ref{thm:mixedseeds}, put $\eta=.00004$, $h=2^{(1-\eta)J}$. The path satisfies
+\[
+ h\le |T_Q^nx|\le 2^J\,3^s2^{-n}(1+Q/(3h))^n .
+\]
+Hence $s\ge pn-p\eta J-O_Q(1)$. For the first claim, starts up to $2^{.94J}$ cost at most that number, absorbed even with the factor $M^{-2}$. Above that threshold replace $h$ and the initial $2^J$ in this display by $x$. This gives $s\ge pn-O_Q(1)$. In particular the lemma applies in both cases.
+
+For clarity, $.6309<p<.631$, $.949<\alpha<.95$, $\lambda<.8$ and $q>.46$. Since $e^{8(.46)R/169}>1900$ and $\log 2>.69$, the base-two logarithm of the last factor in the mass bound is at most
+\[
+ \frac{12n}{1900\cdot 4R\cdot .69}<.0000066J+O(1).
+\]
+The height cutoff saves $(1-\alpha)d\ge .0000625J$ relative to $\alpha J$. After summing over counts, the saving per $J$ is at least
+$.0000625-.0000066-.8(.64)\eta-o(1)$,
+with $\eta=0$ for no descent. This proves both bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixedvisits}]
+Round up to the dyadic box. For starting paths staying at magnitude at least $h$ through time $n$, use Theorem~\ref{thm:mixedseeds} with $M=1$ and determinism thereafter. Otherwise at one of at most $n+1$ times they lie in the box of bit scale $L=\lceil(1-\eta)J\rceil$. At least $16L$ ordinary steps remain for large $J$. The auxiliary iteration in the proof of Theorem~\ref{thm:threetargets} gives at most
+\[
+ O_Q\left((n+1) 2^{(\alpha+(1-\alpha)2^{-16})L}\right)
+\]
+possible final states. To recall the iteration, at time $rL$ the excess exponent over $\alpha$ starts at $e_0=1-\alpha$ and can be halved at each step in $r$. Split after $L$ steps at $2^{(1-.6e_r)L}$. Larger outputs require $pL-.6pe_r L-O_Q(1)$ ones by the affine formula and $C\le 3^s2^L$ from the carry sum. Their cost is $O_Q(2^{(\alpha+.6\lambda p e_r)L})$ by the Bernoulli word weight and bounded multiplicity in the initial box. Smaller outputs use the preceding estimate at the smaller scale, with $(\alpha+e_r)(1-.6e_r)\le\alpha+e_r/2$. The resulting bound holds also at later times since taking images cannot increase cardinality. Now $.949\eta-.051/2^{16}>.000034$, proving the ordinary estimate.
+
+Set $t=18J$. The visit of index $t$ (initial visit indexed zero) occurs at ordinary time at least $t$. From the state at ordinary time $t$ it is among the first $t+1$ visits including that state if eligible. Thus $|D_H(t)|\le(t+1)|R_H(t)|$. The spare $.000001$ absorbs this factor. Return images are nested. Every visit after the first $t$ belongs to $D_H(t)$, including for a trajectory first entering from outside. Each periodic state in the box has arbitrarily many earlier visits along its period. This proves the remaining assertions.
+\end{proof}
+
+\subsection{A second application at smaller heights}
+
+\begin{corollary}\label{cor:mixedlate}
+For $k\ge81J$, both $|R_H(k)|$ and $|D_H(k)|$ are $O_Q(H^\beta)$, where
+\[
+ \beta=\alpha-.000055.
+\]
+In particular the same estimate holds for the number of distinct visits of an individual orbit and for the union of periodic states in the box.
+\end{corollary}
+\begin{proof}
+Use the high-path calculation in Theorem~\ref{thm:mixedseeds} with $\eta=10^{-6}$ and $M=1$. Its exponent saving is greater than $.0000552$, since
+$.0000625-.0000066-.8(.64)10^{-6}>.0000552$.
+Instead of applying the auxiliary estimate at the first lower visit, repeat the same split there. More precisely, at scale $L$ put $n_L=L+\lceil L/800\rceil$ and $L'=\lceil(1-\eta)L\rceil$. For $k\ge n_L$,
+\[
+ |R_{2^L}(k)|\le C_Q 2^{(\alpha-.0000552)L}
+     +\sum_{i=0}^{n_L}|R_{2^{L'}}(k-i)|.
+\]
+Each lower path contributes to at least one term, including $i=0$ for an initially smaller state. This is a union bound. Iterate 64 levels from $J$, always using at most $n_J$ steps per level. At the leaves there are at least $16J$ steps left for large $J$, and the scale is at most $(1-\eta)^{64}J+64$. Apply the same auxiliary estimate as before. Since
+\[
+ (\alpha+.051\cdot2^{-16})(1-10^{-6})^{64}<\alpha-.0000552 ,
+\]
+all terms are $O_Q(2^{(\alpha-.0000552)J})$. There are $O(J^{64})$ terms. This factor and the further $81J+1$ for passing to visits are absorbed by $.0000002J$ in the exponent. The last claims follow as in Theorem~\ref{thm:mixedvisits}.
+\end{proof}
+
+\begin{corollary}\label{cor:mixedpair}
+Fix any one trajectory or the set of all periodic numerators. Count distinct $x$ there with $|x|\le H$. At lag $n=J+\lceil J/800\rceil$, for every allowed $M\le2^{d/64}$ and every set $\mathcal B$ of ordered residue pairs modulo $M$,
+\[
+ \#\{x:(x\bmod M,T_Q^n x\bmod M)\in\mathcal B\}
+ \ll_Q H^{\alpha-.000034}\frac{|\mathcal B|}{M^2}.
+\]
+In particular if at most $b$ output residues are allowed per input residue, the upper bound is $O_Q(H^{\alpha-.000034} b/M)$.
+\end{corollary}
+\begin{proof}
+For one pair use Theorem~\ref{thm:mixedseeds} except at starts with a visit below $h=2^{(1-.00004)J}$ through time $n$. For periodic states every fixed forward shift is injective. On a nonrepeating orbit it is injective as well. On an eventually periodic orbit separate the periodic part and omit at most the final $n$ transient starts, so no other transient start crosses into the cycle at these shifts. Thus at most $O_Q(n+ (n+1)h^\beta)$ starts need be added by Corollary~\ref{cor:mixedlate}. This fits even the single-pair bound since $.000055+.00004\beta>.000034+2/(800\cdot64)$. Sum over the allowed pairs.
+\end{proof}
+
+For example, agreement of the two endpoints modulo $M$ selects $M$ pairs. This is a deterministic upper bound on a count of states. It does not force any prescribed fraction of a sparse orbit to agree or disagree. One must account separately for selecting a modulus or a different rule at different starts.
+
+\subsection{A joint limit for the start and endpoint}
+
+The height estimate above loses an exponential factor compared with perfect uniformity. At a fixed proportional height scale there is a limit law.
+
+\begin{theorem}\label{thm:mixedlimit}
+Let $s=\lfloor pn\rfloor$ or $\lceil pn\rceil$ and choose a uniform length-$n$ word with $s$ ones subject to
+\[
+ E=\{S_j-pj\ge \min(0,s-pn)\ \text{for all }0\le j\le n\}.
+\]
+Take its unique representative $x$ in $[1,2^n]$ for $T_Q$ and put $y=T_Q^n x$. For each fixed $M$ coprime to $6Q$, interval $I\subseteq[0,1]$ and pair of residues $a,b\bmod M$,
+\[
+ \Pr(x/2^n\in I,\ x\equiv a,\ y\equiv b\bmod M\mid E)
+ \longrightarrow |I|/M^2 .
+\]
+In the ceiling case one may replace $E$ by actual no descent from $x$ through time $n$.
+\end{theorem}
+\begin{proof}
+First leave a central interval of $\ell=\lfloor\delta n\rfloor$ steps free, where $0<\delta<1/8$ is fixed. Drop the tests strictly inside it and call the relaxed event $E'$. Work at fixed total count. At least one rotation of each word satisfies $S_j\ge js/n$ throughout, hence $\Pr(E)\ge1/n$. We claim
+\[
+ \Pr(E'\setminus E)\ll (\sqrt\delta+n^{-1/2})/n .
+\]
+To see this, first use independent Bernoulli-$p$ bits and require the total $s$. In the first quarter of the word the centered walk must stay above $-1$. The last quarter read backwards with negated increments has the same requirement. Each costs $O(n^{-1/2})$ in probability. Indeed for either centered walk stop on leaving $[-1,\sqrt n]$ or at the end of the quarter. The mean-zero identity bounds the probability of an upper exit by $2/\sqrt n$. The stopped second moment is $O(\sqrt n)$ by the bounded overshoot, zero mean and lower bound $-2$. The variance identity then bounds expected stopped time by $O(\sqrt n)$, giving the claim by Markov's inequality.
+
+Expose the two quarters and the free interval's increments. Its initial centered height must lie within the maximum absolute partial sum $D$ of those increments from the barrier, or there can be no interior failure. The two remaining gaps have lengths $\gg n$. The first hits this strip with probability $O((1+D)/\sqrt n)$, the second realizes the required final count with probability $O(1/\sqrt n)$ by the binomial atom bound. Since $\mathbb E D\ll\sqrt\ell$ by the $L^2$ maximal inequality, dividing by $\Pr(S_n=s)\gg n^{-1/2}$ gives the claimed error.
+
+Use $z=M^{-1}r\bmod 2^n$ (zero offset) and fix $(k,l)\ne(0,0)$, with $l$ taken modulo $M$. Conditional on the exterior and the total count, $E'$ is decided and the inside word is uniform at its forced count $u$. Except on an event of exponentially small conditional probability given $E'$, $u/\ell$ lies in $[1/4,3/4]$ by the independent-bit tail bound and the polynomial conditioning cost. Use disjoint pairs in the first half of the free interval. For these bits the fixed-count law has density bounded by an absolute constant relative to independent bits of probability $u/\ell$. Indeed the ratio is a remaining binomial atom divided by the full modal mass. Averaging pair orders first thus bounds the absolute character expectation by $O(\mathbb E Z)$ under those independent bits.
+
+Divide these pairs into any fixed number $A$ of disjoint blocks of nearly equal length. With probability tending to one, each has $\gg_{\delta,A}n$ ones in its transitions. Its digit record cannot be zero for large $n$. Compare to frequency zero in Lemma~\ref{lem:mixedseparation}, now with $M,k$ fixed, $n-j\gg n$, and $B\gg_{\delta,A}n$. The same proof works by taking the Evertse exponent sufficiently small in terms of $\delta,A$. Thus $\sum\rho_j^2\ge A/169$ on these paths. Equation~\eqref{eq:mixedmart} with $q=2(u/\ell)(1-u/\ell)$ and Cauchy--Schwarz give $\mathbb E Z\le e^{-c A}+o(1)$ with an absolute $c>0$. Let $n$ tend to infinity, then $A$ to infinity, and finally $\delta$ to zero using the relaxation bound. This proves joint convergence of $(z/2^n,C(w)\bmod M)$ to uniform product measure by the character criterion.
+
+Since $s>0$, $r=x\ne0$ for large $n$. Now $Mz=x+t2^n$ with $0\le t<M$. The condition $x\equiv a\bmod M$ specifies one $t$, so $z/2^n$ must lie in $(t+I)/M$. The endpoint specifies one carry residue. Only finitely many choices of interval and residue occur as $n$ varies. This proves the limit. In the ceiling case Corollary~\ref{cor:minbarrier}'s proof applies with correction logarithm bounded by $nQ/(3x)$, so changing to actual no descent changes only a vanishing fraction.
+\end{proof}
+
+The fixed-interval limit does not give an asymptotic count for an exponentially shrinking starting interval. In a separate finite test with $Q=1$, $n=22k$, $s=14k$ and $2\le k\le7$, the modulus $385$ divides $3^s-2^n$. Thus zero carry modulo 385 is exactly endpoint agreement modulo 385. For $n=154$ the prefix test and count leave 19,341 starts below $2^{32}$, of which 46 have that agreement. All 385 differences occur. The scripts \texttt{seed\_endpoint.py} and \texttt{mixed\_digits.py} record the tests and exact constant bounds. The Lean module \texttt{MixedDigits} verifies the finite ternary recovery and energy inequalities. The Diophantine and probabilistic results remain paper proofs.
 
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
