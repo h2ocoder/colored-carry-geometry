@@ -4,6 +4,15 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Two-sided shell packing and adaptive dispersion
+
+[Proof, checks and limits](Two-sided-shell-packing.md). Paid below-shell excursions remove the common-floor restriction for e<=m/8. Disjoint adaptive blocks charge endpoints only once across scales. At a positive density of polynomially low visits, one logarithmic lag has linearly many substantial height displacements. The displacements may have either sign; no descent or cycle exclusion follows.
+
+1. Seek directional control using the full fixed-lag logarithmic sum, exact correction product and large-displacement tails. A full cycle sum is zero, but restriction to selected starts or adaptive lags need not preserve cancellation.
+2. Investigate whether the low-visit premise can be forced or replaced by a coherent arithmetic budget on future minima; keep prime cancellation and fixed-small-seed questions active.
+3. Formalize the paid lower bound, finite cell/capacity lemma, and disjoint greedy accounting independently of entropy asymptotics. Current verified Lean checkpoint is unchanged. Do not treat overlapping comparisons within a block as independent probabilities.
+
+
 ## Packing scattered shell visits
 
 [Proof, checks and cycle restriction](Shell-excursion-packing.md). At floor L>=1024 the count of low starts with at most e high endpoints in the next m=bitlength(2L) steps is O(m sum_(k<=e) binom(m,k)2^k). Actual overlap multiplicity yields (e+1)(V-m)<=(e+1)A_m(e)+mH. Arbitrarily high upper excursions allowed, but no below-floor excursions.
