@@ -41,3 +41,4 @@ import ColoredCarry.MergedEndpoint
 import ColoredCarry.RuleQueries
 import ColoredCarry.EvenCharge
 import ColoredCarry.DropSum
+import ColoredCarry.DualSum
