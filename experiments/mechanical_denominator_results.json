@@ -1,0 +1,11 @@
+{
+  "coprime_clock_pairs": 1965,
+  "rotation_checks": 105388,
+  "adjacent_swap_checks": 103423,
+  "positive_clock_pairs": 1242,
+  "positive_integer_clock_pairs": 1,
+  "primitive_binary_words": 8030,
+  "cyclic_balanced_nonconstant_words": 450,
+  "primitive_cyclic_balanced_words": 374,
+  "noncoprime_nonprimitive_balanced_words": 76
+}
