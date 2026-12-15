@@ -1132,6 +1132,22 @@ If a primitive dimer cycle has $b$ valleys and peaks, let $M_y=\max y_i$, $L_y=1
 No uniform range estimate sufficient for a new numerical cycle-count exclusion is proved. The supplementary \texttt{pooled\_anchor\_packing.js} experiment checked 1,539 distinct open endpoints, 45,299 complete runs and 65,532 independently scanned values. The reflected experiment found seven exceptions through shell $j=96$; the observed maximum of one per shell is not asserted outside the checked range. See \texttt{Pooled-anchor-packing.md}. These arguments and certificates are not kernel-verified; novelty is unestablished.
 
 
+\paragraph{Projective packing for varying motif shifts.}
+For an expanding motif of single-even labels $a\ge2$, the reduced shift $m/q$ satisfies $1/3<m/q\le1$ and $\gcd(mq,6)=1$: the composed carry is odd and its last summand is a unit modulo three. At a valley $y$ between $A^u$ and $M^t$ set $r=qy/m$; at a peak $y$ between $M^t$ and $A^u$ set $r=-qy/m-1$. Write $r=a/b$ in lowest terms with $b>0$. The incoming ternary and outgoing dyadic anchors become $U\mid a$, $V\mid a+b$, without loss of primary valuations, since the common reduction factor divides $m$. Thus different motif shifts can share these homogeneous forms.
+
+For distinct coordinates in an interval of length strictly less than $R$, the nonzero determinant $a_i b_j-a_j b_i$ is divisible by $\min(U_i,U_j)\min(V_i,V_j)$ and has absolute value less than $Rb_i b_j$. The dyadic divisibility follows by replacing $a_i$ and $a_j$ by $a_i+b_i$ and $a_j+b_j$. If $b_i\le B$ and $P_i=U_iV_i>RB^2$, these coordinates form a strict antichain in the exponents. Order by increasing $U_i$, hence decreasing $V_i$. Multiplying the consecutive cross-modulus bounds gives
+\[
+ \prod_{i=1}^h\frac{P_i}{b_i^2}
+ \le R^{h-1}\frac{U_h}{b_h}\frac{V_1}{b_1}.
+\]
+For $h=1$ this is equality. In a shell $H\le y<2H$ with all reduced shift denominators $q\le Q$, take $R=14H$, $B=Q$, since $-6H-1<r<6H$ and $U/b,V/b\le7H$. If $H^\varepsilon>14Q^2$, select one representative per rational coordinate with $P_i>y_i^{1+\varepsilon}$. Their number $h$ satisfies
+\[
+ h\log\bigl(H^\varepsilon/(14Q^2)\bigr)<\log(7H/2).
+\]
+In particular for $Q\le H^\delta$, $0\le\delta<\varepsilon/2$, the limit superior of this count is at most $1/(\varepsilon-2\delta)$. No fixed dictionary is required.
+
+Distinct integer endpoints can have the same coordinate: the valleys $495$ for $B$ and $225$ for $C_3$ both give $r=495$ and have actual incoming $A$ steps. For a fixed reduced $a/b$, one has $b\mid m$ and $q\mid |a|$ at valleys or $q\mid |a+b|$ at peaks. Hence the number of distinct typed endpoints in one class is at most $\lfloor Q/b\rfloor\tau(|a|)$ or $\lfloor Q/b\rfloor\tau(|a+b|)$ respectively, where $\tau$ counts divisors. The elementary bound $\tau(n)=O_\eta(n^\eta)$ for every $\eta>0$, with the relevant argument at most $7HQ$, gives $O_{\varepsilon,\delta,\eta}(H^{\delta+\eta})$ distinct exceptional typed endpoints per shell for every $\eta>0$. This is conditional on the small reduced denominators and does not show that such endpoints must occur in cycles or on divergent orbits. The fixed dimer certificate remains sharper for its own dictionary. The exact script \texttt{variable\_shift\_packing.js} checks 10,752 genuine interfaces and a separate short-interval packing model; see \texttt{Variable-shift-packing.md}. This paper proof is not kernel-verified and priority is unestablished.
+
 \section{Averaging residues and excluding individual visits}
 
 \subsection{A deterministic exclusion}
