@@ -2575,6 +2575,117 @@ than their initial bit lengths. The exact experiments
 10,637 nonzero power divisibilities. The theorem is not
 kernel-verified. Neither scalar problem is resolved.
 
+\subsection{Actual-height copy budgets and the upper fiber exponent}
+For two identical legal parity factors of length $\ell$ with $s$
+odd inputs, subtraction gives
+\[
+ 2^\ell(x_{j+\ell}-x_{i+\ell})=3^s(x_j-x_i).
+\]
+Thus $2^\ell$ divides the difference of their starting states
+and $3^s$ divides the difference of their endpoints.
+Both differences are nonzero on a distinct-state segment
+or a primitive cycle, and overlap is allowed.
+
+Let $a$ count the reachable terminal rules and $E=g-a+1$.
+The preceding chronological grammar traversal has exactly
+$E$ events: literals, copies of previously completed rules,
+and copies of the remaining $t-1$ bases at power closures.
+The latter have a source at the start of the power, which
+may overlap the destination.
+Put
+\[
+ R_i=\max_{j\le i}x_j-\min_{j\le i}x_j,\qquad
+ H_i=\max(1,\lfloor\log_2 R_i\rfloor)
+\]
+with $H_i=1$ for zero range.
+Each copy starting at $i$ has length at most $H_i$, since its
+source starts earlier. Every literal has length one.
+Monotonicity of $H_i$ therefore gives
+\[
+ \sum_{i=0}^{n-1}\frac1{H_i}\le E,\qquad
+ n\le a+(E-a)H_{n-1}.
+\]
+Reverse the traversal, reversing concatenation order.
+Now charge only odd inputs: for
+$B_i=\max_{i+1\le j\le n}x_j-\min_{i+1\le j\le n}x_j$
+and $K_i=\max(1,\lfloor\log_3 B_i\rfloor)$ (one for zero
+range), the endpoint divisibility bounds the odd count of
+each copied phrase. With $b_i$ the odd indicator,
+\[
+ \sum_{i=0}^{n-1}\frac{b_i}{K_i}\le E.
+\]
+These are independent budgets, not a sum charged once:
+the primitive cycle $1,2$ has respective costs two and one
+with $E=2$. An all-even word can have arbitrarily long
+reverse copies with zero odd count.
+
+Put $h=\log_2(x_0+1)$ and $r=\log_2(3/2)$.
+Since $x_{i+1}+1\le(3/2)(x_i+1)$, one has
+$H_i\le h+ri$. After a copy or literal at prefix length $P$,
+the potential $h+rP$ increases by at most the factor $1+r$.
+This strengthens the universal grammar bound to
+\[
+ n\le \frac{h}{r}\big[(1+r)^{g-a+1}-1\big].
+\]
+
+\begin{theorem}[Upper fiber exponent and grammar complexity]
+For a fixed positive integer seed with a nonrepeating orbit,
+let $g(n)$ be the minimum reachable grammar size for its
+$n$-step parity prefix. Write
+$\alpha=\limsup_{i\to\infty}\log_2(x_i)/i$.
+Then
+\[
+ \liminf_{n\to\infty}\frac{g(n)}{\log_2 n}
+ \ge \frac1{\log_2(1+\alpha)},
+\]
+where the right hand side is infinite when $\alpha=0$.
+In particular, if the odd frequency converges to $\log_3 2$,
+then $g(n)/\log_2 n\to\infty$.
+\end{theorem}
+\begin{proof}
+For every $\beta>\alpha$ one has $H_i\le C+\beta i$
+for a constant $C\ge1$, by the definition of limsup and the
+running maximum. The same potential argument gives
+$C+\beta n\le C(1+\beta)^{g(n)}$. Take the lower limit,
+then decrease $\beta$ to $\alpha$. The scalar growth
+distortion bound gives
+$\log_2 x_i=\log_2 x_0+s_i\log_2 3-i+O(\log(i+1))$,
+so convergence of the odd frequency to $\log_3 2$ makes
+$\alpha=0$.
+\end{proof}
+The upper fiber exponent $\limsup s_i\log_2(3)/i$ is
+$1+\alpha$. Hausdorff dimension one alone controls only the
+lower exponent and is not sufficient for this conclusion.
+For a uniform polynomial height bound the reciprocal
+budget gives $g(n)=\Omega(n/\log n)$.
+
+There is also a local bound without a global height cap.
+For $m\ge2$, if $V$ starts with $m$ bits available have their
+distinct integer states in a half-open cell of width $2^m$,
+their length-$m$ parity factors are all different by the
+starting-state congruence. The preceding substring counting
+argument charges only nonterminal rules, hence
+\[
+ V\le (g-a)(m-1).
+\]
+If $cn$ inputs are at most $n^A$ for fixed positive $c,A$,
+take $m=\lceil A\log_2 n\rceil$ and lose at most $m-1$ end
+positions: again $g(n)=\Omega(n/\log n)$ even with arbitrarily
+high excursions between low visits. For a primitive cycle,
+use the grammar for the doubled word with one additional
+rule to cover wrapping factors. No unconditional positive
+fraction of low visits is proved. None of these necessary
+bounds is an upper bound on grammar complexity.
+
+The exact tests in \texttt{grammar\_copy\_budget.js}
+replay 1,983 segments and 97,541 steps, verifying 83,160
+copy congruences and 21,040 low-visit instances. The
+reciprocal tests use downward dyadic approximations and
+the universal bound uses the rational upper bound $r<3/5$.
+See \texttt{Arithmetic-copy-budgets.md}. These elementary
+paper arguments are not newly kernel-verified. Both scalar
+problems remain open.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
