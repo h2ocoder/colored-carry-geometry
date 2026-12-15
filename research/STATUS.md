@@ -2,6 +2,10 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Extended fixed-endpoint gate (15 December 2026)
+
+[Paper proof](Endpoint-suffix-extension.md) · [Exact checker](../experiments/endpoint_suffix_extension.py) · [Output](../experiments/endpoint_suffix_extension_results.txt). With the same fixed pair and the same incorrect step 246, a genuine reverse suffix now has 23,263 steps and 10,000 odd inversions; the symbolic first-contraction word satisfies the every-246 excursion condition and a combined 16,212-bit congruence. No full word was enumerated. Conversely at these counts and the bounded candidate pair, a nonzero carry defect is strictly smaller than 2^(n+32). With the original prime cube gate, a boundary modulus 2^k 3^b >= 2^(n-84) suffices for exact realization. No forced matching length follows. [CI at a50893b](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49634660963/job/152864901613) passed 1,087 jobs and audited 1,460 declarations, including the inverse-lift lemmas; lint skipped. Concurrent generic bounded-realization lemma at 38822aa has separate CI. Numeric and symbolic conclusions are paper proofs with exact checks, not kernel verified.
+
 ## Excursions and displaced endpoints (15 December 2026)
 
 [Proof and counterexample](Endpoint-defect.md) · [Excursion scan](../experiments/endpoint_excursions_results.txt) · [Prime scan](../experiments/defect_primes_results.txt) · [Checks](../experiments/defect_gate_results.txt). At the first possible failure length of 10,439,860,591 shortened steps above $28\cdot10^{18}$, every 246 consecutive states after the start must contain a value exceeding five times the start. This forces at least 42,438,457 such indices. The argument uses a finite enumeration.
