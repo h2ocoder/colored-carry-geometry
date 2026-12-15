@@ -1,0 +1,837 @@
+{
+  "odd_cofactors_per_pair": 4096,
+  "maps": {
+    "3x+1": {
+      "example": {
+        "45": [
+          3,
+          17
+        ],
+        "25": [
+          2,
+          19
+        ],
+        "11": [
+          1,
+          17
+        ]
+      },
+      "pairs": [
+        {
+          "p": 3,
+          "q": 5,
+          "d": 2,
+          "H": 1,
+          "splits": 2048,
+          "gcd_counts": {
+            "1": 4096
+          },
+          "same_signature": 0,
+          "examples": []
+        },
+        {
+          "p": 5,
+          "q": 11,
+          "d": 1,
+          "H": 7,
+          "splits": 4096,
+          "gcd_counts": {
+            "1": 3511,
+            "7": 585
+          },
+          "same_signature": 0,
+          "examples": []
+        },
+        {
+          "p": 7,
+          "q": 17,
+          "d": 5,
+          "H": 1,
+          "splits": 256,
+          "gcd_counts": {
+            "1": 4096
+          },
+          "same_signature": 0,
+          "examples": []
+        },
+        {
+          "p": 11,
+          "q": 31,
+          "d": 1,
+          "H": 5,
+          "splits": 4096,
+          "gcd_counts": {
+            "1": 3277,
+            "5": 819
+          },
+          "same_signature": 0,
+          "examples": []
+        }
+      ],
+      "law": {
+        "rows": 39232,
+        "windows": 32,
+        "power_returns": []
+      },
+      "overlap": [
+        {
+          "chain": [
+            3,
+            5,
+            11,
+            31,
+            127,
+            709,
+            5381
+          ],
+          "limit": 0.13844851838893046,
+          "odd_inputs": 200000,
+          "overlap": 27683
+        },
+        {
+          "chain": [
+            7,
+            17,
+            59,
+            277,
+            1787
+          ],
+          "limit": 0.02432629349898552,
+          "odd_inputs": 200000,
+          "overlap": 4867
+        }
+      ],
+      "returns": {
+        "3": {
+          "period": 2,
+          "solutions": []
+        },
+        "5": {
+          "period": 4,
+          "solutions": [
+            1
+          ],
+          "example": [
+            15,
+            23,
+            35
+          ]
+        },
+        "7": {
+          "period": 3,
+          "solutions": [
+            2
+          ],
+          "example": [
+            49,
+            37,
+            7
+          ]
+        },
+        "9": {
+          "period": 6,
+          "solutions": []
+        },
+        "11": {
+          "period": 10,
+          "solutions": [
+            3
+          ],
+          "example": [
+            77,
+            29,
+            11
+          ]
+        },
+        "17": {
+          "period": 8,
+          "solutions": []
+        },
+        "25": {
+          "period": 20,
+          "solutions": [
+            17
+          ],
+          "example": [
+            3626325,
+            83,
+            125
+          ]
+        },
+        "31": {
+          "period": 5,
+          "solutions": []
+        },
+        "45": {
+          "period": 12,
+          "solutions": []
+        },
+        "55": {
+          "period": 20,
+          "solutions": [
+            13
+          ],
+          "example": [
+            800085,
+            293,
+            55
+          ]
+        },
+        "121": {
+          "period": 110,
+          "solutions": [
+            33
+          ],
+          "example": [
+            460993156437,
+            161,
+            121
+          ]
+        },
+        "275": {
+          "period": 20,
+          "solutions": []
+        },
+        "1225": {
+          "period": 420,
+          "solutions": [
+            17
+          ],
+          "example": [
+            285431125,
+            6533,
+            1225
+          ]
+        }
+      }
+    },
+    "3x-1": {
+      "example": {
+        "45": [
+          1,
+          67
+        ],
+        "25": [
+          1,
+          37
+        ],
+        "11": [
+          5,
+          1
+        ]
+      },
+      "pairs": [
+        {
+          "p": 3,
+          "q": 5,
+          "d": 2,
+          "H": 1,
+          "splits": 2048,
+          "gcd_counts": {
+            "1": 4096
+          },
+          "same_signature": 0,
+          "examples": []
+        },
+        {
+          "p": 5,
+          "q": 11,
+          "d": 1,
+          "H": 7,
+          "splits": 4096,
+          "gcd_counts": {
+            "1": 3511,
+            "7": 585
+          },
+          "same_signature": 0,
+          "examples": []
+        },
+        {
+          "p": 7,
+          "q": 17,
+          "d": 5,
+          "H": 1,
+          "splits": 256,
+          "gcd_counts": {
+            "1": 4096
+          },
+          "same_signature": 0,
+          "examples": []
+        },
+        {
+          "p": 11,
+          "q": 31,
+          "d": 1,
+          "H": 5,
+          "splits": 4096,
+          "gcd_counts": {
+            "1": 3277,
+            "5": 819
+          },
+          "same_signature": 0,
+          "examples": []
+        }
+      ],
+      "law": {
+        "rows": 39232,
+        "windows": 32,
+        "power_returns": []
+      },
+      "overlap": [
+        {
+          "chain": [
+            3,
+            5,
+            11,
+            31,
+            127,
+            709,
+            5381
+          ],
+          "limit": 0.13844851838893046,
+          "odd_inputs": 200000,
+          "overlap": 27690
+        },
+        {
+          "chain": [
+            7,
+            17,
+            59,
+            277,
+            1787
+          ],
+          "limit": 0.02432629349898552,
+          "odd_inputs": 200000,
+          "overlap": 4864
+        }
+      ],
+      "returns": {
+        "3": {
+          "period": 2,
+          "solutions": []
+        },
+        "5": {
+          "period": 4,
+          "solutions": [
+            1
+          ],
+          "example": [
+            5,
+            7,
+            5
+          ]
+        },
+        "7": {
+          "period": 3,
+          "solutions": [
+            2
+          ],
+          "example": [
+            7,
+            5,
+            7
+          ]
+        },
+        "9": {
+          "period": 6,
+          "solutions": []
+        },
+        "11": {
+          "period": 10,
+          "solutions": [
+            3
+          ],
+          "example": [
+            99,
+            37,
+            55
+          ]
+        },
+        "17": {
+          "period": 8,
+          "solutions": []
+        },
+        "25": {
+          "period": 20,
+          "solutions": [
+            17
+          ],
+          "example": [
+            2927275,
+            67,
+            25
+          ]
+        },
+        "31": {
+          "period": 5,
+          "solutions": []
+        },
+        "45": {
+          "period": 12,
+          "solutions": []
+        },
+        "55": {
+          "period": 20,
+          "solutions": [
+            13
+          ],
+          "example": [
+            101035,
+            37,
+            55
+          ]
+        },
+        "121": {
+          "period": 110,
+          "solutions": [
+            33
+          ],
+          "example": [
+            1617771014827,
+            565,
+            847
+          ]
+        },
+        "275": {
+          "period": 20,
+          "solutions": []
+        },
+        "1225": {
+          "period": 420,
+          "solutions": [
+            17
+          ],
+          "example": [
+            35695275,
+            817,
+            1225
+          ]
+        }
+      }
+    },
+    "5x+1": {
+      "example": {
+        "45": [
+          1,
+          113
+        ],
+        "25": [
+          1,
+          63
+        ],
+        "11": [
+          3,
+          7
+        ]
+      },
+      "pairs": [
+        {
+          "p": 3,
+          "q": 5,
+          "d": 2,
+          "H": 1,
+          "splits": 2048,
+          "gcd_counts": {
+            "1": 4096
+          },
+          "same_signature": 0,
+          "examples": []
+        },
+        {
+          "p": 5,
+          "q": 11,
+          "d": 1,
+          "H": 7,
+          "splits": 4096,
+          "gcd_counts": {
+            "1": 3510,
+            "7": 586
+          },
+          "same_signature": 0,
+          "examples": []
+        },
+        {
+          "p": 7,
+          "q": 17,
+          "d": 5,
+          "H": 1,
+          "splits": 256,
+          "gcd_counts": {
+            "1": 4096
+          },
+          "same_signature": 0,
+          "examples": []
+        },
+        {
+          "p": 11,
+          "q": 31,
+          "d": 1,
+          "H": 9,
+          "splits": 4096,
+          "gcd_counts": {
+            "1": 2730,
+            "3": 911,
+            "9": 455
+          },
+          "same_signature": 0,
+          "examples": []
+        }
+      ],
+      "law": {
+        "rows": 39232,
+        "windows": 32,
+        "power_returns": [
+          [
+            3,
+            2,
+            0,
+            5
+          ],
+          [
+            3,
+            8,
+            0,
+            5
+          ]
+        ]
+      },
+      "overlap": [
+        {
+          "chain": [
+            3,
+            5,
+            11,
+            31,
+            127,
+            709,
+            5381
+          ],
+          "limit": 0.1545161086519561,
+          "odd_inputs": 200000,
+          "overlap": 30906
+        },
+        {
+          "chain": [
+            7,
+            17,
+            59,
+            277,
+            1787
+          ],
+          "limit": 0.02432629349898552,
+          "odd_inputs": 200000,
+          "overlap": 4864
+        }
+      ],
+      "returns": {
+        "3": {
+          "period": 2,
+          "solutions": [
+            2
+          ],
+          "example": [
+            15,
+            19,
+            3
+          ]
+        },
+        "5": {
+          "period": 4,
+          "solutions": []
+        },
+        "7": {
+          "period": 3,
+          "solutions": [
+            1
+          ],
+          "example": [
+            21,
+            53,
+            133
+          ]
+        },
+        "9": {
+          "period": 6,
+          "solutions": [
+            2
+          ],
+          "example": [
+            63,
+            79,
+            99
+          ]
+        },
+        "11": {
+          "period": 10,
+          "solutions": [
+            9
+          ],
+          "example": [
+            1331,
+            13,
+            33
+          ]
+        },
+        "17": {
+          "period": 8,
+          "solutions": []
+        },
+        "25": {
+          "period": 20,
+          "solutions": []
+        },
+        "31": {
+          "period": 5,
+          "solutions": []
+        },
+        "45": {
+          "period": 12,
+          "solutions": []
+        },
+        "55": {
+          "period": 20,
+          "solutions": []
+        },
+        "121": {
+          "period": 110,
+          "solutions": [
+            19
+          ],
+          "example": [
+            40579891,
+            387,
+            121
+          ]
+        },
+        "275": {
+          "period": 20,
+          "solutions": []
+        },
+        "1225": {
+          "period": 420,
+          "solutions": []
+        }
+      }
+    },
+    "7x+1": {
+      "example": {
+        "45": [
+          2,
+          79
+        ],
+        "25": [
+          4,
+          11
+        ],
+        "11": [
+          1,
+          39
+        ]
+      },
+      "pairs": [
+        {
+          "p": 3,
+          "q": 5,
+          "d": 2,
+          "H": 1,
+          "splits": 2048,
+          "gcd_counts": {
+            "1": 4096
+          },
+          "same_signature": 0,
+          "examples": []
+        },
+        {
+          "p": 5,
+          "q": 11,
+          "d": 1,
+          "H": 1,
+          "splits": 4096,
+          "gcd_counts": {
+            "1": 4096
+          },
+          "same_signature": 0,
+          "examples": []
+        },
+        {
+          "p": 7,
+          "q": 17,
+          "d": 5,
+          "H": 1,
+          "splits": 256,
+          "gcd_counts": {
+            "1": 4096
+          },
+          "same_signature": 0,
+          "examples": []
+        },
+        {
+          "p": 11,
+          "q": 31,
+          "d": 1,
+          "H": 45,
+          "splits": 4096,
+          "gcd_counts": {
+            "1": 2185,
+            "3": 728,
+            "5": 546,
+            "9": 364,
+            "15": 182,
+            "45": 91
+          },
+          "same_signature": 0,
+          "examples": []
+        }
+      ],
+      "law": {
+        "rows": 39232,
+        "windows": 32,
+        "power_returns": [
+          [
+            3,
+            1,
+            1,
+            5
+          ],
+          [
+            3,
+            7,
+            1,
+            5
+          ]
+        ]
+      },
+      "overlap": [
+        {
+          "chain": [
+            3,
+            5,
+            11,
+            31,
+            127,
+            709,
+            5381
+          ],
+          "limit": 0.2206462402707539,
+          "odd_inputs": 200000,
+          "overlap": 44126
+        },
+        {
+          "chain": [
+            7,
+            17,
+            59,
+            277,
+            1787
+          ],
+          "limit": 0.01346520885805258,
+          "odd_inputs": 200000,
+          "overlap": 2691
+        }
+      ],
+      "returns": {
+        "3": {
+          "period": 2,
+          "solutions": [
+            1
+          ],
+          "example": [
+            3,
+            11,
+            39
+          ]
+        },
+        "5": {
+          "period": 4,
+          "solutions": [
+            3
+          ],
+          "example": [
+            65,
+            57,
+            25
+          ]
+        },
+        "7": {
+          "period": 3,
+          "solutions": []
+        },
+        "9": {
+          "period": 6,
+          "solutions": [
+            1
+          ],
+          "example": [
+            27,
+            95,
+            333
+          ]
+        },
+        "11": {
+          "period": 10,
+          "solutions": [
+            2
+          ],
+          "example": [
+            77,
+            135,
+            473
+          ]
+        },
+        "17": {
+          "period": 8,
+          "solutions": []
+        },
+        "25": {
+          "period": 20,
+          "solutions": [
+            15
+          ],
+          "example": [
+            266825,
+            57,
+            25
+          ]
+        },
+        "31": {
+          "period": 5,
+          "solutions": []
+        },
+        "45": {
+          "period": 12,
+          "solutions": [
+            7
+          ],
+          "example": [
+            6345,
+            347,
+            1215
+          ]
+        },
+        "55": {
+          "period": 20,
+          "solutions": []
+        },
+        "121": {
+          "period": 110,
+          "solutions": [
+            62
+          ],
+          "example": [
+            1002053490575436714569,
+            1521,
+            1331
+          ]
+        },
+        "275": {
+          "period": 20,
+          "solutions": []
+        },
+        "1225": {
+          "period": 420,
+          "solutions": []
+        }
+      }
+    }
+  }
+}
