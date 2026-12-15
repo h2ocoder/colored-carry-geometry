@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Repeat-compressed windows: qualitative recurrence obstruction
+
+[Proof and checks](Repeat-compressed-projective-windows.md). Fixed total compressed budget J of the two copies (sum of base label lengths, not repetition exponents) permits only finitely many consecutive distinct realizations of an identical paired record, even for multi-motif windows; the threshold is ineffective. Positive single-motif determinant gap grows >=C_J N^(1/12). A local cut shift has gcd squared<N by an exact compressed carry law.
+
+1. Determine whether low-complexity repeated paired records must arise on hypothetical divergent positive trajectories or primitive cycles; symbolic complexity growth alone is compatible with nonrepetition.
+2. Seek effective or growing-dimension control, especially for small first labels and large compressed budget. Do not apply the fixed-dimensional S-unit constant uniformly as J grows. The concurrent effective prefix-gap result is complementary.
+3. Formalize sparse carry expansion, unique odd monomial, cancellation deletion, exact one-cut gcd compression, and legal repeated-base height estimates in Lean; leave the external S-unit theorem explicitly as an input. No kernel claim until actual replay succeeds.
+
 ## Logarithmic projective separation (14 December 2026)
 
 [New result](Logarithmic-projective-gap.md): a distinct consecutive paired-record repetition forces a polynomial lower gap in the carry ratio and allows only O(log S) common expanding-prefix odd steps. Both first labels >=ceil(S/3) force S<=60; for two-label words this class is fully excluded at all scales. The earlier reversal counterfamily cannot recur with identical paired records, though it still refutes unconditional small carry content.
