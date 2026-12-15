@@ -1846,10 +1846,51 @@ $1$ through $10^6$ found no distinct-value coordinate collision
 within a single seed's orbit among $116775$ qualifying visits,
 but found one cross-seed peak collision among $3152$ classes.
 These finite observations do not exclude single-orbit collisions.
-The carry-content constraint is independent of the small shift
-denominator assumption used in projective packing, but no universal
-upper bound on carry content has been established. The general
-cycle and divergence questions remain open.
+The carry-content constraint is independent of the small shift denominator
+assumption used in projective packing. In fact, a universal height-independent
+upper bound on the carry content of adjacent heterogeneous expansions is
+false. For $j=m+1$, $k=2m+1$, the carries of $C_jC_k$ and $C_kC_j$
+have greatest common divisor exactly $3^m-2^m$: each is a multiple
+of this number, their difference up to sign is
+$3^{j-1}2^{j-1}(3^{k-j}-2^{k-j})$, and both are prime to six.
+The finite label sequence $(2,1,j,k,1,k,j,1,2)$ can be realized by
+choosing the normalized input in the unique residue modulo the
+total dyadic denominator. Integrality of the total endpoint implies
+integrality of each earlier endpoint by successive reduction modulo
+the first branch denominator. The relation
+$3^{a-1}(3x+1)=2^{a-1}(4z+1)$ for a complete run $C_a$
+then verifies the exact odd and even run lengths. A second independent
+residue modulo $3^m-2^m$ can make the central valley and all subsequent
+central endpoints divisible by this same common divisor. This
+counterfamily concerns adjacent stretches, not repeated projective records.
+
+For two consecutive distinct realizations of a single paired record,
+let $c=kg,c'=hg$ with $g=\gcd(c,c')$, $\gcd(h,k)=1$, common clock
+coefficients $N=3^S,D=2^K$, and common contraction coefficients
+$A_0=3^v,B_0=4^v$. The affine relation between the first valley $y$
+and the second valley $(h/k)y$ gives the determinant
+\[
+ \Delta=B_0Dh-A_0Nk>0,\qquad
+ \Delta y=A_0 k^2g.
+\]
+Reduction modulo $2,3,h,k$ implies $\gcd(\Delta,6hk)=1$, so $\Delta\mid g$.
+Writing $t=g/\Delta$, the five endpoints are
+\[
+ (A_0 k^2t,\ B_0 hkt,\ A_0 hkt,\ B_0 h^2t,\ A_0 h^2t).
+\]
+The second peak is $2\bmod 3$ and $t$ is prime to six, hence $t\ge5$.
+Consequently $\Delta\le g/5$, and the common gcd of these endpoints
+is exactly $t$. Only the least positive $v$ giving $\Delta>0$
+needs checking, since
+$\Delta(v+1)=3\Delta(v)+4^vDh$ and $4^vDh>3^vNk\ge N>g$
+at any positive determinant. An exact exhaustive check of $10945$
+expanding words with $S\le20$ compared $6325776$ ordered pairs of
+distinct carries with common clocks; no positive determinant was
+even at most $g$. This excludes consecutive distinct copies of a
+single paired record of that bounded complexity at all heights,
+not arbitrary windows. See \texttt{Consecutive-pair-determinant.md}
+for the longer-copy refinement and the executed counterfamily tests.
+The general cycle and divergence questions remain open.
 
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
