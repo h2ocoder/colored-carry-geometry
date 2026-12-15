@@ -1,4 +1,4 @@
-import ColoredCarry.Symbolic
+import ColoredCarry.ResonantClosure
 
 /-! Integer progression at an odd inverse step. No height condition is assumed. -/
 namespace ColoredCarry.InverseLift
@@ -39,9 +39,36 @@ theorem odd_family (t : ℕ) (z q : ℤ) (hq : (z + (2:ℤ)^t*q) % 3 = 2) :
     ring
   have ho : (u + 2^(t+1)*j) % 2 = 1 := by omega
   refine ⟨ho, ?_⟩
-  rw [scalarStep, if_neg (by omega), h]
+  rw [scalarStep, ite_eq_right (by omega), h]
   omega
 
 #print axioms digit_unique
 #print axioms odd_family
 end ColoredCarry.InverseLift
+
+namespace ColoredCarry.ResonantClosure
+
+/-- A product modulus larger than both nonnegative carries suffices.
+The bounds and divisibility are hypotheses, independently of their source. -/
+theorem bounded_displacement_realizes (w : ℕ → Bool) (n : ℕ) (x e m : ℤ)
+    (hc : 0 ≤ C w n ∧ C w n < m)
+    (ht : 0 ≤ D w n * x + 2^n*e ∧ D w n * x + 2^n*e < m)
+    (hd : m ∣ C w n - (D w n * x + 2^n*e)) :
+    (∀ i < n, scalarOrbit 1 x i % 2 = digit (w i)) ∧
+    scalarOrbit 1 x n = x+e := by
+  have he : C w n = D w n * x + 2^n*e := by
+    rcases lt_trichotomy (C w n) (D w n*x+2^n*e) with h|h|h
+    · have hneg := dvd_neg.mpr hd
+      have hle := Int.le_of_dvd (by omega) hneg
+      omega
+    · exact h
+    · have hle := Int.le_of_dvd (by omega) hd
+      omega
+  apply realize_endpoint
+  unfold numerator
+  rw [he]
+  unfold D
+  ring
+
+#print axioms bounded_displacement_realizes
+end ColoredCarry.ResonantClosure
