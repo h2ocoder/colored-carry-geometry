@@ -1,0 +1,4 @@
+Height and drift bounds passed.
+Grid and spacing bounds passed. Minimum nearest-integer distance at 485
+Pooling, shift and size inequalities passed.
+Entropy bound passed. Slope 48471/250000 intercept 85627181/250000

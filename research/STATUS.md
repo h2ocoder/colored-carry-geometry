@@ -2,6 +2,18 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Prime dilation and the frequency of high positions (15 December 2026)
+
+[Cycle theorem](Dilated-sums.md) · [Open path](Escape-time.md) · [Shared period bound](Adaptive-period.md) · [Prime examples](Prime-fragments.md).
+
+For the shortened map, a hypothetical primitive nontrivial positive cycle of period $n$ and minimum $m$ has **more than $n^{1/10}$ positions above $4.499999m$**, with no ceiling on other positions. If $n>2^{4096}$ every cyclic interval of $\lfloor n^{9/10}/2\rfloor$ inputs hits this upper region. The smaller periods use the [previous finite verification premise](Finite-band.md). The earlier [4.501 result](Nine-signs.md) gives a higher bound for the single largest state.
+
+There is also a deadline for **any** path starting in $[m,4.499999m]$ with $m\ge 2^{16384}$. It exits in fewer than $2^{50}m^{.18737}$ shortened steps, without a cycle or verification assumption. Exiting upwards remains possible. Four disjoint intervals of starting heights make the power sums distinguish the four members individually. [Block dilations](Block-dilations.md) and [all triple collisions](Open-stretches.md) give separate structural information about the additive relations.
+
+The essential extra condition is that the rows are shifts of one orbit. A [triple collision](Dilated-triples.md) forces a parity recurrence. Four terms allow a temporary discrepancy but preserve a weighted count with weights 3 and 4. The primes 29, 31 and 37 exceed the largest possible count 28, so the dilated congruences give integer identities. The [Lean run](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49645137935/job/152902375217) checks the weighted cancellation, prime shift on the finite sumset and the lift. All 1,517 audited declarations used only allowed axioms. The full implications are paper arguments with reproducible arithmetic checks.
+
+Separate fragments defeat the [local triple reset](Three-sum-barrier.md) for every ratio above $81/16$, even for [prime starts](Prime-fragments.md) in a fixed odd unit class. The [two-term backward test](Two-sum-barrier.md) has a different boundary. [Period thinning](Period-thinning.md) and its [adaptive refinement](Adaptive-period.md) constrain which periods can coexist. Under the reported verification below $2^{71}$ distinct nontrivial least periods are separated by at least 19 and fewer than 336,000 occur in any trillion consecutive lengths. None of these results excludes a single arbitrary nontrivial cycle or an unbounded trajectory.
+
 ## Crossing the consecutive-choice threshold (15 December 2026)
 
 [Signed sums and nine positions](Nine-signs.md) · [Logarithmic gap](Signed-pade.md) · [Rational bounds](Entropy-bridge.md) · [Dependent counts](Renyi-bound.md).

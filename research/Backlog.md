@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the weighted dilation argument (15 December 2026)
+
+1. [Escape time](Escape-time.md) leaves an upward exit possible. Normalize the first exit above $4.499999m$ and the next return from above. Use the exact integer endpoint and common suffix constraints to test whether repeated upper exits force a lower exit. A bound on the duration of each visit by itself cannot do this.
+2. In [Dilated sums](Dilated-sums.md) the four-term pair is forced to return to zero by the next gap. When consecutive choices are allowed, find a replacement for the weighted count on a common time shift. Test proposals against the [six-prime example](Prime-fragments.md) and the [two-term boundary](Two-sum-barrier.md). Independent fragments can have equal endpoint sums without obeying the common polynomial.
+3. Audit the two-sided logarithmic estimate and the [adaptive endpoint count](Adaptive-period.md). Formalize the common frame, the transfer to the shifted digit functions, polynomial recovery and the entropy inequalities separately. The existing Lean verification covers local algebra only.
+
 ## After the nine-position test (15 December 2026)
 
 1. [Signed sums](Nine-signs.md) cross the first adjacent-choice boundary. The next bottleneck is the loss in the two information bounds as the variable interval widens. Examine attainable adjacent counts jointly, using the fact that the second digit cannot exceed the first. In the sparse case bound the actual size of the triple sumset for each surviving family instead of allowing all 364 unordered triples.

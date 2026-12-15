@@ -1,0 +1,7 @@
+Entropy below 0.94996, off-line exponent below 0.4872, full exponent below 0.668
+Two-sided gap constants checked above 2^1000000
+Collective gap bound below 86505547 / 10^9 under the 2^71 floor
+Fewer than 434000 distinct periods in any 10^12 consecutive lengths
+No period-length differences 1 through 7 and at most one pair at difference 8
+Dyadic images and word counts checked to length 14
+Affine-line rank test checked on 260 finite arithmetic windows

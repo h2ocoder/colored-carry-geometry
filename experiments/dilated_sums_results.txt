@@ -1,0 +1,8 @@
+Height cases, verification cutoff and strict variable arc checked
+One-row margin exceeds 19 bits. Drift, spacing and time bounds checked
+Moments (1, 5) inverse norm 1, nonlinear Lipschitz bound < 1/40
+Moments (1, 5, 7) inverse norm 1, nonlinear Lipschitz bound < 1/40
+Moments (1, 29, 31, 37) inverse norm 1, nonlinear Lipschitz bound < 1/40
+h = 2 margin exceeds 34 bits for L >= 3600
+h = 3 margin exceeds 17924 bits for L >= 1000000
+h = 4 margin exceeds 30863 bits for L >= 1000000
