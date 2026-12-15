@@ -3300,6 +3300,124 @@ returns after upper excursions. See the proof note
 the corrected sampling stride. No kernel verification of this
 new theorem is claimed.
 
+\subsection{Two-sided excursions and disjoint multiscale observations}
+The common lower floor in the preceding packing theorem can be
+removed when exceptional endpoints on both sides are charged.
+Let $L\ge1024$ and $m=\lceil\log_2(2L+1)\rceil$ as before,
+but count an endpoint as exceptional if it is outside $[L,3L]$.
+Suppose there are at most $e\le\lfloor m/8\rfloor$ such endpoints.
+Any state below $L$ follows a run of at most $e$ consecutive
+below-shell endpoints, starting from a state at least $L$.
+Since each step is at least half its input, all states are at
+least $L/2^e$. The correction product is therefore bounded by
+$B_e=(1+2^e/(3L))^m$. In fact
+\[
+ B_e-1\le\frac{m2^e}{3L-m2^e}
+ <2^{-\lfloor m/2\rfloor}.
+\]
+For the strict inequality use $L\ge2^{m-2}$ and
+$m2^e(2^{\lfloor m/2\rfloor}+1)<3\cdot2^{m-2}$,
+checked for $m=12,\ldots,19$ at $e=\lfloor m/8\rfloor$
+and propagated by increments of eight (the left grows by
+a factor less than $160/3$, the right by $256$).
+The first inequality follows from the binomial series
+majorized by a geometric series. The earlier admissible-count
+cell argument thus applies unchanged with $B_e$ in place of $B$.
+
+\begin{theorem}[Two-sided shell packing]
+For $0\le e\le\lfloor m/8\rfloor$, at most $A_m(e)$ distinct
+starts in $[L,3L]$ have at most $e$ endpoints outside this shell
+during the next $m$ steps. For any segment of $N$ distinct
+positive states, writing $V$ for the visits to the shell
+and $H=N-V$, one has
+\[
+ (e+1)(V-m)\le(e+1)A_m(e)+mH.
+\]
+On a primitive cycle the boundary loss $m$ may be omitted.
+No common floor on the entire segment is required.
+\end{theorem}
+The count follows from the preceding proof, since the strict
+bound on $B_e$ gives at most two ambiguous positions and
+the same parity-cylinder injection. The endpoint multiplicity
+argument is identical, now with both kinds of exceptional endpoint.
+
+For a multiscale count select, for each integer $x\ge1280$,
+the unique dyadic $L=2^k$, $k\ge10$, with
+$5L/4\le x<5L/2$. These central bands partition the heights
+and lie within their respective shells $[L,3L]$. An endpoint
+outside the shell differs from the start by a multiplicative
+factor greater than $6/5$.
+
+\begin{theorem}[Disjoint adaptive height dispersion]
+Fix an integer $q\ge8$, and consider $N$ distinct positive
+states with $V$ visits in $[Y,X]$, where $1280\le Y\le X$
+are integers. Put $M=\lceil\log_2(2X+1)\rceil$ and
+\[
+ E_q(M)=\sum_{m=12}^M A_m(\lfloor m/q\rfloor).
+\]
+One can select disjoint time blocks, each starting in $[Y,X]$
+and containing $m+1$ states for the central-band horizon
+$m=k+2$, and charge at least
+\[
+ F\ge\frac{6}{13q}\bigl(V-M-E_q(M)\bigr)
+\]
+distinct endpoints within them. Each charged endpoint has
+multiplicative distance greater than $6/5$ from its block start
+and lag $d$ satisfying $\log_2 Y/(2q)<d\le M$.
+\end{theorem}
+\begin{proof}
+At most $M$ starts lack their full adaptive window.
+For each horizon $m$ there is only one dyadic shell, so at most
+$E_q(M)$ further eligible starts have at most $\lfloor m/q\rfloor$
+exceptional endpoints, by two-sided shell packing and distinctness.
+Call the remaining starts good.
+Greedily select the first uncovered good start and its inclusive
+time block. These disjoint blocks cover all good starts.
+Each has more than $m/q$ exceptional endpoints.
+Discarding the first $\lfloor m/(2q)\rfloor$ positions
+leaves more than $m/(2q)\ge6(m+1)/(13q)$ charged endpoints.
+The blocks are disjoint, so no endpoint is charged twice
+across scales. Also $m>\log_2 x\ge\log_2 Y$ at a block start.
+Summing proves the claim.
+\end{proof}
+
+\begin{corollary}[Logarithmic-lag displacement]
+Fix $A,c>0$. Among $N$ distinct positive states suppose
+at least $cN$ are at most $N^A$. For sufficiently large $N$,
+there are $\Omega_{A,c}(N)$ distinct charged endpoints in
+disjoint adaptive blocks with relative displacement greater than
+$6/5$ and lags $\Theta_{A,c}(\log N)$. Furthermore there
+exists a single lag of that order for which $\Omega_{A,c}(N)$
+distinct starts have such a displacement.
+\end{corollary}
+\begin{proof}
+Choose $q\ge8$ with $A\beta<1$ for
+$\beta=H_2(1/q)+1/q$.
+The entropy estimate and geometric summation give
+$E_q(M)\le4(12M+1)2^{\beta M}/(1-2^{-\beta})$.
+Take $X=\lfloor N^A\rfloor$,
+$Y=\max(1280,\lceil\sqrt N\rceil)$. At most $Y$ distinct
+visits lie below $Y$, and $M=O_A(\log N)$,
+$E_q(M)=o(N)$. The preceding theorem gives the first claim.
+For the second, consider all good starts before the greedy
+selection. Each contributes more than $m/(2q)$ qualifying
+long-lag pairs, with $m>\log_2 Y$, for a total of
+$\Omega_{A,c}(N\log N)$ pairs over at most $M$ lags.
+Some single lag has $\Omega_{A,c}(N)$ pairs; its endpoint
+indices, as well as its starting indices, are distinct.
+\end{proof}
+These are dispersion, not directional drift, bounds.
+The low-visit condition is not forced on a divergent orbit.
+For a cycle the full logarithmic sum at a fixed lag vanishes,
+but a sum over selected starts or adaptive lags need not vanish.
+Neither scalar problem is settled. The exact tests in
+\texttt{two\_sided\_shell\_packing.js} include 216 qualifying
+windows with below-shell endpoints and 56480 disjoint blocks
+across 26934 separate scans. The new proofs are not
+kernel-verified. See \texttt{Two-sided-shell-packing.md}
+for the proof audit, observed counts, counterexample to the
+unpaid floor estimate, and limitations.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
