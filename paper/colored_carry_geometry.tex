@@ -2037,6 +2037,89 @@ two-label sweep through $S=100$ (304192 ordered pairs, no qualifying
 determinants), and exact algebra and raw-prefix replay checks. These
 are paper proofs, not newly kernel-verified results.
 
+\subsection{Ternary carry trees and an absolute recurrence obstruction}
+For a fixed expanding clock class $(S,r)$, write $K=S+r$,
+$P_i=\sum_{j\le i}a_j$ for the prefix odd count. The sparse carry
+identity takes the form
+\[
+ c_w=3^{S-1}-2^{K-2}+
+       \sum_{i=1}^{r-1}2^{P_i+i-2}3^{S-P_i-1}.
+\]
+If distinct same-clock words share a longest suffix of odd count $T$
+and the preceding unequal labels are $a,a'$, then
+\[
+ v_3(c_w-c_{w'})=T+\min(a,a')-1.
+\]
+Indeed the cut just before these labels is internal (the fixed total
+$S$ rules out differing only at the first label). Later cuts coincide,
+and the two terms at this cut have unequal ternary valuations. Earlier
+cuts have strictly larger valuations than their respective terms at
+this cut. The unique term of least valuation gives the formula.
+
+For any three distinct words, remove their common suffix and inspect
+the next three labels. A pair with unequal labels including the
+least label gives the smaller valuation. If the least label occurs
+once, the other two words have strictly greater difference valuation;
+if it occurs twice, those two words share an additional suffix label
+and again have strictly greater valuation. Thus no three distinct
+carries have all three pairwise difference valuations equal. Equivalently
+each occupied ternary residue has at most two occupied lifts to the next
+ternary precision. The carries are free of nonconstant three-term
+arithmetic progressions, since the differences $d,d,2d$ have equal
+ternary valuation. They are also free of nonconstant three-term
+geometric progressions: the common nonzero residue $-D\bmod3$ forces
+the ratio $\lambda\equiv1\bmod3$, so both $\lambda$ and $1+\lambda$
+are ternary units. The differences of three geometric terms therefore
+have equal valuation, a contradiction.
+
+\begin{theorem}[No three consecutive distinct paired copies]
+Under the fully flanked single-even hypotheses, a positive scalar
+trajectory cannot contain three consecutive copies of the same nonempty
+paired projective window at three distinct starting states, with no
+bound on the number or lengths of the expanding words or contractions.
+\end{theorem}
+\begin{proof}
+The exact clocks and actual endpoint ratios of the record determine
+the actual ratio $\lambda$ of the final to initial valley of each
+copy including its last contraction. The corresponding endpoints in
+the three copies are consequently scaled by $1,\lambda,\lambda^2$.
+Distinct starts imply $\lambda\ne1$. The clocks fix $N,D$ at any
+one corresponding expansion; its carry $Dz-Ny$ therefore scales
+in the same way. This is a nonconstant geometric progression of
+same-clock carries, which has just been excluded.
+\end{proof}
+
+The absolute three-copy exclusion supersedes the previous exponential
+content restriction for three or more copies. The compressed
+finiteness result remains relevant for two consecutive copies.
+The same argument gives a packing bound even for nonconsecutive
+realizations of a fixed paired record: its initial valley $y$ is
+proportional by a fixed rational factor to the first expanding carry.
+Thus the possible initial valleys inherit the two-child ternary
+property. If the incoming contraction clock is $u$, each $y$ is
+divisible by $3^u$. In any half-open interval of width $L\ge1$,
+the number of distinct such valleys is at most
+\[
+ 2^{\max(0,\lceil\log_3(L/3^u)\rceil)}.
+\]
+Indeed after division by $3^u$ the available distinct integers
+are separated modulo a power of three at least the interval width.
+This is a per-record bound, not a bound on the number of different
+records along an orbit. A cube-free symbolic sequence need not
+be finite or periodic. The conclusion supplies no forced recurrence
+or exclusion of two consecutive copies in general.
+
+The exact script \texttt{ternary\_carry\_trie.py} checked 10945
+words through $S=20$, 63935 occupied trie vertices, 192495 pair
+valuations through $S=17$, and 3162888 increasing pairs for an
+arithmetic or geometric third member. No failures were observed.
+The unrestricted raw binary carry set does not have the same
+progression exclusion: the length-five words $01100,10001,00101$
+have respectively carries $10,19,28$, all with two odd steps.
+See \texttt{Ternary-carry-trees.md}. This is an elementary paper proof
+with finite checks, not a kernel-verified result. Novelty is
+unestablished; neither scalar conjecture is settled.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
