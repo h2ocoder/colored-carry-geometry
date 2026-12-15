@@ -28,3 +28,4 @@ import ColoredCarry.Shear
 import ColoredCarry.PrimeCuts
 import ColoredCarry.CarryFrequency
 import ColoredCarry.WindowDivisors
+import ColoredCarry.MixedDigits
