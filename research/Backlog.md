@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Mixed height and carry frequencies
+
+[Proof, audit and reproduced checks](Mixed-height-frequencies.md). The new visit exponent is $\alpha-0.000055$. At a prescribed lag just beyond the coding length, the single-orbit upper bound includes a factor $\theta^{13/20}$ for an allowed relation of density $\theta$ on residue pairs. The result is ineffective. Neither scalar obstruction is resolved.
+
+1. **Independent audit.** Check the Evertse normalization, the two count-constrained parts of the Fourier sum, the digit blocks chosen after conditioning, and the lower-visit charge for an eventual cycle. Try to falsify the passage from the common image to ordered residue pairs. Extend Lean from scaled digit recovery to the mixed character identity and the Fejér bound.
+2. **Force a sparse relation.** Derive a nontrivial set of possible endpoint pairs from a hypothesis of escape or primitive return without knowing the endpoints. The present diagonal estimate is conditional on agreement at lag $J+\lceil J/800\rceil$. Arbitrary candidate periods have no reason to coincide with that lag. A family of alternative moduli or lags requires a union cost.
+3. **Longer clocks and effective constants.** Test the frequency argument with longer grouped blocks and multiple cuts of the same initial integer. Seek effective substitutes for two-term separation. A finite collision at length six already prevents a naive all-length version. The joint law at fixed proportional height gives no relative estimate for an exponentially small seed interval.
+
 ## Mechanical factor budgets: linear distance and extremal separation
 
 [Proof and checks](Mechanical-factor-budgets.md). The direct distinct-factor/Hamming-ball count supersedes the prior selected-lag asymptotic: positive density of polynomial low visits implies linear distance from any mechanical reference, with open end costs and no common floor. Cyclic anchor version gives liminf indexed displacement m/s>=1/257; sublinear m forces superpolynomial rational denominator at positive odd density. The weighted mechanical extremum plus phase quantile and shell capacity gives constant asymptotic relative deficit, even for unbounded total closing gap.

@@ -2,6 +2,14 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Height and prime tests past the parity coding length (15 December 2026)
+
+**Both scalar problems remain open.** [Proof audit, finite checks and limitations](Mixed-height-frequencies.md) · [manuscript §21](../paper/colored_carry_geometry.tex).
+
+* **Paper proof.** Put $\alpha=H_2(\log_3 2)$ and $\beta=\alpha-0.000055$. The number of distinct states of magnitude at most $H$ on any trajectory is $O_Q(H^\beta)$. The bound also holds for the union of periodic states and for the common return image after $81J$ visits, $J=\lceil\log_2 H\rceil$. The previous three-window exponent was $\alpha-0.000001$. No effective crossover is claimed.
+* **One path, ordered residue pairs.** Set $d=\lceil J/800\rceil$ and use lag $J+d$. For $M\le2^{d/64}$ coprime to $6Q$, a set of allowed endpoint pairs of density $\theta$ modulo $M$ bounds the count of distinct eligible starts on one orbit by $O_Q(H^\beta\theta^{13/20})$. In particular endpoint agreement gains a factor $M^{-13/20}$. No theorem forces the required agreements or a positive density of visits.
+* **Checks.** The census below $2^{32}$ found every difference modulo 385 for all six selected clocks. At 154 steps and 98 odd bits, 46 of 19,341 starts passing the multiplier barrier had equal endpoint residues. The bound at this modulus is asymptotic. Three exact scripts reproduced. [MixedDigits](../lean/ColoredCarry/MixedDigits.lean) checks finite digit recovery and clipped energy accounting. [CI at 84246a7](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49538638654/job/152521575772) passed 1,063 jobs and audited 1,005 declarations. Local kernel replay passed on 32 modules. The 100-page manuscript compiled twice.
+
 ## Mechanical factor budgets and constant extremal deficit (15 December 2026)
 
 [Proof and audit](Mechanical-factor-budgets.md) · [exact script](../experiments/mechanical_factor_budget.py) · [results](../experiments/mechanical_factor_budget_results.json). Length-l parity factors are distinct at eligible distinct integer starts <=H, l=ceil(log2 H), while mechanical references have at most l+1 factors. Put P_l(e)=(l+1)sum_(k<=e)binom(l,k). At V low visits, (e+1)(V-l+1-P_l(e))<=l r for reference Hamming distance r, by charging each mismatch at most l times. Uniformly over rational/irrational mechanical references, positive density of polynomially low visits now forces r=Omega(n), improving the preceding lag proof's n/log n; r=o(n) forces almost all states above every fixed polynomial. General low-factor-complexity references also work. No forced low-visit premise or reference proximity.
