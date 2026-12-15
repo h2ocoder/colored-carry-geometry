@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Effective prefix-gap bound
+
+[Proof and observed checks](Effective-prefix-gaps.md). Two distinct consecutive paired-window copies satisfy an effective bound on expanded label counts using ternary nonvanishing, rational prefix truncation, Matveev and rotated-arc floors. Unlike fixed-dimensional S-unit finiteness, the explicit inequality also constrains growing expanded complexity. The fixed compressed-budget result remains stronger for unbounded repeat exponents.
+
+1. Seek effective truncation bounds for repeated-base blocks without charging every expanded label separately.
+2. Use the stronger irrationality bound for the first cut (ratio one), rational approximants for subsequent cuts, and exact interval pruning to reduce the explicit but enormous fixed-label cutoff. No claim of complete two-copy exclusion.
+3. Formalize sparse expansion, rational truncation tail and ternary valuation obstruction in Lean before attempting the conditional Matveev argument. Seek a genuine forced-recurrence theorem separately; neither scalar conjecture follows yet.
+
 ## Ternary carry trees: cube-free projective recurrence
 
 [Proof and finite checks](Ternary-carry-trees.md). The exact ternary suffix-distance law makes every same-clock expanding carry set free of arithmetic and geometric triples. Three consecutive distinct copies of a paired projective window are excluded at all complexities. A uniform per-record height packing bound is also available.
