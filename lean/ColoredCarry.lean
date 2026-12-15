@@ -33,3 +33,4 @@ import ColoredCarry.ShellCrossing
 import ColoredCarry.TraceRecovery
 import ColoredCarry.Transition
 import ColoredCarry.ResonantClosure
+import ColoredCarry.PrefixGap
