@@ -18,11 +18,11 @@
 \definecolor{tealfig}{HTML}{147D73}\definecolor{violetfig}{HTML}{7556AB}\definecolor{orangefig}{HTML}{BD7024}
 \title{\textbf{Colored Carries and the Geometry of Periodic Points\\in an Eisenstein Extension of the Collatz Map}}
 \author{Working manuscript for the Collatz research project\\\small Author attribution to be confirmed}
-\date{December 14, 2026 \quad\textbullet\quad Draft 0.3 (research branch)}
+\date{December 15, 2026 \quad\textbullet\quad Draft 0.3 (research branch)}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator gives an asymptotic count of targets reached from a bounded starting class. Pairing adjacent parity windows and applying a two-term inequality of Evertse saves a fixed power over the single-window entropy bound. Three correlated observations give a stronger late-visit bound and a conditional recovery theorem for individual states. We also give a lower bound on parity mismatches without a height floor and apply it to all nontrivial rotations of primitive cycle words. Neither scalar problem is settled here.
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator gives an asymptotic count of targets reached from a bounded starting class. Pairing adjacent parity windows and applying a two-term inequality of Evertse saves a fixed power over the single-window entropy bound. Three correlated observations give a stronger late-visit bound and a conditional recovery theorem for individual states. We also give a lower bound on parity mismatches without a height floor and apply it to all nontrivial rotations of primitive cycle words. Frequent polynomially bounded visits force a positive fraction of parity mismatches at every logarithmic lag. The resulting contraction of a probability affinity need not imply descent. Neither scalar problem is settled here.
 \end{abstract}
 \noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
 
@@ -2119,6 +2119,143 @@ have respectively carries $10,19,28$, all with two odd steps.
 See \texttt{Ternary-carry-trees.md}. This is an elementary paper proof
 with finite checks, not a kernel-verified result. Novelty is
 unestablished; neither scalar conjecture is settled.
+
+\section{Overlapping comparisons on one trajectory}\label{sec:overlap}
+
+Fix a positive odd $Q$ and write $x_{i+1}=T_Q x_i$, $a_i=x_i\bmod 2$ for a positive integer orbit. We separate three questions. How many different times show a mismatch? How does this affect the affinity of two probability laws? Does it reduce the number of possible starts at the critical odd count? The answers differ, even when each observed bit is charged just once.
+
+\subsection{A finite code for distinct visits}
+
+Let $d,L\ge1$, $J=d+L$, and let $S$ consist of $V>0$ times $0\le t\le N-L$ with distinct $x_t\le2^J$. Write $e_j=a_j\mathbin{\mathrm{xor}}a_{j+d}$, $m=\sum_{j<N}e_j$. Use base-two entropy, with $0\log_2 0=0$.
+\begin{theorem}\label{thm:overlapcode}
+With $c_j=\#\{t\in S:t\le j<t+L\}$ and $E=\sum_{j<N}c_je_j$,
+\[
+ V(\log_2 V-d)\ \le\ VL H_2(E/(VL))\ \le\ LN H_2(m/N).
+\]
+\end{theorem}
+\begin{proof}
+Code each word by its first $d$ bits and the $L$ errors starting at $t$. Decoding is sequential, even for $d<L$. The words are distinct by parity coding. Give the first bits fair weights and each error bit probabilities $1-q,q$. The sum of the resulting masses over the selected words is at most one. The arithmetic--geometric mean inequality gives
+\[
+ V(\log_2 V-d)\le -E\log_2 q-(VL-E)\log_2(1-q).
+\]
+Minimize at $q=E/(VL)$, with limits at the endpoints. Alternatively $c_j\le L$ bounds the cost at any $q$ by $L$ times the cost on the absolute indices. Take $q=m/N$ there.
+\end{proof}
+In particular, for $J\sim A\log_2 N$ and $V=N-O(J)$, any $d=o(\log N)$ satisfies $H_2(m/N)\ge 1/A-o(1)$. The prefix cost prevents this argument alone from covering all logarithmic lags.
+
+\subsection{Local approximate periods, including lags longer than the code}
+
+\begin{theorem}\label{thm:localperiod}
+Fix an integer $C\ge1$ and $0<\eta<1$. There are an integer $w$ and $\delta>0$ such that the following holds for all sufficiently large $J$. On any segment of $n$ distinct positive states let $W=wJ$. Among $W\le t\le n-W$ with $x_t\le2^J$, at most $2^{\eta J}$ admit any lag $1\le d\le CJ$ with at most $\delta J$ mismatches between positions $j,j+d$ both in $[t-W,t+W)$. The lag may be chosen separately at each time. No other height bound is imposed.
+\end{theorem}
+
+\begin{proof}
+Set $\beta=\eta/4$, $B=\lceil\beta J\rceil$, $K=\lceil3/\beta\rceil$, $\theta=1/(32K^2)$, $R=\lceil2/\theta\rceil$, $F=1+2/\beta$ and $w=(R+3)(C+2)$. Choose $\delta$ small enough that
+\[
+ 3F\delta\le\theta/(4R),\qquad F\delta<1,\qquad
+ 4H_2(F\delta/4)<\beta.
+\]
+A binary error array of length at most $4J$ with at most $F\delta J$ ones costs at most $\beta J$ bits in the counting bound, by padding with zeros and the binomial tail estimate. For $d\le B$ the initial $d$ bits at $t$ and the error array up to length $J$ recover the state. This gives at most $B2^{B+\beta J}$ such times.
+
+For $d>B$ take $k=\lceil2J/d\rceil\le F$, $L=kd\in[2J,(2+C)J]$. Every mismatch at distance $L$ uses at least one mismatch at distance $d$ along its $k$ links. Each short link can occur in at most $k$ chains. Thus the entire window has at most $F\delta J$ mismatches at distance $L$.
+
+\paragraph{Choosing the observation phase.}
+Put $h_j(u)=\log_2 x_{t+jL+u}$ for $0\le u\le L$ and $g_j=h_{j+1}(0)-h_j(0)$. For $-R\le j<R$,
+\[
+ |h_{j+1}(u)-h_j(u)-g_j|
+ \le (\log_2 3)F\delta J+O_Q(\log J)\le D,\qquad D=3F\delta J .
+\]
+Indeed the two length-$u$ prefixes differ in odd count by at most $F\delta J$. Each log growth is its odd count times $\log_2 3$ minus $u$, plus a correction at most $Q(1+\log L)/(3\log 2)$ by distinctness. Taking $u=L$ gives $|g_{j+1}-g_j|\le D$. Since $h_0(0)\le J$ and $h_{\pm R}(0)\ge0$, summing on both sides gives $|g_0|\le J/R+(R+1)D/2$. Thus for $0\le j<K$,
+\[
+ |h_{j+1}(u)-h_j(u)|\le J/R+(R+K+1)D\le\theta J.
+\]
+Choose $0\le u<L$ minimizing $h_0(u)=h_*$ and set $Y_i=x_{t+u+iL}$ for $0\le i<K$. Then $Y_i\le 2^{h_*+K\theta J}$ with $h_*\le J$, and every intervening state is at least $2^{h_*-K\theta J}$. This use of both sides of a low visit avoids a global assumption on oscillations.
+
+\paragraph{Recovery from $K$ short observations.}
+We claim that for fixed $L$ the $K-1$ intervening odd counts $s_i$ (from row $i-1$ to $i$) and $K$ prefixes of length $B$ determine the last state. The additive carry in each step of length $L$, after division by $2^L$, is at most
+\[
+ (QL/2)2^{2K\theta J}\le 2^{3K\theta J}=:E_0 .
+\]
+Each odd input contributes $Q/2$ times the remaining suffix slope, bounded using positivity by the ratio of the endpoint to the state just after that input. Each history uses its own $h_*$.
+
+Suppose two such records have different last states and let $D_i=Y_i'-Y_i$. All differences are nonzero multiples of $2^B$. As in Theorem~\ref{thm:threeprefix} take
+\[
+ X_i=2^{iL}3^{s_{i+1}+\cdots+s_{K-1}}D_i .
+\]
+Use the first coordinate and consecutive differences at infinity and all coordinates at $2,3$. On $X_i-X_{i-1}$ the real bound is $2^{iL}3^{s_{i+1}+\cdots+s_{K-1}} E_0$. After cancellation the product of local absolute values is at most
+\[
+ |D_0| E_0^{K-1} 2^{-KB}
+ \le 2^{(1+K\theta+3K(K-1)\theta)J-KB}\le 2^{-J}.
+\]
+The lists are independent at each place. The dimension $K$ is fixed and the norm is at most $2^{O_{C,K}(J)}$. Schlickewei's theorem in \cite[Theorem 4, (17)]{evertse} therefore gives finitely many proper rational subspaces. For each fix a nonzero integral relation with last nonzero coefficient $b_i$. Necessarily $i>0$. Removing the common power of three gives $3^{s_i}\mid b_iD_i$. But then
+\[
+ 2^B\le |b_iD_i|/3^{s_i}
+ \le 2|b_i|(2^{(1+K\theta)J-L}+Q)
+\]
+by the elementary carry bound of Section~\ref{sec:paired}. This fails eventually for the whole finite list. The threshold is ineffective.
+
+\paragraph{Paying for the observations.}
+Specify $d,u$ and the counts in polynomially many ways in $J$. Specify the first prefix in $B$ bits. Each later prefix follows from its predecessor and the errors at distance $L$. Their starting intervals are disjoint since $B<L$. The combined array has length $(K-1)B\le4J$ for large $J$ and at most $F\delta J$ ones. Thus the cost is at most another $\beta J$ bits. The recovered endpoint is at a specified offset $u+(K-1)L$ from $t$, so distinctness makes $t$ unique for these data. Combining the cases gives $J^{O_{C,\eta}(1)}2^{B+\beta J}\le2^{\eta J}$ for large $J$.
+\end{proof}
+
+\begin{corollary}\label{cor:absolutelag}
+Let $V$ count all visits to $[1,2^J]$ in the distinct segment. For each such visit choose any lag $1\le d_t\le CJ$. Let $\mathcal U$ be the union of the \emph{later positions} of mismatches in the chosen windows at interior visits. Then
+\[
+ |\mathcal U|\ge \frac{\delta}{2w}\big(V-2W-2^{\eta J}\big).
+\]
+In particular for any $A,c>0$, a segment of $n$ distinct states with at least $cn$ visits below $n^A$ has $\gg_{A,c,C,Q} n$ mismatches at every lag $1\le d\le C\log_2 n$, for large $n$. It also has linearly many agreements at every such lag.
+\end{corollary}
+\begin{proof}
+Each later position is used at most once per window and lies in at most $2W$ windows. Apply Theorem~\ref{thm:localperiod} and divide by $2W$. Take $J=\lceil A\log_2 n\rceil$, $\eta A<1$ and enlarge the lag constant as needed. Each mismatch at distance $2d$ has an agreement on one of its two links of length $d$, and each link is used at most twice.
+\end{proof}
+The same conclusion applies to a period of a primitive cycle satisfying the visit hypothesis. Including wraparound can only increase each count.
+
+\subsection{What contracts and what can still grow}
+
+Let $P$ give independent bit weights $p=\log_3 2$ for one and $1-p$ for zero. This is a counting law on words. For a fixed lag $d$, put $f_i=0$ for $i\le d$ and $f_i=a_{i-1-d}\mathbin{\mathrm{xor}}a_{i-1}$ otherwise. The transformation $b_i=a_i\mathbin{\mathrm{xor}} f_i$ is a permutation of words, since it decodes from left to right. Write $Q_f(a)=P(b)$, $M=\sum f_i$, $\gamma=2\sqrt{p(1-p)}$. Let $R$ use the original conditional weights on $f_i=0$ and fair weights on $f_i=1$. Then
+\begin{equation}\label{eq:shearaffinity}
+ \sqrt{P(a)Q_f(a)}=R(a)\gamma^M,\qquad
+ \frac{R(a)}{P(a)}=\frac{2^{-M}}{p^U(1-p)^{M-U}},
+ \quad U=\sum_i f_i a_i .
+\end{equation}
+Indeed each split is normalized conditional on the known past. At a flip the geometric mean is $\sqrt{p(1-p)}$ for either child. This works for any rule choosing a single flip from the past. A retrospective choice of the best lag for each window need not have this property.
+
+For a fixed lag, $M$ omits at most the last mismatch. On any collection of words meeting the polynomial visit condition of Corollary~\ref{cor:absolutelag}, the sum of the geometric means is at most $\gamma^{\Omega(n)}$ since $R$ has total mass one. On a fixed nonrepeating orbit with unrestricted growth, Corollary~\ref{cor:adaptivelag} gives $\gamma^M=n^{-\omega(1)}$ at each fixed lag. This is a likelihood comparison. It gives no corresponding decrease in real height. In particular, replacing $R$ by $P\gamma^{-M}$ would give total mass greater than one whenever any flip is possible.
+
+There is a simpler bound on total affinity that uses no arithmetic. Under $R$, conditional on all earlier bits, $a_j$ differs from $a_{j-d}$ with probability at least $1-p$ for $j\ge d$. Successively conditioning from $j=n-2$ down to $d$ gives
+\[
+ \sum_a\sqrt{P(a)Q_f(a)}
+ \le (1-(1-p)(1-\gamma))^{n-d-1}\quad (n>d).
+\]
+The arithmetic content of Corollary~\ref{cor:absolutelag} concerns \emph{every} eligible word. A total mass bound alone would allow exceptional paths with no contraction.
+
+\paragraph{A separate saving from the placement of errors.}
+Consider $V$ distinct visits to $[1,2^J]$ at which the following $J$ bits, including the current bit, are available. Take $d+1<J$. Within each of the $V$ words use the rule $f$ starting afresh. Let $S_*,M_*,U_*$ sum the number of ones, selected positions and selected ones, respectively, over these words. Write
+$D_2(q\Vert p)=q\log_2(q/p)+(1-q)\log_2((1-q)/(1-p))$.
+Then
+\begin{equation}\label{eq:placement}
+ \log_2 V\le \alpha J-\lambda(S_*/V-pJ)
+       -\frac{M_*}{V} D_2(U_*/M_*\Vert p).
+\end{equation}
+The last term is zero when $M_*=0$. Indeed give a selected bit probability $q=U_*/M_*$ of being one, keeping $p$ elsewhere. This single law sums to one on all words, for any fixed $q$. Apply arithmetic--geometric mean to the $V$ distinct words. The relative gain in their product of probabilities is $2^{M_*D_2(q\Vert p)}$. Fitting a common $q$ here bounds a set of distinct words. Fitting a different $q$ for each word would invalidate the argument.
+
+For example, let $J=O(\log n)$ cap the bit lengths of $n$ distinct consecutive states, and use all $V=n-J+1$ complete words. With $M,U$ now measured once on the whole segment,
+\[
+ \frac{\log_2 n}{J}
+ \le\alpha-\left(1-\frac{d+1}J\right)\frac Mn D_2(U/M\Vert p)+o(1).
+\]
+Indeed the full odd frequency is $p+O_Q((J+\log n)/n)$ by the log product and distinctness. Each position is eligible in at most $J-d-1$ words, with equality except for $O(J)$ boundary indices. Divide by $VJ$ in the summed estimate and use continuity of $mD_2(u/m\Vert p)$ on $0\le u\le m\le1$, extended by zero at $m=0$. In particular, if $d=o(J)$, $M\ge n/5$ and $U\le M/2$, the upper bound is $\alpha+\tfrac15\log_2\gamma+o(1)$. The condition on $U$ is additional. Counting mismatches does not supply it.
+
+\begin{theorem}\label{thm:flipobstruction}
+For all sufficiently large $n$ there are $\gg 2^{\alpha n}n^{-3/2}$ different words with $\lceil pn\rceil$ ones realized by positive, nonrepeating length-$n$ stretches staying at or above their initial height and ending strictly higher. Simultaneously for all $1\le d\le n/2$, these words have $M\ge n/16$ and $M D_2(U/M\Vert p)\le 5\log_2 n$. Thus the optimized gain on the entire word is at most polynomial, while $R/P$ is exponentially \emph{small}.
+\end{theorem}
+\begin{proof}
+Rotate fixed-count words after a minimum of the prefix sums $s_j-pj$. As in Lemma~\ref{lem:onerank}, at least $\binom n{\lceil pn\rceil}/n$ words have nonnegative prefix sums. For any given lag at most $2^{d+1+nH_2(1/16)}$ words have fewer than $n/16$ flips, by specifying the first $d+1$ bits and the flip positions. Here $H_2(1/16)<.34$ and $\alpha>.94$.
+
+Consider the list of all laws using one lag $d\le n/2$ and a fixed conditional weight $q=u/m$ on selected bits, $0\le u\le m\le n$, $m>0$. The list has $O(n^3)$ entries. For each, words on which its likelihood relative to $P$ exceeds $n^5$ have $P$-mass at most $n^{-5}$, since the new law sums to one. The union costs $O(n^{-2})$ in $P$-mass. Each word of our count has mass at least $2^{-\alpha n}$. Thus the excluded words are negligible, including the loss for small $M$ summed over all lags. The list includes $q=U/M$ for each surviving word and lag, giving the claimed bound on relative entropy by the product formula. In particular $U/M\to p$ uniformly, so $U/M\ge7/12$ eventually. Since $p^7(1-p)^5>2^{-12}$ by $3/5<p<16/25$ and monotonicity there, \eqref{eq:shearaffinity} gives the stated exponential loss.
+
+Realize each surviving word by positive lifts in its dyadic cylinder. Each pair of times through $n$ forbids at most one lift for equality since their affine slopes are different by unique factorization. Among the first $1+\binom{n+1}2$ lifts starting at or above $2^n$ one avoids all repeats. The prefix bound and positivity give the height claims.
+\end{proof}
+These examples have starting bit length $n+O(\log n)$. They leave open the arithmetic of a much longer history from a small seed. Lean checks the finite integer overlap inequality and the normalized split and squared affinity identities for integer weights as specified in the accompanying modules. The local period theorem, \eqref{eq:placement}, estimates on real weights and asymptotic conclusions are paper arguments.
 
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
