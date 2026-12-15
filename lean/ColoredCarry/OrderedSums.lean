@@ -138,9 +138,9 @@ theorem prime_shift {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime] [CharP R p
   rw [sub_pow_char, add_pow_char, add_pow_char, add_pow_char, add_pow_char] at hz
   simpa only [shiftDifference, pow_mul] using hz
 
-/-- Lifting the modular conclusion for a three-bit count. -/
-theorem lift_count (a b p : ℤ) (ha : 0 ≤ a ∧ a ≤ 3) (hb : 0 ≤ b ∧ b ≤ 3)
-    (hp : 3 < p) (h : p ∣ a-b) : a = b := by
+/-- Lifting the modular conclusion for counts up to B, including B = 28. -/
+theorem lift_count (a b p B : ℤ) (ha : 0 ≤ a ∧ a ≤ B) (hb : 0 ≤ b ∧ b ≤ B)
+    (hp : B < p) (h : p ∣ a-b) : a = b := by
   obtain ⟨k,hk⟩ := h
   rcases lt_trichotomy k 0 with hn | hz | hp'
   · have hm := mul_le_mul_of_nonneg_left (show k ≤ -1 by omega) (show 0 ≤ p by omega)
@@ -155,5 +155,85 @@ theorem lift_count (a b p : ℤ) (ha : 0 ≤ a ∧ a ≤ 3) (hb : 0 ≤ b ∧ b 
 #print axioms isolated_three_reset
 #print axioms prime_shift
 #print axioms lift_count
+
+/-- A four-term split across a two-step gap has an invariant weighted count.
+The following gap of three forces the terminal difference to be zero. -/
+theorem weighted_pair (a b u v : ℤ) (ha : a = -u)
+    (hu : -4 ≤ u ∧ u ≤ 4) (hv : -4 ≤ v ∧ v ≤ 4)
+    (h : 4*b = 3*a - 4*v) (hb : 8 ∣ b) :
+    b = 0 ∧ 3*u + 4*v = 0 ∧ (u = 0 ↔ v = 0) := by omega
+
+/-- The shifts tested in the weighted argument are just sums of k offsets
+from the support. Repetition of an offset is permitted. -/
+def offsetSum (J : List ℕ) : ℕ → ℕ → Prop
+  | 0, t => t = 0
+  | k+1, t => ∃ j ∈ J, ∃ s, offsetSum J k s ∧ t = s+j
+
+def shiftSum {R : Type*} [CommRing R] (X : R) : List ℕ → R
+  | [] => 0
+  | i :: is => X^i + shiftSum X is
+
+theorem shiftSum_vanish {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M]
+    (L : R →+ M) (X A : R) (J : List ℕ) (h : ∀ i ∈ J, L (A * X^i) = 0) :
+    L (A * shiftSum X J) = 0 := by
+  induction J with
+  | nil => simp [shiftSum]
+  | cons j js ih =>
+    rw [shiftSum, mul_add, map_add, h j (by simp), zero_add]
+    exact ih (fun i hi => h i (by simp [hi]))
+
+theorem shiftSum_frobenius {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime]
+    [CharP R p] (X : R) (J : List ℕ) :
+    (shiftSum X J)^p = shiftSum X (J.map (fun i => i*p)) := by
+  induction J with
+  | nil =>
+    have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
+    simp [shiftSum, hp]
+  | cons j js ih =>
+    rw [shiftSum, add_pow_char, ih, List.map_cons, shiftSum, pow_mul]
+
+/-- Dilation on a finite sumset, for lists of any size. Apply an additive
+functional on polynomials that reads the digit or weighted pair at each
+monomial. Values off the p-fold sumset can be chosen arbitrarily. -/
+theorem prime_shift_on_sumset {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime]
+    [CharP R p] {M : Type*} [AddCommGroup M] (L : R →+ M) (X : R)
+    (U V : List ℕ)
+    (h : ∀ t, offsetSum (U ++ V) (p-1) t →
+      L (X^t * (shiftSum X U - shiftSum X V)) = 0) :
+    L (shiftSum X (U.map (fun i => i*p)) - shiftSum X (V.map (fun i => i*p))) = 0 := by
+  let P := shiftSum X U - shiftSum X V
+  have iter : ∀ k l t : ℕ, k+l = p-1 → offsetSum (U ++ V) l t →
+      L (X^t * P^(k+1)) = 0 := by
+    intro k
+    induction k with
+    | zero =>
+      intro l t hl ht
+      rw [zero_add] at hl
+      rw [hl] at ht
+      simpa only [pow_one] using h t ht
+    | succ k ih =>
+      intro l t hl ht
+      have step : ∀ j ∈ U ++ V, L (X^t * P^(k+1) * X^j) = 0 := by
+        intro j hj
+        rw [mul_right_comm, ← pow_add]
+        apply ih (l+1) (t+j) (by omega)
+        exact ⟨j, hj, t, ht, rfl⟩
+      rw [pow_succ P (k+1), ← mul_assoc]
+      change L (X^t * P^(k+1) * (shiftSum X U - shiftSum X V)) = 0
+      rw [mul_sub, map_sub]
+      rw [shiftSum_vanish L X _ U (fun j hj => step j (List.mem_append.mpr (Or.inl hj))),
+          shiftSum_vanish L X _ V (fun j hj => step j (List.mem_append.mpr (Or.inr hj))),
+          sub_self]
+  have hp : 0 < p := (Fact.out : p.Prime).pos
+  have hz := iter (p-1) 0 0 (by simp) (by simp [offsetSum])
+  rw [Nat.sub_add_cancel hp, pow_zero, one_mul] at hz
+  unfold P at hz
+  rw [sub_pow_char, shiftSum_frobenius, shiftSum_frobenius] at hz
+  exact hz
+
+#print axioms weighted_pair
+#print axioms shiftSum_vanish
+#print axioms shiftSum_frobenius
+#print axioms prime_shift_on_sumset
 
 end ColoredCarry.OrderedSums
