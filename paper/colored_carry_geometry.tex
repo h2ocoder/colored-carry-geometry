@@ -3106,6 +3106,111 @@ When $D<0$ the multiplier condition implies no descent. Conversely, given no des
 
 For example, with $n=108,s=68$ the maximum relative discrepancy modulo 385 is below $3.45\cdot10^{-9}$ before the minimum-cycle test and below $4.31\cdot10^{-9}$ after it, by exact integer counts. This is a limitation on a sieve based on prefix counts and modest endpoint moduli. Resolution of the integral atom, and the regime of one fixed seed with $n$ much larger than its bit length, remain open.
 
+\section{Parity complexity of a narrow height shell}
+\label{sec:narrowshell}
+
+This argument applies to a single scalar trajectory, including
+arbitrary even runs. Suppose $x_0,\ldots,x_n$ are positive integer
+states in $[L,U]$, and take an integer $m\ge1$ with $U-L<2^m$.
+For every length-$k$ factor, $k\le m$, the ratio of its endpoints
+is $(3^s/2^k)P$ with $1\le P\le(1+1/(3L))^k$.
+Thus if
+\[
+ U^2(3L+1)^m<9L^2(3L)^m ,
+\]
+any two equal-length factors through length $m$ have odd counts
+differing by at most one. The number $p(k)$ of distinct factors
+then satisfies $p(1)\le2$ and $p(k+1)\le p(k)+1$ for $k<m$:
+two distinct right-special factors would have a longest common
+suffix $v$ preceded by opposite bits, producing the forbidden
+pair $0v0,1v1$. This is the usual balanced-word complexity
+argument (Lothaire, \emph{Algebraic Combinatorics on Words},
+Proposition 2.1.2).
+If $n\ge2m+1$, two of the at least $m+2$ length-$m$ factors
+must agree. Their starts are congruent modulo $2^m$ and
+lie in a range of width less than $2^m$, so the states coincide.
+
+\begin{theorem}[Residence in a factor-three shell]
+Suppose the $n+1$ states are distinct, $U\le3L$, and
+$m=\max(1,\lceil\log_2(U-L+1)\rceil)$.
+With $d=\lceil m/3\rceil$,
+\[
+ n+1\le d+(d+1)(2m+1)<(m+3)^2.
+\]
+Moreover, whenever
+\[
+ \frac{5m+4}{L}<
+ \exp[-10^{10}(1+\log(4m+3))],
+\]
+one has $n+1\le4m+3$. In particular the latter
+$O(\log L)$ bound holds uniformly for sufficiently large $L$.
+\end{theorem}
+\begin{proof}
+At most $d$ states are below $A=L+d$. On each contiguous
+remaining run, Bernoulli's inequality gives
+\[
+ (1+1/(3A))^m\le(1-m/(3A+1))^{-1}<A/L,
+\]
+since $mA\le3dA<d(3A+1)$.
+Hence the balance condition with lower endpoint $A$ holds,
+as $(U/A)^2(A/L)\le9L/A<9$. Every such run has at most
+$2m+1$ states, proving the first assertion.
+
+If two bottom states occur at distance $1\le r\le4m+3$,
+their endpoint ratio and the reciprocal correction product give
+$|3^s/2^r-1|\le(d+r)/L\le(5m+4)/L$.
+The multiplier is not one. For $s>0$ the real rational-field
+Matveev bound with two logarithms, height parameters $1,2$
+and exponent bound $4m+3$ gives the strict lower bound
+$\exp[-10^{10}(1+\log(4m+3))]$ (the case $s=0$ has gap
+at least $1/2$). Under the second hypothesis this is a
+contradiction. Any $4m+4$ consecutive states would thus
+contain at most one bottom state and have a core run of
+at least $2m+2$ states. Finally $m\le\log_2 L+2$, so the
+second hypothesis holds uniformly for all sufficiently large $L$.
+\end{proof}
+
+The elementary first bound suffices to exclude nontrivial primitive
+cycles whose maximum is at most three times their minimum,
+using the published cycle-size and log-gap premises cited
+in the ranked-valley argument. Indeed for a cycle of period $n$
+and $s$ odd inputs with minimum $L$, the theorem applied to
+the distinct $n$ inputs gives $n<(\log_2 L+5)^2$.
+The product identity and Rhin's estimate yield
+$(2s)^{-14}<n\log2-s\log3\le s/(3L)$, so
+$L<2^{14}n^{15}$ and $n<(19+15\log_2 n)^2$.
+This fails at $n=2^{20}$ and thereafter by monotonicity
+of $(19+15\log_2 n)/\sqrt n$. Hercher's odd-count bound
+with Ba\v{r}ina's verified range gives a period greater
+than $2^{20}$. No general cycle exclusion follows.
+
+The logarithmic scale is sharp uniformly over starting seeds:
+choose $n$ parity bits greedily to keep the homogeneous prefix
+multiplier in $[1,3)$ (choose one if it is below two).
+Lift its least nonnegative dyadic representative $r$
+to $x=r+n2^n$. All states are in $[x,3x)$:
+each homogeneous prefix multiplier is at most $3-2^{-n}$,
+and the correction product is at most
+$(1-n/(3x+1))^{-1}$ with $n/(3x+1)<2^{-n}/3$.
+The same estimate shows that on every nonempty subinterval a
+homogeneous multiplier below one, hence at most $1-2^{-n}$,
+gives an actual ratio below one, while a multiplier above one
+gives an actual ratio above one. All states are distinct.
+These seeds have $n+O(\log n)$ bits, not fixed starting height.
+For any fixed ratio strictly below three the irrational rotation
+of $\log_3 x_i$ modulo one, perturbed by $O(n/L)$, instead
+bounds the residence time uniformly as $L$ tends to infinity.
+
+The exact script \texttt{narrow\_shell\_balance.js} checked
+8190 binary words, 1275457 actual shell windows (overlapping
+observations are not independent), and eight legal lifts of
+length up to 1024. The wider example $3,5,8,4,2$ has the
+unbalanced parity word $1100$. The proof is not kernel-verified.
+See \texttt{Narrow-shell-balance.md} for the precise checks and
+limitations. A divergent orbit must leave each such shell
+quickly, but can return after excursions; the local bound
+does not settle either scalar problem.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
