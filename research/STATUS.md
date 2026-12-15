@@ -2,6 +2,15 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Prime cancellation under simultaneous prefix restrictions (15 December 2026)
+
+**Both scalar problems remain open.** [Proof audit, limits, experiments and CI links](Window-prime-cancellation.md) · [manuscript, Theorem 18.8 and §19](../paper/colored_carry_geometry.tex).
+
+* **One path.** For a length-$n$ word let $G=\gcd(H,|2^n-3^s|)$ be the part of the closing denominator cancelled by the carry. Rotations repeat the full observation. Across a mismatch the common part at distance $r\le n$ is less than $3^r$. Among $N$ successive starts taking $B$ different odd counts, at most $O_\theta(B(1+N/n))$ representatives have $G\ge3^{\theta n}$. Exact periods need no mismatches.
+* **Fixed counts.** A Fourier estimate gives pointwise endpoint equidistribution modulo integers coprime to 6. The reduced denominator is close in total variation to the law with mass $\varphi(d)/|2^n-3^s|$ at each divisor $d$. Both conclusions, with weaker rates, survive simultaneous prefix count bounds retaining at least $\exp(-n^{1/10})$ of the count class. This includes the necessary minimum-cycle test. The error does not resolve the integral atom or fixed small seeds.
+* **Lifts.** At positive odd density all words can have exclusive large primes at every position with $n+O(\log n)$ starting bits. This order of extra precision is sharp. These are paper proofs.
+* **Checks.** Four exact scripts reproduced byte for byte. The manuscript compiled twice to 83 pages. [CarryFrequency](../lean/ColoredCarry/CarryFrequency.lean) and [WindowDivisors](../lean/ColoredCarry/WindowDivisors.lean) verify the finite digit lemmas and common-divisor inequalities. [CI at 4943c31](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49475010441/job/152304345954) passed 1,062 jobs and 986 declarations in the axiom audit. Local kernel replay completed on 31 modules.
+
 ## Prime observations of individual branches (15 December 2026)
 
 **Both scalar problems remain open.** [Research note, proofs and recorded experiments](Prime-cuts.md) · [offline trace explorer](../experiments/prime_cuts.html) · [manuscript §18](../paper/colored_carry_geometry.tex).

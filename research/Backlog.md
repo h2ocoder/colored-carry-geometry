@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## From endpoint laws to small seeds (15 December 2026)
+
+[Results and audit](Window-prime-cancellation.md). Prime-power costs at one endpoint now admit a joint estimate under simultaneous prefix bounds. The order of extra bits for exclusive prime lifts is settled at positive odd density. The following questions remain.
+
+1. **Starting height.** Use $2^ny-3^sx=H$ with $1\le x\le 2^h$, $h\ll n$, to intersect a short terminal carry interval with the dyadic start constraint. Compare to counts before imposing a particular endpoint cut. Test counterexamples at the first supercritical count and on the recorded long positive segments. A small start is too rare for Theorem 19.5.
+2. **Full cancellation.** For $s=\lfloor n\log_3 2\rfloor$ at a putative minimum, study the exact integer quotient and all rotations. A relative asymptotic of $1/|D|$ for the integral atom is impossible when the predicted number tends to zero. Seek deterministic exclusion using both the numerator and the quotient. Do not count rotations as independent restrictions.
+3. **Independent review.** Audit the fixed-count Fourier sum over nonzero frequencies, the large-divisor tail and the inclusion-exclusion correction in Theorem 19.5. Extend Lean from the arithmetic inequalities to the rotation and finite product steps. For lifts test whether the rounding cost in the second moment can be reduced enough to close the coefficient gap from 3 to 2. Arbitrarily sparse words remain outside the new lift theorem.
+
 ## Prime observations and the cost of a trace (15 December 2026)
 
 [Results, audit and limitations](Prime-cuts.md). Every parity word of length $n$ has a lift of $n+O_Q((\log n)^2)$ bits with an exclusive prime at every position. The existence of these witnesses alone cannot force a growing word to turn down.
