@@ -22,7 +22,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator gives an asymptotic count of targets reached from a bounded starting class. Pairing adjacent parity windows and applying a two-term inequality of Evertse saves a fixed power over the single-window entropy bound. Three correlated observations give a stronger late-visit bound and a conditional recovery theorem for individual states. We also give a lower bound on parity mismatches without a height floor and apply it to all nontrivial rotations of primitive cycle words. Frequent polynomially bounded visits force a positive fraction of parity mismatches at every logarithmic lag. The resulting contraction of a probability affinity need not imply descent. Neither scalar problem is settled here.
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator gives an asymptotic count of targets reached from a bounded starting class. Pairing adjacent parity windows and applying a two-term inequality of Evertse saves a fixed power over the single-window entropy bound. Three correlated observations give a stronger late-visit bound and a conditional recovery theorem for individual states. We also give a lower bound on parity mismatches without a height floor and apply it to all nontrivial rotations of primitive cycle words. Frequent polynomially bounded visits force a positive fraction of parity mismatches at every logarithmic lag. The resulting contraction of a probability affinity need not imply descent. We derive an averaged Poisson law for ambiguities in prime residue traces and prove that in almost every short window each branch difference has a prime divisor absent from the other positions. Neither scalar problem is settled here.
 \end{abstract}
 \noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
 
@@ -2686,6 +2686,183 @@ See \texttt{Arithmetic-copy-budgets.md}. These elementary
 paper arguments are not newly kernel-verified. Both scalar
 problems remain open.
 
+\section{Prime observations of individual branches}\label{sec:primecuts}
+
+For the shortened map $T_Q$ on positive integers, with fixed positive odd $Q$, write
+$x_{i+1}=T_Q x_i$, $a_i=x_i\bmod 2$ and $z_i=2x_i+Q$. The doubled prospective outputs are $x_i$ and $3x_i+Q$. Their difference $z_i$ determines whether an odd modulus $M$ distinguishes the branches. We call the observation \emph{blind} at $i$ when $M\mid z_i$. For a prime $q$, the weight $\log q$ is additive under multiplication of moduli. Throughout this section $\log$ denotes the natural logarithm unless a base is specified.
+
+\subsection{What is learned from a residue trace}
+
+\begin{theorem}\label{thm:blindtrace}
+Fix a realized trace $(x_i\bmod M)_{0\le i\le n}$. If $b_M$ of the $n$ input positions are blind, exactly $2^{b_M}$ parity words are compatible with the trace. Each comes from one class modulo $M2^n$. Adding a full trace at a prime $q\nmid M$ resolves exactly $b_M-b_{Mq}$ additional bits.
+\end{theorem}
+\begin{proof}
+The observed next residue distinguishes the two possible parities precisely when the two doubled outputs differ modulo $M$, since $2$ is invertible. At a blind split either bit gives that same next residue. Thus the choices can be made separately. Combine the prescribed initial residue with the dyadic class of the chosen word by the Chinese remainder theorem. Actual iteration from any positive representative gives the trace by induction. Joint blindness is intersection.
+\end{proof}
+
+For example the first $108$ steps from $192751$ leave $20,4,0$ blind positions for $M=5,35,385$, respectively. The second prime resolves 16 additional bits, the third resolves four. This calculation uses the entire trace. Observing the initial residue alone leaves all $2^n$ words possible over the lifts.
+
+In a counting model, choose the initial residue uniformly and give the parity bits independent one-weight $p$. For $\gcd(M,6)=1$, both affine branches permute the residues. At each step the chance of blindness is $1/M$, even conditional on the preceding bits. Given the trace, the remaining bits keep their original product weights by Theorem~\ref{thm:blindtrace}. Thus the mean remaining entropy is $nH_2(p)/M$ bits. Neither temporal independence of blind events nor this mean on a particular orbit follows. The formula for the mean can fail at 3. For every fixed initial residue the trace and its blind bits encode the word bijectively. In particular $\sum_{\rm traces}2^{b_M}=2^n$ over the traces from that residue. In the uniform model with $\gcd(M,6)=1$, the entropy of the trace itself is $\log_2 M+n H_2(p)(1-1/M)$. The extra observations have an information cost.
+
+\subsection{A prime threshold for the averaged observation}
+
+Now let $M\to\infty$ with $\gcd(M,6Q)=1$. Write $E(x)=x/2$ and $O(x)=(3x+Q)/2$ on $\Z/M\Z$. Start uniformly on this ring and take independent branch bits of fixed one-weight $0<p<1$. Write $B_n$ for the number of visits in times $0,\ldots,n-1$ to the blind residue $b=-Q/2$. These visits are dependent.
+
+\begin{theorem}\label{thm:primepoisson}
+If $n/M\to\tau<\infty$, then $B_n$ converges in distribution to a Poisson variable of mean $\tau$. If $n/M\to\infty$, then $B_n/(n/M)\to1$ in probability. In particular the probability that the trace determines all the bits tends to $e^{-\tau}$ in the first regime and to zero in the second.
+\end{theorem}
+
+\begin{proof}
+Put $Pf=(1-p)f\circ E+p f\circ O$. Use the real $\ell^2$ norm with counting measure. First, on mean-zero functions
+\begin{equation}\label{eq:resolvent}
+ \|(I-P)^{-1}\|_{2\to2}\ll_p (\log M)^2 .
+\end{equation}
+Indeed, twice $\langle f,(I-P)f\rangle$ equals the weighted sum of $\|f-f\circ E\|_2^2$ and $\|f-f\circ O\|_2^2$ since both maps are permutations. The same individual norms work for their inverses. The map $(O\circ E)\circ(E\circ O)^{-1}$ translates by $Q/4$. Conjugating by $E^{-2}$ gives translation by $Q$. If $T_a$ is translation by $a$, then $E^{-1}T_a E=T_{2a}$. Reading a binary expansion gives every translation by $kQ$, $0\le k<M$, as a word of length $O(\log M)$ in these four generators. These are all translations. By telescoping, each squared translation difference is $O_p((\log M)^2\langle f,(I-P)f\rangle)$. The average over translations is $2\|f\|_2^2$ for mean-zero $f$. Cauchy--Schwarz and finite dimensionality prove \eqref{eq:resolvent}. Consequently every partial sum $\sum_{j=0}^{r-1}P^j$ has norm $O_p((\log M)^2)$ there, by multiplying the inverse by $I-P^r$.
+
+Write $u_j=P^j(b,b)$ and $d=\lfloor\log_3 M\rfloor$. By \eqref{eq:gapcarry}, $u_j=0$ for $1\le j\le d$, since $Q$ is invertible. Also the largest atom of $P^d(b,\cdot)$ is at most $(d+1)\max(p,1-p)^d$. Indeed the endpoint determines the gap carry modulo $M$, and that carry is strictly between zero and $M$. For a given odd count $s$ it determines the usual carry $C$ via $C_{0d}=2C+2^d-3^s$. This determines the original parity word by reduction of $3^s x+QC$ modulo $2^d$ and parity coding. Thus at most one word per count contributes. This argument counts all branch words by their integer realizations.
+
+Subtracting the uniform measure $\pi$, the row $P^d(b,\cdot)-\pi$ therefore has $\ell^2$ norm at most $\sqrt{(d+1)\max(p,1-p)^d}$. Apply the partial-sum estimate to $\mathbf1_{\{b\}}-1/M$ after the first $d$ steps. Including the initial zero returns gives
+\[
+ \Delta_M=\sup_{r\ge0}\left|\sum_{j=1}^{r}(u_j-1/M)\right|
+ \ll_p d/M+(\log M)^2\sqrt{(d+1)\max(p,1-p)^d}=o(1).
+\]
+This controls cumulative errors without a pointwise mixing assertion.
+
+Stationarity gives $\mathbb E B_n=n/M$. Summing $(n-j)(u_j-1/M)$ by parts gives
+$\operatorname{Var}B_n=(n/M)(1-1/M)+O((n/M)\Delta_M)$, proving the large-mean case. For any fixed $k\ge1$,
+\[
+ \mathbb E\binom{B_n}{k}
+ =\sum_{\substack{t\ge0,\ j_2,\ldots,j_k\ge1\\ t+j_2+\cdots+j_k<n}}
+       M^{-1}u_{j_2}\cdots u_{j_k}
+\]
+by the Markov property at successive specified visits. On every bounded interval the measures placing masses $1/M$ at $t/M$ and $u_j$ at $j/M$ converge weakly to length measure, the latter by the bound on $\Delta_M$. The product measures therefore give limit $\tau^k/k!$ on the indicated simplex, whose boundary has zero volume. These factorial moments determine the Poisson limit by the method of moments.
+\end{proof}
+
+\paragraph{Starting primes and the order of limits.}
+The same conclusions hold with the uniform initial law replaced by a probability vector $\nu$ with $(\log M)^2\|\nu-\pi\|_2=o(1)$. Indeed \eqref{eq:resolvent} gives cumulative discrepancy $o(1)$ for the first time factor $\Pr_\nu(X_t=b)$ replacing $1/M$ in the factorial moments, where $X_t$ is the current residue. Its total through time $n-1$ is $n/M+o(1)$. For the large-mean case the second binomial moment differs from $n(n-1)/(2M^2)$ by $o(1+n/M)$, by first summing the return probabilities and then summing the first factor by parts.
+
+For each fixed $M,n$, sample uniformly among primes up to $X$ and take $X\to\infty$ \emph{first}. By the prime number theorem in fixed arithmetic progressions \cite{davenport}, the initial residue is uniform among units independently of the odd dyadic starting class modulo $2^n$. Thus the first branch is odd and the remaining bits are independent fair bits by parity coding. The initial blind probability is at most $1/\varphi(M)$. After the first step the residue is uniform on the image of the units under a permutation, a law of norm $\varphi(M)^{-1/2}$. This suffices since $\varphi(M)\ge\sqrt M$ for odd $M$, by the prime-power formula. The subsequent $M,n$ limits therefore give the same result. No uniformity in growing progressions at finite $X$ is assumed.
+
+Finally take $M(y)=\prod_{5\le q\le y,\ q\nmid Q}q$ over primes. The prime number theorem gives $\log M(y)\sim y$. In either model the probability of complete recovery tends to zero for $y=(1-\epsilon)\log n$ and to one for $y=(1+\epsilon)\log n$, with fixed $0<\epsilon<1$. At the transition one must use the actual ratio $n/M(y)$ because of the prime jumps. These are ensemble limits. They give no deterministic threshold on a fixed integer orbit.
+
+\subsection{A bound on repeated prime divisors}
+
+The branch difference obeys $2z_{i+1}=3^{a_i}z_i+Q$. For $i<j$, put $d=j-i$ and $s=\sum_{r=i}^{j-1}a_r$. Then
+\begin{equation}\label{eq:gapcarry}
+ 2^d z_j=3^s z_i+Q C_{ij},\qquad
+ 2^d-1\le C_{ij}\le 3^d-2^d .
+\end{equation}
+Indeed $C_{ii}=0$ and $C_{i,j+1}=3^{a_j}C_{ij}+2^{j-i}$. In particular
+$\gcd(z_i,z_j)\mid Q C_{ij}$, with a nonzero right side even for pure halving. If $M$ is blind twice then $M\le Q(3^d-2^d)$. For $M>Q$ this gives $b_M\le1+n\log 3/\log(M/Q)$.
+
+This transfers the mismatch bound of Section~\ref{sec:overlap} to residue traces. Compare two length-$n$ input stretches with $m$ parity differences, and let $D$ count differences modulo $M$ in the $n+1$ states including the endpoints. Then
+\[
+ m\le 2D+b_M
+\]
+where blindness is measured on the first stretch. A parity disagreement between equal residues must give different next residues or occur at a blind position. Each unequal residue can be used on at most two sides. Thus in Corollary~\ref{cor:absolutelag}, for every sufficiently large odd $M$ (even varying with $n$), there are linearly many unequal residues at every lag considered there. The threshold for $M$ depends on the constants of that corollary.
+
+Let $S$ consist of finitely many primes. On $L$ consecutive inputs one has
+\begin{equation}\label{eq:reuse}
+ \sum_{q\in S} b_q\log q
+ \le \sum_{q\in S}\log q+
+      \sum_{d=1}^{L-1}(L-d)\log\!\big(Q(3^d-2^d)\big).
+\end{equation}
+Allow one occurrence of each prime. Its remaining occurrences number at most $\binom{b_q}2$. For each pair of times the product of the distinct common primes divides $Q C_{ij}$. This proves the inequality, also for pairwise coprime moduli. It measures repeated factors. For the number of bits resolved one must still use intersections as above.
+
+\begin{theorem}\label{thm:primesupport}
+Consider $n$ distinct positive states with no height cap. For any set $S$ of $s=o((\log n)^{3/2}/\log\log n)$ primes, remove from each $z_i$ all powers of primes in $S$. For every fixed $0<\epsilon<1$, at most $o(n)$ positions have remainder in any given set of at most $n^{1-\epsilon}$ integers. Both sets may depend on the segment. In particular, for $B=o((\log n)^{3/2})$, almost all $z_i$ have a prime factor greater than $B$.
+\end{theorem}
+\begin{proof}
+We may suppose $s\ge1$. In a block of length $L$, each pair has $O_Q(L/\log(2L))$ distinct common prime factors, since the product of $r$ distinct primes is at least $(r+1)!$. Counting repeated factors as in \eqref{eq:reuse}, now without weights, gives at most $s+O_Q(L^3/\log(2L))$ incidences. Take $L=\lceil(s\log(2s))^{1/3}\rceil$. Including a possible last partial block, this bounds the total by
+\[
+ O_Q\!\left(n s^{2/3}/(\log(2s))^{1/3}+s\right)
+     =o(n\log n/\log\log n).
+\]
+The last estimate follows by monotonicity or by splitting at $s=\log n$. Thus only $o(n)$ indices have more than $k=\lfloor\epsilon\log n/(12\log\log n)\rfloor$ such factors.
+
+Set $E=\lceil(\log n)^3\rceil$. The spacing bound with $M=q^E$ discards at most $O_Q(s+ns/E)=o(n)$ indices where any of the exponents is at least $E$. On the remaining indices at most $(1+sE)^k\le n^{\epsilon/2}$ specifications of the removed part are possible, using padded lists of prime and exponent pairs. Multiplying by $n^{1-\epsilon}$ and using distinctness finishes the proof. For the last assertion use $\pi(B)\ll B/\log(2B)$ for $B\ge2$ and take remainder one. The elementary prime estimate follows by bounding the product over $m<q\le2m$ by $\binom{2m}m$ and summing over dyadic intervals.
+\end{proof}
+The same conclusion holds for $x_i$ itself on the odd input positions, with $o(n)$ exceptions measured against the full segment. In the original affine formula, an odd first input makes the carry positive, and the same upper bound holds. Thus the proof applies to pairs of odd positions. This variant need not hold for arbitrary even inputs, as a long sequence of powers of two shows.
+
+\subsection{A different prime at each position of a window}
+
+Call a prime \emph{exclusive} at $i$ in a window if it divides $z_i$ but none of the other $z_j$ there. Its trace misses exactly that one bit. This definition concerns the divisors of the branch difference, not primality of the orbit states.
+
+\begin{theorem}\label{thm:exclusive}
+For some $c_Q>0$ put $L=\lfloor c_Q(\log n\log\log n)^{1/3}\rfloor$. In any segment of $n$ distinct positive states, all but $o(n)$ length-$L$ windows have an exclusive prime greater than $L^2$ at \emph{every} position.
+
+There is a longer-window version for low visits. Fix $A\ge1$ and $0<\beta<(1+1/A)/2$. For $L=\lfloor(\log n)^\beta\rfloor$ the same conclusion holds at every position with $x_i\le n^A$ in all but $o(n)$ windows. The other positions may be arbitrarily high.
+\end{theorem}
+\begin{proof}
+Fix the $L-1$ branch bits joining a window and a distinguished position $i$ in it. Any prime shared with some other position divides
+\[
+ D_i=\prod_{j\ne i} Q C_{\min(i,j),\max(i,j)}
+ \le Q^{L-1}3^{L(L-1)/2}.
+\]
+This positive integer depends only on the word and position. If the claimed prime is absent, every prime of $z_i$ belongs to the list of divisors of $D_i$ that are prime, enlarged by all primes up to $L^2$. Its size is $s=O_Q(L^2/\log L)$ by the factorial and prime estimates above. Every listed prime is at most $B=Q3^L+L^2$ by the individual carry bounds.
+
+For unrestricted height, take $E=\lceil B^3\rceil$. By spacing, the number of windows containing any index with $q^E\mid z_i$ for some prime $q\le B$ is $O_Q(LB(1+n/E))=o(n)$ for the first choice of $L$. Each remaining failure has at most $E^s$ possibilities for $z_i$ for fixed word and position. This value identifies the absolute index by distinctness, hence the window. The number of such windows is bounded by
+\[
+ L2^{L-1}\exp(O_Q(L^3/\log L))=o(n)
+\]
+upon choosing $c_Q$ sufficiently small.
+
+For the second assertion choose $0<\sigma<1/A$ with $2\beta(1-\sigma)<1$. If $\mathcal P$ is the list, the number of possible $z_i\le 2n^A+Q$ is at most
+\[
+ (2n^A+Q)^\sigma\prod_{q\in\mathcal P}(1-q^{-\sigma})^{-1}
+ \le O_Q(n^{A\sigma})\exp(O_\sigma(s^{1-\sigma})).
+\]
+This follows by summing inverse powers and bounding the $j$th prime below by $j+1$. The exponential factor and the cost $L2^{L-1}$ are both $n^{o(1)}$. This proves the second assertion without any assumption on the other heights.
+\end{proof}
+
+The exceptional windows cannot simply be omitted from the statement. For $Q=1$ in a three-position window with $x_0>0$, the first position has no exclusive prime of any size precisely when $z_0$ is a power of 3 or an odd power of 5. Consecutive gaps are coprime, and $C_{02}=3$ or $5$ according as $x_1$ is even or odd. Thus $z_0$ must be a power of that prime. The converse and the parity restriction follow by reducing the prime power modulo 8. For example $x_0=62$ gives gaps $125,63,95$.
+
+\subsection{When the prime exponents separate positions}
+
+Define the multiplicative rank of a list of positive integers as the rational rank of the matrix with rows indexed by the primes and columns $(v_q(z_i))_q$. Only finitely many rows are nonzero. Full column rank means that the only integral relation $\prod_i z_i^{e_i}=1$ is the trivial one.
+
+\begin{corollary}\label{cor:primerank}
+On any $n$ distinct consecutive positive states, the multiplicative rank of the $z_i$ is
+$\gg_Q(\log n)^{3/2}/\log\log n$. This remains true on any fixed positive fraction of the positions, with the constant also depending on the fraction.
+\end{corollary}
+\begin{proof}
+If this fails, take a sequence on which the ratio tends to zero. Choose $S$ indexing a basis of prime rows on the selected positions. The tuples of exponents on $S$ distinguish all selected values, since every other row is a linear combination of those rows. But in the proof of Theorem~\ref{thm:primesupport}, say with $\epsilon=1/2$, all but $o(n)$ positions have at most $n^{1/4}$ possible tuples on this $S$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:dominantprime}
+In a window of length $L$, suppose that for each $i$ in the window
+\[
+ z_i>\prod_{j\ne i}\gcd(z_i,z_j).
+\]
+Then each position has a different prime $q_i$ satisfying
+$v_{q_i}(z_i)>\sum_{j\ne i}v_{q_i}(z_j)$. In particular the window has full multiplicative rank. A sufficient condition is
+$\min_i z_i> Q^{L-1}3^{L(L-1)/2}$.
+\end{theorem}
+\begin{proof}
+If a prime power in $z_i$ has exponent bounded by the sum of the other exponents, it divides the product of the gcds. Indeed truncating every summand at the desired exponent preserves that lower bound. If this holds at every prime, $z_i$ divides the product, a contradiction. The resulting primes must be distinct. On their rows the square matrix is strictly diagonally dominant, so any nonzero relation fails in a row corresponding to a coefficient of maximal absolute value. The sufficient condition follows from \eqref{eq:gapcarry} and $\sum_{j\ne i}|i-j|\le L(L-1)/2$.
+\end{proof}
+Thus at most $L Q^{L-1}3^{L(L-1)/2}$ windows can fail among $n$ distinct states, by charging them to small values of $z_i$. This is $o(n)$ for $L=\lfloor c\sqrt{\log n}\rfloor$ with $c<\sqrt{2/\log3}$. For example in $(125,63,95)$ the prime 5 is shared, but its square occurs only at the first position. On the $108$ inputs starting at $192751$, exact integer elimination gives rank $108$ on $147$ prime rows. On the first $70$ inputs from $27$ the rank is only $47$.
+
+\subsection{Exclusive primes are compatible with every word}
+
+\begin{theorem}\label{thm:primelifts}
+For every sufficiently large $n$, every binary word of length $n$ is realized by a positive start of bit length at most $n+O_Q((\log n)^2)$ for which each of the $n+1$ gaps has an exclusive prime greater than $(n+1)^2$. The states are therefore distinct.
+\end{theorem}
+\begin{proof}
+Fix the word and let $r\in[0,2^n)$ be its dyadic representative. Take
+$x_0=r+2^n u$ with $K\le u<2K$ and $K=\lceil\exp(C(\log n)^2)\rceil$, for a sufficiently large constant $C$. At position $i$ the gap is $A_i+B_i u$, with $A_i>0$ and $B_i=2^{n-i+1}3^{s_i}$ where $s_i$ counts earlier ones. Divide both coefficients by their gcd. The resulting value $Y_i$ is at least $K$ and divisibility by any $d$ occurs for at most one residue of $u$ modulo $d$. This division handles possible fixed factors of 3.
+
+For absence of the required prime at $i$, all prime factors of $Y_i$ must lie in the fixed list $\mathcal P$ from Theorem~\ref{thm:exclusive} with $L=n+1$. Its size is $O_Q(n^2)$. A listed factor above $K^{1/4}$ occurs for at most a fraction $O_Q(n^2 K^{-1/4})$ of the lifts, by summing $1/q+1/K$. Otherwise multiplying factors with multiplicity until reaching $K^{1/4}$ gives a divisor $d$ in $[K^{1/4},K^{1/2}]$. For $\delta=1/\log n$, the fraction of lifts with such a divisor supported on the list is at most
+\[
+ \sum_d 2/d\le 2K^{-\delta/4}
+    \prod_{q\in\mathcal P}(1-q^{-1+\delta})^{-1}.
+\]
+For $j\le |\mathcal P|$ we have $j^\delta=O_Q(1)$. The $j$th prime is at least $j+1$, so the logarithm of the product is bounded by a constant times the harmonic sum through $|\mathcal P|$. This costs $O_Q(\log n)$. Choosing $C$ large gives failure probability $o(1/n)$ at each position. The union bound proves the assertion, uniformly over the word. No independence of positions was used.
+\end{proof}
+Some extra precision is necessary at this threshold. For the all-zero word, $x_0=2^n x_n$ and the last gap must exceed $(n+1)^2$.
+
+The primes in Theorems~\ref{thm:exclusive} and \ref{thm:dominantprime} are found from the observed states. Specifying them and their traces has a cost. The argument gives no unconditional gain in the count of unknown starting integers. The Lean module \texttt{PrimeCuts} checks the blind split, the hidden mismatch implication, a positive carry with the upper bound, common divisibility bounds and the multiplicative form of \eqref{eq:reuse}. The trace count, the Poisson law and the asymptotic arguments are paper proofs.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
@@ -2694,6 +2871,7 @@ A possible further direction is to bound zero-sum subset counts or the geometry 
 \paragraph{Reproducibility and status.} The accompanying standard-library Python program enumerates the cells, verifies all accepted words by direct iteration, and checks the finite lift formula. The original census accompanies draft 0.1; the complementary-product experiment was executed for draft 0.2. Lean kernel replay checks the discrete subcritical return proof, scalar parity and complementary results, rational block congruence in numerator coordinates, the finite counting and reciprocal estimates, and uniform distortion and contraction. The Lean modules also check endpoint residues, complete-run algebra, finite arc estimates, the determinant lemma and the signed trace identity. Theorem~\ref{thm:ranked} uses an external verification and a separate rational certificate. The window results use an external Diophantine theorem. The full proofs, including the new bounds in Sections~\ref{sec:visitpacking}--\ref{sec:agreements}, have not been formalized. The entropy estimates \eqref{eq:entropycount} and \eqref{eq:bridge}, their summability consequences, the critical code example and the local projector counts are paper arguments. The full 2-adic, Hausdorff, and rationality-preservation statements are not yet formalized. This is a working research manuscript, not a refereed publication. A fuller literature review, independent mathematical review, and confirmation of authorship are required before submission. The manuscript was developed with AI assistance.
 
 \begin{thebibliography}{99}\small
+\bibitem{davenport} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L.~Montgomery, Springer, 2000.
 \bibitem{terras} R.~Terras, A stopping time problem on the positive integers, \emph{Acta Arithmetica} 30 (1976), 241--252. \href{https://doi.org/10.4064/aa-30-3-241-252}{doi:10.4064/aa-30-3-241-252}.
 \bibitem{bohm} C.~B\"ohm and G.~Sontacchi, On the existence of cycles of given length in integer sequences like $x_{n+1}=x_n/2$ if $x_n$ even, and $x_{n+1}=3x_n+1$ otherwise, \emph{Atti Accad. Naz. Lincei Rend. Cl. Sci. Fis. Mat. Natur.} 64 (1978), 260--264.
 \bibitem{lagarias} J.~C.~Lagarias, The set of rational cycles for the $3x+1$ problem, \emph{Acta Arithmetica} 56 (1990), 33--53. \href{https://doi.org/10.4064/aa-56-1-33-53}{doi:10.4064/aa-56-1-33-53}.
