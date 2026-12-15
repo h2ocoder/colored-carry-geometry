@@ -2,6 +2,10 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## CI repair in progress (15 December 2026)
+
+[Actual failed job](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49623031585/job/152823217426) at b9b60a48 reported invalid recursive rewrite arguments in DropSum.lean (lines 51, 80), so the audit was not reached and two theorem prints included sorryAx. Replaced the recursive rewrites with equation simplification in all three affected sites, pending CI. The previous successful job 152815821552 at 3c93a822 built 1081 targets and audited 1327 declarations within the standard allowlist. Do not treat the new DropSum results as verified until the repair passes build and audit.
+
 ## Open-window growth without cyclic cancellation (15 December 2026)
 
 [Proof](Open-window-charge.md) · [Exact checks](../experiments/open_window_charge.js) · [Output](../experiments/open_window_charge_results.txt). The exact identity `2(4T(x)+1)=3^a(4x+2)` gives a common growth correction on both branches. Paying the leading weighted-window boundary (345) and the 69 missing terminal starts extends the shared-lift bound to a distinct open segment: for at least 114,208,327,604 inputs, with floor between 2^71 and 2376*2^60 and no multiples of three, non-descent requires m lambda/N < 0.130316. No proof forces such a gap on an escaping orbit. Paper proof; old mass reused, exponent and new arithmetic checked; no new Lean claim.

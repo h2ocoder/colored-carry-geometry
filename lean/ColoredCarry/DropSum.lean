@@ -48,7 +48,7 @@ theorem oddSum_gap (w : ℕ → Bool) (x y : ℤ) (k : ℕ)
     obtain ⟨u, hu, hg⟩ := prefix_gap w k x y hx' hy'
     have he : u = 2*t := mul_left_cancel₀ (by positivity : (2:ℤ)^k ≠ 0) (hu.symm.trans ht')
     rw [he] at hg
-    rw [oddSum, oddSum w y, revCarry]
+    simp only [oddSum, revCarry]
     cases w k <;> simp [digit] <;> nlinarith
 
 theorem fullSum_gap (w : ℕ → Bool) (x y : ℤ) (k : ℕ)
@@ -77,11 +77,11 @@ theorem revCarry_inj (w v : ℕ → Bool) (k : ℕ) (hc : oddCount w k = oddCoun
   | succ k ih =>
     obtain ⟨z,hz⟩ := pow_three_odd (oddCount w k)
     obtain ⟨t,ht⟩ := pow_three_odd (oddCount v k)
-    rw [revCarry, revCarry v] at hr
+    simp only [revCarry] at hr
     have hb : w k = v k := by
       by_contra hne
       cases hw : w k <;> cases hv : v k <;> simp [hw, hv, digit] at hne hr <;> omega
-    rw [oddCount, oddCount v, hb] at hc
+    simp only [oddCount, hb] at hc
     have ha : oddCount w k = oddCount v k := Nat.add_right_cancel hc
     rw [hb,ha] at hr
     intro i hi

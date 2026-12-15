@@ -12,7 +12,7 @@ The quarter shift removes the need for a cyclic reciprocal cancellation or a sep
 
 ## Pay for open window boundaries
 
-Take N distinct inputs x_0,...,x_(N-1), all >=m, none divisible by three, and suppose 2^71<=m<2376*2^60. The terminal state is positive but need not be distinct. Define h, c, E, W, J, gamma, G, r and V as in [Shared-lifts](Shared-lifts.md), with K=70 and beta=1.07. Only starts i=0,...,N-K have a complete window. The earlier local transfer argument gives retained mass <2^17.48: it needs only the starting interval, distinctness, the common forbidden ternary lift, and the floor through the window, not closure. We reuse the recorded exact mass, and recheck its exponent (not a fresh transfer run).
+Take N distinct inputs x_0,...,x_(N-1), all >=m, none divisible by three, and suppose 2^71<=m<2376*2^60. The terminal state is positive but need not be distinct. In proving the non-descent restriction, assume x_N>=x_0 (otherwise descent is already proved); in particular the terminal state also obeys the floor m. This is needed for the last complete window's terminal shell. Define h, c, E, W, J, gamma, G, r and V as in [Shared-lifts](Shared-lifts.md), with K=70 and beta=1.07. Only starts i=0,...,N-K have a complete window. The earlier local transfer argument gives retained mass <2^17.48: it needs only the starting interval, distinctness, the common forbidden ternary lift, and the floor through the window, not closure. We reuse the recorded exact mass, and recheck its exponent (not a fresh transfer run).
 
 Put d_j equal to the number of complete windows containing j. Then
 $$\sum_{i=0}^{N-K}V_i=\frac{\beta}{r}\sum_{j<N}d_j w_j+
