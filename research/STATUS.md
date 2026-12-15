@@ -2,6 +2,15 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Existence of a nontrivial positive cycle (15 December 2026)
+
+[Lean closure theorem](../lean/ColoredCarry/ResonantClosure.lean) · [Exact counts over divisors](Clock-join.md) · [Mixed blocks and the cycle minimum](Mixed-blocks.md) · [Equal blocks](Block-clock.md)
+
+* For positive $s$ and $D=2^n-3^s>0$, a word closes at its own modulus iff it occurs in a positive integer return. This is proved in Lean, including the prescribed parity, with [build and axiom audit](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49578020963/job/152661340360). The starting representative of the modular witness need not be the integer start. The period need not be minimal.
+* [Pooled lifts](Pooled-lifts.md), [branch nullity](Branch-nullity.md) and [distinct lifts](Distinct-lifts.md) test the limits of transition data. A primitive 38-bit nonreturn passes the one-branch bound at every starting residue. A meet-in-the-middle count gives exact minimum rational denominators 77 at $(38,16)$ and 39,409 at $(46,29)$. Individual prime tests can have many solutions while their intersection is empty.
+* Two equal-size blocks with a common odd count admit spacing, resultant and height bounds. The mixed-length argument uses a lower bound on the number of distinct parity factors near the minimum. At the particular 38-digit length and odd count in [the proof](Mixed-blocks.md), the 2,179 starts around the minimum have distinct next 1,054 bits if integral. With a cut into types $(1054,665)$ and $(485,306)$, integrality would require at least 6,715,125 distinct long layouts. The short layouts can vary independently. The cut is an extra restriction. The long example uses rational bounds for logarithms.
+* These are auxiliary notes and reproducible experiments. Only the closure bridge in this update was checked in Lean. Excluding all other primitive returns, and controlling nonperiodic escape, remain open here.
+
 ## Transition tensors, closed walks and trace recovery (15 December 2026)
 
 [Manuscript §§24–26](../paper/colored_carry_geometry.tex) · [Transition tensor](Transition-tensor.md) · [Adjacent witnesses](Transition-witnesses.md) · [Closed-flow proof](Resonant-flow.md) · [Interlacing certificate](Interlacing.md).
