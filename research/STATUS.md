@@ -2,6 +2,18 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Odd density, heights and period exclusions (15 December 2026)
+
+[Construction rule and proof](Odd-density.md) · [Exact period census](../experiments/odd_density.py) · [All six script outputs](../experiments/cycle_restriction_results.txt)
+
+For the shortened map let $n$ be the primitive period, $s$ the odd count, $m$ the minimum and $\lambda=n\ln2-s\ln3$. Using the verified floor $2^{71}$, a weighted 68-step count gives **$2^{71}\lambda/n<0.128$**. Unique coordinates $(n,s)=i(10439860591,6586818670)+j(103768467013,65470613321)$ must satisfy $14i<15j$, hence $i\le j$ below period 1,723,564,774,651. Compared with the earlier 0.15176 test at the same fixed floor this removes four of 34 possible periods through $2^{40}$ and 21 of 141 through $2^{41}$. The smallest survivor is still 114,208,327,604. Its minimum would be below $2384\cdot2^{60}$. Verifying convergence up to that target would imply period at least 217,976,794,617. No claim that any surviving count pair is realized or that these exclusions are new in the literature.
+
+* [Cycle spread](Cycle-spread.md) gives 19 strict bounds on the frequency of high inputs. More than one in 125 must exceed $3m$ at any period and more than one in 80 must exceed $4m$ through period $2^{4096}$. The all-period result uses a published two-logarithm bound.
+* [Uniform transfer](Uniform-phase-transfer.md) gives $m\lambda/n<0.1505$ with the actual minimum. [The finite count](Exact-phase-transfer.md) gives a cap below 0.130 in its stated range. [The limiting three-state count](Asymptotic-phase-transfer.md) bounds the asymptotic ratio to the mechanical extremum by less than 0.9632 using the published large-height exponent.
+* [An even-step identity](Shift-floor.md) excludes a narrow interval of starting values at the 38-digit counts, with no hypothesis about the next steps beyond a failed prefix.
+
+Paper proofs with exact finite arithmetic checks. No new Lean verification. Neither general cycle exclusion nor escape is settled.
+
 ## Shared endpoints on a single odd-return set (15 December 2026)
 
 [Proof and limits](Merged-endpoint-budget.md) · [Experiment](../experiments/merged_budget.py) · [Output](../experiments/merged_budget_results.txt). Grouping 20-bit prefixes by odd count and ternary endpoint, with one common suffix, reduces the collective bound above 3 times 2^123 from 0.016392 to **0.014167**. This gives a conditional drop when the homogeneous multiplier is at most 1/1.0144 on a distinct segment of eligible inputs. No forced drop or universal cycle conflict. [Lean CI](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49614167102/job/152791367004) verified the translated interval and abstract image count. The dynamical bound remains a paper proof with exact arithmetic.
