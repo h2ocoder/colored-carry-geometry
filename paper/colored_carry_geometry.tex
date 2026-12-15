@@ -22,7 +22,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator gives an asymptotic count of targets reached from a bounded starting class. Pairing adjacent parity windows and applying a two-term inequality of Evertse saves a fixed power over the single-window entropy bound. Three correlated observations give a stronger late-visit bound and a conditional recovery theorem for individual states. We also give a lower bound on parity mismatches without a height floor and apply it to all nontrivial rotations of primitive cycle words. Frequent polynomially bounded visits force a positive fraction of parity mismatches at every logarithmic lag. The resulting contraction of a probability affinity need not imply descent. We derive an averaged Poisson law for ambiguities in prime residue traces and prove that in almost every short window each branch difference has a prime divisor absent from the other positions. Neither scalar problem is settled here.
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator gives an asymptotic count of targets reached from a bounded starting class. Pairing adjacent parity windows and applying a two-term inequality of Evertse saves a fixed power over the single-window entropy bound. Three correlated observations give a stronger late-visit bound and a conditional recovery theorem for individual states. We also give a lower bound on parity mismatches without a height floor and apply it to all nontrivial rotations of primitive cycle words. Frequent polynomially bounded visits force a positive fraction of parity mismatches at every logarithmic lag. The resulting contraction of a probability affinity need not imply descent. We derive an averaged Poisson law for ambiguities in prime residue traces and prove that in almost every short window each branch difference has a prime divisor absent from the other positions. We bound prime cancellation across overlapping windows and give a distribution law for rational cycle denominators under simultaneous prefix count restrictions. Neither scalar problem is settled here.
 \end{abstract}
 \noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
 
@@ -2862,6 +2862,249 @@ For $j\le |\mathcal P|$ we have $j^\delta=O_Q(1)$. The $j$th prime is at least $
 Some extra precision is necessary at this threshold. For the all-zero word, $x_0=2^n x_n$ and the last gap must exceed $(n+1)^2$.
 
 The primes in Theorems~\ref{thm:exclusive} and \ref{thm:dominantprime} are found from the observed states. Specifying them and their traces has a cost. The argument gives no unconditional gain in the count of unknown starting integers. The Lean module \texttt{PrimeCuts} checks the blind split, the hidden mismatch implication, a positive carry with the upper bound, common divisibility bounds and the multiplicative form of \eqref{eq:reuse}. The trace count, the Poisson law and the asymptotic arguments are paper proofs.
+
+\subsection{How much extra precision is needed for a growing word?}
+
+\begin{theorem}\label{thm:denseprimelifts}
+In Theorem~\ref{thm:primelifts}, if the word has $s\ge\epsilon n$ ones for fixed $\epsilon>0$, the bit bound improves to
+\[
+ n+3\log_2 n+3\log_2\log n+O_{Q,\epsilon}(1).
+\]
+For $Q=1$ some words require at least $n+2\log_2 n-O(1)$ bits, even at $s=\lfloor n\log_3 2\rfloor$.
+\end{theorem}
+\begin{proof}
+Use the same lifts with $K=\lceil n^3(\log n)^3\rceil$, sampling $u$ uniformly in $[K,2K)$. Since $A_i$ is odd, $\gcd(A_i,B_i)=3^{b_i}$ for some $b_i\le s_i$. Thus
+\[
+ Y_i\ge K\,2^{n-i+1}3^{s_i-b_i}.
+\]
+Except at most once, $\log Y_i\gg_\epsilon n$. Indeed for $n-i>s/4$ the power of two suffices. Otherwise $s_i\ge 3s/4$ and there cannot be two such indices $i<j$ with $b_i,b_j\ge s/2$, since then \eqref{eq:gapcarry} gives $3^{s/2}\le Q3^{j-i}\le Q3^{s/4}$.
+
+At each index use its fixed list $\mathcal P$ of $O_Q(n^2)$ primes as in Theorem~\ref{thm:primelifts}. For each listed prime test its first power above $K$. The chance that any such power divides its $Y_i$ anywhere is $O_Q(n^3/K)=o(1)$ by the single-residue bound. Outside this event, failure at $i$ implies
+\[
+ V_i=\sum_{p\in\mathcal P}\ \sum_{a\ge1,\ p^a\le K}
+      (\log p)\,\mathbf 1_{p^a\mid Y_i}=\log Y_i .
+\]
+Take expectations over all lifts. Mertens' estimate $\sum_{p\le x}\log p/p=\log x+O(1)$ gives
+\[
+ \mathbb E V_i\le \sum_{p\in\mathcal P}\frac{\log p}{p-1}
+            +O_Q(n^2\log K/K)\le(2+o(1))\log n.
+\]
+For the last inequality split at $n^2\log n$ and use the size of the list above this point. For the second moment each pair of powers $d,e$ contributes divisibility probability at most $1/\operatorname{lcm}(d,e)+1/K$. Distinct primes cost at most the squared prime sum, equal primes cost
+\[
+ \sum_{p\le K}(\log p)^2\sum_{a\ge1}(2a-1)p^{-a}
+ \ll(\log K)^2 .
+\]
+The total rounding cost is $O_Q(n^4(\log K)^2/K)$. Thus the sum of failure probabilities away from the possible single exception, excluding the discarded event, is
+$O_{Q,\epsilon}((\log n)^2/n+n^3(\log K)^2/K)=o(1)$.
+At the exception use the first moment and $\log Y_i\ge\log K$ to get at most $2/3+o(1)$. Some lift succeeds.
+
+For the lower bound take $0^{n-s-1}1^s0$ with $1\le s<n$. All positive starts are $2^{n-s-1}(2^s(2u+1)-1)$, $u\ge0$. The final gap is $3^s(2u+1)$, so $2u+1>(n+1)^2$ is necessary. Taking $s=n-1$ also gives an example with no descent below the start for large $n$.
+\end{proof}
+
+\section{Prime cancellation in scalar windows}\label{sec:windowcuts}
+
+For a word $w$ of length $n$ with $s$ ones use $H(w)$ and $D=2^n-3^s$ from \eqref{eq:weights}. Put
+\[
+ G(w)=\gcd(H(w),|D|),\qquad q(w)=|D|/G(w).
+\]
+Thus $q$ is the reduced denominator of the rational periodic point. For $s>0$ the integer $D$ is coprime to 6. Even when $s=0$, $D$ is odd. For an actual segment with $Q=1$,
+\[
+ G(w)=\gcd(x_{i+n}-x_i,|D|).
+\]
+Indeed $2^n(x_{i+n}-x_i)=H(w)-D x_i$. A prime power dividing $D$ cancels precisely when the endpoints agree modulo that power. We first control reuse along one path, then count all words with one prescribed multiplier.
+
+\subsection{A deterministic bound for overlapping returns}
+
+Write $w_i=a_i\ldots a_{i+n-1}$ and $G_i=G(w_i)$ in any binary sequence. Sliding one step with $a_i=a_{i+n}$ rotates the word and leaves $G_i$ unchanged, by $2H(\operatorname{rot}w)=3^{a_i}H(w)+a_iD$ (the all-zero case is immediate). Take one representative per stretch joined by these rotations. In particular all indices $i$ with $a_i\ne a_{i+n}$ can be used together, as the last indices of their stretches.
+
+\begin{theorem}\label{thm:cancelpack}
+For representatives $i<j$ with $r=j-i\le n$,
+\[
+ \gcd(G_i,G_j)<3^r .
+\]
+For any set $I$ of representatives of diameter at most $n$, with $D_i=2^n-3^{s(w_i)}$,
+\begin{equation}\label{eq:cancelbudget}
+ \prod_{i\in I}G_i\le
+ \operatorname{lcm}_{i\in I}|D_i|\,
+ \prod_{i<j\text{ in }I}\gcd(G_i,G_j)
+ \le \operatorname{lcm}_{i\in I}|D_i|\,3^{\sum_{i<j\text{ in }I}(j-i)} .
+\end{equation}
+Consequently, among $N$ successive starts with $B$ different odd counts, the number of representatives with $G_i\ge3^{\theta n}$ is $O_\theta(B(1+N/n))$ for fixed $\theta>0$.
+\end{theorem}
+\begin{proof}
+Write $w_i=uP$ and $w_j=Pv$, with $|u|=|v|=r$. The discarded and arriving words differ, since a mismatch intervenes. Rotate $uP$ to $Pu$. If $u,v$ have the same count $t$, the two carries are $3^t H(P)+2^{n-r}H(u)$ and $3^t H(P)+2^{n-r}H(v)$. Their common cancellation divides $H(u)-H(v)$ by oddness. This is nonzero since the length and count together with the carry determine the dyadic starting residue, hence the word. Each carry lies in $[0,3^r-2^r]$ by induction. For unequal counts with difference $\delta>0$, subtract the closing denominators. The common cancellation divides $3^\delta-1$ after removing a power of 3, since the larger count is positive. These arguments also show coprimality at distances one and two. At distance two the unequal-count differences give only 2 or 8, and the equal-count distinct suffixes are $01,10$. Distance three is possible, as $011000110$ has width-six cancellations $5,1,1,5$.
+
+For each prime the largest exponent is covered by the lcm in \eqref{eq:cancelbudget}. Pairing its index with every other index covers all remaining exponents. For the final assertion we may take $0<\theta\le1$. Set $k=\lceil 2/\theta\rceil$. In a block of $1+\lfloor n/\binom{k}{2}\rfloor$ starts, $k$ such representatives of the same count would give a product at least $3^{2n}$, whereas the bound is strictly smaller, since $|D_i|<3^n$. Partition the starts into these blocks.
+\end{proof}
+
+\begin{corollary}\label{cor:typicalmismatch}
+Suppose the one-frequency of a single infinite sequence tends to $p\in(0,1)$. For each large $N$ consider pairs $0\le i<N/4$, $3N/4\le j<N$ with $a_i\ne a_j$. There are $(2p(1-p)+o(1))N^2/16$ such pairs. Outside $o(N^2)$ pairs, the reduced denominator of $a_i\ldots a_{j-1}$ satisfies
+\[
+ \frac{\log q}{j-i}=\max(\log 2,p\log3)+o(1).
+\]
+\end{corollary}
+\begin{proof}
+The count follows by multiplying the two marginal counts in opposite classes. The maximum absolute prefix count error through $N$ is $o(N)$, so for each lag $n=j-i$ all these counts are $pn+o(N)$ uniformly. Hence $B=o(N)$ for each of the $O(N)$ lags. Theorem~\ref{thm:cancelpack} gives $\log G=o(n)$ in proportion, by applying each fixed positive threshold. Away from $p=\log_3 2$ the larger power dominates. At equality exclude lags with $\|n\log_3 2\|<1/N$, where $\|\cdot\|$ denotes distance to an integer. There are $o(N)$ such lags, since their minimum spacing tends to infinity by irrationality. On the others $|D|\gg 2^n/N$. This proves convergence in proportion, equivalently the displayed assertion by a diagonal choice of errors.
+\end{proof}
+
+This statement needs no independence or height hypothesis. The mismatch qualification matters. On a cycle the true period and its multiples have no such mismatches. The conclusion controls rational closures of subwords and gives no bound on the real growth of the orbit.
+
+\subsection{A prescribed endpoint at a prescribed odd count}
+
+Fix $0<\epsilon<1/2$, $\epsilon n\le s\le(1-\epsilon)n$. Here and below the word is uniform among the $\binom ns$ possibilities. The hypothesis fixes its multiplier before any arithmetic observation. Conditioning on sums of adjacent variables to obtain Fourier decay also appears in Tao's analysis of the Syracuse offset modulo powers of 3 \cite{tao}. Here the variables are parity bits. Invertibility of both 2 and 3 permits the digit count below.
+
+\begin{theorem}\label{thm:carrymix}
+Let $M>1$ be coprime to 6. Put
+\[
+ L=\lceil\log_4 M\rceil,\quad R=\left\lfloor\frac{\lfloor n/4\rfloor}{L+1}\right\rfloor,\quad
+ c=-\log(1-2\epsilon(1-\epsilon)\sin^2(\pi/13)).
+\]
+For every $a$ modulo $M$,
+\begin{equation}\label{eq:pointmix}
+ |M\Pr(H(w)\equiv a\bmod M)-1|
+ \le (n+1)\big[(1+12e^{-cR/2})^L-1\big].
+\end{equation}
+The relative error is $O_\epsilon(e^{-c'\sqrt n})$ for $M\le e^{\sqrt n}$ with some $c'>0$. For each $A>0$ it is $O_{\epsilon,A}(n^{-A})$ for $M\le\exp(c_{\epsilon,A}n/\log n)$ with a sufficiently small positive constant $c_{\epsilon,A}$.
+\end{theorem}
+\begin{proof}
+First use independent bits of probability $p=s/n$ for one. In $\Z/M\Z$ put $Y(w)=2^{-|w|}H(w)$, and for a random length-$m$ word put
+\[
+ F_m(a,k)=\mathbb E[\mathbf 1_{s(w)=a}e_M(kY(w))],\qquad
+ e_M(t)=\exp(2\pi\mathrm{i}t/M).
+\]
+Take $m=\lfloor n/2\rfloor$ or $\lceil n/2\rceil$. Read disjoint pairs from the end, leaving an initial singleton if needed. A pair with $b$ ones acts on the incoming value by $y\mapsto(3^b y+H(\mathrm{pair}))/4$. For $b=1$ its two equally likely carries are 1 and 2. With $k_0=k\ne0$, write $h_j$ for the centered integer representing $k_j/4$, and $k_{j+1}=3^{b_j}h_j\bmod M$. Given all ordered pair counts and any singleton, the orders of mixed pairs are independent. Averaging such an order costs the absolute factor $|\cos(\pi h_j/M)|$.
+
+Let $I_j=\mathbf 1_{13|h_j|\ge M}$, $V=\sum I_j$ and
+$Z=\prod_j\cos(\pi/13)^{I_j\mathbf 1_{b_j=1}}$.
+Conditioning on counts gives $\sum_a |F_m(a,k)|\le\mathbb E Z$. Since $I_j$ is known before reading $b_j$, the conditional expected factor in $Z^2e^{cV}$ is at most one. Thus Cauchy--Schwarz gives
+\[
+ \sum_a |F_m(a,k)|^2\le(\mathbb E Z)^2\le\mathbb E e^{-cV}.
+\]
+
+Fix a count path. In a block of $L+1$ pairs the $L$ transitions have digits
+\[
+ d_j=(4h_{j+1}-3^{b_j}h_j)/M\in\{-6,\ldots,6\}.
+\]
+A nonzero digit requires $I_j+I_{j+1}\ge1$, so there are at most two nonzero digits per large frequency in the block. The digits determine the starting $h$. For equal digits, subtracting recurrences shows that $4^L$ divides the starting difference, whose absolute value is $<M\le4^L$. In particular the all-zero digit vector belongs only to frequency zero.
+
+There are at least $R$ disjoint such blocks. For each block its starting frequency permutes the nonzero residues as $k$ varies. For $R\ge1$, H\"older's inequality with $R$ factors gives, writing $V_t$ for the block sums,
+\[
+ \sum_{k\ne0}e^{-cV(k)}
+ \le\prod_{t=1}^R\left(\sum_{k\ne0} e^{-c R V_t(k)}\right)^{1/R}
+ \le (1+12e^{-cR/2})^L-1=:B .
+\]
+The last bound sums over all nonzero digit vectors by support. For $R=0$ use $M-1\le13^L-1$. Taking expectations shows $\sum_{k\ne0}\sum_a|F_m(a,k)|^2\le B$.
+
+Now split $w=uv$ into the two halves of lengths $m_1,m_2$. The affine composition gives
+\[
+ F_n(s,k)=\sum_b F_{m_1}(s-b,3^b2^{-m_2}k) F_{m_2}(b,k),
+\]
+where the sum is over feasible counts in the second half. Apply Cauchy--Schwarz jointly over feasible $b$ and nonzero $k$. Each frequency multiplier is a unit, so $\sum_{k\ne0}|F_n(s,k)|\le B$. The mass of the modal binomial count $s$ is at least $1/(n+1)$. Divide by that mass and use Fourier inversion, permuting frequencies by $2^n$ to pass back to $H$. The two ranges follow from $R\gg n/(L+1)$ in those ranges for large $n$ and $(1+x)^L\le e^{Lx}$.
+\end{proof}
+
+For a prescribed start $x$ and endpoint $y$ in the residue ring use $a=2^ny-3^sx$. A fixed prefix and suffix outside the free word simply apply a unit affine transformation to $H$, since its count is fixed. Compatible prime-power requirements at this same endpoint cost the logarithm of their lcm up to a vanishing error in the mixing range. This counts words. A specific positive integer seed already selects a single word.
+
+\subsection{The joint cancellation law}
+
+\begin{theorem}\label{thm:gcdlaw}
+Keep the count hypotheses and take $1\le D_0\le e^{Kn}$ coprime to 6 for fixed $K>0$. Let $G=\gcd(aH+b,D_0)$ with $\gcd(a,D_0)=1$, and $G_*=\gcd(U,D_0)$ with $U$ uniform modulo $D_0$. For some $\beta,c_0>0$ depending only on $\epsilon,K$,
+\[
+ \sum_{g\mid D_0} g^\beta\big|\Pr(G=g)-\Pr(G_*=g)\big|
+ \ll_{\epsilon,K} e^{-c_0\sqrt n}.
+\]
+In particular the reduced denominator $q$ of a periodic word has, for $D_0=|2^n-3^s|$, total variation distance $O_\epsilon(e^{-c_0\sqrt n})$ from the law $\Pr(q_*=d)=\varphi(d)/D_0$ on divisors $d$ of $D_0$.
+\end{theorem}
+\begin{proof}
+Put $\Delta(m)=|\Pr(m\mid aH+b)-1/m|$. M\"obius inversion bounds the weighted sum by
+$\sum_{m\mid D_0}2^{\omega(m)}m^\beta\Delta(m)$, since each squarefree quotient $m/g$ contributes at most $m^\beta$. Here $\omega$ counts different prime factors. For $0<t<1$,
+\begin{equation}\label{eq:rankinwindows}
+ \sum_{m\mid D_0}2^{\omega(m)}m^{-t}
+ \le\prod_{p\mid D_0}(1+2/(p^t-1))\le\exp(O_{t,K}(n^{1-t})),
+\end{equation}
+by bounding the $j$th prime below by $j+1$ and using $\omega(D_0)=O_K(n)$.
+
+For all divisors $m$ set $\ell=\min(n,\lfloor\log_3 m\rfloor)$. In the independent-bit model of Theorem~\ref{thm:carrymix}, fix the prefix before the last $\ell$ bits. The required count forces the suffix count. Since $H(uv)=3^{s(v)}H(u)+2^{|u|}H(v)$ and $0\le H(v)<3^\ell\le m$, at most one suffix attains the prescribed residue and count. Its probability is at most $(1-\epsilon)^\ell$. Dividing by the binomial mass gives
+\[
+ \Delta(m)\ll_\epsilon(n+1)m^{-\lambda},\qquad
+ \lambda=\min\{1,-\log(1-\epsilon)/\max(K,\log 3)\}.
+\]
+Choose $\beta=\min(1/8,\lambda/4)$. Up to $e^{\sqrt n}$ the relative bound in Theorem~\ref{thm:carrymix} and \eqref{eq:rankinwindows} with $t=1-\beta$ cost $\exp(-c'\sqrt n+O(n^\beta))$. Between that cutoff and $X=\exp(c_{\epsilon,1}n/\log n)$, use $\Delta(m)\le 2/m$ for large $n$ and $t=3/4$. This costs $O(\exp(-\sqrt n/8+O(n^{1/4})))$. Above $X$ use the suffix bound with $t=\lambda/2$. This costs
+\[
+ O\big((n+1)X^{-\lambda/4}\exp(O(n^{1-\lambda/2}))\big)
+ \ll e^{-c_0\sqrt n}.
+\]
+Finally $D_0/G_*$ has the claimed law by counting residues.
+\end{proof}
+
+For periodic words this yields
+\[
+ \mathbb E\log G=\sum_{p^a\parallel D_0}
+        \frac{(1-p^{-a})\log p}{p-1}+O_\epsilon(e^{-c_0\sqrt n})
+ =O_\epsilon(\log n).
+\]
+Use $\log g\ll_\beta g^\beta$, then split the prime sum at $n$ and use $\log D_0=O(n)$. The total variation conclusion and logarithmic mean persist on restricting to primitive words, also sampled up to rotation. Indeed a period $d\mid n$ with $d<n$ forces count $sd/n$ in its first copy. Its fraction is at most $(n+1)\exp(-(n-d)h(s/n))$ by the binomial entropy bounds with natural logarithms and binary entropy $h$. Sum over $d\le n/2$, use $\log G=O(n)$ and note that all primitive necklaces have $n$ rotations with constant $G$.
+
+An additive estimate cannot decide whether $q=1$. Already at $(n,s)=(5,3)$ all ten words have $q=5$ whereas the comparison law gives mass $1/5$ to $q=1$. More generally, when $\binom ns/|D|\to0$, even one integral word would exceed the predicted count by an unbounded factor. In this regime a relative asymptotic at that atom is impossible. The finite digit and two common-divisor arguments are formalized in \texttt{CarryFrequency} and \texttt{WindowDivisors}. The analytic estimates and asymptotic consequences are paper proofs.
+
+\subsection{Conditioning on the entire prefix profile}
+
+A word that could close at its minimum must obey a growth restriction at every prefix. The next result permits simultaneous lower and upper bounds at all times, with no independence hypothesis on the surviving bits.
+
+\begin{theorem}\label{thm:barriercuts}
+With the hypotheses of Theorem~\ref{thm:gcdlaw}, write $S_j$ for the first $j$ bits' sum and $z=n^{1/10}$. Impose deterministic integer bounds
+\[
+ E=\{l_j\le S_j\le u_j\text{ for all }0\le j\le n\},
+ \qquad \Pr(E)\ge e^{-z}
+\]
+in the fixed-count ensemble. Uniformly in the bounds, the following hold for some $c_1>0$ depending only on $\epsilon,K$.
+\begin{enumerate}
+\item For $1<M\le e^z$ coprime to 6 the maximum over residues $v$ of
+$|M\Pr(H\equiv v\bmod M\mid E)-1|$ is $O_\epsilon(e^{-c_1 z})$.
+\item The total variation distance of $G$ conditioned on $E$ from $G_*$ is $O_{\epsilon,K}(e^{-c_1 z})$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Replace the lower bounds by their running maxima and the upper bounds by their future minima. This preserves $E$ since $S_j$ is nondecreasing. Choose $k=\lfloor z\rfloor$ disjoint intervals $[a,b]$ of $\ell=\lfloor n^{1/4}\rfloor$ steps, with at least $\lfloor n/(3k)\rfloor$ steps before the first and between consecutive intervals. For each nonempty subset $J$ of these intervals let $E_J$ drop the tests at times strictly interior to its intervals. The alternating sum
+\[
+ \sum_{\varnothing\ne J}(-1)^{|J|+1}\mathbf 1_{E_J}
+\]
+equals $\mathbf 1_E$ except when all outside tests pass and \emph{each} interval contains a failure. There the error has absolute value one. Indeed a word passing outside enters precisely the terms whose $J$ contains all failed intervals.
+
+In that exceptional case each $S_a$ lies in
+$[l_b-\ell,l_b)$ or $(u_a-\ell,u_a]$, by the endpoint tests and monotonicity. Under independent bits of probability $s/n$, exposing the intervals in order leaves a fresh gap of length $\gg n/k$ before each. The largest binomial atom in this gap is $O_\epsilon(\sqrt{k/n})$ by Stirling's bounds. Conditioning successively through the preceding interval and finally dividing by the count mass bounds the error probability by
+\[
+ (n+1)(C_\epsilon\ell\sqrt{k/n})^k \le e^{-c_2 z\log n}
+\]
+for some $c_2>0$ and all sufficiently large $n$.
+
+For each $E_J$ fix one of its freed intervals and condition on all outside bits. Its count is forced, the internal word is uniform at that count, and $E_J$ is already decided. The probability that this count is outside $[\epsilon\ell/2,(1-\epsilon/2)\ell]$ is at most $(n+1)2e^{-c_\epsilon\ell}$ by the independent-bit exponential tail bound before conditioning on the total. Otherwise Theorem~\ref{thm:carrymix} applies within the interval, by the unit affine formula for the outer words. Since $M\le e^z$, it bounds the relative error by $O_\epsilon(e^{-c_3 n^{1/8}})$. The exceptional count costs at most $M$ times its probability. Thus each
+\[
+ \big|M\Pr(E_J,\ H\equiv v\bmod M)-\Pr(E_J)\big|
+\]
+has the same exponential bound. Summing over at most $2^k$ terms, adding $(M+1)e^{-c_2 z\log n}$ and dividing by $\Pr(E)$ proves the first assertion, even with error $O_\epsilon(e^{-c_4 z\log n})$.
+
+For the second assertion apply the unweighted inversion bound of Theorem~\ref{thm:gcdlaw}. Through $m\le e^{64z}$ the first assertion suffices. Its proof with this fixed multiple of $z$ is unchanged, and \eqref{eq:rankinwindows} with $t=15/16$ costs $\exp(O_K(n^{1/16}))$. For larger $m$ bound the conditional divisibility probability by the unconditional one divided by $\Pr(E)$. From $e^{64z}$ up to $X$ of Theorem~\ref{thm:gcdlaw}, the cost is at most
+\[
+ O\left(e^z\sum_{\substack{m\mid D_0\\m>e^{64z}}} 2^{\omega(m)}/m\right)
+ \le \exp(-3z+O_K(n^{1/16})).
+\]
+Above $X$ the suffix bound used there absorbs the factor $e^z$ as well.
+\end{proof}
+
+\begin{corollary}\label{cor:minbarrier}
+Both conclusions hold after imposing
+\[
+ 3^{S_j}/2^j\ \ge\ \min(1,3^s/2^n)\qquad(0\le j\le n).
+\]
+For $D>0$ this is necessary for a positive cycle started at its minimum. For $D<0$ the conclusions also hold for words whose least positive dyadic representatives do not fall below their starts during these $n$ steps.
+\end{corollary}
+\begin{proof}
+Some rotation has $S_j\ge js/n$ throughout, by cutting at a minimum of the centered prefix sums. Thus at least $1/n$ of all words satisfy the displayed bounds. On a positive cycle the product of the affine corrections $1+1/(3x_i)$ over odd steps is $2^n/3^s$. Each prefix uses at most that product, proving necessity at a minimum.
+
+When $D<0$ the multiplier condition implies no descent. Conversely, given no descent from $x$, the logarithm of the correction product through any prefix is at most $n/(3x)$. For $1\le j\le n$ the nonzero form $S_j\log 3-j\log 2$ has absolute value $\gg n^{-C}$ for some fixed $C$ by Baker and W\"ustholz \cite{bakerw} (the zero-count case is immediate). Thus any additional surviving starts have $x=O(n^{C+1})$. The least positive representatives are distinct integers, so the extra mass relative to the multiplier survivors is exponentially small by $\binom ns\ge e^{nh(s/n)}/(n+1)$. Even after multiplying by $M\le e^z$ it is negligible.
+\end{proof}
+
+For example, with $n=108,s=68$ the maximum relative discrepancy modulo 385 is below $3.45\cdot10^{-9}$ before the minimum-cycle test and below $4.31\cdot10^{-9}$ after it, by exact integer counts. This is a limitation on a sieve based on prefix counts and modest endpoint moduli. Resolution of the integral atom, and the regime of one fixed seed with $n$ much larger than its bit length, remain open.
 
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.

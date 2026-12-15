@@ -1,0 +1,250 @@
+{
+  "holes": [
+    {
+      "n": 16,
+      "s": 10,
+      "surviving": 525,
+      "signed_sum": 528,
+      "outside_valid_but_failing_every_hole": 3
+    },
+    {
+      "n": 16,
+      "s": 11,
+      "surviving": 961,
+      "signed_sum": 970,
+      "outside_valid_but_failing_every_hole": 9
+    }
+  ],
+  "integer_comparison": [
+    {
+      "n": 3,
+      "s": 2,
+      "multiplier_survivors": 1,
+      "additional_integer_survivors": 1,
+      "last_additional_seed": 1,
+      "integral_closures": 3
+    },
+    {
+      "n": 4,
+      "s": 3,
+      "multiplier_survivors": 2,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 0
+    },
+    {
+      "n": 5,
+      "s": 4,
+      "multiplier_survivors": 3,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 0
+    },
+    {
+      "n": 6,
+      "s": 4,
+      "multiplier_survivors": 3,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 3
+    },
+    {
+      "n": 7,
+      "s": 5,
+      "multiplier_survivors": 7,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 0
+    },
+    {
+      "n": 8,
+      "s": 6,
+      "multiplier_survivors": 12,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 0
+    },
+    {
+      "n": 9,
+      "s": 6,
+      "multiplier_survivors": 12,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 3
+    },
+    {
+      "n": 10,
+      "s": 7,
+      "multiplier_survivors": 30,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 0
+    },
+    {
+      "n": 11,
+      "s": 7,
+      "multiplier_survivors": 30,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 11
+    },
+    {
+      "n": 12,
+      "s": 8,
+      "multiplier_survivors": 85,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 3
+    },
+    {
+      "n": 13,
+      "s": 9,
+      "multiplier_survivors": 173,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 0
+    },
+    {
+      "n": 14,
+      "s": 9,
+      "multiplier_survivors": 173,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 0
+    },
+    {
+      "n": 15,
+      "s": 10,
+      "multiplier_survivors": 476,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 3
+    },
+    {
+      "n": 16,
+      "s": 11,
+      "multiplier_survivors": 961,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 0
+    },
+    {
+      "n": 17,
+      "s": 11,
+      "multiplier_survivors": 961,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 0
+    },
+    {
+      "n": 18,
+      "s": 12,
+      "multiplier_survivors": 2652,
+      "additional_integer_survivors": 0,
+      "last_additional_seed": null,
+      "integral_closures": 3
+    }
+  ],
+  "counts": [
+    {
+      "n": 12,
+      "s": 7,
+      "modulus": 385,
+      "surviving": 113,
+      "original": 792,
+      "missing": 280,
+      "relative_error": "657/113",
+      "ceil_error_times_10power12": 5814159292036
+    },
+    {
+      "n": 12,
+      "s": 8,
+      "modulus": 385,
+      "surviving": 85,
+      "original": 495,
+      "missing": 303,
+      "relative_error": "137/17",
+      "ceil_error_times_10power12": 8058823529412
+    },
+    {
+      "n": 24,
+      "s": 15,
+      "modulus": 385,
+      "surviving": 58040,
+      "original": 1307504,
+      "missing": 0,
+      "relative_error": "705/1451",
+      "ceil_error_times_10power12": 485871812544
+    },
+    {
+      "n": 24,
+      "s": 16,
+      "modulus": 385,
+      "surviving": 108950,
+      "original": 735471,
+      "missing": 0,
+      "relative_error": "10319/21790",
+      "ceil_error_times_10power12": 473565855898
+    },
+    {
+      "n": 60,
+      "s": 37,
+      "modulus": 385,
+      "surviving": 1037706226947780,
+      "original": 23385332420868600,
+      "missing": 0,
+      "relative_error": "7669261909/207541245389556",
+      "ceil_error_times_10power12": 36952954
+    },
+    {
+      "n": 60,
+      "s": 38,
+      "modulus": 385,
+      "surviving": 290838337577435,
+      "original": 14154280149473100,
+      "missing": 0,
+      "relative_error": "4332508035/58167667515487",
+      "ceil_error_times_10power12": 74483098
+    },
+    {
+      "n": 108,
+      "s": 68,
+      "modulus": 385,
+      "surviving": 6600364781178559566294401077,
+      "original": 654629373949897261119923778465,
+      "missing": 0,
+      "relative_error": "28433813009813646692/6600364781178559566294401077",
+      "ceil_error_times_10power12": 4308
+    },
+    {
+      "n": 108,
+      "s": 69,
+      "modulus": 385,
+      "surviving": 12889454614422529463270057028,
+      "original": 379495289246317252823144219400,
+      "missing": 0,
+      "relative_error": "5414657668555614004/1074121217868544121939171419",
+      "ceil_error_times_10power12": 5042
+    },
+    {
+      "n": 192,
+      "s": 121,
+      "modulus": 385,
+      "surviving": 2933326497795067238134493783759703850133812162814907,
+      "original": 515681828337035593591636797781617969160914277352707200,
+      "missing": 0,
+      "relative_error": "19780237081093088390584371704458421/38095149322013860235512906282593556495244313802791",
+      "ceil_error_times_10power12": 1
+    },
+    {
+      "n": 192,
+      "s": 122,
+      "modulus": 385,
+      "surviving": 5755624322673986775645514596593422922333169291683759,
+      "original": 300109916491225632336116497069630129593646833541329600,
+      "missing": 0,
+      "relative_error": "2648334252312957804299176006952701671/5755624322673986775645514596593422922333169291683759",
+      "ceil_error_times_10power12": 1
+    }
+  ]
+}
