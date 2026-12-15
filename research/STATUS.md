@@ -2,6 +2,20 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Constructing paths into a proposed minimum (15 December 2026)
+
+[Backward constructor and bounds](Inverse-layers.md) · [Run the tool](../experiments/inverse_layers.py) · [Minimum and CRT](Reverse-anchor.md) · [Ternary addresses](Reverse-addresses.md).
+
+* Every positive target divisible by three has just one ancestor at depth $d$, namely $2^d y$. For other targets a proposed inverse word with $r$ odd steps specifies a single target residue modulo $3^r$. One further ternary digit excludes a multiple-of-three ancestor. A fixed local pattern can be repeated on both sides of arbitrarily large integer targets without closing. For an actual cycle the affine defect must vanish.
+* For a fixed proposed minimum, a **proper** incoming segment of $d$ shortened steps with $r$ odd inputs has at most 1, 2, 1 and 6 possible ancestors respectively at $(d,r)=(7,4),(9,5),(27,17),(512,323)$. The first two bounds are attained locally. The endpoint interval and parity test give $O(d^{H_2(p)}/\sqrt{\log d})$ possibilities for $r=\lfloor pd\rfloor$, $p=\log_3 2$.
+* At the specified 38-digit period and total odd count, any incoming word with 156 odd steps determines at most one cycle minimum. For an explicit incoming pattern with 143 odd inputs all 1,522,591 candidates fail, by a forbidden ternary digit or a forward drop within 291 steps. Across all local odd counts at depth 512, fewer than $10^{-20}$ of words satisfying the reverse leading-power inequalities survive the combined necessary bounds. The remaining upper bound is still of order $10^{133}$. No period exclusion follows.
+
+## Distinct trajectories and moving intervals (15 December 2026)
+
+[Moving intervals](Band-capacity.md) · [Entropy and prediction](rec_entropy.md) · [Factor complexity](return_complexity.md) · [Interior records](interior_records.md).
+
+On $N$ distinct consecutive inputs a target of ratio 3 below a fixed multiple of $N^2$, with total variation of the logarithm of its lower endpoint $o(N/\log N)$, must miss at least $N/10-o(N)$ times. The forced exit in the proof concerns the multiplicative comparison in an enlarged interval. The quadratic lower and upper limit ratio, when both limits are positive and finite in the liminf and limsup sense, must exceed 5.7544. The entropy result also gives a height-weighted inequality with no regularity assumption. These are paper proofs with exact checks. No new Lean verification. Escape and nontrivial integer cycles both remain open.
+
 ## Sparse mixed-modulus unsigned-gap observations (15 December 2026)
 
 [Paper proof](Sparse-gap-CRT.md) · [equal-modulus census](../experiments/sparse_gap_crt.js) · [varying-modulus census](../experiments/sparse_gap_variable_moduli.js). For length L>=2 and k>=3, combine all gap residues modulo 2^k with gap residues modulo varying m_t coprime to six. Let N=2^(k+L), M=lcm(m_t), g_ij=gcd(m_i,m_j). The exact overlap costs are K0=lcm_(i<j)(g_ij/gcd(g_ij,3^(j-i)-1)), K1=lcm_(i<j, j-i odd)g_ij. Every realized record has at most two classes modulo NM; exactly 4M/K0+4M/K1 records have two. Each parity path is solved by affine inversion and generalized CRT. Two adjacent samples modulo M have precisely the same fibers as the complete odd-modulus gap trace, namely eight pairs. One sample or disjoint prime samples leave 8M pairs; even-lag samples cannot resolve the alternating exceptional phases. For ordinary integer starts when both costs equal M, the first collision apart from 1,2 is at B-1,B with B=M*2^(k+2 floor(L/2)-1). This is an exact joint count, not an independence model or a forced recurrence argument.
