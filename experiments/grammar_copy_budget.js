@@ -26,7 +26,7 @@ function check(){
    vals.push({events:e,weighted_floor:Number(weight/scale),rules:reached.size});
   }
   // Starts in (0,2^m] give pairwise different m-bit words, even with no cap between visits.
-  for(let m of [2,3,4,5,6,8,10,12,16,24,32,48,64]){if(m>n)continue;let set=new Set(),V=0;for(let i=0;i+m<=n;i++)if(a[i]<=1n<<BigInt(m)){let f=w.slice(i,i+m);A(!set.has(f),"low visit factor injection");set.add(f);V++}let nonterminal=rules.filter(r=>r.u!==undefined).length;A(V<=nonterminal*(m-1),"low visit grammar bound");lowVisitChecks++;lowVisitWindows+=V}
+  for(let m of [2,3,4,5,6,8,10,12,16,24,32,48,64]){if(m>n)continue;let set=new Set(),V=0;for(let i=0;i+m<=n;i++)if(a[i]<=1n<<BigInt(m)){let f=w.slice(i,i+m);A(!set.has(f),"low visit factor injection");set.add(f);V++}let nonterminal=vals[0].events-1;A(V<=nonterminal*(m-1),"low visit grammar bound");lowVisitChecks++;lowVisitWindows+=V}
   segments++;steps+=n;maxN=Math.max(maxN,n);if(tag)examples.push({tag,n,seed_bits:a[0].toString(2).length,peak_bits:Math.max(...a.map(x=>x.toString(2).length)),forward:vals[0],reverse:vals[1]});
  }
  for(let i=2;i<=1800;i++){let x=BigInt(i),a=[x],s="",seen=new Set(a);for(let j=0;j<512;j++){let b=x%2n,y=b?(3n*x+1n)/2n:x/2n;if(seen.has(y))break;s+=String(b);a.push(y);seen.add(y);x=y}if(s)inspect(grammar(s),a,i===27?"seed 27":i===703?"seed 703":"")}
