@@ -1944,6 +1944,99 @@ Diophantine bound and an executed finite certificate, not Lean.
 Arbitrary small-first-label motifs, general cycles and divergence
 remain open.
 
+\subsection{Finiteness under bounded repeat-compressed complexity}
+A repeat-compressed presentation of an expanding word is
+$U_1^{t_1}\cdots U_r^{t_r}$, with nonempty expanding base words $U_j$
+and positive exponents. Its budget is the sum of the base label counts
+rather than the expanded label count. Labels and exponents are unrestricted.
+The following results use the fixed-dimensional $S$-unit estimate
+\cite{evertse}: a nondegenerate sum of at most a fixed number of integer
+$\{2,3\}$-units is at least a positive constant times the largest term
+to the power $1-\epsilon$. Constants are ineffective.
+
+For a same-clock pair $M,M'$ of combined budget $J$ and multiplier
+$N=3^S$, let $N_j,D_j,c_j$ be the coefficients of every listed base
+in both presentations, and set
+$P=\prod_j N_j$, $Q=\prod_j(N_j-D_j)$, so $0<Q<P\le N^2$.
+For the cuts of the compressed blocks of $M$, with prefix-dyadic
+times suffix-ternary products $E_0=N,E_r=D$, its carry $c$ satisfies
+\[
+ Qc=\sum_j\frac{Q}{N_j-D_j}c_j(E_{j-1}-E_j).
+\]
+Here only the blocks of $M$ are summed but the product $Q$ includes
+the bases of both words. Expand every quotient as a product of binomials
+and every base carry as its raw signed monomial terms. This is a sum of
+integer $\{2,3\}$-units with the number of terms bounded solely by $J$.
+Exactly one term is odd, namely $PN/3$, obtained from the first block,
+the first cut product and the odd choice in each factor. All other terms
+are even. The same holds for $Qc'$. Thus for $X$ a positive power of
+three and $Y$ a positive power of two, $Q(Yc'-Xc)$ has the unique odd
+term $-XNP/3$. Delete vanishing subsums, none of which can contain
+that term, and apply the stated $S$-unit estimate. It gives
+\[
+ |Yc'-Xc|\ge C_{J,\epsilon}(XN)^{1-\epsilon}N^{-2\epsilon}.
+\]
+For a single consecutive distinct record with contraction length $v$,
+take $X=3^vN$, $Y=4^vD$. Positivity gives
+$(4/3)^v>(N/D)/3>(4/3)^{S/6}/3$ since $K\le3S/2$.
+Thus $v>S/6-4$ and with $\epsilon=1/50$ the preceding
+bound gives $(Yc'-Xc)/\gcd(c,c')^2\ge C_J N^{1/12}$.
+Only finitely many clock sizes can meet the necessary determinant
+bound from the preceding section for each fixed budget.
+
+\begin{theorem}[Finiteness for repeated compressed windows]
+For each fixed $J$, among consecutive distinct copies of identical
+paired projective windows under the fully flanked single-even hypotheses,
+if the total repeat-compressed budget of the two copies is at most $J$,
+only finitely many integer initial states realize such a repetition.
+\end{theorem}
+\begin{proof}
+Let $X/Y$ be the homogeneous multiplier of the entire first window,
+including its final contraction, with $X=3^T$, $Y$ a power of two.
+Let $H$ be the minimum normalized valley in that copy, $b$ the number
+of its expanding stretches and $\lambda$ the common scale. Then
+\[
+ 0<\frac{\lambda}{X/Y}-1
+   =\prod_{i=1}^{b}(1+c_i/(N_i y_i))-1
+   \le(2^b-1)/H.
+\]
+For any corresponding motif pair, $F_i=Yc_i'-Xc_i>0$ and
+$F_i/(Xc_i)$ is the displayed distortion. The monomial bound with
+$N=N_i\le X$ and $c_i<N_i$ gives $H\le C_{J,\epsilon}'X^{4\epsilon}$.
+
+For the opposing inequality start at a first-copy valley attaining
+$H$ and follow the rotated full window into the second copy.
+Its total odd count is again $T$, and its compressed budget is at
+most $J$. Use logarithmic height $L(x)=\log_2(6x+2)$. One
+complete expanding run of length $a$ has $a\le L(x)$ and
+$L(x')\le3L(x)$. Hence a base of $\ell$ labels has odd count
+$S_U\le3^\ell L(x)$ in its first copy. Its reduced shift
+$m/q$ is unchanged by repetition, with $q\le N_U$, $m\le q$.
+Integrality of $t$ copies implies
+$D_U^t\mid qx+m\le N_U(x+1)$, so
+$t S_U\le F_\ell L(x)$ with $F_\ell=2\cdot3^\ell+1$, and
+the ending height is at most $G_\ell L(x)$ with $G_\ell=1+2F_\ell$.
+Contraction clusters decrease height and $4^v\mid z$ at the
+initial peak, implying $v\le L(z)/2$.
+There are at most $J$ compressed blocks and at most $J$
+contraction clusters. It follows that
+$T\le J(F_J+1)G_J^J L(H)=C_J^*L(H)$.
+Thus $H\ge X^\delta/8$ for $\delta=1/(2C_J^*)>0$.
+Choosing $\epsilon=\delta/8$ in the preceding upper bound
+bounds $X$ in terms of $J$. There are then finitely many expanded
+words and contraction lengths. For each such pair of records,
+$\lambda$ is determined and the positive affine carry of the
+full first window forces at most one initial state. 
+\end{proof}
+This proves a qualitative complexity obstruction, not that all trajectories
+contain consecutive equal paired records. In particular the
+fixed-dimensional constants cannot be assumed uniform in a growing budget.
+See \texttt{Repeat-compressed-projective-windows.md}
+for the exact one-cut carry-gcd compression law, the explicit
+two-label sweep through $S=100$ (304192 ordered pairs, no qualifying
+determinants), and exact algebra and raw-prefix replay checks. These
+are paper proofs, not newly kernel-verified results.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
