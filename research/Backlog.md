@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the rotation invariant (15 December 2026)
+
+1. For a putative primitive positive integer cycle, target a **nonzero within-group difference** modulo $D$ using [the three-bit graph](Context-order.md). The [rotation formula](Rotation-gap.md) gives the exact denominator defect once a word is specified. Recovering it is different from proving it must be nontrivial. Check any proposed local criterion against [the near-critical family](Near-prime.md).
+2. Combine [gap rectangles](Gap-lattice.md) with the exact inverse carry decoder. In the 1,539-step example determine which of the two relaxed pairs modulo $D/167$ are attainable. More generally test the same gap variables across overlapping specifications. A nonempty box by itself is insufficient.
+3. Formalize the finite three-bit graph certificate and the exceptional pair 001, 00111 in Lean. The two endpoint and rotation identities are already checked. The height window and the universal nonvanishing question remain open here.
+
 ## Existence tests after the closure theorem (15 December 2026)
 
 1. Formalize the repeated-factor divisibility and the two-sided height window from [Mixed blocks](Mixed-blocks.md). The numerical proof can use a rational upper bound on the minimum and the recursion on $x+Q$ to bound forward growth. Keep the assumption about mixed block cuts separate.
