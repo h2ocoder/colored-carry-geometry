@@ -2,6 +2,12 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Ordering and high open prefixes (15 December 2026)
+
+[Proof and premises](Open-prefix.md) · [Exact checks](../experiments/open_prefix.py) · [Output](../experiments/open_prefix_results.txt). Above the floor $28\cdot10^{18}$ all pairs fewer than 10,439,860,591 shortened steps apart are ordered by their homogeneous multiplier and separated by more than 2,680,000,000. At that first possible failure length the endpoint displacement must lie in $[0,1120000000)$. Extending the length bound for coefficient stopping failures to smaller starts uses Rozier and Terracol, Corollary 5.4.
+
+Every segment staying at least $2075\cdot2^{60}$ and ending no lower than its start satisfies $2^{71}\lambda/n<0.12207$, even with repeated inputs. Applying the external verification floor to cycles leaves 1,822 lengths through $2^{43}$ versus 1,853 for 0.1243. At the old floor the new bound is 0.12412. [Lean CI](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49628127887/job/152841468565) verified the quarter-shift identity and product only. The quantitative proofs use rational certificates. Universal descent and cycle exclusion remain open.
+
 ## Reversal, sums and fixed prime tests (15 December 2026)
 
 [Proof and examples](Dual-sum.md) · [Quantitative bound](Dual-sum-bounds.md) · [Integer checker](../experiments/dual_sum.py) · [Output](../experiments/dual_sum_results.txt).

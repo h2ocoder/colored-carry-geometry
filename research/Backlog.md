@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After ordering open prefixes (15 December 2026)
+
+1. [First possible failure](Open-prefix.md) has counts (10439860591,6586818670). Its two endpoints would be uniquely close. Use $2^k e=B(w)-(2^k-3^s)x$ together with the ordering of every proper pair to constrain the least lift and displacement e jointly. A large lower bound on distances between other states alone leaves small positive e possible.
+2. For higher floors test the length-dependent progression bound in §2 with its explicit logarithmic loss. Find an independent reason for a fixed seed to violate the resulting prefix inequality. Removing repeated laps works for a constant ratio threshold, and needs a new argument if the threshold depends on length.
+3. The quarter-shift product is formalized. Next formalize the two-vector ordering argument or the finite shared-lift maximum. Keep the analytic comparisons separate from the verified integer identities.
+
 ## After reversal and finite prime tests (15 December 2026)
 
 1. [Reversal](Dual-sum.md) rules out a universal incompatibility of the two carries based only on fixed primes, prefix height and first-contraction counts. Seek a divisor chosen from the particular $D$, or constraints coupling the least positive lift to the full $D$. The reverse carry need not vanish for a forward integer cycle.
