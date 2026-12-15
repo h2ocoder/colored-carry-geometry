@@ -4,6 +4,11 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the collective cycle bound (15 December 2026)
+
+1. [Shared targets](Shared-targets.md) gives a finite cost for all cycles above the minimum threshold. The interval argument allows a different injective assignment on each scale. Test whether requiring the same odd-return permutation on overlapping scales reduces the cost for a single specified $(n,s)$, with explicit control of how many times each input is used.
+2. Carry the common ternary digit from the eight-step example into mandatory local tests. The example bounds the size of an inverse layer. Only one predecessor must actually occur on the cycle, so reducing an upper bound from 11 to 10 alone cannot eliminate the target.
+
 ## After the backward construction (15 December 2026)
 
 1. Use [the constructor](Inverse-layers.md) with both fixed and unknown targets. For a word with $r$ odd inversions, the input condition on the target is one residue modulo $3^r$ and one forbidden lift modulo $3^{r+1}$ for a cycle path. The forward prefix fixes bits of that same target. Preserve [this joint arithmetic](Reverse-anchor.md) across larger backward trees.
