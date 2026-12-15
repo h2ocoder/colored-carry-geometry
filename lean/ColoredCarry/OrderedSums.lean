@@ -210,7 +210,7 @@ theorem prime_shift_on_sumset {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime]
       intro l t hl ht
       rw [zero_add] at hl
       rw [hl] at ht
-      simpa only [pow_one] using h t ht
+      simpa only [zero_add, pow_one] using h t ht
     | succ k ih =>
       intro l t hl ht
       have step : ∀ j ∈ U ++ V, L (X^t * P^(k+1) * X^j) = 0 := by
