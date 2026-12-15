@@ -1,0 +1,99 @@
+{
+  "shear": [
+    {
+      "bits": 6,
+      "words": 64,
+      "lags": 4,
+      "paths": 256,
+      "last_lag": 4,
+      "affinity_fraction": [
+        15337000000,
+        15625000000
+      ],
+      "naive_mass_fraction": [
+        47551795200000000,
+        46656000000000000
+      ]
+    },
+    {
+      "bits": 10,
+      "words": 1024,
+      "lags": 8,
+      "paths": 8192,
+      "last_lag": 8,
+      "affinity_fraction": [
+        95856250000000000,
+        97656250000000000
+      ],
+      "naive_mass_fraction": [
+        6162712657920000000000000000,
+        6046617600000000000000000000
+      ]
+    },
+    {
+      "bits": 15,
+      "words": 32768,
+      "lags": 13,
+      "paths": 425984,
+      "last_lag": 13,
+      "affinity_fraction": [
+        29955078125000000000000000,
+        30517578125000000000000000
+      ],
+      "naive_mass_fraction": [
+        479212536279859200000000000000000000000000,
+        470184984576000000000000000000000000000000
+      ]
+    }
+  ],
+  "packing": {
+    "tests": 35338,
+    "sparse": 13299,
+    "windows": 1352735,
+    "mismatch_occurrences": 4062647,
+    "absolute_mismatches_summed_over_tests": 814813,
+    "attained_multiplicity_L": 34110,
+    "largest": {
+      "occurrences": 4488,
+      "seed": 837799,
+      "J": 31,
+      "lag": 1,
+      "visits": 300,
+      "mismatches": 162,
+      "L": 30,
+      "max_multiplicity": 30
+    }
+  },
+  "critical": [
+    {
+      "bits": 8192,
+      "ones": 5169,
+      "seed_sha256": "c79fbf2ef341224878ca1add831598186425b9bc148f13b5ce656e0515823eee",
+      "lags": 4096,
+      "min_m": 1837,
+      "fitted_gain_bits_at_most": 19,
+      "least_selected_odd_fraction_and_lag": [
+        1338,
+        2242,
+        3324
+      ],
+      "peak_bits": 8303,
+      "final_bits": 8194
+    },
+    {
+      "bits": 16384,
+      "ones": 10338,
+      "seed_sha256": "fb0a6344ef95261e462c5244425749d49ea1edd7b4a728e20394b1688557d891",
+      "lags": 8192,
+      "min_m": 3744,
+      "fitted_gain_bits_at_most": 22,
+      "least_selected_odd_fraction_and_lag": [
+        2517,
+        4167,
+        7407
+      ],
+      "peak_bits": 16548,
+      "final_bits": 16386
+    }
+  ]
+}

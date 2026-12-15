@@ -1,0 +1,41 @@
+{
+  "tests": 2696,
+  "windows": 89680,
+  "sparse": 833,
+  "strict_fitted_gain": 2665,
+  "fair_gain": 1919,
+  "fair_loss": 748,
+  "fair_tie": 29,
+  "examples": [
+    {
+      "seed": 837799,
+      "J": 31,
+      "lag": 1,
+      "visits": 300,
+      "total_ones": 5522,
+      "selected": 4336,
+      "selected_ones": 2394,
+      "fair_improves": true
+    },
+    {
+      "seed": 837799,
+      "J": 31,
+      "lag": 2,
+      "visits": 300,
+      "total_ones": 5522,
+      "selected": 3928,
+      "selected_ones": 2458,
+      "fair_improves": false
+    },
+    {
+      "seed": 837799,
+      "J": 31,
+      "lag": 3,
+      "visits": 300,
+      "total_ones": 5522,
+      "selected": 3979,
+      "selected_ones": 2266,
+      "fair_improves": true
+    }
+  ]
+}

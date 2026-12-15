@@ -1,0 +1,106 @@
+{
+  "phases": {
+    "K": 4,
+    "local_windows": 27406,
+    "largest_coverage_seed_width": [
+      65,
+      837799,
+      40
+    ],
+    "block_edges": 485,
+    "phase_inequalities": 10493,
+    "row_groups": 116,
+    "lag_incidences": 1719,
+    "identical_prefix_groups": 0
+  },
+  "search": [
+    {
+      "J": 12,
+      "K": 4,
+      "L": 24,
+      "B": 4,
+      "accepted": [
+        976,
+        0
+      ],
+      "distinct_terminal_collisions": [
+        0,
+        0
+      ],
+      "first": [
+        null,
+        null
+      ]
+    },
+    {
+      "J": 15,
+      "K": 4,
+      "L": 30,
+      "B": 4,
+      "accepted": [
+        6498,
+        0
+      ],
+      "distinct_terminal_collisions": [
+        1,
+        0
+      ],
+      "first": [
+        [
+          19177,
+          28793,
+          319,
+          479,
+          [
+            [
+              18,
+              14,
+              21
+            ],
+            [
+              9,
+              10,
+              15,
+              15
+            ]
+          ]
+        ],
+        null
+      ]
+    },
+    {
+      "J": 17,
+      "K": 3,
+      "L": 34,
+      "B": 6,
+      "accepted": [
+        61978,
+        51
+      ],
+      "distinct_terminal_collisions": [
+        30,
+        0
+      ],
+      "first": [
+        [
+          12286,
+          16254,
+          169,
+          233,
+          [
+            [
+              23,
+              16
+            ],
+            [
+              62,
+              11,
+              41
+            ]
+          ]
+        ],
+        null
+      ]
+    }
+  ]
+}
