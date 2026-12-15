@@ -4097,6 +4097,61 @@ Since $s>0$, $r=x\ne0$ for large $n$. Now $Mz=x+t2^n$ with $0\le t<M$. The condi
 
 The fixed-interval limit does not give an asymptotic count for an exponentially shrinking starting interval. In a separate finite test with $Q=1$, $n=22k$, $s=14k$ and $2\le k\le7$, the modulus $385$ divides $3^s-2^n$. Thus zero carry modulo 385 is exactly endpoint agreement modulo 385. For $n=154$ the prefix test and count leave 19,341 starts below $2^{32}$, of which 46 have that agreement. All 385 differences occur. The scripts \texttt{seed\_endpoint.py} and \texttt{mixed\_digits.py} record the tests and exact constant bounds. The Lean module \texttt{MixedDigits} verifies the finite ternary recovery and energy inequalities. The Diophantine and probabilistic results remain paper proofs.
 
+\section{Edit-robust factor budgets and joint congruences}
+The mechanical-reference restriction can be relaxed to allow both changing slopes and phase slips. A reference is a finite concatenation of mechanical binary words of arbitrary slopes in $[0,1]$ and intercepts. Align it to the observed parity word $w$ of length $n$ using insertions, deletions and substitutions. Write $E$ for the total number of these edits plus the number of reference-piece boundaries. The reference and its alignment need not be chosen in advance.
+
+For each produced bit assign to it the cost of its own edit, together with all deletion and boundary columns since the preceding produced bit. Unassigned trailing columns only reduce the total assigned cost. Thus the sum of the costs of all nonwrapping length-$l$ factors is at most $lE$. If a factor has cost at most $e$, its aligned reference is a substring of length $k$ with $|k-l|\le e$, made from at most $e+1$ mechanical pieces. It needs at most $e$ edits. Let $\mathcal B_l(e)$ be the universal language with the sum of the edit and boundary counts at most $e$ (an empty reference is allowed). A coarse upper bound is
+\[
+ P_l(e)=(2e+1)\left(\sum_{j=0}^e\binom{l+e}{j}\right)
+ 4^{e+1}\left\lceil1+\frac{l+e}{e+1}\right\rceil^{3(e+1)}
+ \left(\sum_{j=0}^e\binom{2l+e}{j}2^j\right).
+\]
+Indeed the number of length-$k$ mechanical factors over all slopes and intercepts is at most $4(k+1)^3$: partition the slopes at rationals of denominator at most $k$, count the critical slopes separately, and within each open interval use the fixed ordering of the at most $k$ intercept thresholds. This is a coarse form of the classical cubic finite Sturmian language count. For $t\le e+1$ pieces with total length $k$, the product of their cubic bounds is at most $4^t(1+k/t)^{3t}$ by AM--GM, increasing in $t$. The first binomial sum bounds the choices of cut positions. For a fixed reference string, select the original positions of deletions and substitutions, label each by type, then select the insertion positions and bits in the final string. Vandermonde's identity gives the last sum. The length choices contribute $2e+1$. We deliberately overcount by allowing $e$ cuts and $e$ edits separately in this upper bound.
+
+\begin{theorem}[Edit and cut capacity]
+Suppose the $n$ positive integer inputs are distinct, with fixed positive odd numerator-map parameter $Q$. For integer $H\ge2$ let $V$ count the inputs at most $H$, and put $l=\lceil\log_2 H\rceil\le n$. For $0\le e\le l$,
+\[
+ (e+1)(V-l+1-P_l(e))\le lE.
+\]
+If $V\ge cn$ and $H\le n^A$ with fixed positive $c,A$ along an unbounded family, every such alignment has $E=\Omega(n)$, uniformly in its slopes and intercepts.
+\end{theorem}
+\begin{proof}
+The at most $l-1$ boundary starts have no full observed factor. Distinct eligible low inputs cannot share a factor, by the usual divisibility by $2^l$ of their difference. At most $P_l(e)$ eligible starts have cost at most $e$; all others charge at least $e+1$ of the assigned cost. Summing charges proves the inequality. At $e=\lfloor pl\rfloor$, the binary entropy upper bound for $\log_2 P_l(e)/l$ is $f(p)+o(1)$, where
+\[
+ f(p)=(1+p)H_2\left(\frac p{1+p}\right)
+ +(2+p)H_2\left(\frac p{2+p}\right)+3p+
+ 3p\log_2\left(2+\frac{1+p}{p}\right).
+\]
+Here $f(p)\to0$ as $p\downarrow0$. Choose fixed $0<p<1/2$ with $Af(p)<1$; then $P_l(e)=o(n)$ and $\liminf E/n\ge pc$. The distinctness and low-visit assumptions imply $H\ge V$, so $l\to\infty$.
+\end{proof}
+
+Several prime observations can be charged within this same factor, without multiplying their marginal costs. For a prescribed factor $f$ write $2^t x_t=3^{S_t}x+QC_t$ for its prefix equations. The observation $x_u\equiv x_v\bmod m$ with odd $m$ is equivalent to $Aa+B\equiv0\bmod m$ for $a=x\bmod m$, where
+\[
+ A=2^u3^{S_v}-2^v3^{S_u},\qquad B=Q(2^u C_v-2^v C_u).
+\]
+With $g=\gcd(A,m)$ this is either impossible ($g\nmid B$), or fixes one class modulo $d=m/g$. For a list of observations put $M=\operatorname{lcm}_j m_j$. The simultaneous admissible count $b(f)$ modulo $M$ is zero if a congruence fails or reduced classes disagree modulo the gcd of their moduli, and otherwise is $M/\operatorname{lcm}_j d_j$. For other joint trace relations $b(f)$ can be obtained directly from the affine prefix equations. If $H\le M2^l$, the pair consisting of a parity factor and its starting residue modulo $M$ identifies a distinct low input. Writing $V_{\mathcal R}$ for the low starts with full observed factors satisfying the prescribed relation, we obtain
+\[
+ (e+1)\left(V_{\mathcal R}-\sum_{f\in\mathcal B_l(e)} b(f)\right)\le lE.
+\]
+This is a sum over distinct factors, not edit scripts or marginal prime tests. The two relations at offsets $2,3$ to offset zero for $f=000$ modulo $5$ both require $x\equiv0\bmod5$; their joint allowed fraction is $1/5$ rather than $1/25$. For example $40,20,10,5$ realizes the two relations. No such rare relation has been forced in general on an individual trajectory.
+
+\begin{corollary}[Relative extremal minimum under edits]
+For a hypothetical unbounded family of primitive positive integer cycles, let $L$ be the minimum, $s$ the odd count, $D=2^n-3^s>0$, and $F$ the upper mechanical carry of clock $(n,s)$. For any alignments as above,
+\[
+ \limsup\frac{L}{F/D}\le3072\limsup\frac{E}{n}.
+\]
+In particular sublinear edit and boundary cost forces $L/(F/D)\to0$, not merely a fixed deficit.
+\end{corollary}
+\begin{proof}
+Put $C=n\log2-s\log3$ (natural logarithms) and $\tau=C/s$. The mechanical carry satisfies $F/D\ge1/[6(e^\tau-1)]$ by summing the geometric series of lower bounds $3^{s-1}e^{k\tau}/2$ for its indexed terms. The exact cycle correction product and AM--GM give $e^\tau-1\le O/(3s)$ for the odd reciprocal sum $O$. The reciprocal telescope gives $4O\le3R$ for the full reciprocal sum $R$. Since $s\ge n/2$, for every integer $K\ge1$,
+\[
+ \frac{L}{F/D}\le \frac{2LO}{s}\le\frac{3LR}{2s}
+ \le3\left(\frac{V(KL)}n+\frac1K\right).
+\]
+The two-logarithm bound in Lagarias, \emph{Ternary expansions of powers of 2}, JLMS 79 (2009), Lemma 2.2(i), yields $C\ge(\log3)n^{-13.3}/1200$; $C\le s/(3L)$ gives $L=O(n^{14.3})$. At any fixed $K$, $KL\le n^{15}$ eventually. With $p=1/1024$, the elementary entropy bound gives $f(p)<62p$ and $15f(p)<1$. The edit-capacity inequality on the marked period gives $V(KL)/n\le1024 E/n+o(1)$, paying for wrapping starts. Take the limit superior at fixed $K$ and then let $K$ tend to infinity.
+\end{proof}
+These are necessary conditions, not a proof that a cycle must have a small edit budget or that an orbit must have many polynomial-height visits. The finite script \texttt{experiments/edit\_factor\_budget.js} enumerated the mechanical language to length ten and edit-and-cut languages to length eight, tested 2520 joint CRT systems, 160 lifted prefixes, and 1496 small-seed cases. Among 4488 tested joint budgets, none exceeded its exact language capacity; thus the experiments check the finite identities and charging, not the asymptotic sharpness. The new arguments are paper proofs, not Lean-verified; see \texttt{research/Edit-factor-packing.md}.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
