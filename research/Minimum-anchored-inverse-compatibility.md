@@ -80,3 +80,7 @@ Two-sided congruences and affine carry decoding are already present in Run-signa
 ## 5. Next mathematical target
 
 The rules exclude a pattern only after specified windows have been forced. The missing step is a uniform structural result about *which* paired windows must occur on a hypothetical positive integral cycle, not simply a count of excluded completions. Investigate simultaneous anchored constraints at several local minima using coherent endpoint propagation and distinctness, with the same state variables carried through each unknown gap. Compare against the fixed-depth rational counterfamily and existing block-clock/valley arguments; local choices treated as independent are insufficient. For divergence the inverse-fiber lower-merge principle is a different theorem (smaller basin ancestors need not be cyclic states). Do not infer cycle impossibility solely from a smaller external ancestor. Both scalar problems remain open.
+
+## Follow-up: full-prefix barrier capacity
+
+[Inverse-ballot-compatibility.md](Inverse-ballot-compatibility.md) proves an additional logarithmic saving for near-critical incoming paths and for forward minimum candidates, and establishes sharpness of the relaxed prefix language. It does not remove the need for a shared-state incompatibility theorem.
