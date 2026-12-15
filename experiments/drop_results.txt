@@ -1,0 +1,50 @@
+first_drop_counts.py
+K = 22 upper bounds in billionths for first, boundary, finite, tail, total
+27 1272 1094951298 1890618 1096843214
+K = 60 upper bounds in billionths for first, boundary, finite, tail, total
+1 1 227226046 1890618 229116664
+Starts 2 through 12582912 checked 12582911 different (k,s) pairs 141
+Maximum shortened dropping time 246 first attained at 8088063
+drop_sum_decoder.py
+1100 start 3 end 2 sum 46 next sum 260 slope 107/8
+11010 start 11 end 10 sum 213 next sum 803 slope 295/16
+11100 start 23 end 20 sum 567 next sum 1337 slope 385/16
+1110100 start 7 end 5 sum 252 next sum 4466 slope 2107/64
+1101100 start 59 end 38 sum 1630 next sum 5124 slope 1747/64
+Equal sums at full length 11 verified at t = 0, 1, 2 and 10^20
+words 32766 count-admissible decodings 3964 actual drops among two lifts 283 adjacent exchanges 98305
+drop_factor_counts.py
+Small binary words, final records, constructed witnesses 131070 40592 203
+Cuts, ordered lists, all rotations, primitive classes 1 173 2595 173
+Example (15,9), atoms 1 111111111000000 cuts [15] least start 5631 values at cuts [3383]
+Cuts, ordered lists, all rotations, primitive classes 2 260 1950 130
+Example (15,9), atoms 2 111111000011100 cuts [10, 15] least start 5695 values at cuts [4055, 3422]
+Cuts, ordered lists, all rotations, primitive classes 3 92 460 30
+Example (15,9), atoms 3 111001110011010 cuts [5, 10, 15] least start 823 values at cuts [695, 587, 496]
+Least-lift bound checked up to 127 and at the analytic cutoff.
+Through 1099511627776 surviving count pairs 30 histogram of maximum atom counts [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 4), (7, 3), (8, 2), (9, 1)]
+Forced single atoms [(114208327604, 72057431991), (217976794617, 137528045312)]
+Through 2199023255552 surviving count pairs 115 histogram of maximum atom counts [(1, 3), (2, 4), (3, 5), (4, 6), (5, 6), (6, 7), (7, 8), (8, 9), (9, 10), (10, 11), (11, 10), (12, 8), (13, 7), (14, 6), (15, 5), (16, 4), (17, 3), (18, 2), (19, 1)]
+Forced single atoms [(114208327604, 72057431991), (217976794617, 137528045312), (1411629234715, 890638885193)]
+38-digit count pair forces a single atom.
+primitive_sums.py
+2 primitive positive necklaces 1 primitive-mode loss 0
+3 primitive positive necklaces 1 primitive-mode loss 0
+4 primitive positive necklaces 2 primitive-mode loss 0
+5 primitive positive necklaces 5 primitive-mode loss 0
+6 primitive positive necklaces 6 primitive-mode loss 0
+7 primitive positive necklaces 14 primitive-mode loss 0
+8 primitive positive necklaces 26 primitive-mode loss 0
+9 primitive positive necklaces 42 primitive-mode loss 0
+10 primitive positive necklaces 82 primitive-mode loss 0
+11 primitive positive necklaces 135 primitive-mode loss 0
+12 primitive positive necklaces 271 primitive-mode loss 1
+13 primitive positive necklaces 546 primitive-mode loss 0
+14 primitive positive necklaces 915 primitive-mode loss 0
+15 primitive positive necklaces 1853 primitive-mode loss 0
+16 primitive positive necklaces 3652 primitive-mode loss 0
+17 primitive positive necklaces 6429 primitive-mode loss 0
+18 primitive positive necklaces 12808 primitive-mode loss 2
+19 primitive positive necklaces 22637 primitive-mode loss 0
+49425 necklaces and 832965 lags checked
+56 exceptional lengths constructed through 160

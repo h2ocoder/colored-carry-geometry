@@ -4,6 +4,11 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the first-drop count and sum decoder (15 December 2026)
+
+1. [Count proof](First-drop-counts.md) bounds the endpoint ratio $2^k/3^s$ below six. Control the first contracting prefix separately. For an atom with carry $B$ and $D=2^k-3^s>0$, only its least positive residue $x_0$ can fail to drop. Decide whether $Dx_0\le B$ forces $x_0=1$. Equality is integral closure, while strict inequality is a delayed drop or a failure of descent. See [factor counts](Drop-factor-counts.md).
+2. [Sum decoder](Drop-sum-decoder.md) makes $B$ and the reversed carry accessible from complementary measurements. Seek a bound linking the two **at the least lift**. An integrality test on the reversed word alone does not test forward closure. Formalize the last-bit denominator and mod-five count selection in Lean separately from the analytic proof.
+
 ## After the open-window charge (15 December 2026)
 
 1. [Shifted growth](Open-window-charge.md) removes the cyclic reciprocal cancellation and pays finite overlap boundaries. Seek a length/floor-scaled transfer estimate rather than a fixed band, and independently force a sufficient homogeneous gap on a single escaping trajectory. Do not infer it from averages over lifts.

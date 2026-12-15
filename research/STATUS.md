@@ -2,9 +2,13 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
-## CI repair in progress (15 December 2026)
+## First drops, orbit sums and primitive words (15 December 2026)
 
-[Actual failed job](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49623031585/job/152823217426) at b9b60a48 reported invalid recursive rewrite arguments in DropSum.lean (lines 51, 80), so the audit was not reached and two theorem prints included sorryAx. Replaced the recursive rewrites with equation simplification in all three affected sites, pending CI. The previous successful job 152815821552 at 3c93a822 built 1081 targets and audited 1327 declarations within the standard allowlist. Do not treat the new DropSum results as verified until the repair passes build and audit.
+[First-drop counts](First-drop-counts.md) gives a paper proof with an [integer check](../experiments/first_drop_counts.py) that every finite ordinary first drop of length $h$ has $s=\lfloor h\log_6 2\rfloor$ odd inputs. It applies across residue classes and addresses the numbered Conjecture 1 in the 2024 Dropping Sets paper. The proof needs no assumption of universal descent. A stronger residue bound in a separate preprint would imply the same conclusion.
+
+[Sum decoder](Drop-sum-decoder.md) constructs an infinite family of identical orbit totals at the same length. The affine sum slope alone recovers every bit of a finite first drop. [Factor counts](Drop-factor-counts.md) characterizes the possible number of first-contraction factors of abstract candidate words and counts primitive classes by Möbius inversion. [Primitive sums](Primitive-sums.md) recovers rational loop denominators from three consecutive windows at a parity mismatch. [Reproduction output](../experiments/drop_results.txt). Integer closure and universal descent remain open.
+
+[Lean CI and axiom audit passed](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49623520946/job/152824981084) at 4c8a60f6 after correcting the recursive rewrites from b9b60a48. All 1,374 audited declarations fell within the allowlist. [DropSum](../lean/ColoredCarry/DropSum.lean) proves the sum identity, sum difference and injectivity at fixed shortened length and weight. The unknown-count argument and analytic estimates are outside the Lean check.
 
 ## Open-window growth without cyclic cancellation (15 December 2026)
 
