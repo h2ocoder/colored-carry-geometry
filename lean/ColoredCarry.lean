@@ -36,3 +36,4 @@ import ColoredCarry.ResonantClosure
 import ColoredCarry.PrefixGap
 import ColoredCarry.TraceRatio
 import ColoredCarry.RotationGap
+import ColoredCarry.OrbitFingerprint
