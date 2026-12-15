@@ -43,7 +43,8 @@ def constants():
     # Distinctness threshold for a quadratic envelope.
     b0=1-pu+(pl-F(1,2))/(tu-1)
     assert 1+b0 > divided_log(F(57544,10000),3)[1]
-    assert 1+b0 < divided_log(F(57545,10000),3)[0]
+    b1=1-pl+(pu-F(1,2))/(tl-1)
+    assert 1+b1 < divided_log(F(57545,10000),3)[0]
 
 
 def bad_masks():
