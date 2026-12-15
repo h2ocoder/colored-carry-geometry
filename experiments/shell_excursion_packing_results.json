@@ -1,14 +1,15 @@
 {
+  "cycle_bound_checks": 221,
   "threshold_checks": 61,
   "largest_floor_bits": 257,
   "candidate_cells": 5157,
   "cell_position_checks": 165659,
   "maximum_ambiguous_positions": 1,
-  "seed_windows": 103501,
-  "floor_surviving_windows": 12696,
-  "with_high_excursions": 12696,
-  "with_returns": 9445,
-  "exact_path_count_checks": 159425,
+  "seed_windows": 102056,
+  "floor_surviving_windows": 13468,
+  "with_high_excursions": 13468,
+  "with_returns": 10013,
+  "exact_path_count_checks": 171347,
   "first_return": {
     "L": "1024",
     "start": "1055",
@@ -71,23 +72,23 @@
     {
       "L": "8192",
       "m": 15,
-      "survivors": 0,
+      "survivors": 348,
       "zero": 0,
-      "one": 0,
-      "two": 0
+      "one": 2,
+      "two": 3
     },
     {
       "L": "16384",
       "m": 16,
-      "survivors": 0,
+      "survivors": 336,
       "zero": 0,
-      "one": 0,
-      "two": 0
+      "one": 1,
+      "two": 2
     },
     {
       "L": "65536",
       "m": 18,
-      "survivors": 0,
+      "survivors": 346,
       "zero": 0,
       "one": 0,
       "two": 0
@@ -95,7 +96,7 @@
     {
       "L": "192751",
       "m": 19,
-      "survivors": 549,
+      "survivors": 291,
       "zero": 0,
       "one": 0,
       "two": 0
