@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Edit-robust factor budgets and jointly charged congruences
+
+[Proof and checks](Edit-factor-packing.md). Positive-density polynomially low visits force linear edit-and-boundary cost even relative to arbitrary piecewise mechanical references. For cycles the ratio to the mechanical extremal minimum is at most 3072 times the limiting cost fraction. Joint prime observations within a factor admit exact generalized CRT counts; marginal multiplication can err in either direction. Both scalar problems remain open.
+
+1. Seek a forced sparse joint relation from actual return or valley constraints at the mixed-frequency lag; use the factor-conditioned joint count once, not products of overlapping costs. Try to obtain nonvacuous finite budget examples at longer factor lengths; the present exact tests are all vacuous as exclusions.
+2. Seek arithmetic restrictions on the best edit-and-cut reference for a long history from a fixed small seed. Do not infer low edit cost from critical odd frequency or short simulation program size. The ability to realize finite words at large lifted seeds is not a counterexample to a fixed-seed theorem.
+3. Formalize the finite alignment charging and generalized CRT injection separately from the mechanical language entropy and external irrationality bound. No new Lean verification; preserve the successful checkpoint. Independently review the previous mixed-frequency exponent and the new manuscript addition.
+
 ## Mixed height and carry frequencies
 
 [Proof, audit and reproduced checks](Mixed-height-frequencies.md). The new visit exponent is $\alpha-0.000055$. At a prescribed lag just beyond the coding length, the single-orbit upper bound includes a factor $\theta^{13/20}$ for an allowed relation of density $\theta$ on residue pairs. The result is ineffective. Neither scalar obstruction is resolved.
