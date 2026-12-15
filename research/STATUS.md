@@ -2,6 +2,12 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## A shared ternary digit and a bound across disjoint cycles (15 December 2026)
+
+[Proof](Shared-targets.md) · [Exact checks](../experiments/shared_targets.py). At $m\equiv23\bmod36$, separate maxima for two groups of eight-step unit ancestors give 11 together with the all-even path. Enforcing the same next ternary digit reduces the bound to 10, attained with all earlier states above 167. That target drops to 122 after 29 steps.
+
+For positive primitive cycles counted once up to rotation with minimum above $3\cdot2^{123}$, the sum of $n_C\ln2-s_C\ln3$ is less than $0.018747$ over **all** such cycles. The odd-return map permutes their combined odd states. On each dyadic interval a suitable power sends all but a binomially bounded set of inputs into the lower half of the cumulative range. At the [specified period and odd count](Reverse-anchor.md) this gives fewer than $2.17\cdot10^{36}$ actual cycles. The bound still permits a single cycle. Checked 65,532 parity-grid inputs and the exact series, tail and logarithms. Paper proof only. Both scalar questions remain open.
+
 ## Constructing paths into a proposed minimum (15 December 2026)
 
 [Backward constructor and bounds](Inverse-layers.md) · [Run the tool](../experiments/inverse_layers.py) · [Minimum and CRT](Reverse-anchor.md) · [Ternary addresses](Reverse-addresses.md).
