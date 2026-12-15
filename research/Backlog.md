@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the backward construction (15 December 2026)
+
+1. Use [the constructor](Inverse-layers.md) with both fixed and unknown targets. For a word with $r$ odd inversions, the input condition on the target is one residue modulo $3^r$ and one forbidden lift modulo $3^{r+1}$ for a cycle path. The forward prefix fixes bits of that same target. Preserve [this joint arithmetic](Reverse-anchor.md) across larger backward trees.
+2. The present all-count estimate multiplies the number of possible minima by a worst-case unit tree size. The maximum over lifts also forgets which lifts at different branches can come from the same integer. Try partitioning the minimum by shared higher ternary digits while retaining its forward non-descent test. Compare exact counts against the product bound and the [address count](Reverse-addresses.md). A small fraction alone cannot exclude the last possible return.
+3. Keep the escape problem separate. The [moving-interval](Band-capacity.md) and [weighted entropy](rec_entropy.md) bounds still need a mechanism that forces one nonrepeating trajectory to violate a bound. Arbitrary finite windows and finite congruences allow imitations.
+
 ## After sparse mixed-modulus gap recovery (15 December 2026)
 
 1. [Exact joint CRT overlap](Sparse-gap-CRT.md) distinguishes extra modulus bits from phase discrimination. Two adjacent observations of each prime power are sufficient to recover the same fibers as a complete odd-modulus gap trace; disjoint primes or even-lag observations need not resolve the exceptional phases. Use the two lcm costs rather than multiplying overlapping tests.
