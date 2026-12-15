@@ -4,6 +4,11 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After reversal and finite prime tests (15 December 2026)
+
+1. [Reversal](Dual-sum.md) rules out a universal incompatibility of the two carries based only on fixed primes, prefix height and first-contraction counts. Seek a divisor chosen from the particular $D$, or constraints coupling the least positive lift to the full $D$. The reverse carry need not vanish for a forward integer cycle.
+2. For the independent 01 swaps, the image modulo $m$ first fills both coordinates and later becomes sparse as $m$ grows. Bound the multiplicity of the single forward zero at moduli approaching $D$, using the [integer recurrence](Dual-sum-bounds.md) across scales. Fourier control at small moduli does not settle this. Treat words with larger height or multiple first contractions separately.
+
 ## After the first-drop count and sum decoder (15 December 2026)
 
 1. [Count proof](First-drop-counts.md) bounds the endpoint ratio $2^k/3^s$ below six. Control the first contracting prefix separately. For an atom with carry $B$ and $D=2^k-3^s>0$, only its least positive residue $x_0$ can fail to drop. Decide whether $Dx_0\le B$ forces $x_0=1$. Equality is integral closure, while strict inequality is a delayed drop or a failure of descent. See [factor counts](Drop-factor-counts.md).

@@ -2,6 +2,14 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Reversal, sums and fixed prime tests (15 December 2026)
+
+[Proof and examples](Dual-sum.md) · [Quantitative bound](Dual-sum-bounds.md) · [Integer checker](../experiments/dual_sum.py) · [Output](../experiments/dual_sum_results.txt).
+
+For a contracting word with at least one 1, write $B,R$ for the forward and reverse carries and $D=2^k-3^s$. Reversal preserves the rational loop total. The shortened total has denominator $D/\gcd(D,BR)$ and the ordinary one $D/\gcd(D,5BR)$. [Lean](../lean/ColoredCarry/DualSum.lean) proves the scaled marked-sum congruence and reversal identity. [Build and audit](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49627811369/job/152840365403) at d1698bbb passed with 1,404 declarations.
+
+At first-contraction counts and proper prefix multipliers in $(1,H]$, height 3 forces a unique word. For every fixed $H>3$ both carries jointly cover all residues modulo each fixed $m$ coprime to 6 for sufficiently large counts. A paper proof gives a sufficient length of order $\log m\log\log m$. Arbitrary finite prime lists can be passed in both directions while deliberately failing at another prime. At $(65,41)$ all 15,232 forward survivors modulo 551 among the 8,388,608 words under cap $9/2$ fail at 17,021. No general cycle exclusion follows.
+
 ## First drops, orbit sums and primitive words (15 December 2026)
 
 [First-drop counts](First-drop-counts.md) gives a paper proof with an [integer check](../experiments/first_drop_counts.py) that every finite ordinary first drop of length $h$ has $s=\lfloor h\log_6 2\rfloor$ odd inputs. It applies across residue classes and addresses the numbered Conjecture 1 in the 2024 Dropping Sets paper. The proof needs no assumption of universal descent. A stronger residue bound in a separate preprint would imply the same conclusion.
