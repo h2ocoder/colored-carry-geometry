@@ -4,6 +4,15 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Arithmetic tensor geometry: next proof obligations
+
+[Observation tensor](Arithmetic-tensor-observations.md), [joint phase law](Shell-residue-law.md), [weighted cycles](Weighted-shell-excursions.md). Explore the December 2026 arithmetic tensor geometry and adelic comparison theorems with explicit hypothesis checking.
+
+1. Find a wire-network upper bound independently forced by fixed-seed dynamics or periodic closure. The input is the three-view observation tensor with injective forward/backward words and jointly bounded prime trace fibers. A direct encoding of an entire orbit through one shared index does not give a contradiction.
+2. Develop a simultaneous adelic tensor comparison for actual carry data. Identify an integral tensor, its local reductions and nonzero minors, denominator control, normalized Archimedean error, and explicit height bound. Do not identify the observational odd modulus with the dyadic error modulus in the preprint.
+3. Quantify large-prime trace fibers at the coding length by the new Lean-verified floor-sensitive common divisor bound, and seek a forced bias from closure or minimum conditions. Do not assume sparse crossings or temporal prime independence.
+4. Independently audit the new joint residue law and weighted excursion count before assimilating their asymptotic statements into Lean; preserve the successful CI checkpoint. Study the ERH manuscript's prime-weighted tensor upper-bound technique, its hypotheses, and whether an analogue is possible for a Collatz orbit.
+
 ## Geometric crossing codes and canonical phase
 
 [Proof and exact tests](Geometric-crossing-codes.md). The actual base-three shell walk bounds substitution-and-cut cost to a piecewise fixed-slope mechanical reference with a uniform sublinear error. Polynomial low visits force linear crossings; hypothetical near-extremal cycle families require positive crossing density. On a nonrepeating path, the visit bound supplies convergence to a canonical phase and sparse boundary errors, but not sparse crossings.
