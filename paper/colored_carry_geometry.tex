@@ -3418,6 +3418,124 @@ kernel-verified. See \texttt{Two-sided-shell-packing.md}
 for the proof audit, observed counts, counterexample to the
 unpaid floor estimate, and limitations.
 
+\subsection{A deterministic phase and reciprocal budget}
+For a legal positive scalar segment $x_0,\ldots,x_N$ write
+$p=\log_3 2$, $a_i$ for its parity, $c_i=a_i\log(1+1/(3x_i))$,
+and $C=\sum_{i<N}c_i$. For any $L>0$ the circle phase
+$\theta_i=\{\log_3(x_i/L)\}$ obeys
+\[
+ \theta_{i+1}=\theta_i-p+c_i/\log 3\pmod 1.
+\]
+Both branches have the same rotation modulo one. If $a,q$ are
+coprime integers, $q>0$, a block of $q$ states lies within
+circular distance $q|p-a/q|+\sum c_i/\log 3$ of a shifted
+uniform $q$-point grid, with the sum restricted to its $q-1$
+internal edges. Enlarging a test arc by this distance gives
+a count error at most twice the distance times $q$, plus two.
+For the circular arc discrepancy $D_N$ of the $N$ inputs,
+disjoint complete blocks and the remainder therefore give
+\[
+ D_N\le {2\over q}+2q|p-a/q|+{2qC\over N\log3}+{q\over N}.
+\]
+For a cycle use all cyclic block starts, dividing by the actual
+multiplicity $q$; each edge occurs $q-1$ times, even if $q>N$.
+The remainder term $q/N$ then disappears. For distinct positive
+integer inputs, $C\le(1+\log N)/3$ by the harmonic sum bound.
+First fixing a continued-fraction approximant and taking $N$
+large, then increasing its denominator, proves $D_N=o(1)$
+uniformly over distinct positive integer segments and phase
+origins. This is a base-three deterministic Benford law
+(cf.\ Lagarias--Soundararajan, J.\ London Math.\ Soc.\ 74
+(2006), 289--303), not parity independence.
+In particular the fraction of inputs in the union of bands
+$[3^k L,c3^k L]$, $k\in\mathbb Z$, for $1<c<3$, is at most
+$\log_3 c+o(1)$, uniformly in $L$. Closed endpoints follow by
+enlarging the arc arbitrarily slightly.
+
+Suppose now that all $N$ inputs are at least $L>0$. Put
+$H=\#\{i<N:x_i\ge3L\}$, $R=\sum_{i<N}1/x_i$,
+$O=\sum_{a_i=1}1/x_i$, and $B=1/x_N-1/x_0$.
+The phase envelope $F_i=3^{-\theta_i}$ satisfies
+$F_i-L/x_i>2/9$ on the $H$ higher inputs and is equal to
+$L/x_i$ on the remaining inputs. Integrate the arc
+discrepancy using $F_i=1/3+\int_{\theta_i}^1(\log3)3^{-u}\,du$:
+\[
+ {LR\over N}\le {2\over3\log3}+{2D_N\over3}-{2H\over9N}.
+\]
+The reciprocal increment is $1/x_i$ on an even step and
+$-1/(3x_i)-2/(3x_i(3x_i+1))$ on an odd step. Telescoping
+gives $O\le3(R-B)/4$. Since $C\le O/3$,
+\[
+ \boxed{\quad {LC\over N}\le {1\over6\log3}
+       +{D_N\over6}-{H\over18N}-{LB\over4N}.\quad}
+\]
+The boundary term is indispensable on open segments. On a
+cycle $B=0$ and $C=N\log2-s\log3$. With the certified
+approximant $a/q=79335/125743$, the cyclic discrepancy bound
+at $L\ge 2^{40}$ gives $D_N<36/10^6$, using
+$C/N\le1/(3L)$ and $\log3>1$. As $2/(3\log3)<607/1000$,
+\[
+ L(\log2-(s/N)\log3)+{H\over18N}<0.15176 .
+\]
+All higher layers pay one common reciprocal penalty.
+This is a necessary condition, not a cycle exclusion;
+comparison with all prior cycle bounds is not claimed.
+
+\paragraph{Why a denominator condition is still needed.}
+The same finite phase and reciprocal estimates apply to
+positive rational cycles of odd denominator, with parity
+of the numerator. Take a reduced convergent $a/q<p$ and
+the mechanical word $w_j=\lfloor(j+1)a/q\rfloor-\lfloor ja/q\rfloor$.
+Its rational fixed point has positive carry and denominator
+$2^q-3^a>0$. The word is primitive and cyclic factor counts
+differ from their mean by at most $1-1/q$. With
+$C=q\log2-a\log3<(\log3)/q$, the minimum $L$ and maximum $U$
+satisfy $U/L<3$ by applying the prefix product from the
+minimum; the minimum is odd, hence
+$L\ge1/[3(\exp C-1)]\to\infty$.
+These rational cycles meet the real phase constraints.
+
+The exact denominator obstruction for this classical family
+is instructive (see Knight, \emph{Collatz high cycles do not
+exist}, Discrete Math.\ 349 (2026), 114812;
+no novelty claim for this class exclusion).
+For any primitive nonconstant cyclic balanced word of length
+$n$ and $s$ ones, factor counts of length $j$ belong to
+$\{\lfloor js/n\rfloor,\lceil js/n\rceil\}$. If
+$d=\gcd(s,n)>1$, all length $n/d$ factors have equal counts,
+forcing that period. Thus $\gcd(s,n)=1$. The prefix deviations
+$nS_j-sj$ for $0\le j<n$ are distinct modulo $n$ and have spread
+less than $n$, hence form $n$ consecutive integers. Taking their
+maximum $M$ gives $S_j=\lfloor(sj+M)/n\rfloor$.
+The $n$ mechanical intercept words are rotations, and increasing
+the intercept numerator from $i$ to $i+1<n$ changes exactly one
+interior floor: one adjacent swap $01\leftrightarrow10$.
+Writing $D=2^n-3^s$ and $H(w)$ for the carry, rotation of first
+bit $b$ gives $2H(w')=3^bH(w)+bD$. The gcd with $|D|$ is
+constant under rotation. An adjacent swap at position $j$
+changes the carry by $\pm2^j3^k$ where $k$ counts later ones.
+As $\gcd(D,6)=1$, the common gcd is exactly one. A positive
+integral cycle of this type requires $D=1$, impossible modulo
+eight when $n\ge3$; $n=2,s=1$ gives the trivial cycle.
+A primitive state cycle has primitive parity word since a
+repeated block is an iterate of one increasing affine map
+and a periodic return forces a fixed point.
+This independent proof identifies the integrality gap of the
+real counterfamily without extending to unbalanced words.
+
+Exact experiments in \texttt{phase\_reciprocal\_budget.js}
+replayed 91,724 inputs, including two nonintegral rational
+cycles, with 428,400 grid-arc checks.
+The companion \texttt{mechanical\_denominator.js} checked
+105,388 rotations and 103,423 unit-swap identities, and
+exhaustively classified primitive balanced nonconstant words
+through length 12. See \texttt{Phase-reciprocal-budget.md}
+for hypotheses, exact logarithm enclosures, prior art and
+limits. Neither argument is kernel-verified. The real phase
+law imposes a constraint even on hypothetical fixed-seed
+divergence, but does not imply descent; the arithmetic
+obstruction requires cyclic balance, which is not forced.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
