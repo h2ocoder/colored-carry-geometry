@@ -1,0 +1,13 @@
+{
+  "odd_count_cutoff": 20,
+  "pair_valuation_cutoff": 17,
+  "clock_groups": 100,
+  "carry_words": 10945,
+  "max_group": 1287,
+  "occupied_trie_vertices": 63935,
+  "max_children": 2,
+  "pair_valuation_checks": 192495,
+  "ap_gp_pair_checks": 3162888,
+  "ap_witnesses": 0,
+  "gp_witnesses": 0
+}
