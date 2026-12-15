@@ -1,0 +1,8 @@
+forward leaf counts {43: 191102976} replayed 120
+backward leaf counts {43: 573308928} replayed 124
+disjoint blocks 42438457
+P 530218064609 P^3 bits 117
+possible gcd [1, 79, 1153, 91087, 5821007, 459859553]
+true first contraction and drop 246 58667186602537578146
+reverse steps, ones, ancestor 105 43 9118329999241630431947508114469
+chunks 57999223 free sites used 1200000 mass ratio within 1/2

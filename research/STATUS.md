@@ -2,6 +2,12 @@
 
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
+## Excursions and displaced endpoints (15 December 2026)
+
+[Proof and counterexample](Endpoint-defect.md) · [Excursion scan](../experiments/endpoint_excursions_results.txt) · [Prime scan](../experiments/defect_primes_results.txt) · [Checks](../experiments/defect_gate_results.txt). At the first possible failure length of 10,439,860,591 shortened steps above $28\cdot10^{18}$, every 246 consecutive states after the start must contain a value exceeding five times the start. This forces at least 42,438,457 such indices. The argument uses a finite enumeration.
+
+The carry modulo $P^3$ with $P=79\cdot1153\cdot5821007$ recovers both proposed endpoints. A symbolic construction passes a combined 430-bit congruence with both boundary pieces and still takes the wrong branch at step 246. [Lean CI](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49632739808/job/152857984544) verified the carry equation and displacement uniqueness. Neither the searches nor the Fourier construction are formalized. The first possible length remains open.
+
 ## Seven-term sums and a word-dependent divisor (15 December 2026)
 
 [Main argument](Ordered-sums.md) · [Finite ranges](Finite-band.md) · [Two-integral estimate](Pade-height-cap.md) · [Determinants](Clock-resultants.md).

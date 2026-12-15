@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the displaced endpoint test (15 December 2026)
+
+1. [The 430-bit test](Endpoint-defect.md) can recover a candidate pair and still fail to enforce even the next parity. Use the same decoded pair through successive growing dyadic and ternary moduli. Seek a bound on how long both matches can persist before one excludes the proposed displacement. Rechoosing the pair as the moduli grow defeats this test.
+2. Incorporate the compulsory visits above $5x$ into the weighted open-path proof. Charge overlapping windows once. A loss small enough to follow automatically from the existing mass bound gives no extra exclusion.
+3. Formalize the ternary backward progression and its unique odd lift. The 120/124 depths are finite search bounds at one scale. They do not justify any universal height or descent statement.
+
 ## After the seven-term obstruction (15 December 2026)
 
 1. [Ordered sums](Ordered-sums.md) use a simultaneous maximum to expose a unique digit in a difference of sums. At normalized phase width $1-\log_3 2$ and above, consecutive variable times can first occur. Characterize whether a carry arriving from a preceding variable time can cancel that exposed digit, accounting for the ordering of all participating starts. A larger range admits that gap, so the present proof stops there.

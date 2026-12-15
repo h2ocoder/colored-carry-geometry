@@ -535,6 +535,36 @@ splits the ratio into a length-weighted average for two shorter
 segments with the same floor and endpoint inequalities.
 Neither argument forces a coefficient contraction on every orbit.
 
+\paragraph{Endpoint restrictions at the first possible failure length.}
+Take $x\ge X$ as above and fix
+\[
+ (n,s)=(10439860591,6586818670).
+\]
+If the first coefficient contraction is at $n$ and fails to drop,
+then every 246 consecutive states among $x_1,\ldots,x_n$ include
+a state greater than $5x$. Indeed the explicit bound in
+\texttt{Open-prefix.md} gives $x<120.23\cdot2^{60}$.
+A block staying below or at $5x$ has minimum
+$a\in[X,605\cdot2^{60})$ and all its states are units modulo three.
+The finite enumeration in \texttt{endpoint\_excursions.cpp} bounds
+the possible number of successive steps within $[a,5a]$ from that
+minimum by 120 forward and 124 backward. Including the minimum
+leaves at most 245 states. In particular at least 42,438,457 distinct
+indices must exceed the threshold.
+
+Write $e=x_n-x$, $D=2^n-3^s$ and $C$ for the forward carry.
+Then $C=Dx+2^ne$. The displacement is unique given $C$ modulo any
+odd divisor of $D$ wider than its interval, as formalized in
+\texttt{EndpointDefect.lean}. For $P=79\cdot1153\cdot5821007$
+each prime divides $D$ exactly once. Thus $C$ modulo $P^3$ determines
+$e$ modulo $P$, then $x$ modulo $P^2$, enough for both ranges.
+The converse fails. The construction in \texttt{Endpoint-defect.md}
+satisfies the carry equation modulo $P^3 2^{245}3^{43}$ and the
+required frequency of high excursions in the homogeneous multipliers.
+It agrees with the prescribed start through 245 steps but takes the
+wrong branch at step 246. The enumeration and construction are
+separate from the formalized displacement lemma.
+
 \paragraph{A sharper exponent for the visit count.}
 Let $\rho=\log_3 2$ and $\alpha=-\rho\log_2\rho-(1-\rho)\log_2(1-\rho)
 \simeq0.949956$. For a distinct segment, a nonrepeating orbit, or
