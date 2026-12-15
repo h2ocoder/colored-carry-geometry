@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Narrow height shells
+
+[Proof and exact checks](Narrow-shell-balance.md). A contiguous distinct positive segment of range ratio <=3 has at most O(log^2 L) states, improved effectively to O(log L) at large L via the two-log bound. The logarithmic scale is sharp over growing seeds. No assumption on even runs.
+
+1. Connect residence bounds with valley propagation and disjoint exit/return accounting. A future-record minimum on a divergent orbit forces an upward exit within O(log L) steps for large L, but nothing yet prevents a return just above the record. Do not sum overlapping bounds as independent exclusions.
+2. Seek a robust factor-complexity bound when a segment has a small number of boundary excursions, charging each exceptional state or transition once. The fixed-ratio-three proof does not cover general scattered low visits or arbitrary larger shells.
+3. Formalize the finite right-special argument, dyadic collision and bottom-value packing, independently of Matveev. Keep the earlier prime cancellation/small-seed backlog active; neither scalar problem resolved.
+
 ## From endpoint laws to small seeds (15 December 2026)
 
 [Results and audit](Window-prime-cancellation.md). Prime-power costs at one endpoint now admit a joint estimate under simultaneous prefix bounds. The order of extra bits for exclusive prime lifts is settled at positive odd density. The following questions remain.
