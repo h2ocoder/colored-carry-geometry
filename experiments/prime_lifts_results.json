@@ -1,0 +1,96 @@
+{
+  "all_words": [
+    {
+      "Q": 1,
+      "steps": 6,
+      "scale": 40,
+      "words": 64,
+      "largest_offset": 0,
+      "largest_offset_word_lsb_first": 0,
+      "successes_at_offset_zero": 64
+    },
+    {
+      "Q": 1,
+      "steps": 8,
+      "scale": 40,
+      "words": 256,
+      "largest_offset": 0,
+      "largest_offset_word_lsb_first": 0,
+      "successes_at_offset_zero": 256
+    },
+    {
+      "Q": 1,
+      "steps": 10,
+      "scale": 40,
+      "words": 1024,
+      "largest_offset": 0,
+      "largest_offset_word_lsb_first": 0,
+      "successes_at_offset_zero": 1024
+    },
+    {
+      "Q": 1,
+      "steps": 12,
+      "scale": 40,
+      "words": 4096,
+      "largest_offset": 0,
+      "largest_offset_word_lsb_first": 0,
+      "successes_at_offset_zero": 4096
+    },
+    {
+      "Q": 3,
+      "steps": 6,
+      "scale": 40,
+      "words": 64,
+      "largest_offset": 0,
+      "largest_offset_word_lsb_first": 0,
+      "successes_at_offset_zero": 64
+    },
+    {
+      "Q": 3,
+      "steps": 8,
+      "scale": 40,
+      "words": 256,
+      "largest_offset": 0,
+      "largest_offset_word_lsb_first": 0,
+      "successes_at_offset_zero": 256
+    },
+    {
+      "Q": 3,
+      "steps": 10,
+      "scale": 40,
+      "words": 1024,
+      "largest_offset": 0,
+      "largest_offset_word_lsb_first": 0,
+      "successes_at_offset_zero": 1024
+    },
+    {
+      "Q": 3,
+      "steps": 12,
+      "scale": 40,
+      "words": 4096,
+      "largest_offset": 0,
+      "largest_offset_word_lsb_first": 0,
+      "successes_at_offset_zero": 4096
+    }
+  ],
+  "longer": [
+    {
+      "word": "zero",
+      "offset": 0,
+      "seed": "474284397516047136454946754595585670566993857190463750305618264096412179005177856",
+      "bits": 269
+    },
+    {
+      "word": "one",
+      "offset": 0,
+      "seed": "474284397516047136454946754595585670566993857190788268859276690823195335025754111",
+      "bits": 269
+    },
+    {
+      "word": "192751",
+      "offset": 0,
+      "seed": "474284397516047136454946754595585670566993857190463750305618264096412179005370607",
+      "bits": 269
+    }
+  ]
+}

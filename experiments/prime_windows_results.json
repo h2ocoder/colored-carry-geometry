@@ -1,0 +1,388 @@
+{
+  "triples": {
+    "seeds": 65536,
+    "failing_starts": [
+      1,
+      2,
+      4,
+      13,
+      40,
+      62,
+      121,
+      364,
+      1093,
+      1562,
+      3280,
+      9841,
+      29524,
+      39062
+    ]
+  },
+  "all_words": [
+    {
+      "length": 3,
+      "words": 4,
+      "pairs": 12,
+      "maximum": 1,
+      "word_lsb_first": 3,
+      "position": 2,
+      "possible_shared_primes": [
+        5
+      ]
+    },
+    {
+      "length": 6,
+      "words": 32,
+      "pairs": 480,
+      "maximum": 4,
+      "word_lsb_first": 31,
+      "position": 5,
+      "possible_shared_primes": [
+        5,
+        13,
+        19,
+        211
+      ]
+    },
+    {
+      "length": 9,
+      "words": 256,
+      "pairs": 9216,
+      "maximum": 10,
+      "word_lsb_first": 231,
+      "position": 8,
+      "possible_shared_primes": [
+        5,
+        7,
+        11,
+        13,
+        19,
+        29,
+        31,
+        61,
+        109,
+        157
+      ]
+    },
+    {
+      "length": 12,
+      "words": 2048,
+      "pairs": 135168,
+      "maximum": 16,
+      "word_lsb_first": 1855,
+      "position": 11,
+      "possible_shared_primes": [
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        29,
+        31,
+        41,
+        61,
+        71,
+        109,
+        151,
+        157,
+        251,
+        683
+      ]
+    },
+    {
+      "length": 14,
+      "words": 8192,
+      "pairs": 745472,
+      "maximum": 19,
+      "word_lsb_first": 7733,
+      "position": 13,
+      "possible_shared_primes": [
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        89,
+        97,
+        211,
+        241,
+        421,
+        503,
+        1087
+      ]
+    }
+  ],
+  "direct": [
+    {
+      "Q": 1,
+      "seeds": 2048,
+      "distinct_histories": 1986,
+      "pairs": 159744,
+      "product_checks": 26624,
+      "positions": 26624,
+      "no_exclusive_prime": 4588
+    },
+    {
+      "Q": 3,
+      "seeds": 2048,
+      "distinct_histories": 1893,
+      "pairs": 159744,
+      "product_checks": 26624,
+      "positions": 26624,
+      "no_exclusive_prime": 6562
+    },
+    {
+      "Q": 5,
+      "seeds": 2048,
+      "distinct_histories": 1827,
+      "pairs": 159744,
+      "product_checks": 26624,
+      "positions": 26624,
+      "no_exclusive_prime": 5386
+    }
+  ],
+  "windows": [
+    {
+      "seed": 27,
+      "L": 3,
+      "windows": 69,
+      "fails": 5,
+      "fails_with_threshold_L_squared": 24,
+      "first_success": {
+        "start": 1,
+        "primes": [
+          83,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "seed": 27,
+      "L": 6,
+      "windows": 66,
+      "fails": 21,
+      "fails_with_threshold_L_squared": 61,
+      "first_success": {
+        "start": 5,
+        "primes": [
+          13,
+          43,
+          19,
+          97,
+          3,
+          73
+        ]
+      }
+    },
+    {
+      "seed": 27,
+      "L": 9,
+      "windows": 63,
+      "fails": 45,
+      "fails_with_threshold_L_squared": 63,
+      "first_success": {
+        "start": 10,
+        "primes": [
+          73,
+          61,
+          11,
+          59,
+          23,
+          311,
+          467,
+          701,
+          13
+        ]
+      }
+    },
+    {
+      "seed": 27,
+      "L": 12,
+      "windows": 60,
+      "fails": 58,
+      "fails_with_threshold_L_squared": 60,
+      "first_success": {
+        "start": 10,
+        "primes": [
+          73,
+          61,
+          11,
+          59,
+          23,
+          311,
+          467,
+          701,
+          13,
+          31,
+          113,
+          1187
+        ]
+      }
+    },
+    {
+      "seed": 192751,
+      "L": 3,
+      "windows": 215,
+      "fails": 2,
+      "fails_with_threshold_L_squared": 18,
+      "first_success": {
+        "start": 0,
+        "primes": [
+          151,
+          6803,
+          78853
+        ]
+      }
+    },
+    {
+      "seed": 192751,
+      "L": 6,
+      "windows": 212,
+      "fails": 12,
+      "fails_with_threshold_L_squared": 58,
+      "first_success": {
+        "start": 0,
+        "primes": [
+          151,
+          6803,
+          78853,
+          733,
+          389,
+          1721
+        ]
+      }
+    },
+    {
+      "seed": 192751,
+      "L": 9,
+      "windows": 209,
+      "fails": 22,
+      "fails_with_threshold_L_squared": 98,
+      "first_success": {
+        "start": 0,
+        "primes": [
+          151,
+          6803,
+          78853,
+          733,
+          389,
+          1721,
+          9323,
+          199,
+          3293351
+        ]
+      }
+    },
+    {
+      "seed": 192751,
+      "L": 12,
+      "windows": 206,
+      "fails": 38,
+      "fails_with_threshold_L_squared": 123,
+      "first_success": {
+        "start": 0,
+        "primes": [
+          151,
+          6803,
+          78853,
+          733,
+          389,
+          1721,
+          9323,
+          199,
+          3293351,
+          29581,
+          7410041,
+          193
+        ]
+      }
+    },
+    {
+      "seed": 837799,
+      "L": 3,
+      "windows": 328,
+      "fails": 5,
+      "fails_with_threshold_L_squared": 24,
+      "first_success": {
+        "start": 0,
+        "primes": [
+          558533,
+          21121,
+          38867
+        ]
+      }
+    },
+    {
+      "seed": 837799,
+      "L": 6,
+      "windows": 325,
+      "fails": 24,
+      "fails_with_threshold_L_squared": 80,
+      "first_success": {
+        "start": 0,
+        "primes": [
+          558533,
+          21121,
+          38867,
+          63541,
+          71,
+          605909
+        ]
+      }
+    },
+    {
+      "seed": 837799,
+      "L": 9,
+      "windows": 322,
+      "fails": 53,
+      "fails_with_threshold_L_squared": 92,
+      "first_success": {
+        "start": 0,
+        "primes": [
+          558533,
+          21121,
+          38867,
+          63541,
+          71,
+          605909,
+          1272409,
+          1223,
+          954307
+        ]
+      }
+    },
+    {
+      "seed": 837799,
+      "L": 12,
+      "windows": 319,
+      "fails": 73,
+      "fails_with_threshold_L_squared": 102,
+      "first_success": {
+        "start": 0,
+        "primes": [
+          558533,
+          21121,
+          38867,
+          63541,
+          71,
+          605909,
+          1272409,
+          1223,
+          954307,
+          7157303,
+          19699,
+          700171
+        ]
+      }
+    }
+  ]
+}

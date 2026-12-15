@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime cuts · A Collatz trace explorer</title>
+<style>
+:root{--ink:#182e32;--paper:#f6f4ec;--teal:#126a61;--sea:#bfded0;--amber:#d0671b;--line:#d2d9cf;--muted:#506466}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:32px 32px 45px}header,form,.flex,.legend,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer{justify-content:space-between}h1,h2,p{margin:0}h1,h2,.value{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em}
+h1{font-size:clamp(40px,6vw,65px);line-height:1.15}h2{font-size:27px;line-height:1.3}.kicker,.mini{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}.kicker{padding-bottom:9px}
+p{max-width:740px;color:var(--muted)}.lead{margin-top:8px}.mini{letter-spacing:.08em}
+form{gap:8px;align-items:end}label,.small,footer{font-size:13px;color:var(--muted)}
+input,button,select{font:inherit;color:var(--ink);background:#fffef9;border:1px solid #9aaaa1;border-radius:6px;padding:8px 11px;cursor:pointer}
+input{display:block;width:144px;font-size:16px;cursor:text;font-variant-numeric:tabular-nums}#steps{width:84px}
+button:hover{background:#dcece4}button:focus-visible,input:focus-visible{outline:3px solid #c76620;outline-offset:3px}
+#go,button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 20px;border-block:1px solid #9baea7;padding:17px 0}
+.value{font-size:clamp(28px,4vw,43px);line-height:1.2;overflow-wrap:anywhere}.value sup{font-size:.6em}
+#blind{color:#a8480b}.controls{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.controls button{font-size:14px;min-width:40px;padding:6px 11px}
+#summary{font-size:15px}.key{display:inline-block;width:12px;height:12px;margin:0 4px -1px 0;border-radius:2px;background:var(--sea)}
+.orange{background:var(--amber)}.legend{font-size:13px;margin-left:auto;color:var(--muted);gap:12px}.box{background:#fffefb;border:1px solid var(--line);padding:20px 23px;border-radius:10px;margin-top:18px}
+#chart{overflow-x:auto;margin:14px 0 2px}#rows{min-width:650px}
+.row{display:grid;grid-template-columns:68px minmax(260px,1fr) 94px 90px 94px;gap:10px;align-items:center;min-height:35px;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+.row>*:first-child{text-align:left}.row.first{color:var(--muted);font-size:12px;min-height:26px}.row.combined{border-top:1px solid var(--line);margin-top:6px;padding-top:9px;font-weight:bold}
+.axis{display:flex;justify-content:space-between}.strip{display:block;height:22px;cursor:crosshair;position:relative;background:linear-gradient(to right,var(--sea),var(--sea))}
+.strip i,.strip b{position:absolute;height:100%;top:0;background:var(--amber)}.strip b{height:calc(100% + 8px);top:-4px;background:var(--ink);width:2px;box-shadow:0 0 0 1px white}
+.combined .strip{background:var(--teal)}.stepper{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:14px 0}
+#range{width:100%;accent-color:var(--teal);padding:0;cursor:ew-resize}#holes{min-height:28px;max-height:108px;overflow:auto;display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:10px}
+#holes button{padding:1px 8px;color:#923800;background:#fff5e2;border-color:#efbe97;font-size:13px}
+.detail{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+code{font:15px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}#readout{margin:9px 0;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}td,th{padding:5px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:var(--muted)}.miss{color:#a54707;font-weight:600}
+details{margin-top:17px;border-bottom:1px solid var(--line);padding:0 0 13px}summary{cursor:pointer;font-weight:600}details p{font-size:14px;margin:8px 0;max-width:96ch}
+footer{margin-top:15px}.preset{font-size:13px;padding:4px 9px}.presets{gap:5px;margin-top:12px}
+@media(max-width:780px){main{padding:21px 15px}.stats{grid-template-columns:1fr 1fr}.detail{grid-template-columns:1fr;gap:12px}.box{padding:15px}.legend{margin:0}header{gap:18px}.stepper{gap:8px}form{gap:6px}input{width:124px}.row{gap:6px}}
+</style>
+<main>
+<div class="kicker">Colored carry geometry &nbsp; / &nbsp; Experiment 18</div>
+<header><h1>Prime cuts</h1>
+<form id="form"><label>Positive seed<input id="seed" value="192751" inputmode="numeric" maxlength="80" required></label>
+<label>Steps<input id="steps" type="number" value="108" min="1" max="400" required></label><button id="go">Trace</button></form></header>
+<p class="lead">How much parity information survives when you see the whole trajectory only through its residues? Add primes and watch the unresolved steps disappear.</p>
+<div class="flex presets"><span class="small">Try a trace</span><button class="preset" data-case="192751,108">192751</button><button class="preset" data-case="27,70">27</button><button class="preset" data-case="837799,329">837799</button><button class="preset" data-case="62,3">62 · repeated factor</button></div>
+<div class="stats" aria-live="polite">
+<div><div class="mini">Joint modulus</div><div class="value" id="mod"></div></div>
+<div><div class="mini">Resolved bits</div><div class="value" id="resolved"></div></div>
+<div><div class="mini">Blind steps</div><div class="value" id="blind"></div></div>
+<div><div class="mini">Possible words</div><div class="value" id="words"></div></div>
+</div>
+<div class="flex"><h2>Choose your primes</h2><span class="small">Each row measures one prime on its own.</span></div>
+<div class="controls" id="choices"></div>
+<p id="summary"></p>
+<section class="box">
+<div class="flex"><h2>Decisions by step</h2><div class="legend"><span><i class="key"></i>Branches differ</span><span><i class="key orange"></i>Blind</span><span>│ Selected step</span></div></div>
+<div id="chart"><div id="rows"></div></div>
+<p class="small">Sharpness is the fraction resolved. Weight is log₂ of the modulus. “Added” counts new decisions in the order shown. Click a strip or use the slider.</p>
+<div class="stepper"><button id="prev" aria-label="Previous step">←</button><input type="range" id="range" aria-label="Selected step" min="0" value="36"><button id="next" aria-label="Next step">→</button></div>
+<div id="holes" class="small"></div>
+<div class="detail"><div><h2 id="which"></h2><div id="readout"></div>
+<p class="small">The two columns compare doubled candidate outputs modulo each prime. Equal values hide the branch. One differing row resolves it.</p></div>
+<div><table><thead><tr><th>Prime</th><th>Even · x</th><th>Odd · 3x + 1</th><th>Observed · 2x′</th><th>Result</th></tr></thead><tbody id="evidence"></tbody></table></div></div>
+</section>
+<details open><summary>What counts as a cut?</summary>
+<p>The shortened Collatz rule sends even x to x / 2 and odd x to (3x + 1) / 2. A prime q misses a decision exactly when it divides 2x + 1. Several primes miss the same decision only if all of them divide that number.</p>
+<p>The example seed generates the observations. The decoder receives the entire residue trace, including the final state, and forgets the seed. It considers every positive integer start consistent with that trace. Each blind position doubles the number of compatible parity words. No bound on the starting integer is imposed.</p>
+<p>The weight measures the size of a residue alphabet in bits. Observing a trace takes more information than observing the seed modulo one prime. This experiment does not predict a future trajectory from its initial residue.</p></details>
+<footer><span>Exact integer arithmetic · Runs offline</span><span>Research branch · §18</span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const pool=[3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+let chosen=[5,7], xs=[], n=0, cursor=36, rows=[], free=[];
+const pretty=a=>a.toLocaleString('en-US');
+function start(){
+  if(!/^[0-9]{1,80}$/.test(el('seed').value)||BigInt(el('seed').value)<1n){el('seed').setCustomValidity('Enter a positive integer.');el('seed').reportValidity();return}
+  n=Number(el('steps').value);xs=[BigInt(el('seed').value)];
+  for(let i=0;i<n;i++){const x=xs[i];xs.push(x%2n?(3n*x+1n)/2n:x/2n)}
+  redraw(true)
+}
+el('seed').oninput=()=>el('seed').setCustomValidity('');
+el('form').onsubmit=e=>{e.preventDefault();start()};
+for(const b of document.querySelectorAll('[data-case]'))b.onclick=()=>{
+  const [x,t]=b.dataset.case.split(',');el('seed').value=x;el('steps').value=t;el('seed').setCustomValidity('');
+  chosen=x==='62'?[5]:[5,7];start()
+};
+for(const q of pool){
+  const b=document.createElement('button');b.textContent=q;b.id='p'+q;b.onclick=()=>{
+    chosen=chosen.includes(q)?chosen.filter(x=>x!==q):[...chosen,q];redraw(false)
+  };el('choices').append(b)
+}
+function row(name,gaps,mod,added,combined){
+  let changes=gaps.map((b,i)=>b?'<i style="left:'+100*i/n+'%;width:'+100/n+'%"></i>':'').join('');
+  let h=gaps.filter(Boolean).length;
+  return '<div class="row '+(combined?'combined':'')+'"><span>'+name+'</span><div class="strip" aria-hidden="true">'+changes+'<b></b></div><span>'+((n-h)*100/n).toFixed(1)+'%</span><span>'+Math.log2(Number(mod)).toFixed(2)+'</span><span>+'+added+'</span></div>'
+}
+function redraw(reset){
+  let M=1n;free=Array(n).fill(true);rows=[];
+  for(const q of pool)el('p'+q).setAttribute('aria-pressed',chosen.includes(q));
+  let html='<div class="row first"><span>Modulus</span><div class="axis"><span>0</span><span>Step</span><span>'+(n-1)+'</span></div><span>Sharpness</span><span>Weight (bits)</span><span>Added</span></div>';
+  for(const q of chosen){
+    let m=BigInt(q);M*=m;
+    const gaps=xs.slice(0,n).map(x=>(2n*x+1n)%m===0n);
+    const added=gaps.filter((g,i)=>!g&&free[i]).length;
+    free=free.map((g,i)=>g&&gaps[i]);rows.push({m,added});
+    html+=row(q,gaps,m,added,false)
+  }
+  const h=free.filter(Boolean).length;
+  el('mod').textContent=M.toString();el('mod').style.fontSize=M.toString().length>12?'20px':'';
+  el('resolved').textContent=(n-h)+' / '+n;el('blind').textContent=h;
+  el('words').innerHTML=h<17?pretty(1n<<BigInt(h)):'2<sup>'+h+'</sup>';
+  el('words').title=pretty(1n<<BigInt(h));
+  html+=row('Together',free,M,n-h,true);el('rows').innerHTML=html;
+  el('summary').textContent=rows.length?'In this order, '+rows.map(r=>r.m+' resolves '+r.added).join(', ')+'. Each decision counts once.':'No observations selected. Every parity word is possible.';
+  for(const s of document.querySelectorAll('.strip'))s.onclick=e=>{const r=s.getBoundingClientRect();selectAt(Math.floor((e.clientX-r.left)/r.width*n))};
+  el('range').max=n-1;el('holes').textContent=h?'Still blind at':'The combined trace fixes every bit.';
+  free.forEach((b,i)=>{if(b){const btn=document.createElement('button');btn.textContent=i;btn.onclick=()=>selectAt(i);el('holes').append(btn)}});
+  selectAt(reset?Math.max(0,free.indexOf(true)):cursor)
+}
+function selectAt(i){
+  cursor=Math.min(n-1,Math.max(0,i));el('range').value=cursor;
+  el('prev').disabled=cursor===0;el('next').disabled=cursor===n-1;
+  for(const b of document.querySelectorAll('.strip b'))b.style.left='calc('+100*(cursor+.5)/n+'% - 1px)';
+  const x=xs[cursor], y=xs[cursor+1], z=2n*x+1n;
+  el('which').textContent='Step '+cursor+' · '+(free[cursor]?'unresolved':(x%2n?'odd':'even'));
+  el('readout').innerHTML='<code>'+pretty(x)+' → '+pretty(y)+'<br>2x + 1 = '+pretty(z)+'</code>';
+  el('evidence').innerHTML=rows.map(({m})=>{
+    const a=x%m,b=(3n*x+1n)%m,c=2n*y%m;
+    return '<tr><td>'+m+'</td><td>'+a+'</td><td>'+b+'</td><td>'+c+'</td><td class="'+(a===b?'miss':'')+'">'+(a===b?'Blind':a===c?'Even':'Odd')+'</td></tr>'
+  }).join('')
+}
+el('prev').onclick=()=>selectAt(cursor-1);el('next').onclick=()=>selectAt(cursor+1);
+el('range').oninput=e=>selectAt(+e.target.value);start()
+</script></html>
