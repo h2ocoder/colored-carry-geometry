@@ -1,0 +1,46 @@
+{
+  "trajectory": {
+    "source": 6171,
+    "odd_states": 97,
+    "rank": 2,
+    "labels": 94,
+    "rare_columns_nonzero": [
+      19,
+      331
+    ],
+    "selected_basis": [
+      19
+    ],
+    "removed": [
+      106913
+    ],
+    "remaining_pairs": [
+      [
+        125,
+        325
+      ],
+      [
+        91,
+        35
+      ]
+    ],
+    "remaining_varying_primes": [
+      5,
+      13
+    ],
+    "remaining_rank": 1
+  },
+  "frame": {
+    "dimension": 3,
+    "rows": 9,
+    "B": 1,
+    "counts": {
+      "sets": 117,
+      "shorter_lists": 100,
+      "barrier_steps": 156,
+      "candidate_projections": 390,
+      "same_list_pairs": 472,
+      "different_sets_nonzero_residual": 355
+    }
+  }
+}

@@ -37,8 +37,11 @@ and multiplicative complexity of Collatz orbits*, v1, 13 November
 prime-power returns to bound multiplicative rank. Its cycle bound is
 $\log s\ll (r\log(2r))^{2/3}$ for rank $r$. Substituting $r\le d$
 there gives a weaker asymptotic bound in terms of $d$ than (1).
-Our argument needs the actual prime coordinates to reconstruct an
-integer. It does not permit substituting $r$ for $d$ in (1).
+The argument on this page needs the actual prime coordinates to
+reconstruct an integer. A [separate proof](Multiplicative-rank.md)
+now obtains (1) with $r$ in place of $d$, including a bound for
+unions of cosets. The [cycle tests](Cycle-local-rank.md) examine
+whether closing a cycle forces an opposing upper bound.
 
 The key additional observation is that a short parity word lists
 possible repeated prime powers. Each actual repetition gives a
