@@ -3627,6 +3627,95 @@ cycle. See \texttt{Near-mechanical-denominators.md} for
 proof audit, prior art and reproduction. The new proof is
 not kernel-verified and does not address scalar divergence.
 
+\subsection{Stability of the mechanical extremum via anchored agreements}
+For a primitive positive-clock word, rotate at a minimum of the
+centered prefix count $S_j-sj/n$. Compare with the upper mechanical
+reference $v_j=\lceil(j+1)s/n\rceil-\lceil js/n\rceil$.
+Number odd positions from $k=0$ to $s-1$, writing $j_k$ for the
+actual positions and $t_k=\lfloor kn/s\rfloor$ for the reference.
+The centered-minimum alignment implies $j_k\le t_k$.
+Put $m=\#\{k:j_k<t_k\}$ and $F=H(v)$.
+The classical termwise extremal argument gives the quantitative loss
+\[
+ F-H(w)=\sum_k2^{t_k}3^{s-1-k}(1-2^{j_k-t_k})
+ \ge \frac m4\,3^{s-1}.
+\]
+Indeed each displaced term loses at least half its reference weight,
+which is at least $3^{s-1}/2$ since $2^{n/s}>3$.
+The minimum rational state is therefore at most
+$F/D-m3^{s-1}/(4D)$. This displacement count is not Hamming distance:
+moving the last one of an alternating word of length $2s$ to index
+one changes two bits but displaces $s-1$ indexed odd positions.
+
+\begin{theorem}[Anchored denominator and extremal stability]
+Write $G=\gcd(H(w),D)$, $Q=D/G$, and $\delta=D/2^n>0$.
+Let $r$ be Hamming distance from the centered-minimum reference
+and $M>0$ the mismatch count at the mechanical lag $d$
+of the preceding subsection. If $s-2m\ge2$, put
+$\ell=\lfloor(s-2m-2)/M\rfloor$. Then
+\[
+  G2^\ell<s2^n,\qquad Q>(\delta/s)2^\ell.
+\]
+In all cases, with $L_0=1+\log_2(sQ/\delta)$,
+\[
+ m>\frac{s-2-2L_0}{2+4L_0}.
+\]
+For any unbounded family of putative primitive positive integral cycles,
+$m=\Omega(n/\log n)$. If additionally $\delta\le1/2$, their
+minimum is at most $(F/D)(1-m/(8s))$, a relative deficit
+$\Omega(1/\log n)$ from the mechanical extremum.
+\end{theorem}
+\begin{proof}
+At an unmoved odd position $i=t_k=j_k$ the centered deviation
+$k-si/n$ is in $[0,1)$. As all other centered deviations are
+nonnegative, any cyclic prefix starting at this anchor has count
+at least its proportional count minus one. Its carry monomials
+are bounded above by $2^j(3^s)^{1-j/n}\le2^n$.
+Thus each of the $s-m$ anchors has $0<H_i\le s2^n$,
+independently of the global discrepancy width.
+
+The mechanical lag gives reference mismatch count $R=2$ or $0$
+according as the clocks are coprime or not. There are at least
+$s-2m-R/2$ starts with both $i,i+d$ anchored.
+Since $r\le2m$, we have $M\le2r+R\le4m+2$.
+A mismatch can disqualify at most $\ell$ starts of length
+$\ell$ comparisons. Hence at most $\ell M\le s-2m-2$
+starts are disqualified. Some anchored pair agrees for at least
+$\ell$ steps. The affine difference and distinctness of rotated
+carries give $G2^\ell\le|H_i-H_{i+d}|<s2^n$.
+No independence or repeated charge is needed.
+It follows that $s-2m-2< M L_0\le(4m+2)L_0$, giving the
+displacement bound, which is trivial if $s-2m<2$.
+
+For integral cycles $Q=1$, the two-logarithm bound
+\cite{bakerw} gives $L_0=O(\log n)$. The step ratios
+are at most two on odd inputs and exactly one half on even
+inputs, so the cycle has $s\ge n/2$.
+This proves the asymptotic displacement bound.
+When $\delta\le1/2$, use $F\le s2^n/3$ and
+$3^s\ge2^{n-1}$ in the termwise loss to get the relative gap.
+\end{proof}
+
+If $m\le s/4$ on a family of integral cycles, the stronger
+inequality $s-2m-2<(2r+2)L_0$ also gives
+$r=\Omega(n/\log n)$, without a global discrepancy bound.
+Otherwise a positive fraction of indexed odd positions is already
+displaced. The distinction is necessary: a small Hamming defect
+can move many indexed positions. The new certificate is not
+uniformly stronger than the previous one, since a longest
+agreement need not start at two anchors. Exact tests in
+\texttt{mechanical\_stability.js} checked 13,723 words,
+58,139 anchor caps and 17,046 anchored agreement divisibilities.
+There were 2,084 eligible words, of which the simple certificate
+excluded integrality in 41. The actual longest anchor agreement
+improved the previous global discrepancy certificate in 1,468
+eligible cases. These are finite arithmetic checks, not a general
+cycle exclusion. The mechanical extremum is classical; see also
+the Christoffel extremal result at \url{https://arxiv.org/abs/2607.24844}.
+No novelty or kernel verification is claimed. No argument forces
+an actual cycle near the forbidden extremum, and no open-path
+contraction follows from rational closing denominators.
+
 \section{Conclusions and open problems}
 The carry triangle places scalar periodic candidates at distinguished extreme points of a colored lattice problem. The face count is an exact refinement of the ordinary divisibility test; cubic polarity distinguishes alternating sectors; and complete axis invariance prevents the extra dimensions from providing new direct scalar ancestors. The positive-polarity interior cycles show that even a sign-sensitive argument needs more than sector membership to imply descent.
 
