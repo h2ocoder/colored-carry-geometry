@@ -1,0 +1,47 @@
+[
+  {
+    "base": 3,
+    "upper": 1099511627776,
+    "missed_old_deadline": 5274240885,
+    "maximum": 673,
+    "times_attained": 1,
+    "first_maximizer": 363213955315,
+    "odd_steps_in_maximum": 424
+  },
+  {
+    "base": 7,
+    "upper": 34359738368,
+    "missed_old_deadline": 455590537,
+    "maximum": 555,
+    "times_attained": 1,
+    "first_maximizer": 23246792509,
+    "odd_steps_in_maximum": 350
+  },
+  {
+    "base": 11,
+    "upper": 34359738368,
+    "missed_old_deadline": 227795273,
+    "maximum": 501,
+    "times_attained": 1,
+    "first_maximizer": 33575193349,
+    "odd_steps_in_maximum": 316
+  },
+  {
+    "base": 19,
+    "upper": 34359738368,
+    "missed_old_deadline": 227795273,
+    "maximum": 466,
+    "times_attained": 2,
+    "first_maximizer": 1281027559,
+    "odd_steps_in_maximum": 294
+  },
+  {
+    "base": 23,
+    "upper": 34359738368,
+    "missed_old_deadline": 455590537,
+    "maximum": 479,
+    "times_attained": 1,
+    "first_maximizer": 11657379207,
+    "odd_steps_in_maximum": 302
+  }
+]

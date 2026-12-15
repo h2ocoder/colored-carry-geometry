@@ -1,6 +1,6 @@
 # How an exponent moves a binary decision
 
-[Interactive experiment](https://prime-returns.boomingnote6.chatgpt.site/#powers) · [Exact tests](../experiments/prime_power_bits.py) · [Results](../experiments/prime_power_bits_results.json) · [Cycle consequence for all primes](Binary-prime-balance.md)
+[Exceptional exponents](Exceptional-power-descent.md) · [Exact tests](../experiments/prime_power_bits.py) · [Results](../experiments/prime_power_bits_results.json) · [Cycle consequence for all primes](Binary-prime-balance.md)
 
 Let $P(i)$ be the $i$th prime, counting 2 first. For any odd prime $p$
 compare $p^2$ with $q=P(p)$. Replacing a pair by the next prime is a

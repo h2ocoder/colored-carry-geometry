@@ -1,0 +1,126 @@
+[
+  {
+    "base": 3,
+    "signed_weight_limit": 6,
+    "nodes_by_weight": [
+      2,
+      6,
+      108,
+      3324,
+      111806,
+      2018008
+    ],
+    "max_crossing_by_weight": [
+      5,
+      59,
+      108,
+      251,
+      419,
+      528
+    ],
+    "small_value_checks": 3,
+    "sharp_uniform_maximum": 528,
+    "attaining_exponent": "24519928653854221733733552434406155864295900786659950595",
+    "signed_terms": [
+      "-2^0",
+      "+2^2",
+      "-2^39",
+      "+2^59",
+      "+2^80",
+      "+2^184"
+    ]
+  },
+  {
+    "base": 7,
+    "signed_weight_limit": 6,
+    "nodes_by_weight": [
+      2,
+      8,
+      32,
+      298,
+      5512,
+      70571
+    ],
+    "max_crossing_by_weight": [
+      7,
+      16,
+      32,
+      121,
+      230,
+      356
+    ],
+    "small_value_checks": 4,
+    "sharp_uniform_maximum": 356,
+    "attaining_exponent": "40564819207303340847894234136293",
+    "signed_terms": [
+      "+2^0",
+      "+2^2",
+      "-2^5",
+      "-2^8",
+      "-2^28",
+      "+2^105"
+    ]
+  },
+  {
+    "base": 11,
+    "signed_weight_limit": 6,
+    "nodes_by_weight": [
+      2,
+      6,
+      50,
+      1280,
+      37194,
+      632411
+    ],
+    "max_crossing_by_weight": [
+      5,
+      27,
+      97,
+      216,
+      337,
+      460
+    ],
+    "small_value_checks": 3,
+    "sharp_uniform_maximum": 460,
+    "attaining_exponent": "1645504557321206042154969182557350502506855787062748944807231493",
+    "signed_terms": [
+      "+2^0",
+      "+2^2",
+      "+2^20",
+      "-2^46",
+      "-2^91",
+      "+2^210"
+    ]
+  },
+  {
+    "base": 19,
+    "signed_weight_limit": 6,
+    "nodes_by_weight": [
+      2,
+      18,
+      288,
+      7120,
+      208660,
+      3581088
+    ],
+    "max_crossing_by_weight": [
+      12,
+      64,
+      145,
+      253,
+      359,
+      528
+    ],
+    "small_value_checks": 3,
+    "sharp_uniform_maximum": 528,
+    "attaining_exponent": "45683076539189991646640720707355380518492307583",
+    "signed_terms": [
+      "-2^0",
+      "+2^7",
+      "-2^27",
+      "+2^103",
+      "+2^143",
+      "+2^155"
+    ]
+  }
+]
