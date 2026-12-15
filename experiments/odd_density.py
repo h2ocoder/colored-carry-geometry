@@ -136,7 +136,7 @@ def first_pair():
     print("First period", n, "requires m < 2384 * 2^60")
 
 
-def census(limit):
+def census(limit, threshold=NEW):
     old, new = set(), set()
     for i in range(1,limit//B+1):
         for j in range(1,(limit-B*i)//D+1):
@@ -147,10 +147,10 @@ def census(limit):
             assert 0 < lo < hi < OLD
             assert n not in old
             old.add(n)
-            if hi < NEW:
+            if hi < threshold:
                 new.add(n)
             else:
-                assert lo >= NEW
+                assert lo >= threshold
     print("Through",limit,"old admissible",len(old),"new admissible",len(new))
     print("Removed", sorted(old-new))
     return len(old), len(new), old-new

@@ -4,6 +4,8 @@
 
 Take the shortened map $T(x)=x/2$ for even inputs and $T(x)=(3x+1)/2$ for odd inputs. Write $n$ for the primitive period of a hypothetical nontrivial positive integer cycle, $s$ for its number of odd inputs and $m$ for its minimum. Put $M=2^{71}$ and $\lambda=n\ln2-s\ln3$.
 
+[The follow-up proof](Cyclic-weights.md) uses the bound below as an intermediate step. It tightens the coefficient to 0.127 and the verification target to $2376\cdot2^{60}$.
+
 ## Result
 
 $$

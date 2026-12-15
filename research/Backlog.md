@@ -4,11 +4,11 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
-## After the 68-step count (15 December 2026)
+## After redistributing the cyclic cost (15 December 2026)
 
-1. [The shortest surviving pair](Odd-density.md) has $(n,s)=(114208327604,72057431991)$ and $2^{71}\lambda/n\approx0.1139341$. At the verified floor, (1) would rule it out if $E/n$ were forced above $1.8205-12(0.1139340)=0.453292$. The two passes in §5 restrict $m$ to below $2384\cdot2^{60}$ for this pair. Try keeping the exact ternary residue from one block to the next, or proving a loss from the same lifts having to satisfy both ends of a window.
+1. [The shortest surviving pair](Odd-density.md) has $(n,s)=(114208327604,72057431991)$ and $2^{71}\lambda/n\approx0.1139341$. At the verified floor, (1) would rule it out if $E/n$ were forced above $1.8205-12(0.1139340)=0.453292$. The [65-step refinement](Cyclic-weights.md) restricts $m$ to below $2376\cdot2^{60}$ for this pair. Try keeping the exact ternary residue from one block to the next, or proving a loss from the same lifts having to satisfy both ends of a window.
 2. [The prefix inequality](Shift-floor.md) applies at every rotation. Test compatibility of adjacent starts with the same remaining sequence of even charges. The present exclusion near the 38-digit lower edge is only about $1.59\cdot10^{-12}$ in relative terms.
-3. Formalize the exact nonnegative even-charge identity and the weighted finite-tree recurrence separately. The six Python runs check specific rational inequalities and counts. Cycle exclusion and unbounded escape remain open here.
+3. Formalize the exact nonnegative even-charge identity and the weighted finite-tree recurrence separately. The seven Python runs check specific rational inequalities and counts. Cycle exclusion and unbounded escape remain open here.
 
 ## After the merged endpoint count (15 December 2026)
 
