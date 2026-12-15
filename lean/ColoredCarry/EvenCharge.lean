@@ -24,7 +24,7 @@ theorem evenCharge_prefix (w : ℕ → Bool) (k n : ℕ) (h : k ≤ n) :
   induction n, h using Nat.le_induction with
   | base => exact le_rfl
   | succ n _ ih =>
-    rw [evenCharge w (n+1), oddCount w (n+1)]
+    rw [evenCharge, oddCount]
     have hp : (0:ℤ) ≤ 3 ^ oddCount w k * 2 ^ n := by positivity
     cases w n <;> simp [multiplier, pow_succ] <;> nlinarith
 
