@@ -4,6 +4,14 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## Ternary carry trees: cube-free projective recurrence
+
+[Proof and finite checks](Ternary-carry-trees.md). The exact ternary suffix-distance law makes every same-clock expanding carry set free of arithmetic and geometric triples. Three consecutive distinct copies of a paired projective window are excluded at all complexities. A uniform per-record height packing bound is also available.
+
+1. Try to rule out two consecutive distinct copies by combining the exact suffix valuation with the determinant divisibility and the constraints on the two carry ratios. The ternary triple obstruction alone does not exclude pairs.
+2. Seek an independent bound on the number of occupied paired records in a height shell; per-record packing alone cannot exclude an orbit. Infinite cube-free sequences exist even over a finite alphabet.
+3. Formalize sparse carry and exact suffix valuation, then the progression and recurrence consequences, in Lean. Do not conflate the passing concurrent Overlap/Shear CI with verification of the new proof. General scalar divergence and primitive cycles remain open.
+
 ## Repeat-compressed windows: qualitative recurrence obstruction
 
 [Proof and checks](Repeat-compressed-projective-windows.md). Fixed total compressed budget J of the two copies (sum of base label lengths, not repetition exponents) permits only finitely many consecutive distinct realizations of an identical paired record, even for multi-motif windows; the threshold is ineffective. Positive single-motif determinant gap grows >=C_J N^(1/12). A local cut shift has gcd squared<N by an exact compressed carry law.
