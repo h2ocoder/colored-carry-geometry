@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After fixed-word carry coverage (15 December 2026)
+
+1. [Carry partition Fourier](Carry-partition-fourier.md) improves modular coverage to exp(c*n/log n) on a single fixed carry word, even with prescribed central cardinality and composite moduli. The random choices are auxiliary carry selections, never random parities of an actual orbit. Seek arithmetic constraints on selections realizable as actual parity changes at the same clocks, or exploit the full D and small minimum quotient to force an uncancelled component.
+2. The threshold is below the typical exponential D. Simultaneous CRT coverage pays the joint modulus; do not multiply marginal probabilities or treat full coverage of one factor as coverage of D. If C=0 mod D all complementary clipped valuations match identically; no contradiction yet.
+3. Retain individual-path upper-exit and fixed-seed descent questions. Existing CarryFrequency verifies local t=2 centered-digit lemmas; formalize the new block argument only with a checkable Lean build and axiom audit. Keep critical dimension and complementary product intact.
+
 ## After the coherent odd-block budget (15 December 2026)
 
 1. [Coherent odd blocks](Coherent-odd-blocks.md) bounds the joint dyadic valuation and common odd divisor on a fixed actual window by one trace, even with M=1. The sharp r-block Mersenne minimum exponent is r+1+r/log_2(3/2). Seek a comparable joint bound for varying local edge gcds, or couple the forward expansion budget to the backward ternary contraction window budget at actual upper exits.
