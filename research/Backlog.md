@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After totient and multiplicative-relation budgets (16 December 2026)
+
+1. [Totient order budget](Totient-order-budget.md) proves a uniform ordinary-clock large-prime totient tail bound, contrasting bounded totient loss per step with unbounded log prime renewal. Finite-prime frequency convergence is not established.
+2. Exclusive blocks pay once for the lcm of all short multiplicative relations. Almost all height mass lies in high-order, jointly 2/3-dissociated prime-power layers at growing thresholds. Seek a genuinely forced short relation from the exact closing denominator or fixed-seed arithmetic, not merely the global relation (period, odd count).
+3. Exact repeated affine zero-return clocks include the ramified p|P-Q case. Test their usefulness on coherent repeated windows with changing multipliers; do not assume such synchronized blocks occur. Keep passing Lean checkpoint and manuscript intact.
+
 ## After growing-window exclusive prime powers (16 December 2026)
 
 1. [Growing peak overlap](Growing-peak-overlap.md) extends fixed-window novelty to ANY consecutive partition with adaptive block size r=o(sqrt(T)), T=total peak log height/elapsed time. Almost all logarithmic peak mass is in exclusive top prime-power layers within its block, with pairwise coprime exclusive factors. The finite normalized carry removes the last odd run from each pair's gcd budget; cyclic sliding-window multiplicities are explicit.
