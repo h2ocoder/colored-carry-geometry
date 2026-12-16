@@ -682,4 +682,117 @@ theorem colored_partition_return_iff (w : List CarryColor) :
 #print axioms colored_integral_return_iff
 #print axioms colored_partition_return_iff
 
+
+/-! Finite mass and axis facts for manuscript thm:triangle and cor:count.
+No geometric identification or enumeration is asserted here. -/
+
+theorem colorMass_zero_iff (c : CarryColor) (w : List CarryColor) :
+    colorMass c w = 0 ↔ c ∉ w := by
+  induction w with
+  | nil => simp [colorMass]
+  | cons d w ih =>
+    have hp : 0 < colorScale w := by rw [colorScale_eq]; positivity
+    have hn := colorMass_nonneg c w
+    by_cases h : d = c
+    · constructor
+      · intro hz
+        rw [colorMass, if_pos h] at hz
+        omega
+      · intro hnot
+        exact False.elim (hnot (by simp [h]))
+    · rw [colorMass, if_neg h, zero_add]
+      have hm : c ∈ d :: w ↔ c ∈ w := by simp [Ne.symm h]
+      rw [hm, ← ih]
+      omega
+
+/-- The scalar total of all nonzero-symbol weights, using the
+same suffix-scale recursion as the individual masses. -/
+def colorWeightSum : List CarryColor → ℤ
+  | [] => 0
+  | c :: w => (if c = .zero then 0 else colorScale w) + 2 * colorWeightSum w
+
+theorem colorMass_total (w : List CarryColor) :
+    colorMass .one w + colorMass .omega w + colorMass .omegaSq w =
+      colorWeightSum w := by
+  induction w with
+  | nil => simp [colorMass,colorWeightSum]
+  | cons c w ih =>
+    cases c <;> simp [colorMass,colorWeightSum] <;> omega
+
+/-- Disjoint color classes cannot have equal nonzero mass. The first
+head assigned to either color contributes an odd suffix scale. -/
+theorem colorMass_equal_zero (a b : CarryColor) (hab : a ≠ b)
+    (w : List CarryColor) (he : colorMass a w = colorMass b w) :
+    colorMass a w = 0 ∧ colorMass b w = 0 := by
+  induction w with
+  | nil => simp [colorMass]
+  | cons d w ih =>
+    have ho := colorScale_odd w
+    by_cases ha : d = a
+    · have hb : d ≠ b := fun h => hab (ha.symm.trans h)
+      simp only [colorMass, if_pos ha, if_neg hb, zero_add] at he
+      omega
+    · by_cases hb : d = b
+      · simp only [colorMass, if_neg ha, if_pos hb, zero_add] at he
+        omega
+      · have ht : colorMass a w = colorMass b w := by
+          simp only [colorMass, if_neg ha, if_neg hb, zero_add] at he
+          omega
+        obtain ⟨h₁,h₂⟩ := ih ht
+        simp [colorMass,ha,hb,h₁,h₂]
+
+/-- The boundary congruence forces the total weight to be divisible
+by the closing denominator whenever at least one color mass vanishes. -/
+theorem colorPartition_boundary_dvd (w : List CarryColor)
+    (h₁ : colorDenom w ∣ colorMass .one w - colorMass .omegaSq w)
+    (h₂ : colorDenom w ∣ colorMass .omega w - colorMass .omegaSq w)
+    (hz : colorMass .one w = 0 ∨ colorMass .omega w = 0 ∨
+      colorMass .omegaSq w = 0) : colorDenom w ∣ colorWeightSum w := by
+  obtain ⟨u,hu⟩ := h₁
+  obtain ⟨v,hv⟩ := h₂
+  rw [← colorMass_total]
+  rcases hz with ha | hb | hg
+  · refine ⟨v-2*u, ?_⟩
+    calc
+      _ = (colorMass .omega w - colorMass .omegaSq w) -
+          2*(colorMass .one w - colorMass .omegaSq w) := by omega
+      _ = _ := by rw [hu,hv]; ring
+  · refine ⟨u-2*v, ?_⟩
+    calc
+      _ = (colorMass .one w - colorMass .omegaSq w) -
+          2*(colorMass .omega w - colorMass .omegaSq w) := by omega
+      _ = _ := by rw [hu,hv]; ring
+  · refine ⟨u+v, ?_⟩
+    calc
+      _ = (colorMass .one w - colorMass .omegaSq w) +
+          (colorMass .omega w - colorMass .omegaSq w) := by omega
+      _ = _ := by rw [hu,hv]; ring
+
+/-- An actual return on any of the three scalar axes has no mass
+in the other two nonzero colors. The all-even origin is allowed. -/
+theorem colored_return_axis_mass_zero (w : List CarryColor) (x : Point)
+    (hx : coloredFollows w x x) :
+    (x.2 = 0 → colorMass .omega w = 0 ∧ colorMass .omegaSq w = 0) ∧
+    (x.1 = 0 → colorMass .one w = 0 ∧ colorMass .omegaSq w = 0) ∧
+    (x.1 = x.2 → colorMass .one w = 0 ∧ colorMass .omega w = 0) := by
+  obtain ⟨h₁,h₂⟩ := (colored_return_iff w x).mp hx
+  rw [(colorCarry_partition w).1] at h₁
+  rw [(colorCarry_partition w).2] at h₂
+  refine ⟨?_,?_,?_⟩
+  · intro h
+    rw [h,mul_zero] at h₂
+    exact colorMass_equal_zero .omega .omegaSq (by decide) w (by omega)
+  · intro h
+    rw [h,mul_zero] at h₁
+    exact colorMass_equal_zero .one .omegaSq (by decide) w (by omega)
+  · intro h
+    rw [h] at h₁
+    exact colorMass_equal_zero .one .omega (by decide) w (by omega)
+
+#print axioms colorMass_zero_iff
+#print axioms colorMass_total
+#print axioms colorMass_equal_zero
+#print axioms colorPartition_boundary_dvd
+#print axioms colored_return_axis_mass_zero
+
 end ColoredCarry
