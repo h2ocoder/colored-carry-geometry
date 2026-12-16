@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After affine closing clocks (16 December 2026)
+
+1. [Affine closing clocks](Affine-closing-clocks.md) identifies the entire reduced denominator as the affine/multiplicative order ratio at every D-adic precision and gives complete prime-power spectra. This is equivalent to exact closure, not an independent filter.
+2. Packed primitive positive rational cycles retain exponentially large uncancelled denominators with almost all mass short-relation-free despite the global primitive relation. Do not assume the relation on D forces short relations on shifted peaks or its own prime-power layers.
+3. Seek a constraint on the additive translation defects of CORRELATED windows along one trajectory; nonzero near returns give exact q=D/gcd(D,y-x). Need a forced return or fixed-seed bound beyond this identity. Keep Lean checkpoint and manuscript intact.
+
 ## After totient and multiplicative-relation budgets (16 December 2026)
 
 1. [Totient order budget](Totient-order-budget.md) proves a uniform ordinary-clock large-prime totient tail bound, contrasting bounded totient loss per step with unbounded log prime renewal. Finite-prime frequency convergence is not established.
