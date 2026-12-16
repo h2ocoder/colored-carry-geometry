@@ -309,3 +309,31 @@ or a long single-line example with prescribed convergent counts.
   exponential in the depth. The present proof controls much larger
   arcs. Sparsity alone cannot eliminate a last survivor. Arbitrary
   branching and unrestricted positive cycles remain open.
+
+## 16 December · Prime indices and reversals
+
+* [Reset invariance and prime samples](Drop-prime-phase.md).
+  Away from 2, 3 and 5 only 23, 311, 131 and 8059 can divide
+  every placement difference on a reset. At 113 nodes both
+  timings occur with one residue modulo 23 and eleven modulo 83.
+  A prime reset label excludes a joint slope hit. Prime node
+  counts allow it. [Checker](../experiments/drop_prime_phase.py).
+* [Index and prime](Drop-prime-boxes.md). Every open phase pair
+  occurs at $j,P(j)$ with compatible fixed congruences, including
+  all 16 slope patterns at 23 and 83. This proves occurrence only.
+  [Repeated first-drop ranks](Drop-rank-sieve.md) give a separate
+  22-copy local bound and a [certified triple](../experiments/drop_rank_sieve.py).
+* [Return times and sharp 14-pair control](Drop-prime-returns.md)
+  give arbitrary simultaneous residues at all low hits with this
+  margin. [Finite certificate](../experiments/drop_prime_returns.py).
+  [Least representatives](Drop-prime-candidates.md) can pass
+  unboundedly many resets with **all** these differences zero
+  modulo their hit primes, then fail on the next inverse placement.
+  This works even with prime unread size and $q<m^{65/12}$.
+* **Next target.** Fix a convergent first. Test whether the
+  required numerator can stay in the exact shrinking set of
+  realizable offsets at successive cuts once the minimum is the
+  least CRT representative. The new construction selects drift
+  afterward. The paired-line hypotheses remain essential here.
+  No conclusion on integer closure or on the phase distribution
+  of $P(P(j))$ follows.
