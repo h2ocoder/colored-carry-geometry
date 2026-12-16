@@ -116,3 +116,25 @@ constant. In particular, can the least representative be smaller
 than $M_D^{1-\epsilon}$ infinitely often for fixed $\epsilon>0$?
 The Fourier estimate only supplies a polynomial saving in $D$
 against an exponential modulus. Exact integer closure remains open.
+
+## 16 December · Longer runs and weighted cancellation
+
+* [Power-length lifts](Drop-power-lifts.md) strengthen the switch
+  construction to $\gg D^\sigma$ consecutive zero lifts and a
+  saving $\exp(-\Theta(D^\sigma))$ in the normalized representative.
+  The exponent is positive but extremely small. A single short
+  window separates every frequency up to $2^{\lfloor D^\sigma\rfloor}$
+  within each of many disjoint ranges. Hölder then controls their
+  total Fourier contribution. The prior rational completion applies.
+* [Weighted windows](Drop-weighted-windows.md) force distinct
+  subset sums on at least half the windows on one side under the
+  stated depth and size bounds. Paired binary schedules require
+  rank $\gg L/\log L$. The [checker](../experiments/drop_weighted_windows.py)
+  excludes a changing 2048-level schedule up to $m=2^{900}$ with
+  no repeated 64-level placement window. Both checkers passed.
+
+A fixed fractional saving in the CRT modulus is still open. Try to
+find many more disjoint separating windows or classify the stretches
+of rational approximation preventing them. In the other direction,
+ask if the two weighted tests constrain high-rank schedules jointly.
+No integer closure or universal incompatibility follows.
