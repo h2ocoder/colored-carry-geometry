@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the sharp dynamic residue cost (15 December 2026)
+
+1. [Valley residue cost](Valley-residue-cost.md) derives a second cofactor size charge via the two-term inequality of Evertse, even for a modulus chosen from actual endpoints. The sharp nondecreasing-block exponent is about .26957; the Mersenne least-seed exponent is 3.709511. Develop a chain bound using exact common factors at multiple blocks, with shared endpoints charged only once. Do not multiply marginal constraints or assume a large common gcd is forced.
+2. Combine the minimum-cycle bound retaining L0=(2^g-1)/gcd(2^g-1,D) with the actual large-valuation and upper-exit restrictions. g=1 and small L0 evade the result. The ineffective constants are not finite numerical exclusions.
+3. Formalize the local shift and cofactor congruence separately from the external Subspace Theorem when a Lean build can be checked. Preserve the successful checkpoint and existing manuscript results.
+
 ## After the fixed-seed common residue cost (15 December 2026)
 
 1. [Common residue cost](Common-residue-cost.md) identifies the entire common odd divisor of shifted states in one exact gcd and bounds the seed cost of retaining a Mersenne modulus at the first non-unit halving. Try variable residue observations or modulus selection from actual consecutive valley endpoints; do not infer that a fixed orbit must preserve one residue, or charge a prime repeatedly on overlapping windows.
