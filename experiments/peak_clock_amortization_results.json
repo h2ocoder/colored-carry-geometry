@@ -1,0 +1,64 @@
+{
+  "windows": 174412,
+  "eligiblePotentialWindows": 168549,
+  "potentialChecks": 423200,
+  "gcdChecks": 174412,
+  "lcmChecks": 174412,
+  "actualSeeds": 3999,
+  "actualPeaks": 49269,
+  "constructed": 28,
+  "replayedSteps": 236476,
+  "maxBits": 4341,
+  "samples": [
+    {
+      "r": 1,
+      "startBits": 4120,
+      "endBits": 4120,
+      "maxPairGcdBits": 2,
+      "totalSteps": 3
+    },
+    {
+      "r": 2,
+      "startBits": 4123,
+      "endBits": 4123,
+      "maxPairGcdBits": 4,
+      "totalSteps": 6
+    },
+    {
+      "r": 4,
+      "startBits": 4131,
+      "endBits": 4132,
+      "maxPairGcdBits": 4,
+      "totalSteps": 12
+    },
+    {
+      "r": 8,
+      "startBits": 4146,
+      "endBits": 4148,
+      "maxPairGcdBits": 4,
+      "totalSteps": 24
+    },
+    {
+      "r": 16,
+      "startBits": 4181,
+      "endBits": 4184,
+      "maxPairGcdBits": 7,
+      "totalSteps": 48
+    },
+    {
+      "r": 32,
+      "startBits": 4232,
+      "endBits": 4237,
+      "maxPairGcdBits": 8,
+      "totalSteps": 96
+    },
+    {
+      "r": 64,
+      "startBits": 4331,
+      "endBits": 4341,
+      "maxPairGcdBits": 16,
+      "totalSteps": 192
+    }
+  ],
+  "allAssertionsPassed": true
+}
