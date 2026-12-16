@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the short-clock order theorem (15 December 2026)
+
+1. [Order transport](Short-clock-order.md) replaces auxiliary carry selections with comparisons of actual integer states. Any repeated clock template composed of nondecreasing count fibers is impossible in a primitive cycle. All lengths <=5 and arbitrary lengths with <=1 odd or <=2 evens qualify. Try extending the monotonicity classification, or force a repeated clock skeleton without assuming short parity repetition.
+2. At length six only count-two fibers can reverse ranks, and only at adjacent three-unit starts 112,113 mod 192. Every rank boundary must be crossed somewhere in a repeated template. Combine the exact rank-flow budget with coherent phase height/width bounds and predecessor/successor residue constraints. Do not count overlapping rank exchanges independently or infer that arbitrary cycles have repeated templates.
+3. Open paths with repeated good clocks have monotone aligned states, but supercritical templates and nonperiodic count schedules remain open. Formalize the local monotonicity and finite six-step certificate when a passing build and audit are available. Keep the manuscript's critical dimension and complementary product unchanged.
+
 ## After fixed-word carry coverage (15 December 2026)
 
 1. [Carry partition Fourier](Carry-partition-fourier.md) improves modular coverage to exp(c*n/log n) on a single fixed carry word, even with prescribed central cardinality and composite moduli. The random choices are auxiliary carry selections, never random parities of an actual orbit. Seek arithmetic constraints on selections realizable as actual parity changes at the same clocks, or exploit the full D and small minimum quotient to force an uncancelled component.
