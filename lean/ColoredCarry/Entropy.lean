@@ -595,7 +595,8 @@ theorem colorCarry_partition (w : List CarryColor) :
   induction w with
   | nil => simp [colorCarry,colorMass]
   | cons c w ih =>
-    cases c <;> simp [colorCarry,colorMass,colorCorrection,ih.1,ih.2] <;> ring
+    cases c <;> constructor <;>
+      simp [colorCarry,colorMass,colorCorrection,ih.1,ih.2] <;> ring
 
 private theorem color_head_unique (a b : ℤ) (ha : a % 2 = 1) (hb : b % 2 = 1)
     (c d : CarryColor) (p q : Point)
