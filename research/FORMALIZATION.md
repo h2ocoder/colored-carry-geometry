@@ -39,6 +39,11 @@ five declarations in `lean/ColoredCarry/EvenCharge.lean` (see below).
 was in progress when checked. **PENDING; no new kernel verification yet.**
 Do not start another Lean patch until the actual run is checked.
 
+
+### Source coverage check
+
+At candidate commit `95642b62f471568c143860b75f7f628bb2d672ec` the Lean directory inventory contains exactly 48 .lean files; all 48 are directly imported by ColoredCarry.lean, no missing/orphan modules. All 48 source files were fetched and scanned for explicit axiom/constant declarations and sorry/admit text. The only three hits were explanatory comments in CompanionBound, ParityCoding and TotientBound. This lexical scan is not a kernel check (macros/generated declarations can evade lexical checks). The baseline actual axiom audit is authoritative; candidate CI remains in progress as of the last check. The log endpoint for job 153480595780 was not yet available (404 while running).
+
 ## Claim/dependency audit: first batch
 
 Status codes: V = module checked at the verified checkpoint (only the named
