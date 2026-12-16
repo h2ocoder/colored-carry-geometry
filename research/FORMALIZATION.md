@@ -55,15 +55,14 @@ status files changed. Lint and standalone kernel rechecker were skipped.
 
 New candidate [e44fd66faca74ebe61e5147b37e9211495a69855](https://github.com/h2ocoder/colored-carry-geometry/commit/e44fd66faca74ebe61e5147b37e9211495a69855),
 [CI run 49815988138, job 153485295674](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49815988138/job/153485295674).
-**PENDING** at first check; do not claim new verification or add another Lean patch
-until actual logs have been inspected. No local Lean/lake executable.
+**VERIFIED** at this exact commit. Actual logs checked 16 December 2026: checkout matches e44fd66faca74ebe61e5147b37e9211495a69855, 1,219 successful build jobs, 1,538 declarations audited within propext, Classical.choice, Quot.sound. All three new names print only allowed axioms (the first two require propext and Quot.sound; the gcd also uses Classical.choice). Lint and independent rechecker skipped; no local Lean/lake executable. Next batch may proceed after this checkpoint.
 
 | Exact statement | Proof source / dependencies | Status / declaration |
 |---|---|---|
-| For every word w and length k>0, D(w,k) mod 2 = 1 | Affine-closing-clocks §1; D=2^k-3^s, elementary parity induction | C: `ColoredCarry.ResonantClosure.denominator_odd` |
-| For a realized integer arc x to y=T^k(x), k>0, every integer m dividing D satisfies m divides C iff m divides y-x | Affine-closing-clocks §3; carry_displacement, oddness of m, private remove_twos | C: `ColoredCarry.ResonantClosure.carry_dvd_iff_displacement` |
-| Under the same arc hypotheses, gcd(|D|,|C|)=gcd(|D|,|y-x|) | Affine-closing-clocks §3; previous lemma, gcd divisibility in both directions | C: `ColoredCarry.ResonantClosure.carry_displacement_gcd` |
-| For D>0 the reduced denominator q=D/gcd(D,C)=D/gcd(D,y-x) and for y≠x, q≥D/|y-x| | Same §3; gcd equality plus elementary positive division; inequality still paper-only | C for gcd; P for quotient inequality |
+| For every word w and length k>0, D(w,k) mod 2 = 1 | Affine-closing-clocks §1; D=2^k-3^s, elementary parity induction | V (e44fd66): `ColoredCarry.ResonantClosure.denominator_odd` |
+| For a realized integer arc x to y=T^k(x), k>0, every integer m dividing D satisfies m divides C iff m divides y-x | Affine-closing-clocks §3; carry_displacement, oddness of m, private remove_twos | V (e44fd66): `ColoredCarry.ResonantClosure.carry_dvd_iff_displacement` |
+| Under the same arc hypotheses, gcd(|D|,|C|)=gcd(|D|,|y-x|) | Affine-closing-clocks §3; previous lemma, gcd divisibility in both directions | V (e44fd66): `ColoredCarry.ResonantClosure.carry_displacement_gcd` |
+| For D>0 the reduced denominator q=D/gcd(D,C)=D/gcd(D,y-x) and for y≠x, q≥D/|y-x| | Same §3; gcd equality plus elementary positive division; inequality still paper-only | V (e44fd66) for gcd; P for quotient inequality |
 
 **Correction to source:** the assertion D coprime to six in §1 was missing
 s>0. All-even words of even length give 3|D (n=2 gives D=3).
@@ -123,7 +122,7 @@ CI pending; E = external analytic theorem dependency; U = unreviewed.
 | Low-order layers gcd(q,M_L); joint signed short relation modulus and grid injectivity | Totient-order-budget §§2–3 | pairwise coprime exclusive factors; higher valuation layers refer to ORIGINAL exponent | P; elementary proof reviewed |
 | Exact repeated affine zero return clocks | Totient-order-budget §4 | odd prime LTE; only actually repeated modular block; zero starting residue | P; reviewed, formalize LTE dependency |
 | Affine order D^(k-1)*q and residue period D^k/gcd(D^k,C-Dz) | Affine-closing-clocks §§1–2 | D>1 odd (coprime six if s>0); p-adic LTE and CRT; equivalent closure test, not independent incompatibility | P; reviewed; use mathlib LTE and modular group API |
-| q=D/gcd(D,y-x) for true integer arc | Affine-closing-clocks §3 | EndpointDefect.carry_displacement, odd D for n>0 | C: carry_displacement_gcd (displacement equation V); quotient bound P |
+| q=D/gcd(D,y-x) for true integer arc | Affine-closing-clocks §3 | EndpointDefect.carry_displacement, odd D for n>0 | V (e44fd66): carry_displacement_gcd; quotient bound P |
 | Primitive packed rational word counterfamily | Affine-closing-clocks §4 | prime s, chosen n, nonintegral rational closure; no actual positive cycle witness | P; reviewed |
 | Evertse fixed-window roughness budget | Peak-rough-separation §1 | published theorem with nondegeneracy, finite prime places, ordinary max height; verify cited statement independently before formalizing, no new axioms | E; pending source-level audit |
 
