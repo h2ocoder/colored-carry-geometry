@@ -58,8 +58,8 @@ Fix an uncancelled p-component, p^d || D with g=v_p(G)<d.
 Put M=p^(g+1). For cut positions 0<=i<n define the normalized
 all-step prefix carry modulo M
 
-    z_i = sum_(j<i) 2^j 3^(-S_j),   S_j=sum_(h<j) w_h.
-    V = sum_(j<n) 2^j 3^(-S_j) = C/3^s modulo M.
+    z_i = sum_(j<i) 2^j 3^(-S_(j+1)),   S_j=sum_(h<j) w_h.
+    V = sum_(j<n) 2^j 3^(-S_(j+1)) = C/3^s modulo M.
 
 Since M|D, 2^n/3^s=1 mod M, and v_p(V)=g in the sense of
 the residue modulo M. Thus V has additive order p.
@@ -98,7 +98,7 @@ residues are all p residues except one. The ordering condition
 forces their chronological order to be the single backward
 chain along V, so consecutive differences are all -V mod p.
 But successive increments of the normalized carry have ratio
-2/3^w_i modulo p, never one for p>=5 (the closing denominator is
+2/3^w_(i+1) modulo p, never one for p>=5 (the closing denominator is
 coprime to six). There are at least two such increments since
 p>=5 and n=p-1. Contradiction. Thus whenever p is not cancelled
 at all, every p<=n+1 dividing D is exposed by the complete cut
