@@ -114,7 +114,7 @@ Additional manuscript statement coverage (read the theorem and proof, matched fi
 | Manuscript label / exact scope | Lean coverage and remaining dependencies |
 |---|---|
 | thm:triangle: fixed binary word with s>0, each coloring has distinct rational periodic candidate ((A-G)+(B-G)ω)/D, in convex hull of (H/D) times 1,ω,ω²; integral iff A≡B≡G mod abs D; vertex/edge/interior corresponds to 1/2/3 colors; boundary integrality implies D divides H; axis periodic point is vertex | P; Entropy.step_equations provides only bounded local coordinate errors, not exact labeled vector carry or its converse. Need F4 parity coding, first-differing valuation, convex geometry, integral certificate, axis transport. |
-| thm:pol: signs of (2a-b)(a-2b)(a+b) preserved when nonzero; nonzero neutral point eventually negative; three axes a=0,b=0,a=b completely invariant | V (ae580bf) for strict polarity and complete axis invariance, via step_axes_iff, step_polarity_factors, step_polarity. C (cefc04b) for neutral-line halving termination. Origin exception essential. |
+| thm:pol: signs of (2a-b)(a-2b)(a+b) preserved when nonzero; nonzero neutral point eventually negative; three axes a=0,b=0,a=b completely invariant | V (ae580bf) for strict polarity and complete axis invariance, via step_axes_iff, step_polarity_factors, step_polarity. V (cefc04b) for neutral-line halving termination (actual CI 49854325369). Origin exception essential. |
 | thm:lifts: scalar prefix of k steps, s odd, no-third-color splits a exactly residues −3^(−s) sum of selected weights mod 2^k, 2^s distinct residues, positive splits 1≤a≤n−1 | P; scalar PrefixGap not a colored lift theorem. Need vector endpoint realization, exact scalar projection, subset-sum valuation injectivity, invertibility of 3 mod 2^k and positivity. |
 | thm:sparse first clause: q positive odd, Q≥q, finite integer S in abs x<Q32^h with T_q^(5h) injective on S, card S≤4Q27^h+2Q29^h | V: ColoredCarry.scalar_sparse, exact finite set statement, actually stronger signed odd q with abs q≤Q. |
 | thm:sparse second clause: sum of reciprocal abs x over abs x≥Q in any finite distinct-input segment or finite set of periodic points ≤1824 | V for ColoredCarry.reciprocal_bound with ShiftBound and all abs x≥Q, ShiftBound.subset and segment_shift for distinct segments. P for explicit periodic-set ShiftBound wrapper and full filtered-sum theorem as printed. The bound does not require an invariant finite set of all orbit points. |
@@ -134,7 +134,7 @@ New [candidate ae580bf901dba126b835b1215afea4745e74b35c](https://github.com/h2oc
 | For z=(a,b), F(z)=(a',b'), a'=0 iff a=0, b'=0 iff b=0, a'=b' iff a=b | V (ae580bf): ColoredCarry.step_axes_iff; four parity cases of ColoredCarry.step, integer division and mod two |
 | For each L=2a-b, a-2b, a+b, L(z)>0 implies L(F(z))>0 and L(z)<0 implies L(F(z))<0 | V (ae580bf): ColoredCarry.step_polarity_factors; same parity cases, integer discreteness; not a reverse implication |
 | P=(2a-b)(a-2b)(a+b), P(z)>0 implies P(F(z))>0 and P(z)<0 implies P(F(z))<0 | V (ae580bf): ColoredCarry.step_polarity, cubicPolarity; previous lemma and sign-of-product identities |
-| Nonzero neutral point eventually enters negative polarity | P: thm:pol remaining clause; halving termination and three neutral lines (or rotation equivariance) still need formalization |
+| Nonzero neutral point eventually enters negative polarity | V (cefc04b): neutral_eventually_negative, neutral_odd_step, neutral_even_step; see next checkpoint |
 
 Scope check: (2,1) is neutral and maps to (3,2), whose cubic polarity is -20; the sign implications must not be made biconditionals. (0,0) stays neutral. Axis equivalences are genuinely two-sided, unlike the strict negative polarity implication. No discovery or manuscript changes. Check the actual CI before any further Lean edits.
 
@@ -142,13 +142,13 @@ Scope check: (2,1) is neutral and maps to (3,2), whose cubic polarity is -20; th
 
 Verified prior checkpoint ae580bf901dba126b835b1215afea4745e74b35c from actual job 153581840382 (1,219 jobs, 1,561 declarations, no unauthorized axioms). Compare to starting head ae3fadb21673f6a89b303d02de30f6851523cb34: only FORMALIZATION and STATUS Markdown changes, no Lean/workflow/manuscript changes. Manuscript blob remains 6a5dda3983e111a7a380df35ef5b1765ce3db3e9. Local lean/lake absent, GitHub DNS resolution failed. Source-level audit, not local kernel verification.
 
-New [candidate cefc04b486509890948f5331817f403d99a08ab4](https://github.com/h2ocoder/colored-carry-geometry/commit/cefc04b486509890948f5331817f403d99a08ab4), [CI run 49854325369](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49854325369), **pending** when checked. Three public theorems and a private orbit-shift helper appended to Entropy.lean. No new imports or changes to previous definitions.
+New [candidate cefc04b486509890948f5331817f403d99a08ab4](https://github.com/h2ocoder/colored-carry-geometry/commit/cefc04b486509890948f5331817f403d99a08ab4), [CI run 49854325369](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49854325369), **VERIFIED** at this exact commit (16 December 2026): actual job [153621843844](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49854325369/job/153621843844) confirms exact checkout, 1,219 successful build jobs and 1,600 declarations audited within propext, Classical.choice, Quot.sound. All three printed neutral-line declarations use only those axioms. Lint and standalone rechecker skipped. Three public theorems and a private orbit-shift helper appended to Entropy.lean. No new imports or changes to previous definitions.
 
 | Exact statement | Source / dependencies / status |
 |---|---|
-| For integer pair z, cubicPolarity z = 0 and not both coordinates even imply cubicPolarity (step z) < 0 | C: ColoredCarry.neutral_odd_step; thm:pol, product-zero cases, parity and sign arithmetic. The odd input cases force respectively a=2b, b=2a, a+b=0; direct proof avoids relying on unformalized rotation equivariance. |
-| For z ≠ (0,0), cubicPolarity z = 0 and both coordinates even, the step stays neutral, is nonzero, and height(step z)<height(z) | C: ColoredCarry.neutral_even_step; step_axes_iff, step_height, height≥2 for nonzero even pair; halving. |
-| For z ≠ (0,0), cubicPolarity z=0 implies ∃ n:ℕ, cubicPolarity (orbit z n)<0 | C: ColoredCarry.neutral_eventually_negative; previous two lemmas, induction on strict height bound, private polarity_orbit_from_step. This is the remaining clause of thm:pol. Origin exclusion essential; origin is fixed. |
+| For integer pair z, cubicPolarity z = 0 and not both coordinates even imply cubicPolarity (step z) < 0 | V (cefc04b): ColoredCarry.neutral_odd_step; thm:pol, product-zero cases, parity and sign arithmetic. The odd input cases force respectively a=2b, b=2a, a+b=0; direct proof avoids relying on unformalized rotation equivariance. |
+| For z ≠ (0,0), cubicPolarity z = 0 and both coordinates even, the step stays neutral, is nonzero, and height(step z)<height(z) | V (cefc04b): ColoredCarry.neutral_even_step; step_axes_iff, step_height, height≥2 for nonzero even pair; halving. |
+| For z ≠ (0,0), cubicPolarity z=0 implies ∃ n:ℕ, cubicPolarity (orbit z n)<0 | V (cefc04b): ColoredCarry.neutral_eventually_negative; previous two lemmas, induction on strict height bound, private polarity_orbit_from_step. This is the remaining clause of thm:pol. Origin exclusion essential; origin is fixed. |
 
 Additional manuscript mappings at verified checkpoint ae580bf (source statements read; these are coverage assessments, not certifications of the complete paper proofs):
 
@@ -160,6 +160,26 @@ Additional manuscript mappings at verified checkpoint ae580bf (source statements
 | thm:paired: fixed positive odd Q, J=ceil(log₂H)≥2, k≥8,000,000 J, abs R_H(k)≪_Q H^(α−11·10^(−9)), abs D_H(k)≪_Q H^(α−10^(−8)) | V for PairedWindows.lift_bits, stride_mass, pooled_mass, incoming, carry_bound, suffix_gap at Q=1; P/E for extension to Q, large-height separation, Diophantine input, entropy and global recurrence. Exact statement is signed numerator-box version and allows arbitrary excursions in D. |
 
 No manuscript edits; no new discovery. Next verify actual CI at cefc04b before any further Lean edit. A green build alone does not establish completeness of manuscript coverage.
+
+### 16 December 2026 — complete integer polarity and colored affine realization
+
+Confirmed actual [job 153621843844](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49854325369/job/153621843844) at cefc04b486509890948f5331817f403d99a08ab4: 1,219 build jobs; 1,600 audited declarations (increase of 39, not 39 new theorems); standard allowlist only. All three neutral theorems printed allowed axioms. The exact integer-coordinate polarity theorem now has all its main clauses represented in Lean; the optional iterated sign/axis wrappers are elementary induction, and the geometric sector interpretation is separate. Compared this source checkpoint to starting head a7ec69ed06761af988f2680640aa2ac34c0af1a4: only FORMALIZATION and STATUS Markdown changed. No local Lean/lake; GitHub DNS fails in the scratch container. No local verification asserted.
+
+New candidate [80f39ead8646ff783601aa815f4ef1b82c3c7acd](https://github.com/h2ocoder/colored-carry-geometry/commit/80f39ead8646ff783601aa815f4ef1b82c3c7acd), [CI run 49867775275](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49867775275), queued at first check. Five public theorems, a private algebra helper and definitions appended to root-imported Entropy.lean, without changing old definitions/imports. All are candidates, not verified.
+
+| Exact statement | Source / dependencies / status |
+|---|---|
+| For c in the four representative colors and x,y integer pairs, the two equations m_c x_j+d_c,j=2 y_j (j=1,2) hold iff colorOf x=c and step x=y | C: ColoredCarry.colored_branch_iff; manuscript eq:pair and lem:cert, four residue cases; colorCorrection maps to (0,0),(1,0),(0,1),(-1,-1); no axis assumption |
+| For any finite list w of colors, colorScale(w)=3^colorOddCount(w) and colorScale(w) mod 2=1 | C: ColoredCarry.colorScale_eq, ColoredCarry.colorScale_odd; recursive multiplier and count, parity |
+| For any finite list w (including empty), x,y integer pairs, scale(w)x+carry(w)=2^length(w)y in both coordinates iff coloredFollows(w,x,y) | C: ColoredCarry.colored_affine_iff; exact recursive carry C(c::w)=scale(w)d_c+2C(w), scale odd, colored_branch_iff, private colored_affine_strip proving existence of integral intermediate coordinate and division by 2, list induction |
+| coloredFollows(w,x,y) implies orbit x length(w)=y | C: ColoredCarry.colored_follows_endpoint; list induction and existing polarity_orbit_from_step |
+| lem:cert additional starting residue class uniquely determined modulo 2^k by -3^(-s)C, with every such residue realizing the word | P: need explicit coordinate divisibility/coprime inverse (and converse); candidate covers exact integer-coordinate affine realization but not this congruence corollary |
+| lem:cert carry closed sum of 2^j 3^(number of later nonzero symbols) times selected representatives | P: recursive carry defined in candidate; need explicit index-sum equivalence before marking entire manuscript lemma verified |
+| thm:triangle distinctness of all colorings of the same binary word | P: earliest differing nonzero color contributes an odd multiple of a nonzero mod-2 pair; later corrections divisible by higher powers of two. Requires explicit shared-binary-weight/carry argument; not implied by just unique endpoint for a fixed word |
+| thm:triangle boundary, congruences, and scalar projection | P: need D nonzero for k>0,s>0 (oddness suffices), equality with A-G,B-G, boundary divisibility of H, disjoint-subset uniqueness and barycentric geometry, then exact scalar projection and positivity; no claims about nonexistence of all cycles |
+| cor:count edge count 3(Z_w-2) when abs(D) divides H, otherwise 0; 3 integral vertices or none; interior multiple of six | P: distinctness and free label action on nonempty ordered partitions, finite subset enumeration; counts marked words, not primitive cycles |
+
+No manuscript edit. No discovery work. Check exact build and audit of 80f39ead before subsequent source changes; if any elaboration failure, repair without changing theorem scope. The analytic/critical-dimension proof remains outstanding.
 
 ## Claim/dependency audit: first batch
 
