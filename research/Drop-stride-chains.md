@@ -1,0 +1,286 @@
+# Prime chains in a first-drop stride
+
+16 December 2026 · [Integer certificates](../experiments/drop_stride_chains.py)
+· [Earlier stride construction](Drop-prime-indices.md)
+
+Let $P(j)$ be the $j$th prime. With $s\ge1$ odd decisions and
+$k_s=\lceil\alpha s\rceil$, $\alpha=\log_2 3$, the length
+$h=s+k_s$ has first-drop gap stride
+$$
+                        D_s=2^{k_s}-3^s .
+$$
+Indeed the shortened word of $s$ ones followed by $k_s-s$ zeros
+has slope above one through all proper nonempty prefixes, then
+below one. Its parity class gives an infinite family.
+A **hit** of a finite set of primes $\mathcal P$ above 3 means
+that all divide $D_s$. The **debut** is its least positive $s$.
+We call the hit **primitive** if $\gcd(s,k_s)=1$. This refers to
+the two exponents only. The stride controls differences of gaps
+in a family. It need not divide any particular gap or return offset.
+
+Every finite set has infinitely many hits by the earlier construction.
+The new distinction is that simultaneous **primitive** hits exist
+exactly when every pair of primes in the set allows them.
+
+## 1. An obstruction skipping a prime-index edge
+
+All displayed chains iterate $P$. Each row gives the first hit of
+the entire chain. The column $g$ is the greatest common factor
+forced on both exponents at every hit. It is attained infinitely
+often as the exact gcd.
+
+| Chain | First $s$ | First $k_s$ | $g$ |
+|---|---:|---:|---:|
+| $23\to83$ | 7 | 12 | 1 |
+| $19\to67$ | 30 | 48 | 3 |
+| $7\to17$ | 38 | 61 | 1 |
+| $37\to157$ | 87 | 138 | 3 |
+| $5\to11$ | 142 | 226 | 2 |
+| $11\to31$ | 990 | 1570 | 10 |
+| $83\to431$ | 6257 | 9918 | 1 |
+| $23\to83\to431$ | 25913 | 41072 | 1 |
+| $23\to83\to431\to3001$ | 51524642 | 81664626 | 2 |
+| $59\to277\to1787\to15299$ | 80850110433 | 128144393216 | 1 |
+
+All three adjacent pairs of $23\to83\to431\to3001$ admit
+primitive hits. Among the six pairs only **83 and 3001** obstruct
+the full chain. Their respective congruences are
+$$
+                k\equiv72s\pmod{82},\qquad
+                k\equiv1353s\pmod{1500}.
+$$
+Thus $k$ must be even and $s$ must have the parity of $k$.
+In comparison the second four-prime chain has a primitive first
+hit. Also, 431 alone debuts at $s=49=7^2$. This numerical square
+is an observation, with no proposed general law.
+
+## 2. The graph theorem
+
+For nonempty $\mathcal P$ form the lattice
+$$
+ L=\{(s,k)\in\mathbb Z^2: 2^k=3^s\bmod p\text{ for all }p\in\mathcal P\}
+   =\mathbb Z(t,h_0)+\mathbb Z(0,w).
+$$
+Put $N=tw$ and $g=\gcd(t,h_0,w)$. Thus $N$ is the index of $L$
+and $g$ the common divisor of all coordinates in $L$.
+The unconditional hit density among $s$ is $1/N$. Among hits,
+the limiting fraction with $\gcd(s,k_s)=g$ is
+$$
+                \frac{1}{\zeta(2)}
+                   \prod_{\ell\mid N/g^2}\frac{\ell}{\ell+1},
+                                                        \tag{1}
+$$
+where $\ell$ ranges over primes. Furthermore
+$$
+               g(\mathcal P)=
+        \operatorname{lcm}_{p,q\in\mathcal P,\ p<q} g(\{p,q\})
+                                                        \tag{2}
+$$
+with empty lcm one. Thus in the graph joining primes that admit
+a primitive hit together, a finite set admits a primitive hit iff
+it is a clique. Whenever it does, the density is positive.
+
+**Density.** For any fixed modulus $d$, $(s,k_s)$ is uniform on
+residue pairs as $s\to\infty$ in natural density. In each class
+of $s\bmod d$ use uniform distribution of $\alpha s/d\bmod1$
+and split into $d$ equal intervals. Hence all fixed lattice
+congruences have the same relative densities as for uniform
+integer pairs, proving the hit claim. The lattice $L/g$ has
+index $N/g^2$ and entries of gcd one. Its reduction modulo $\ell$
+is two dimensional away from this index and one dimensional at
+primes dividing it. Conditional on $L$, the point $(s,k_s)/g$
+is uniform in each such image and independently so for finitely
+many primes by CRT on the basis coefficients. Thus the probability
+of avoiding a common factor $\ell$ is $1-\ell^{-2}$ or
+$1-\ell^{-1}$, respectively.
+
+To pass to all primes, bound the proportion of $s\le X$ with
+$\gcd(s,k_s)>Y$. On $X/2<s\le X$, write $k_s/s=b/a$ in lowest
+terms. Then $\alpha<b/a<\alpha+2/X$ and $a\le X/Y$. For
+$A\le a<2A$ the fractions have spacing at least $1/(4A^2)$.
+There are at most $1+8A^2/X$, each used at most $X/A$ times.
+The smallest possible denominator tends to infinity with $X$
+by irrationality. Summing the dyadic ranges gives $o(X)+O(X/Y)$
+on this half interval. The same limiting upper proportion
+$O(1/Y)$ follows for the entire interval by summing halves,
+first taking any fixed number of them and then letting the
+omitted fraction tend to zero. Since $N$ is fixed this also
+controls the conditional tail. The finite products now give (1).
+
+**Pair reduction.** For each $p$ use a primitive root to write
+the condition as a single character
+$\chi_p(s,k)=(u_ps-v_pk)/(p-1)\bmod1$ with $u_p,v_p$ the indices
+of 3 and 2. Let $H$ be the group generated by these rows inside
+$(\mathbb Q/\mathbb Z)^2$. Its common kernel is $L$.
+The pairing identifies $\mathbb Z^2/L$ with the character group
+of $H$ by finite abelian duality (work modulo a common denominator).
+Equivalently, $H$ is the row lattice dual to $L$ modulo integer
+rows. By Smith normal form the invariant factors are $g,N/g$.
+
+Fix a prime $\ell$ dividing $N$. Project to the $\ell$-part and
+pick a generating row $x$ of maximal order $\ell^e$ among the
+projected rows. All rows lie in $(\mathbb Z/\ell^e)^2$. A change
+of basis sends $x$ to $(1,0)$ because it has a unit coordinate.
+Modulo this row the others lie in the cyclic second coordinate.
+One of them generates their image, so the entire $\ell$-part is
+generated by at most two of the original projected rows. Therefore
+the full $\ell$-part of $g$ is already attained by a pair if it
+is nontrivial. Conversely each pair factor divides $g$ by lattice
+inclusion. This proves (2).
+
+**Infinite extension.** Every finite clique is contained in an
+infinite clique, with each new vertex as large as desired.
+For a nonempty clique take one primitive hit $(s_0,k_0)$.
+Fix any bound $U$ containing all vertices. For each prime
+$5\le p\le U$ put $m_p=p^{1+v_p(D_{s_0})}$. Fix $s,k_s$ to
+their old classes modulo a common multiple $B$ of the orders of
+2 and 3 at all these $m_p$. Then the valuations at all these
+primes remain unchanged. The primes 2 and 3 never divide $D_s$.
+
+There are infinitely many primitive lifts in this class with
+$1/2<k_s-\alpha s<1$. Indeed the error restriction halves the
+measure for every fixed residue pair by the same irrational
+rotation. Primes dividing $B$ are already avoided as common
+divisors by the initial primitive hit. The others give density
+$$
+         \frac{1}{2B^2}\prod_{\ell\nmid B}(1-\ell^{-2})>0
+$$
+among all $s$, using the same tail argument as in (1).
+The lifted $D_s>(\sqrt2-1)3^s$ grow without bound, so eventually
+some divisor prime exceeds $U$. Adjoin such a prime and iterate.
+For an empty clique start with any singleton. This extension
+does not require the new vertex to be $P(p)$ for an old vertex.
+
+**Common neighbors and graph diameter.** Even when the initial
+set is not a clique, every prime $q\equiv-1\bmod24N$ is a new
+common neighbor of all its vertices. In fact $q\equiv23\bmod24$
+makes 2 and 3 quadratic residues by quadratic reciprocity. Hence
+the single-prime index $N_q$ divides $(q-1)/2$, coprime to $N$.
+The character at $q$ therefore generates a cyclic group of order
+coprime to that of every earlier single-prime character. Each
+pair with $q$ has cyclic character group, hence $g=1$.
+This gives graph diameter exactly two, since 83 and 3001 are
+not adjacent. The common neighbors include an entire progression
+of positive relative density among primes by the prime number
+theorem in progressions. By the
+[joint occurrence theorem](Drop-prime-boxes.md) one can even
+take $q=P(j)$ with any fixed congruence on $j$ and arbitrary
+open phase windows at $j,q$. This does not prescribe prime $j$.
+
+## 3. Exact debut and all later spacings
+
+The checker constructs the lattice at a prime by dividing the
+congruence $u_ps=v_pk\bmod(p-1)$ by the gcd of its three
+coefficients. In the reduced equation $us=vk\bmod m$ one needs
+$t=\gcd(v,m)\mid s$, then $w=m/t$, $h_0=u(v/t)^{-1}\bmod w$.
+To intersect two such lattices first take a common multiple of
+the two $t$ values, the least one. Scale further by the smallest
+factor making the resulting two $k$ residues agree modulo the
+gcd of the two $w$ values. Combine them by CRT.
+
+A compact certificate for a first hit consists of
+$(a,u),(b,v)\in L$ with $a,b>0$ and
+$$
+ ub-va=N,\qquad 0<x=u-a\alpha<1,\quad
+ 0<y=b\alpha-v<1,\quad x+y>1.
+$$
+Then **$a$ is the debut**. At any hit with error
+$e=k_s-\alpha s$ the next gap in $s$ is
+$$
+ \begin{cases}
+ a& e<1-x,\\
+ b& e>y,\\
+ a+b& 1-x<e<y .
+ \end{cases}
+$$
+Indeed the two vectors form a basis by the determinant. An
+increment of positive first coordinate with error in $(-1,1)$
+cannot have opposite-sign nonzero coefficients, by $x+y>1$.
+So both coefficients are nonnegative. Starting at error zero,
+$a$ is possible and no multiple of the second vector alone works.
+For later hits use the displayed tests. If neither single step
+works, no positive multiple of either alone works, while adding
+both works. Boundary equality is impossible by irrationality.
+All three open ranges occur by the same rotation giving the hit
+density. For $23,83$ the gaps are $7,991,998$. For the triple
+with 431 they are $25913,32878,58791$.
+
+To find the certificate one can start with the two lifts of
+$(t,h_0)$ immediately above and below the line of slope $\alpha$.
+Add the vectors, replacing the one of larger absolute error.
+This subtractive Euclidean algorithm on the positive errors
+terminates below one because their ratio is irrational. At that
+step their sum is the previous larger error, above one. The
+checker batches subtractions and verifies the final basis and
+inequalities directly using rational log bounds. No giant stride
+needs to be expanded.
+
+## 4. Why an exact two-factor stride is special
+
+Suppose $D_s=pP(p)$ exactly, for a sufficiently large $s$.
+Then either both primes debut at $s$, or $s,k_s$ are both even,
+$p$ debuts at $s/2$ and $P(p)$ at $s$. This implication does
+not assert further solutions.
+
+Indeed the [two-sided logarithmic bound](Drop-reset-height.md)
+gives $\log D_s=s\log 3+O(\log s)$. By the prime number theorem
+$\log P(p)\sim\log p$, so both primes have logarithm
+$(s/2+o(s))\log 3$. For either prime $r$ the lattice index is
+$|\langle2,3\rangle\bmod r|\gg(\log r)^2$, by counting the
+distinct positive integers $2^i3^j<r$ with $i,j\ge0$.
+Any earlier hit at $m<s$ gives
+$$
+ |s k_m-m k_s|=|s(k_m-\alpha m)-m(k_s-\alpha s)|<s .
+$$
+The determinant is a multiple of the index, which exceeds $s$.
+Thus all earlier hits at that prime must be collinear with the
+current one.
+
+Put $d=\gcd(s,k_s)$. The reduced pair has second coordinate
+$k_{s/d}=k_s/d$. For $d>1$, $D_{s/d}$ divides $D_s$ and is
+strictly smaller. The index $s/d$ tends to infinity along any
+unbounded sequence of these examples, since each fixed rational
+slope has a fixed positive error and $d$ times that error is
+below one. Hence $D_{s/d}>1$ eventually, by the logarithmic
+bound. For $d\ge3$ it would be smaller than $3^{s/3}$, below
+either prime. Thus $d=1$ or $2$. In the latter case the two
+factors are $2^{k_s/2}\pm3^{s/2}$, with $p$ equal to the
+difference. Collinearity gives the claimed debuts in both cases.
+
+## 5. Matched finite comparison
+
+Among the 5,131 primes $5\le p\le50000$, only $23\to83$ has
+equal individual debuts. Here are all pairs for which either
+individual debut is also the joint debut.
+
+| $p$ | $P(p)$ | Debut of $p$ | Debut of $P(p)$ and of the pair |
+|---:|---:|---:|---:|
+| 7 | 17 | 2 | 38 |
+| 19 | 67 | 19 | 30 |
+| 23 | 83 | 7 | 7 |
+| 37 | 157 | 31 | 87 |
+| 15641 | 171697 | 6724 | 71742 |
+
+A control keeps both lists and permutes right endpoints uniformly
+within independent groups of adjacent parents. Use the first two
+parents, then the next six, then groups of eight with a final
+partial group. This keeps every right endpoint larger than every
+left endpoint in its group. Two possible cells have equal debuts,
+$23,83$ in a group of six and $149,991$ in a group of eight.
+Thus the control probability of at least one is
+$1-(5/6)(7/8)=13/48$.
+
+The observed count admitting primitive hits is 1,884. The control
+mean is $44395/24$ with standard deviation about 25.50. For a
+group of size $n$ take its binary compatibility matrix of total
+$T$, and let $Q$ be the sum of squares of all row and column
+totals. The contribution to the mean is $T/n$, to the variance
+$(Tn^2-nQ+T^2)/(n^2(n-1))$ by counting pairs in different
+rows and columns. This is an exploratory comparison using one
+chosen grouping. The graph theorem works for arbitrary primes
+and the sample does not establish a special law for iterated
+prime indices.
+
+Run `python3 experiments/drop_stride_chains.py` from the repository
+root. No assertions about integer cycle closure follow from the
+stride alone.
