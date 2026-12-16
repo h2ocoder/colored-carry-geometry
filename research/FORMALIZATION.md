@@ -114,7 +114,7 @@ Additional manuscript statement coverage (read the theorem and proof, matched fi
 | Manuscript label / exact scope | Lean coverage and remaining dependencies |
 |---|---|
 | thm:triangle: fixed binary word with s>0, each coloring has distinct rational periodic candidate ((A-G)+(B-G)ω)/D, in convex hull of (H/D) times 1,ω,ω²; integral iff A≡B≡G mod abs D; vertex/edge/interior corresponds to 1/2/3 colors; boundary integrality implies D divides H; axis periodic point is vertex | P; Entropy.step_equations provides only bounded local coordinate errors, not exact labeled vector carry or its converse. Need F4 parity coding, first-differing valuation, convex geometry, integral certificate, axis transport. |
-| thm:pol: signs of (2a-b)(a-2b)(a+b) preserved when nonzero; nonzero neutral point eventually negative; three axes a=0,b=0,a=b completely invariant | C (ae580bf) for strict polarity and complete axis invariance, via step_axes_iff, step_polarity_factors, step_polarity. P for neutral-line halving termination. Origin exception essential. |
+| thm:pol: signs of (2a-b)(a-2b)(a+b) preserved when nonzero; nonzero neutral point eventually negative; three axes a=0,b=0,a=b completely invariant | V (ae580bf) for strict polarity and complete axis invariance, via step_axes_iff, step_polarity_factors, step_polarity. C (cefc04b) for neutral-line halving termination. Origin exception essential. |
 | thm:lifts: scalar prefix of k steps, s odd, no-third-color splits a exactly residues −3^(−s) sum of selected weights mod 2^k, 2^s distinct residues, positive splits 1≤a≤n−1 | P; scalar PrefixGap not a colored lift theorem. Need vector endpoint realization, exact scalar projection, subset-sum valuation injectivity, invertibility of 3 mod 2^k and positivity. |
 | thm:sparse first clause: q positive odd, Q≥q, finite integer S in abs x<Q32^h with T_q^(5h) injective on S, card S≤4Q27^h+2Q29^h | V: ColoredCarry.scalar_sparse, exact finite set statement, actually stronger signed odd q with abs q≤Q. |
 | thm:sparse second clause: sum of reciprocal abs x over abs x≥Q in any finite distinct-input segment or finite set of periodic points ≤1824 | V for ColoredCarry.reciprocal_bound with ShiftBound and all abs x≥Q, ShiftBound.subset and segment_shift for distinct segments. P for explicit periodic-set ShiftBound wrapper and full filtered-sum theorem as printed. The bound does not require an invariant finite set of all orbit points. |
@@ -127,16 +127,39 @@ Review note: the finite complementary inequality uses the product at time 2 floo
 
 Confirmed actual [job 153530266219](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49828621895/job/153530266219) for 483af5ed88e00103be67fa3a1db6e878cb8a3723: 1,219 build jobs, 1,549 audited declarations; both finite complementary-prefix theorems printed only propext, Classical.choice, Quot.sound. The source comparison to starting head c29c600f0b48df55c962d2fa3922b638bcecc113 shows only FORMALIZATION.md and STATUS.md changed. Local lean/lake absent, direct git ls-remote fails DNS; no local build asserted.
 
-New [candidate ae580bf901dba126b835b1215afea4745e74b35c](https://github.com/h2ocoder/colored-carry-geometry/commit/ae580bf901dba126b835b1215afea4745e74b35c), [CI run 49843138064](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49843138064), initially in progress. Three theorem candidates and one definition appended to the existing root-imported Entropy.lean, preserving old declarations. Source: manuscript thm:pol, integer coordinates, unchanged manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9.
+New [candidate ae580bf901dba126b835b1215afea4745e74b35c](https://github.com/h2ocoder/colored-carry-geometry/commit/ae580bf901dba126b835b1215afea4745e74b35c), [CI run 49843138064](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49843138064), **VERIFIED** at this exact commit. Actual [job 153581840382](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49843138064/job/153581840382) checked 16 December: checkout ae580bf901dba126b835b1215afea4745e74b35c, 1,219 successful build jobs, 1,561 audited declarations; all three named theorems print only propext, Classical.choice, Quot.sound. Lint and standalone rechecker skipped. Three theorem candidates and one definition appended to the existing root-imported Entropy.lean, preserving old declarations. Source: manuscript thm:pol, integer coordinates, unchanged manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9.
 
 | Exact statement | Dependencies / status |
 |---|---|
-| For z=(a,b), F(z)=(a',b'), a'=0 iff a=0, b'=0 iff b=0, a'=b' iff a=b | C: ColoredCarry.step_axes_iff; four parity cases of ColoredCarry.step, integer division and mod two |
-| For each L=2a-b, a-2b, a+b, L(z)>0 implies L(F(z))>0 and L(z)<0 implies L(F(z))<0 | C: ColoredCarry.step_polarity_factors; same parity cases, integer discreteness; not a reverse implication |
-| P=(2a-b)(a-2b)(a+b), P(z)>0 implies P(F(z))>0 and P(z)<0 implies P(F(z))<0 | C: ColoredCarry.step_polarity, cubicPolarity; previous lemma and sign-of-product identities |
+| For z=(a,b), F(z)=(a',b'), a'=0 iff a=0, b'=0 iff b=0, a'=b' iff a=b | V (ae580bf): ColoredCarry.step_axes_iff; four parity cases of ColoredCarry.step, integer division and mod two |
+| For each L=2a-b, a-2b, a+b, L(z)>0 implies L(F(z))>0 and L(z)<0 implies L(F(z))<0 | V (ae580bf): ColoredCarry.step_polarity_factors; same parity cases, integer discreteness; not a reverse implication |
+| P=(2a-b)(a-2b)(a+b), P(z)>0 implies P(F(z))>0 and P(z)<0 implies P(F(z))<0 | V (ae580bf): ColoredCarry.step_polarity, cubicPolarity; previous lemma and sign-of-product identities |
 | Nonzero neutral point eventually enters negative polarity | P: thm:pol remaining clause; halving termination and three neutral lines (or rotation equivariance) still need formalization |
 
 Scope check: (2,1) is neutral and maps to (3,2), whose cubic polarity is -20; the sign implications must not be made biconditionals. (0,0) stays neutral. Axis equivalences are genuinely two-sided, unlike the strict negative polarity implication. No discovery or manuscript changes. Check the actual CI before any further Lean edits.
+
+### 16 December 2026 — neutral-line exit and further manuscript mapping
+
+Verified prior checkpoint ae580bf901dba126b835b1215afea4745e74b35c from actual job 153581840382 (1,219 jobs, 1,561 declarations, no unauthorized axioms). Compare to starting head ae3fadb21673f6a89b303d02de30f6851523cb34: only FORMALIZATION and STATUS Markdown changes, no Lean/workflow/manuscript changes. Manuscript blob remains 6a5dda3983e111a7a380df35ef5b1765ce3db3e9. Local lean/lake absent, GitHub DNS resolution failed. Source-level audit, not local kernel verification.
+
+New [candidate cefc04b486509890948f5331817f403d99a08ab4](https://github.com/h2ocoder/colored-carry-geometry/commit/cefc04b486509890948f5331817f403d99a08ab4), [CI run 49854325369](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49854325369), **pending** when checked. Three public theorems and a private orbit-shift helper appended to Entropy.lean. No new imports or changes to previous definitions.
+
+| Exact statement | Source / dependencies / status |
+|---|---|
+| For integer pair z, cubicPolarity z = 0 and not both coordinates even imply cubicPolarity (step z) < 0 | C: ColoredCarry.neutral_odd_step; thm:pol, product-zero cases, parity and sign arithmetic. The odd input cases force respectively a=2b, b=2a, a+b=0; direct proof avoids relying on unformalized rotation equivariance. |
+| For z ≠ (0,0), cubicPolarity z = 0 and both coordinates even, the step stays neutral, is nonzero, and height(step z)<height(z) | C: ColoredCarry.neutral_even_step; step_axes_iff, step_height, height≥2 for nonzero even pair; halving. |
+| For z ≠ (0,0), cubicPolarity z=0 implies ∃ n:ℕ, cubicPolarity (orbit z n)<0 | C: ColoredCarry.neutral_eventually_negative; previous two lemmas, induction on strict height bound, private polarity_orbit_from_step. This is the remaining clause of thm:pol. Origin exclusion essential; origin is fixed. |
+
+Additional manuscript mappings at verified checkpoint ae580bf (source statements read; these are coverage assessments, not certifications of the complete paper proofs):
+
+| Manuscript claim | Verified pieces and outstanding proof obligations |
+|---|---|
+| thm:ranked: conditional on published verification below X=2^71 and logarithmic lower bound Simons–de Weger Lemma 12, N=b+Σ_even_runs ceil((e−1)/18)≥165 for nontrivial positive integer cycles; b≥165 in single-even-run class and b≥706 in dimer restriction | V for Valley.pair_chain, endpoints, raw_floor, valley_residue, extra_halvings, propagate_next, arc_bound, many_arcs, bracket; ValleyTrace.complete_run, expansion_bounds, carry_compose. P/E for cyclic parsing, counting U>s/6, log correction budget, marked-output partition, exact five-row log brackets, dimer specialization and external hypotheses. Note raw_floor is ≥ on normalized y, strict on unshifted y only via y−1. |
+| thm:common: J=ceil(log₂ H)≥2, L=ceil(log_(5/4)(J+1)), ρ=log₃2, α=H₂(ρ), B_J=2^(αJ)J^(−3/2): abs R_H(k) ≪ B_J for k≥JL, abs D_H(k) ≪ B_J for k≥2JL | V for VisitPacking.row_injective, shift_packing, prefix_unique, high_prefix, scalar_lower and capped_prefix (finite shifts and parity barriers). P for curved-boundary martingale stopping estimate, word counting, multiscale recurrence and uniform constants; no independence assumed along actual trajectories. |
+| thm:alltargets: 1≤X≤H, q=3^h, class c, A=Xq^(−2/3): U_(q,c)(X,H)=X F_(q,c)(H/X)+O(B_J+(1+A)^(32/33)log²(2X)), and U≪X(1+log q)/q+B_J | V for HeightOperator.finite_bound, strict_factor, contract and ResonantClosure.realize_endpoint at Q=1. P for exact CRT cylinders, identification with operator, measure-theoretic convergence and tail, all-time counting using thm:common; no general all-time union theorem in Lean. |
+| thm:paired: fixed positive odd Q, J=ceil(log₂H)≥2, k≥8,000,000 J, abs R_H(k)≪_Q H^(α−11·10^(−9)), abs D_H(k)≪_Q H^(α−10^(−8)) | V for PairedWindows.lift_bits, stride_mass, pooled_mass, incoming, carry_bound, suffix_gap at Q=1; P/E for extension to Q, large-height separation, Diophantine input, entropy and global recurrence. Exact statement is signed numerator-box version and allows arbitrary excursions in D. |
+
+No manuscript edits; no new discovery. Next verify actual CI at cefc04b before any further Lean edit. A green build alone does not establish completeness of manuscript coverage.
 
 ## Claim/dependency audit: first batch
 
