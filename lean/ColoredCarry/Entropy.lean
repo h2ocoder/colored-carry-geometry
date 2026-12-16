@@ -795,4 +795,51 @@ theorem colored_return_axis_mass_zero (w : List CarryColor) (x : Point)
 #print axioms colorPartition_boundary_dvd
 #print axioms colored_return_axis_mass_zero
 
+
+/-! Nondegeneracy and uniqueness for the finite carry triangle.
+These integer statements do not yet identify rational convex faces. -/
+
+theorem colorWeightSum_pos (w : List CarryColor) (h : 0 < colorOddCount w) :
+    0 < colorWeightSum w := by
+  induction w with
+  | nil => simp [colorOddCount] at h
+  | cons c w ih =>
+    have hn₁ := colorMass_nonneg .one w
+    have hn₂ := colorMass_nonneg .omega w
+    have hn₃ := colorMass_nonneg .omegaSq w
+    have ht := colorMass_total w
+    have hn : 0 ≤ colorWeightSum w := by omega
+    have hp : 0 < colorScale w := by rw [colorScale_eq]; positivity
+    cases c <;> simp [colorOddCount,colorWeightSum] at h ⊢ <;> omega
+
+/-- A nonempty word has at most one integral returning point. The
+empty word is excluded because every point returns in zero steps. -/
+theorem colored_return_unique (w : List CarryColor) (x y : Point)
+    (hw : w ≠ []) (hx : coloredFollows w x x) (hy : coloredFollows w y y) :
+    x = y := by
+  obtain ⟨hx₁,hx₂⟩ := (colored_return_iff w x).mp hx
+  obtain ⟨hy₁,hy₂⟩ := (colored_return_iff w y).mp hy
+  have hD := colorDenom_ne_zero w hw
+  exact Prod.ext (mul_left_cancel₀ hD (hx₁.trans hy₁.symm))
+    (mul_left_cancel₀ hD (hx₂.trans hy₂.symm))
+
+/-- Distinct words of the same length and scale cannot yield the same
+integral returning point. This is the integral part of distinctness
+in manuscript thm:triangle, not yet the rational candidate statement. -/
+theorem colored_return_word_unique (w v : List CarryColor) (x : Point)
+    (hl : w.length = v.length) (hs : colorScale w = colorScale v)
+    (hw : coloredFollows w x x) (hv : coloredFollows v x x) :
+    w = v := by
+  have hD : colorDenom w = colorDenom v := by
+    simp only [colorDenom,hl,hs]
+  obtain ⟨hw₁,hw₂⟩ := (colored_return_iff w x).mp hw
+  obtain ⟨hv₁,hv₂⟩ := (colored_return_iff v x).mp hv
+  rw [hD] at hw₁ hw₂
+  exact colorCarry_inj w v hl hs
+    (Prod.ext (hw₁.symm.trans hv₁) (hw₂.symm.trans hv₂))
+
+#print axioms colorWeightSum_pos
+#print axioms colored_return_unique
+#print axioms colored_return_word_unique
+
 end ColoredCarry
