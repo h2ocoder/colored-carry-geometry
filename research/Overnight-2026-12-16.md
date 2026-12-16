@@ -249,3 +249,34 @@ its convex hull, and cannot infer impossibility merely from a
 small surviving fraction. A complementary precise test is to
 seek a fixed fractional saving in the normalized CRT modulus
 or a long single-line example with prescribed convergent counts.
+
+## 16 December · Locking the forward and backward phases
+
+* [Exact endpoint and phase law](Drop-phase-lock.md) gives
+  $y=2\lfloor\lambda u/2\rfloor+3$ on whole integer lines with
+  the cap and the two landing hypotheses, in all three orders.
+  With standard order, nonterminal $F=\lfloor\lambda u\rfloor+3$
+  must pass $2v_2(9u+25)+3v_3(4F+5)=6b+17$ with the indicated
+  placements. On paired stretches the two residue readings change
+  sides together. One reset occurs every four or five pairs, with
+  one pair of possible uncertainty in the reverse change.
+* [Lookahead](Drop-phase-lookahead.md) proves exponential decay in
+  the total length of the undecided intervals, yet no fixed prefix
+  suffices on all open integer paths. The limiting threshold set has
+  dimension $\log_{59049/8192}2$. The
+  [checker](../experiments/drop_phase_lock.py) includes 3,141-node
+  words with three common pairs and opposite signs.
+* [Full joint rank](Drop-joint-rank.md) and
+  [simultaneous congruences](Drop-phase-moduli.md) explain why
+  matching slopes alone does not force a short relation. The
+  polynomial-count rational near returns can even agree with the
+  candidate modulo every integer up to $N^{1/3}$ and retain
+  $N-o(N)$ denominator bits. This does not provide further landing
+  tests or an integer return. [Rank](../experiments/drop_joint_rank.py)
+  and [residue](../experiments/drop_phase_moduli.py) checks pass.
+* **Next target.** In the standard case use the same forward integer
+  across successive cuts. Track the ternary valuation of
+  $4\lfloor\lambda u\rfloor+17$ through a full four- or five-pair
+  interval with the placements forced by the binary valuations.
+  A contradiction must also cover the undecided timing intervals.
+  General branching and the unrestricted cycle problem remain open.
