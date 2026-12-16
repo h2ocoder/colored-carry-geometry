@@ -280,3 +280,32 @@ or a long single-line example with prescribed convergent counts.
   interval with the placements forced by the binary valuations.
   A contradiction must also cover the undecided timing intervals.
   General branching and the unrestricted cycle problem remain open.
+
+## 16 December · Across complete phase resets
+
+* [One integer controls both valuations](Drop-reset-transfer.md).
+  Between low cuts the open survivor fractions are $2^{-145}$
+  and $2^{-182}$ up to explicit rounding, for four and five pairs.
+  [Exact reset test](../experiments/drop_reset_transfer.py).
+* [Fixed counts on a single line](Drop-reset-root.md). Even at every
+  sufficiently large upper convergent, arbitrarily many consecutive
+  resets can pass after uniqueness. The same fractions hold
+  asymptotically over the root candidates in the proved depth range.
+  The [181,439-bit witness](../experiments/drop_reset_witness.py)
+  crosses cuts 9726–9734. At the next layer the binary and real
+  predictions give 1, the inverse prediction 2. This candidate
+  exceeds its CRT modulus. [Canonical resets](Drop-reset-canonical.md)
+  can also precede a purely ternary mismatch when counts are chosen
+  later, with $m<q<m^{13/12}$ on an unbounded sequence.
+* [Possible periods](Drop-reset-height.md#6-stop-each-prefix-at-its-own-modulus).
+  Among $q=s/2\le Q$ at most $O(Q^{0.4})$ values survive the
+  all-order whole-line tests and $O(Q^{0.105})$ the paired tests
+  with the cited logarithmic form bound. The elementary alternatives
+  are $0.64$ and $0.24$. [Checker](../experiments/drop_reset_height.py).
+  All bounds retain the cap and landing hypotheses for integer cycles.
+* **Next target.** For prescribed counts, bridge the gap from unique
+  representatives to the least positive ones. In §2 of the fixed-count
+  proof this requires hitting or excluding a moving arc of width
+  exponential in the depth. The present proof controls much larger
+  arcs. Sparsity alone cannot eliminate a last survivor. Arbitrary
+  branching and unrestricted positive cycles remain open.
