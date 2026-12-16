@@ -43,6 +43,61 @@ completed successfully. [Actual job log](https://github.com/h2ocoder/colored-car
 
 At candidate commit `95642b62f471568c143860b75f7f628bb2d672ec` the Lean directory inventory contains exactly 48 .lean files; all 48 are directly imported by ColoredCarry.lean, no missing/orphan modules. All 48 source files were fetched and scanned for explicit axiom/constant declarations and sorry/admit text. The only three hits were explanatory comments in CompanionBound, ParityCoding and TotientBound. This lexical scan is not a kernel check (macros/generated declarations can evade lexical checks). The baseline actual axiom audit is authoritative; candidate CI initially returned 404 for logs mid-run, then completed successfully and actual logs were retrieved.
 
+
+### 16 December 2026 — closing-displacement audit
+
+Re-read actual job 153480595780: 1,219 successful build jobs and 1,530
+declarations audited under ColoredCarry, allowlist propext, Classical.choice,
+Quot.sound. The five shifted-carry declarations print only allowed axioms.
+Comparison from 95642b62f471568c143860b75f7f628bb2d672ec to starting head
+d59f3d316f8647857b1096ad3433fc92cca643dd reports only the two research
+status files changed. Lint and standalone kernel rechecker were skipped.
+
+New candidate [e44fd66faca74ebe61e5147b37e9211495a69855](https://github.com/h2ocoder/colored-carry-geometry/commit/e44fd66faca74ebe61e5147b37e9211495a69855),
+[CI run 49815988138, job 153485295674](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49815988138/job/153485295674).
+**PENDING** at first check; do not claim new verification or add another Lean patch
+until actual logs have been inspected. No local Lean/lake executable.
+
+| Exact statement | Proof source / dependencies | Status / declaration |
+|---|---|---|
+| For every word w and length k>0, D(w,k) mod 2 = 1 | Affine-closing-clocks §1; D=2^k-3^s, elementary parity induction | C: `ColoredCarry.ResonantClosure.denominator_odd` |
+| For a realized integer arc x to y=T^k(x), k>0, every integer m dividing D satisfies m divides C iff m divides y-x | Affine-closing-clocks §3; carry_displacement, oddness of m, private remove_twos | C: `ColoredCarry.ResonantClosure.carry_dvd_iff_displacement` |
+| Under the same arc hypotheses, gcd(|D|,|C|)=gcd(|D|,|y-x|) | Affine-closing-clocks §3; previous lemma, gcd divisibility in both directions | C: `ColoredCarry.ResonantClosure.carry_displacement_gcd` |
+| For D>0 the reduced denominator q=D/gcd(D,C)=D/gcd(D,y-x) and for y≠x, q≥D/|y-x| | Same §3; gcd equality plus elementary positive division; inequality still paper-only | C for gcd; P for quotient inequality |
+
+**Correction to source:** the assertion D coprime to six in §1 was missing
+s>0. All-even words of even length give 3|D (n=2 gives D=3).
+The affine order/spectrum proof works for every odd D>1 including p=3:
+the binomial estimate uses v_p(j)≤j−2 for odd p and j≥2, not p≥5.
+[Correction commit](https://github.com/h2ocoder/colored-carry-geometry/commit/eff38d7fcc062b8b1be14043a1a0842260104431)
+retains the full theorem, rather than restricting its hypotheses. At k=0,
+D=C=0 and the oddness argument is inapplicable. Neither actual positive
+cycle exclusion nor fixed-seed descent follows from the gcd theorem.
+
+### Manuscript theorem-level audit: period, dimension, complementary pairs
+
+These entries refer to the unchanged manuscript blob
+6a5dda3983e111a7a380df35ef5b1765ce3db3e9 and the successful Lean checkpoint
+95642b62f471568c143860b75f7f628bb2d672ec. V refers to precisely the listed
+Lean statement, not the entire manuscript theorem when only a bridge is proved.
+
+| Manuscript label / statement | Verified declarations and exact scope | Remaining dependency / status |
+|---|---|---|
+| thm:periodlock: integer periodic F-point has least full period equal to least binary period | Period.rational_period_lock (namespace ColoredCarry): for q odd positive, return at d*k (d>0), binary k-periodic, return at k iff q divides D times each numerator coordinate; q=1 suffices | V for block criterion; P for explicit least-period wrapper and integer F representation |
+| thm:order: periodic rational z with binary k-block, s ones, reduced denominator q; for e≥1, F^(ek)z=z iff q divides 2^(ek)-3^(es); least full period k ord_q(3^s/2^k) if k least binary period | `ColoredCarry.rational_period_lock` handles coordinate divisibility for one block under periodicity | P for least common reduced denominator, repeated counts and order/least-period bridge. Need coprimality from periodicity, not arbitrary rational state |
+| thm:fiberdim: for every infinite binary w, dim_H X_w = liminf (s_k/k) log_2 3; lower homogeneous log growth=(dim−1)log 2 | Entropy.adjusted_eq establishes finite integer-power product, no Hausdorff theory | P for both analytic limits, p-adic full coding, covers and mass distribution; do not mark dimension theorem V |
+| thm:subcritical: d_w<1 implies every rational point in fiber eventually periodic | `ColoredCarry.subcritical_eventuallyPeriodic` for integer pairs and `ColoredCarry.rational_subcritical_repeat` for fixed odd numerator denominator, under Subcritical(w): ∃K>0, ∀C N, ∃n≥N, C*(K+1)^n*3^s_n < (2K)^n | V for discrete implication; P for equivalence with d_w<1 and rational-coordinate representation |
+| thm:growthdistortion: fixed positive odd q, N distinct input states, all N+1 nonzero, R_i=max numerator absolute coordinates, B=#input R_i<q: absolute log distortion ≤2√2 q√N+B log(3q), B≤(2q−1)^2−1; normalized lower/upper limit identity on nonperiodic paths | `ColoredCarry.numerator_equations`, `ColoredCarry.numerator_height` supply one-step cleared equations and upper bound | P for lower distortion, radius packing, logarithmic summation and limit; fixed point −1 invalidates dropping distinctness |
+| thm:product: complementary infinite parity rational scalars x,y in Q∩Z_2 both eventually periodic | `ColoredCarry.complementary_product_drop` for odd denominators q,r and numerator magnitudes exceeding respective |q|,|r|; `ColoredCarry.complementary_one_periodic`, `ColoredCarry.complementary_both_periodic` with opposite numerator parity at every index | V for discrete theorem with odd fixed denominator; P for explicit Q∩Z_2 coordinate transport. Does not assert existence of rational complement |
+| thm:s4: permutations preserving all rational-coordinate points exactly those fixing zero; each other permutation sends an actual Eisenstein integer to a nonrational coordinate | `ColoredCarry.expanding_line_not_periodic` for (a,−1−a), a>0; complementary_both_periodic | P for full four-symbol coding, Weyl actions and coordinate transport; global result is disjunctive, not positive scalar irrationality |
+| thm:pairinteger: infinite opposite parity integer pairs exactly (0,−1),(−1,0),(1,2),(2,1) | `ColoredCarry.integral_complementary_iff` with all-index opposite parity iff SpecialPair | V at exact checkpoint (definition of SpecialPair gives list) |
+| thm:pairinteger finite clause: nonspecial nonzero x,y with L opposite-parity steps, j=floor(L/2), 6^j ≤ |xy|5^j | `ColoredCarry.special_predecessor`, `ColoredCarry.integral_complement_two_step` prove two-step product contraction and prevent entry into special set | P for explicit finite exponent inequality wrapper; infinite classification already V. Nonzero premise essential |
+
+The latter table is a first mapping of exact manuscript claims, not an
+independent certification of the p-adic/analytic proofs. No manuscript
+content was removed or modified.
+
+
 ## Claim/dependency audit: first batch
 
 Status codes: V = module checked at the verified checkpoint (only the named
@@ -67,8 +122,8 @@ CI pending; E = external analytic theorem dependency; U = unreviewed.
 | Large-prime totient loss <=8n/(J-1) plus O(log n) open boundary | Totient-order-budget §1 | cyclic prime spacing, binomial bin bound, actual fixed seed for boundary | P; elementary proof reviewed |
 | Low-order layers gcd(q,M_L); joint signed short relation modulus and grid injectivity | Totient-order-budget §§2–3 | pairwise coprime exclusive factors; higher valuation layers refer to ORIGINAL exponent | P; elementary proof reviewed |
 | Exact repeated affine zero return clocks | Totient-order-budget §4 | odd prime LTE; only actually repeated modular block; zero starting residue | P; reviewed, formalize LTE dependency |
-| Affine order D^(k-1)*q and residue period D^k/gcd(D^k,C-Dz) | Affine-closing-clocks §§1–2 | D>1 coprime six; p-adic LTE and CRT; equivalent closure test, not independent incompatibility | P; reviewed; use mathlib LTE and modular group API |
-| q=D/gcd(D,y-x) for true integer arc | Affine-closing-clocks §3 | EndpointDefect.carry_displacement, coprime Q,D; gcd identity needs separate declaration | P (displacement equation V) |
+| Affine order D^(k-1)*q and residue period D^k/gcd(D^k,C-Dz) | Affine-closing-clocks §§1–2 | D>1 odd (coprime six if s>0); p-adic LTE and CRT; equivalent closure test, not independent incompatibility | P; reviewed; use mathlib LTE and modular group API |
+| q=D/gcd(D,y-x) for true integer arc | Affine-closing-clocks §3 | EndpointDefect.carry_displacement, odd D for n>0 | C: carry_displacement_gcd (displacement equation V); quotient bound P |
 | Primitive packed rational word counterfamily | Affine-closing-clocks §4 | prime s, chosen n, nonintegral rational closure; no actual positive cycle witness | P; reviewed |
 | Evertse fixed-window roughness budget | Peak-rough-separation §1 | published theorem with nondegeneracy, finite prime places, ordinary max height; verify cited statement independently before formalizing, no new axioms | E; pending source-level audit |
 
