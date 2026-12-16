@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime shapes · An integer atlas</title>
+<style>
+:root{--ink:#142f3a;--muted:#50666d;--teal:#00695f;--pale:#dcf3eb;--rust:#a44218;--paper:#faf9f5;--line:#d5ded9}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1130px;padding:25px 30px 45px;margin:auto}
+header,.row,form,.controls,.mini{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;margin-bottom:20px}
+.kicker,h3{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+h1,h2,.num{font:normal 42px/1.18 Georgia,serif;margin:4px 0}
+h2{font-size:27px}h3{margin:0}p{margin:6px 0 12px}
+button,input{border-radius:8px;font:inherit;padding:8px 14px;background:white;border:1px solid #b4c4c1;color:var(--ink);cursor:pointer}
+input{width:127px;cursor:text}button:hover{background:#eff7f3}button:focus-visible,input:focus-visible{outline:3px solid #f0a253;outline-offset:2px}
+button:disabled{opacity:.48;cursor:default}
+.primary,button.selected{background:var(--teal);border-color:var(--teal);color:white}.primary:hover{background:#08534e}
+.panel,.controls{background:white;border:1px solid var(--line);border-radius:16px;padding:18px 21px;min-width:0}
+.controls{margin-bottom:15px;gap:12px}.controls button{padding:7px 13px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:15px;margin-bottom:15px}
+.pad{flex:1}.small,small{font-size:14px;color:var(--muted)}.strong{color:var(--teal);font-weight:650}
+#factor{display:flex;gap:6px;flex-wrap:wrap}.math,.tag{font:normal 18px/1.4 Georgia,serif;overflow-wrap:anywhere}
+.math{background:#f3f6f5;padding:10px 13px;border-radius:9px;margin:8px 0}.math b{color:var(--teal);font-weight:normal}sup{font-size:.72em}
+.viz{display:block;width:100%;height:265px}.treewrap{overflow:auto}
+.value{font-size:31px}.row{justify-content:space-between}
+.dot{display:inline-block;width:10px;height:10px;background:var(--teal);border-radius:100%;margin-right:3px}
+.amber{color:var(--rust)}#walk{display:flex;gap:5px;flex-wrap:wrap}
+#walk button{font-size:14px;padding:6px 9px}.data{overflow:auto;max-height:380px;margin-top:8px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #e4ebe7}th{font-size:13px;color:var(--muted);font-weight:550;position:sticky;top:0;background:white}
+td button{font-weight:650;min-width:74px;padding:4px 10px;color:var(--teal)}tr.chosen{background:var(--pale)}
+td:first-child,th:first-child{padding-left:5px}.status{color:var(--rust)}details{margin-top:18px}summary{cursor:pointer;font-weight:650}
+footer{margin-top:18px}.mini{margin-top:12px}a{color:var(--teal)}.mini button{padding:5px 10px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}main{padding:17px 13px}.panel,.controls{padding:14px}h1{font-size:36px}.pad{display:none}.mini{gap:6px}input{width:105px}button{padding:7px 10px}.controls{gap:8px}.viz{height:245px}.treewrap svg{min-width:365px}td,th{font-size:14px}.row{gap:5px}}
+</style>
+</head>
+<body><main>
+<header><div><div class="kicker">An integer atlas &nbsp; / &nbsp; Collatz research</div><h1>Prime shapes</h1></div>
+<form id="form"><label for="number">Integer</label><input id="number" type="number" min="1" max="1000000" step="1" value="345" required><button class="primary">Explore</button><button id="reset" type="button">Reset</button></form></header>
+<div class="controls">
+<strong id="n" class="num value"></strong>
+<span>=</span><div id="factor"></div><div class="pad"></div>
+<button id="back">Undo</button>
+<button id="down"></button><button id="up" class="primary"></button>
+</div>
+<div class="status" role="status" id="status"></div>
+<div class="grid">
+<section class="panel"><div class="row"><h2>One branch at a time</h2><h3 id="edit"></h3></div>
+<p class="small">Pick a prime above. The tree on the right adds one edge at that branch. Each child shows the index of its prime factor.</p>
+<div class="treewrap" id="trees"></div>
+<div class="math" id="polys"></div>
+<div class="small" id="delta"></div>
+</section>
+<section class="panel"><div class="row"><h2>The lattice</h2><h3>1, ω</h3></div>
+<p class="small">Evaluate the shape at X = 1 and Y = ω. Dots show the whole number. Buttons show its changing prime factor.</p>
+<div id="plane"></div>
+<div id="walk"></div>
+<p id="coordinate" class="math"></p>
+<div id="drop" class="mini"></div>
+</section>
+</div>
+<section class="panel">
+<div class="row"><h2 id="fh"></h2><button id="reduce"></button></div>
+<p id="ft" class="small"></p>
+<div class="data"><table><thead><tr><th>Start</th><th>Factors</th><th>Prime indices</th><th>Lattice point</th><th>First drop</th><th>Steps</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="mini"><span class="small">Examples</span>
+<button data-go="345">345 · replace 23</button><button data-go="299">299 vs 305</button><button data-go="23">23 → 83 → 431</button><button data-go="325">325 vs 251</button></div>
+</section>
+<details class="panel"><summary>How to read the pictures</summary>
+<p>Each occurrence of a prime p gives the root a child labeled with the position of p in the list 2, 3, 5, 7, … . Repeat on each child until you reach 1. Removing all the labels still leaves enough structure to recover the integer. Replacing p by P(p), the pth prime, puts a new parent above its child. Replacing it by its index can split the branch into several factors.</p>
+<p>The polynomial M is multiplicative, M(1) = 1, M(2) = X, and M(P(j)) = M(j) + Y for j ≥ 2. The lattice view uses ω² + ω + 1 = 0, with positive imaginary part. Each dot is a projection of a complete tree. Several trees can share a dot.</p>
+<p>The rank product R multiplies all the prime indices, including repeats. Every even member of the same fiber is an odd member times a power of two. The table shows all odd members up to the explorer limit of 1,000,000. Steps count 3x + 1 and halving separately, stopping at the first value strictly below the start.</p>
+<p><a href="https://s2.smu.edu/~matula/Abstract-68.htm">Matula's correspondence</a> · <a href="https://arxiv.org/abs/1904.03332">Liu's tree polynomial</a> · <a href="https://arxiv.org/abs/2308.15303">Partition norms</a></p>
+</details><footer class="small">Interactive research note · 16 December 2026 · Computed locally for positive integers through 1,000,000. No external scripts.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), limit=1000000, primes=[0], spf=new Int32Array(limit+1), rank=new Int32Array(limit+1);
+for(let i=2;i<=limit;i++)if(!spf[i]){rank[i]=primes.length;primes.push(i);spf[i]=i;for(let j=i*i;j<=limit;j+=i)if(!spf[j])spf[j]=i}
+function factors(n){let a=[];while(n>1){a.push(spf[n]);n/=spf[n]}return a}
+const ranks=n=>factors(n).map(p=>rank[p]), R=n=>ranks(n).reduce((a,b)=>a*b,1);
+const EM=new Map([[1,[1,0]],[2,[1,0]]]);
+function E(n){
+ if(!EM.has(n)){
+ let a=1,b=0;for(const p of factors(n)){let [c,d]=E(rank[p]);if(p>2)d++;[a,b]=[a*c-b*d,a*d+b*c-b*d]}
+ EM.set(n,[a,b])}return EM.get(n)
+}
+function fmt([a,b]){return b===0?String(a):(a?a+(b>0?' + ':' − '):(b<0?'−':''))+(Math.abs(b)===1?'':Math.abs(b))+'ω'}
+function times(parts){let v=[];for(let x of parts){let l=v.at(-1);if(l&&l.x===x)l.k++;else v.push({x,k:1})}
+ return v.map(({x,k})=>(k>1&&x.includes(' + ')&&!x.startsWith('(')?'('+x+')':x)+(k>1?'<sup>'+k+'</sup>':'')).join(' · ')||'1'}
+function poly(n,wrap=false){
+ if(n===1)return '1';
+ let out=factors(n).map(p=>{
+ if(p===2)return 'X';
+ let t=rank[p],j=1;while(t>2&&rank[t]){t=rank[t];j++}
+ const x=poly(t,true)+' + '+(j===1?'':j)+'Y';
+ return wrap||!rank[n]?'('+x+')':x});
+ return times(out)
+}
+function first(n){if(n===1)return null;let y=BigInt(n),h=0;while(y>=n&&h<5000){y=y%2n?3n*y+1n:y/2n;h++}return y<n?[Number(y),h]:null}
+function oddFiber(m){
+ let out=[];function part(t,low,z){if(t===1){out.push(z);return}
+ if(t<primes.length&&t>=low&&primes[t]*z<=limit)out.push(z*primes[t]);
+ for(let d=low;d*d<=t;d++)if(t%d===0&&primes[d]*z<=limit)part(t/d,d,z*primes[d])}
+ part(m,2,1);return out.sort((a,b)=>a-b)
+}
+function label(x,y,v,col='#142f3a',size=14,weight=500){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="system-ui,sans-serif" fill="'+col+'" font-size="'+size+'" font-weight="'+weight+'">'+v+'</text>'}
+function line(x,y,u,v,col,w=1,dash=''){return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'}
+function circ(x,y,r,col,fill,w=1.5){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+col+'" fill="'+fill+'" stroke-width="'+w+'"/>'}
+function svg(w,h,content,desc){return '<svg viewBox="0 0 '+w+' '+h+'" class="viz" role="img" aria-label="'+desc+'">'+content+'</svg>'}
+const ink='#173946',teal='#007768',rust='#a44218',light='#d7e4e1';
+let n=345,p=23,historyStack=[];
+function model(n,f,pick){
+ let used=false,leaves=0,depth=0,all=[];
+ function rec(v,d,hi,newedge=false){
+ let sub={v,d,hi,kids:[],newedge};depth=Math.max(d,depth);
+ for(const prime of factors(v)){
+ let chosen=!d&&prime===f&&!used;if(chosen)used=true;
+ sub.kids.push(rec(rank[prime],d+1,chosen||hi,pick&&chosen))}
+ sub.x=sub.kids.length?(sub.kids[0].x+sub.kids.at(-1).x)/2:leaves++;
+ all.push(sub);return sub}
+ rec(n,0,false);return {all,depth,leaves}
+}
+function drawTrees(dest,q){
+ let data=[model(n,p,false)];if(dest)data.push(model(dest,q,true));
+ let depth=Math.max(1,...data.map(t=>t.depth)),leaves=Math.max(...data.map(t=>t.leaves));
+ let w=Math.max(254,leaves*36+26),h=Math.max(260,depth*38+76),s='';
+ data.forEach((t,i)=>{
+ let dx=Math.min(56,(w-50)/Math.max(1,t.leaves-1));
+ for(let a of t.all){a.X=w*i+w/2+(a.x-(t.leaves-1)/2)*dx;a.Y=48+a.d*(h-72)/depth}
+ s+=label(w*i+w/2,15,i?'After replacement':'Current shape',i?rust:teal,13,600);
+ for(let a of t.all)for(let b of a.kids)s+=line(a.X,a.Y,b.X,b.Y,b.newedge?rust:b.hi?teal:'#adc1c2',b.newedge?4:b.hi?2.8:1.7);
+ for(let a of t.all){
+ let col=a.newedge?rust:a.hi?teal:ink;
+ let radius=Math.min(17,Math.max(11,String(a.v).length*4+4));
+ if(!a.d)radius=20;
+ s+=circ(a.X,a.Y,radius,col,a.d?(a.newedge?'#ffeddf':a.hi?'#e3f5ee':'white'):ink);
+ s+=label(a.X,a.Y+4,a.v,a.d?col:'white',Math.min(12,3*radius/(String(a.v).length+0.3)),a.hi?700:500)}
+ });
+ if(dest)s+=line(w,10,w,h-8,light,1,'3 5');
+ $('trees').innerHTML=svg(w*data.length,h,s,'Matula trees of '+n+(dest?' and '+dest:''));
+ let elem=$('trees').firstChild;elem.style.minWidth=Math.round(w*data.length*.84)+'px';elem.style.height='auto';
+}
+function plot(walk){
+ let pts=walk.map(f=>({f,n:p?n/p*f:1}));
+ for(let t of pts){const [a,b]=E(t.n);t.x=a-b/2;t.y=-Math.sqrt(3)*b/2}
+ let xs=[0,...pts.map(t=>t.x)],ys=[0,...pts.map(t=>t.y)];
+ let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ let sc=Math.min(54,258/Math.max(1,x1-x0),193/Math.max(1,y1-y0));
+ let xx=x=>182+(x-(x0+x1)/2)*sc,yy=y=>126+(y-(y0+y1)/2)*sc,step=Math.max(1,Math.ceil(15/sc));
+ let s='<defs><clipPath id="axes"><rect x="0" y="6" width="364" height="239" rx="6"/></clipPath></defs><g clip-path="url(#axes)">';
+ for(let i=-39;i<=39;i++){
+ let y=i*step*Math.sqrt(3)/2;
+ s+=line(0,yy(y),364,yy(y),i?light:'#839b9f');
+ for(let sign of [-1,1])s+=line(xx(i*step)-sign*156,yy(0)-156*Math.sqrt(3),xx(i*step)+sign*156,yy(0)+156*Math.sqrt(3),i?light:'#a0b3b4')}
+ s+=circ(xx(0),yy(0),3,ink,ink);
+ if(!pts.some(t=>t.x===0&&t.y===0))s+=label(xx(0)-10,yy(0)-6,'0',ink,12);
+ if(pts.length>1)s+=line(xx(pts[0].x),yy(pts[0].y),xx(pts.at(-1).x),yy(pts.at(-1).y),teal,2.5);
+ let placed=[];
+ for(let t of pts){
+ let x=xx(t.x),y=yy(t.y),on=t.n===n,col=on?rust:teal;
+ if(!on&&pts.some(u=>u.n===n&&u.x===t.x&&u.y===t.y))continue;
+ s+=circ(x,y,on?6:4,col,on?col:'white',2);
+ let dx=x>285?-36:36,dy=5;if(pts.length>1&&Math.abs(pts[0].x-pts.at(-1).x)>Math.abs(pts[0].y-pts.at(-1).y)){dx=0;dy=y<52?22:-11}
+ if(on||!placed.some(([a,b])=>Math.abs(x+dx-a)<48&&Math.abs(y+dy-b)<16))s+='<rect x="'+(x+dx-25)+'" y="'+(y+dy-12)+'" rx="4" width="50" height="16" fill="white" fill-opacity=".92"/>'+label(x+dx,y+dy,t.n,col,12,on?750:600);
+ placed.push([x+dx,y+dy])}
+ s+='</g>'+label(182,262,step===1?'Eisenstein lattice  ·  unit spacing':'Grid spacing  '+step,'#607578',11);
+ $('plane').innerHTML=svg(364,266,s,'Lattice coordinates of the index walk');
+}
+function go(a,b,record=true){
+ if(!(a>=1&&a<=limit&&Number.isInteger(a)))return;
+ if(record&&a!==n)historyStack.push([n,p]);
+ n=a;p=b||factors(n).at(-1)||0;render()
+}
+function render(){
+ let f=factors(n),a=p?n/p:1,q=primes[p],dest=q&&a*q<=limit?a*q:0;
+ $('number').value=n;$('n').textContent=n;$('back').disabled=!historyStack.length;
+ $('factor').innerHTML=f.map((v,i)=>'<button data-p="'+v+'" class="'+(v===p&&f.indexOf(v)===i?'selected':'')+'">'+v+'</button>').join(' × ')||'1';
+ $('up').disabled=!dest;$('up').textContent=dest?'P('+p+') → '+q:'Outside range';
+ $('down').disabled=!p;$('down').textContent=p?'π('+p+') → '+rank[p]:'No factors';
+ $('up').onclick=()=>go(dest,q);$('down').onclick=()=>go(a*rank[p],rank[rank[p]]?rank[p]:0);
+ $('edit').textContent=dest?p+' → '+q:'Current tree';
+ drawTrees(dest,q);
+ $('polys').innerHTML='<b>M('+n+')</b> = '+poly(n)+(dest?'<br><b>M('+dest+')</b> = '+poly(dest):'');
+ $('delta').textContent=dest?'Difference = Y · M('+a+'). The other factors stay attached.':'The explorer shows integers up to 1,000,000.';
+ let walk=[p||1],old=p;
+ if(old&&rank[old]&&rank[old]>1)walk.unshift(rank[old]);
+ while(old&&walk.length<5&&primes[old]&&primes[old]*a<=limit){old=primes[old];walk.push(old)}
+ plot(walk);
+ $('walk').innerHTML=p?walk.map(v=>'<button data-go="'+v*a+'" data-sel="'+(rank[v]?v:0)+'" class="'+(v===p?'selected':'')+'">'+v+'</button>').join(' → '):'';
+ $('coordinate').textContent='E('+n+') = '+fmt(E(n))+(dest?'     →     '+fmt(E(dest)):'');
+ let d=first(n);
+ $('drop').innerHTML=d?'<span class="small">First drop in '+d[1]+' steps</span> <button data-go="'+d[0]+'">'+n+' → '+d[0]+'</button>':'1 has no strict drop.';
+ let m=R(n),fiber=oddFiber(m);
+ $('fh').textContent='The fiber over '+m;
+ $('reduce').textContent='Explore R('+n+') = '+m;$('reduce').disabled=n===1;$('reduce').onclick=()=>go(m);
+ $('ft').textContent='Multiply the prime indices. '+(f.length?ranks(n).join(' × '):'1')+' = '+m+'. Choose any of these '+fiber.length+' odd starts within range to keep that product fixed.';
+ $('rows').innerHTML=fiber.map(t=>{let v=first(t);return '<tr class="'+(t===n?'chosen':'')+'"><td><button data-go="'+t+'">'+t+'</button></td><td>'+(factors(t).join(' · ')||'1')+'</td><td>'+(ranks(t).join(', ')||'∅')+'</td><td>'+fmt(E(t))+'</td><td>'+(v?v[0]:'—')+'</td><td>'+(v?v[1]:'—')+'</td></tr>'}).join('');
+}
+document.addEventListener('click',e=>{let t=e.target.closest('button');if(!t)return;
+ if(t.dataset.go)go(+t.dataset.go,+t.dataset.sel);if(t.dataset.p){p=+t.dataset.p;render()}});
+$('form').onsubmit=e=>{e.preventDefault();go(+$('number').value)};
+$('reset').onclick=()=>go(345,23);$('back').onclick=()=>{if(historyStack.length)go(...historyStack.pop(),false)};
+render();
+</script>
+</body></html>

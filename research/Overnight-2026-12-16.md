@@ -400,3 +400,28 @@ or a long single-line example with prescribed convergent counts.
   note always return to zero for primes above three in that case?
   The triple obstruction concerns simultaneous multiples of one
   cofactor. No proof forces a cycle to contain them.
+
+## 16 December · Integers as prime-index trees
+
+* [Literature and construction](Prime-tree-geometry.md) and
+  [offline explorer](../experiments/prime_shape_explorer.html).
+  Combine Matula's tree with Liu's polynomial. In the forest
+  convention $M(ab)=M(a)M(b)$ and $M(P(j))=M(j)+Y$ for $j\ge2$.
+  The coefficient of $Y$ alone counts index steps from 2 or a
+  composite. The seven odd lifts of rank product 54 include
+  $251,325$ with the same first landing 244.
+* [Projection obstruction](Prime-tree-fibers.md). Every Eisenstein
+  site $M(n)(1,\omega)$ permits all finite binary and ternary
+  residue pairs. Even fixing the tree distance histogram and
+  $M\bmod (X^3-1)^3$ can leave every unit class at a chosen depth.
+  A separate argument in §5 of the first note excludes a fixed
+  polynomial relation between full input and output shapes
+  even on $5^m$ with first-drop word 10.
+* [Actual drop geometry](Prime-tree-edges.md). Plot
+  $x+F(x)\omega$ to distinguish proportional directions from
+  conjugate prime components. Common norm divisors for two fixed
+  words are bounded unless the normalized affine maps agree.
+* **Next target.** Test which projections of several successive
+  nonzero edge directions constrain the scaled offset discrepancy.
+  The free-size arguments do not address the shrinking cycle
+  return interval. No cycle exclusion is claimed.
