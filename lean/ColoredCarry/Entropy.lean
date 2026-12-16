@@ -319,4 +319,106 @@ theorem step_polarity (z : Point) :
 #print axioms step_polarity_factors
 #print axioms step_polarity
 
+
+/-- The first non-even input on any of the three neutral lines goes
+strictly negative. All three lines are handled directly, without
+assuming a rotation-equivariance theorem. -/
+theorem neutral_odd_step (z : Point) (h : cubicPolarity z = 0)
+    (he : ¬ (z.1 % 2 = 0 ∧ z.2 % 2 = 0)) :
+    cubicPolarity (step z) < 0 := by
+  rcases z with ⟨a,b⟩
+  have ha01 := Int.emod_two_eq_zero_or_one a
+  have hb01 := Int.emod_two_eq_zero_or_one b
+  unfold cubicPolarity at h ⊢
+  simp only [Prod.fst, Prod.snd] at h he
+  have hl : (2*a-b = 0 ∨ a-2*b = 0) ∨ a+b = 0 := by
+    rcases mul_eq_zero.mp h with h | h
+    · exact Or.inl (mul_eq_zero.mp h)
+    · exact Or.inr h
+  by_cases ha : a % 2 = 0 <;> by_cases hb : b % 2 = 0
+  · exact False.elim (he ⟨ha,hb⟩)
+  · have hab : a = 2*b := by rcases hl with (h|h)|h <;> omega
+    simp only [step,ha,hb,if_true,if_false,Prod.fst,Prod.snd]
+    by_cases hp : 0 < b
+    · exact mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (by omega) (by omega)) (by omega)
+    · exact mul_neg_of_pos_of_neg (mul_pos_of_neg_of_neg (by omega) (by omega)) (by omega)
+  · have hab : b = 2*a := by rcases hl with (h|h)|h <;> omega
+    simp only [step,ha,hb,if_true,if_false,Prod.fst,Prod.snd]
+    by_cases hp : 0 < a
+    · exact mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (by omega) (by omega)) (by omega)
+    · exact mul_neg_of_pos_of_neg (mul_pos (by omega) (by omega)) (by omega)
+  · have hab : a+b = 0 := by rcases hl with (h|h)|h <;> omega
+    simp only [step,ha,hb,if_true,if_false,Prod.fst,Prod.snd]
+    by_cases hp : 0 < a
+    · exact mul_neg_of_pos_of_neg (mul_pos (by omega) (by omega)) (by omega)
+    · exact mul_neg_of_pos_of_neg (mul_pos_of_neg_of_neg (by omega) (by omega)) (by omega)
+
+/-- An even step from a nonzero neutral point stays neutral and
+nonzero and strictly decreases the integer height. -/
+theorem neutral_even_step (z : Point) (hz : z ≠ (0,0))
+    (h : cubicPolarity z = 0)
+    (he : z.1 % 2 = 0 ∧ z.2 % 2 = 0) :
+    cubicPolarity (step z) = 0 ∧
+      height (step z) < height z ∧ step z ≠ (0,0) := by
+  rcases z with ⟨a,b⟩
+  obtain ⟨ha,hb⟩ := he
+  change a % 2 = 0 at ha
+  change b % 2 = 0 at hb
+  have hna : a.natAbs ≤ height (a,b) := le_max_left _ _
+  have hnb : b.natAbs ≤ height (a,b) := le_max_right _ _
+  have hge : 2 ≤ height (a,b) := by
+    by_contra hh
+    have ha0 : a = 0 := by
+      rcases Int.natAbs_eq a with e|e <;> omega
+    have hb0 : b = 0 := by
+      rcases Int.natAbs_eq b with e|e <;> omega
+    exact hz (by simp [ha0,hb0])
+  have hb0 : binaryOdd (a,b) = false := by simp [binaryOdd,ha,hb]
+  have hbound := step_height (a,b)
+  rw [hb0] at hbound
+  simp [multiplier] at hbound
+  refine ⟨?_, by omega, ?_⟩
+  · unfold cubicPolarity at h ⊢
+    simp only [Prod.fst,Prod.snd] at h
+    simp only [step,ha,hb,if_true,Prod.fst,Prod.snd]
+    rcases mul_eq_zero.mp h with h | h
+    · rcases mul_eq_zero.mp h with h | h
+      · exact mul_eq_zero.mpr (Or.inl (mul_eq_zero.mpr (Or.inl (by omega))))
+      · exact mul_eq_zero.mpr (Or.inl (mul_eq_zero.mpr (Or.inr (by omega))))
+    · exact mul_eq_zero.mpr (Or.inr (by omega))
+  · intro hstep
+    have hx := (step_axes_iff (a,b)).1.mp (congrArg Prod.fst hstep)
+    have hy := (step_axes_iff (a,b)).2.1.mp (congrArg Prod.snd hstep)
+    exact hz (Prod.ext hx hy)
+
+private theorem polarity_orbit_from_step (z : Point) (n : ℕ) :
+    orbit (step z) n = orbit z (n+1) := by
+  induction n with
+  | zero => rfl
+  | succ n ih => exact congrArg step ih
+
+/-- Every nonzero neutral integer point eventually enters negative
+polarity, the remaining clause of manuscript Theorem thm:pol. -/
+theorem neutral_eventually_negative (z : Point) (hz : z ≠ (0,0))
+    (h : cubicPolarity z = 0) :
+    ∃ n : ℕ, cubicPolarity (orbit z n) < 0 := by
+  have aux (k : ℕ) : ∀ p : Point, height p < k → p ≠ (0,0) →
+      cubicPolarity p = 0 → ∃ n : ℕ, cubicPolarity (orbit p n) < 0 := by
+    induction k with
+    | zero =>
+      intro p hp
+      omega
+    | succ k ih =>
+      intro p hp hn hc
+      by_cases he : p.1 % 2 = 0 ∧ p.2 % 2 = 0
+      · obtain ⟨hc',hd,hn'⟩ := neutral_even_step p hn hc he
+        obtain ⟨n,hnn⟩ := ih (step p) (by omega) hn' hc'
+        exact ⟨n+1, by rw [← polarity_orbit_from_step]; exact hnn⟩
+      · exact ⟨1, neutral_odd_step p hc he⟩
+  exact aux (height z + 1) z (by omega) hz h
+
+#print axioms neutral_odd_step
+#print axioms neutral_even_step
+#print axioms neutral_eventually_negative
+
 end ColoredCarry
