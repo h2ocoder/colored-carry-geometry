@@ -165,21 +165,59 @@ No manuscript edits; no new discovery. Next verify actual CI at cefc04b before a
 
 Confirmed actual [job 153621843844](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49854325369/job/153621843844) at cefc04b486509890948f5331817f403d99a08ab4: 1,219 build jobs; 1,600 audited declarations (increase of 39, not 39 new theorems); standard allowlist only. All three neutral theorems printed allowed axioms. The exact integer-coordinate polarity theorem now has all its main clauses represented in Lean; the optional iterated sign/axis wrappers are elementary induction, and the geometric sector interpretation is separate. Compared this source checkpoint to starting head a7ec69ed06761af988f2680640aa2ac34c0af1a4: only FORMALIZATION and STATUS Markdown changed. No local Lean/lake; GitHub DNS fails in the scratch container. No local verification asserted.
 
-New candidate [80f39ead8646ff783601aa815f4ef1b82c3c7acd](https://github.com/h2ocoder/colored-carry-geometry/commit/80f39ead8646ff783601aa815f4ef1b82c3c7acd), [CI run 49867775275](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49867775275), queued at first check. Five public theorems, a private algebra helper and definitions appended to root-imported Entropy.lean, without changing old definitions/imports. All are candidates, not verified.
+New candidate [80f39ead8646ff783601aa815f4ef1b82c3c7acd](https://github.com/h2ocoder/colored-carry-geometry/commit/80f39ead8646ff783601aa815f4ef1b82c3c7acd), [CI run 49867775275](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49867775275), **VERIFIED** at this exact commit. Actual [job 153669504397](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49867775275/job/153669504397) confirms checkout 80f39ead8646ff783601aa815f4ef1b82c3c7acd, 1,219 successful build jobs, 1,709 audited declarations within propext, Classical.choice, Quot.sound. Five public theorems, a private algebra helper and definitions appended to root-imported Entropy.lean, without changing old definitions/imports. All five printed declarations have only allowed axioms (endpoint lemma has none).
 
 | Exact statement | Source / dependencies / status |
 |---|---|
-| For c in the four representative colors and x,y integer pairs, the two equations m_c x_j+d_c,j=2 y_j (j=1,2) hold iff colorOf x=c and step x=y | C: ColoredCarry.colored_branch_iff; manuscript eq:pair and lem:cert, four residue cases; colorCorrection maps to (0,0),(1,0),(0,1),(-1,-1); no axis assumption |
-| For any finite list w of colors, colorScale(w)=3^colorOddCount(w) and colorScale(w) mod 2=1 | C: ColoredCarry.colorScale_eq, ColoredCarry.colorScale_odd; recursive multiplier and count, parity |
-| For any finite list w (including empty), x,y integer pairs, scale(w)x+carry(w)=2^length(w)y in both coordinates iff coloredFollows(w,x,y) | C: ColoredCarry.colored_affine_iff; exact recursive carry C(c::w)=scale(w)d_c+2C(w), scale odd, colored_branch_iff, private colored_affine_strip proving existence of integral intermediate coordinate and division by 2, list induction |
-| coloredFollows(w,x,y) implies orbit x length(w)=y | C: ColoredCarry.colored_follows_endpoint; list induction and existing polarity_orbit_from_step |
+| For c in the four representative colors and x,y integer pairs, the two equations m_c x_j+d_c,j=2 y_j (j=1,2) hold iff colorOf x=c and step x=y | V (80f39ead): ColoredCarry.colored_branch_iff; manuscript eq:pair and lem:cert, four residue cases; colorCorrection maps to (0,0),(1,0),(0,1),(-1,-1); no axis assumption |
+| For any finite list w of colors, colorScale(w)=3^colorOddCount(w) and colorScale(w) mod 2=1 | V (80f39ead): ColoredCarry.colorScale_eq, ColoredCarry.colorScale_odd; recursive multiplier and count, parity |
+| For any finite list w (including empty), x,y integer pairs, scale(w)x+carry(w)=2^length(w)y in both coordinates iff coloredFollows(w,x,y) | V (80f39ead): ColoredCarry.colored_affine_iff; exact recursive carry C(c::w)=scale(w)d_c+2C(w), scale odd, colored_branch_iff, private colored_affine_strip proving existence of integral intermediate coordinate and division by 2, list induction |
+| coloredFollows(w,x,y) implies orbit x length(w)=y | V (80f39ead): ColoredCarry.colored_follows_endpoint; list induction and existing polarity_orbit_from_step |
 | lem:cert additional starting residue class uniquely determined modulo 2^k by -3^(-s)C, with every such residue realizing the word | P: need explicit coordinate divisibility/coprime inverse (and converse); candidate covers exact integer-coordinate affine realization but not this congruence corollary |
 | lem:cert carry closed sum of 2^j 3^(number of later nonzero symbols) times selected representatives | P: recursive carry defined in candidate; need explicit index-sum equivalence before marking entire manuscript lemma verified |
 | thm:triangle distinctness of all colorings of the same binary word | P: earliest differing nonzero color contributes an odd multiple of a nonzero mod-2 pair; later corrections divisible by higher powers of two. Requires explicit shared-binary-weight/carry argument; not implied by just unique endpoint for a fixed word |
 | thm:triangle boundary, congruences, and scalar projection | P: need D nonzero for k>0,s>0 (oddness suffices), equality with A-G,B-G, boundary divisibility of H, disjoint-subset uniqueness and barycentric geometry, then exact scalar projection and positivity; no claims about nonexistence of all cycles |
 | cor:count edge count 3(Z_w-2) when abs(D) divides H, otherwise 0; 3 integral vertices or none; interior multiple of six | P: distinctness and free label action on nonempty ordered partitions, finite subset enumeration; counts marked words, not primitive cycles |
 
-No manuscript edit. No discovery work. Check exact build and audit of 80f39ead before subsequent source changes; if any elaboration failure, repair without changing theorem scope. The analytic/critical-dimension proof remains outstanding.
+No manuscript edit. No discovery work. Exact build and audit now confirmed. The subsequent candidate below supersedes the pending status, not the mathematical scope. The analytic/critical-dimension proof remains outstanding.
+
+
+### 16 December 2026 — carry triangle arithmetic and distinctness
+
+Actual previous CI job 153669504397 retrieved, exact checkout and full audit
+confirmed as above. The increase from 1,600 to 1,709 is 109 declarations,
+including definitions and generated declarations, not 109 new theorems.
+Comparison of 80f39ead to starting head 9f069573952477e63dd9b7a2f9decf51a97be1ab
+shows only the two research Markdown files changed. Manuscript blob unchanged.
+Local Lean/lake not installed in this execution environment; direct git
+ls-remote failed DNS resolution. No local build or standalone replay claimed.
+
+New candidate [350d86c5c14c457dec9fbbada7ad208a864db0d3](https://github.com/h2ocoder/colored-carry-geometry/commit/350d86c5c14c457dec9fbbada7ad208a864db0d3),
+[CI run 49880214038](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49880214038), in progress when checked. Seven public theorem candidates,
+one private helper and two definitions appended to root-imported Entropy.lean.
+No changes to prior definitions/imports.
+
+| Exact statement | Proof source, dependencies, status |
+|---|---|
+| For every color c and finite list w, colorMass c w≥0, where M_c([])=0 and M_c(d::w)=[d=c] scale(w)+2M_c(w) | C: ColoredCarry.colorMass_nonneg; positive scale from colorScale_eq and induction. Manuscript weights eq:weights; explicit indexed-sum bridge still P. |
+| For any finite colored word, C₁=M_one−M_omegaSq and C₂=M_omega−M_omegaSq | C: ColoredCarry.colorCarry_partition; recursive carry and recursive masses, four-color cases. Eq:colored. |
+| For any w,v of equal length and equal scale, equality of their two-coordinate carries implies w=v | C: ColoredCarry.colorCarry_inj; private color_head_unique distinguishes the four residue pairs using odd suffix scales; cancel common head multiplier and induct. Fixed binary word implies equal length and scale, but explicit binary projection bridge still P. |
+| For nonempty w, D=2^length(w)−scale(w)≠0 | C: ColoredCarry.colorDenom_ne_zero; even first term, odd second. Empty word has D=0 and excluded from rational candidate uniqueness. |
+| For every w and integer pair x, coloredFollows w x x iff D*x₁=C₁ and D*x₂=C₂ | C: ColoredCarry.colored_return_iff; verified colored_affine_iff, algebra. No least-period assertion. |
+| For every w, existence of integer return iff D divides C₁ and D divides C₂ | C: ColoredCarry.colored_integral_return_iff; extract and construct coordinate divisibility witnesses. Includes empty word. |
+| For every w, existence of integer return iff D divides M_one−M_omegaSq and M_omega−M_omegaSq | C: ColoredCarry.colored_partition_return_iff; previous lemma and partition equation. Signed divisibility equivalent to modulus abs D. |
+| thm:triangle: unique rational candidate, convex hull and face classification, boundary D divides H, axis point implies vertex | P for rational quotient uniqueness and injectivity of candidate map from carry injection, indexed weights and positive mass iff color occurs, total mass H, boundary divisibility, disjoint-subset uniqueness and geometry. Candidate checks only arithmetic portions listed above. |
+| thm:lifts: prescribed scalar prefix of k steps with s odds, allowable splits a modulo 2^k exactly the residues −3^(−s) Σ_{i∈S}h_i for 2^s distinct subsets S; positive splits precisely those with 1≤a≤n−1 | P; dependencies are scalar/colored itinerary projection, affine realization (V), dyadic unit inverse and subset residue injection, positive coordinates preserved. Carry injection candidate alone proves neither residue injection of the sums nor existence of a positive split. The manuscript n=27 example disproves survival of a positive split until first drop (paper/computation, not Lean). |
+| cor:projection: two-color integral return projects to scalar H/D with same itinerary; D>0 implies nontrivial positive cycle | P; rotation of colors, scalar sum-step identity and strict positivity, exact return and mass identity. A marked return need not be primitive. No converse and no exclusion of arbitrary cycles. |
+
+First-pass proof review: distinctness only uses the first distinct color
+modulo two after recursively canceling equal head scales; it does not rely
+on real triangle geometry or assumed scalar convergence. The three-color
+congruence criterion is bidirectional via actual integer realization, not
+merely a rational candidate test. The boundary implication and split
+count need additional hypotheses and are not promoted to verified.
+Check the actual CI result before further Lean changes. Discovery paused;
+main and manuscript unchanged.
 
 ## Claim/dependency audit: first batch
 
