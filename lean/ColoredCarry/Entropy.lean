@@ -255,4 +255,68 @@ theorem subcritical_eventuallyPeriodic (z : Point)
 
 #print axioms subcritical_eventuallyPeriodic
 
+
+/-! Finite lattice polarity and complete axis invariance, manuscript
+Theorem thm:pol. These statements concern the existing integer-pair map. -/
+
+/-- Each scalar axis is completely invariant, not merely forward invariant. -/
+theorem step_axes_iff (z : Point) :
+    ((step z).1 = 0 ↔ z.1 = 0) ∧
+    ((step z).2 = 0 ↔ z.2 = 0) ∧
+    ((step z).1 = (step z).2 ↔ z.1 = z.2) := by
+  rcases z with ⟨a,b⟩
+  have ha01 := Int.emod_two_eq_zero_or_one a
+  have hb01 := Int.emod_two_eq_zero_or_one b
+  by_cases ha : a % 2 = 0 <;> by_cases hb : b % 2 = 0 <;>
+    simp [step,ha,hb] <;> omega
+
+/-- Every nonzero linear polarity factor retains its strict sign. -/
+theorem step_polarity_factors (z : Point) :
+    (0 < 2*z.1-z.2 → 0 < 2*(step z).1-(step z).2) ∧
+    (2*z.1-z.2 < 0 → 2*(step z).1-(step z).2 < 0) ∧
+    (0 < z.1-2*z.2 → 0 < (step z).1-2*(step z).2) ∧
+    (z.1-2*z.2 < 0 → (step z).1-2*(step z).2 < 0) ∧
+    (0 < z.1+z.2 → 0 < (step z).1+(step z).2) ∧
+    (z.1+z.2 < 0 → (step z).1+(step z).2 < 0) := by
+  rcases z with ⟨a,b⟩
+  have ha01 := Int.emod_two_eq_zero_or_one a
+  have hb01 := Int.emod_two_eq_zero_or_one b
+  by_cases ha : a % 2 = 0 <;> by_cases hb : b % 2 = 0
+  all_goals
+    simp only [step,ha,hb,if_true,if_false,Prod.fst,Prod.snd]
+    omega
+
+def cubicPolarity (z : Point) : ℤ :=
+  (2*z.1-z.2)*(z.1-2*z.2)*(z.1+z.2)
+
+/-- Both strict polarity sectors are forward invariant. Neutral points
+can enter the negative sector, so the negative implication is not reversed. -/
+theorem step_polarity (z : Point) :
+    (0 < cubicPolarity z → 0 < cubicPolarity (step z)) ∧
+    (cubicPolarity z < 0 → cubicPolarity (step z) < 0) := by
+  obtain ⟨hp₁,hn₁,hp₂,hn₂,hp₃,hn₃⟩ := step_polarity_factors z
+  constructor
+  · intro h
+    unfold cubicPolarity at h ⊢
+    rcases mul_pos_iff.mp h with ⟨h₁,h₃⟩ | ⟨h₁,h₃⟩
+    · rcases mul_pos_iff.mp h₁ with ⟨ha,hb⟩ | ⟨ha,hb⟩
+      · exact mul_pos (mul_pos (hp₁ ha) (hp₂ hb)) (hp₃ h₃)
+      · exact mul_pos (mul_pos_of_neg_of_neg (hn₁ ha) (hn₂ hb)) (hp₃ h₃)
+    · rcases mul_neg_iff.mp h₁ with ⟨ha,hb⟩ | ⟨ha,hb⟩
+      · exact mul_pos_of_neg_of_neg (mul_neg_of_pos_of_neg (hp₁ ha) (hn₂ hb)) (hn₃ h₃)
+      · exact mul_pos_of_neg_of_neg (mul_neg_of_neg_of_pos (hn₁ ha) (hp₂ hb)) (hn₃ h₃)
+  · intro h
+    unfold cubicPolarity at h ⊢
+    rcases mul_neg_iff.mp h with ⟨h₁,h₃⟩ | ⟨h₁,h₃⟩
+    · rcases mul_pos_iff.mp h₁ with ⟨ha,hb⟩ | ⟨ha,hb⟩
+      · exact mul_neg_of_pos_of_neg (mul_pos (hp₁ ha) (hp₂ hb)) (hn₃ h₃)
+      · exact mul_neg_of_pos_of_neg (mul_pos_of_neg_of_neg (hn₁ ha) (hn₂ hb)) (hn₃ h₃)
+    · rcases mul_neg_iff.mp h₁ with ⟨ha,hb⟩ | ⟨ha,hb⟩
+      · exact mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (hp₁ ha) (hn₂ hb)) (hp₃ h₃)
+      · exact mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (hn₁ ha) (hp₂ hb)) (hp₃ h₃)
+
+#print axioms step_axes_iff
+#print axioms step_polarity_factors
+#print axioms step_polarity
+
 end ColoredCarry
