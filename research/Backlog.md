@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After reciprocal-weighted adaptive prime mass (16 December 2026)
+
+1. [Reciprocal prime mass](Reciprocal-prime-mass.md) charges whole odd groups at most once in the actual cycle correction and gives a uniform adaptive alphabet budget. The ordinary-time long-run obstruction does not obstruct normalized reciprocal mass, but m*Lambda/n may tend to zero; do not normalize by Lambda without controlling this denominator.
+2. Equation (9) forces linearly many complete bounded-clock rough arcs in a fixed multiplicative band IF B=m*Lambda/n stays bounded below. Seek either an independent lower bound on B, a growing-width synchronized obstruction, or a separate low-B exact-integrality contradiction. No fixed-width cluster forced. Investigate whether actual prime valuation recurrence improves the synthetic hierarchical spacing loss.
+3. Keep verified Lean checkpoint intact. Elementary shifted carry spacing and group-weight charge are useful formalization targets when a build and audit can be checked. Manuscript critical dimension and complementary product preserved. Both scalar problems remain open.
+
 ## After amortized peak clocks (16 December 2026)
 
 1. [Peak clock amortization](Peak-clock-amortization.md) converts the fixed-R length bound to mean L_i/log X_i -> 0 on every divergent fixed orbit and uniform high-cycle mean <=5 ln5/R. No comparable-height assumption, and disjoint block potentials telescope. Try coupling this actual trajectory budget to complementary-product inverse summability, coherent valley bounds and ordinary-time counts. Rare long arcs may dominate time; do not transfer peak density to time density without a proof.
