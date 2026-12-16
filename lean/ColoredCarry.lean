@@ -37,3 +37,12 @@ import ColoredCarry.PrefixGap
 import ColoredCarry.TraceRatio
 import ColoredCarry.RotationGap
 import ColoredCarry.OrbitFingerprint
+import ColoredCarry.MergedEndpoint
+import ColoredCarry.RuleQueries
+import ColoredCarry.EvenCharge
+import ColoredCarry.DropSum
+import ColoredCarry.DualSum
+import ColoredCarry.QuarterShift
+import ColoredCarry.OrderedSums
+import ColoredCarry.EndpointDefect
+import ColoredCarry.InverseLift

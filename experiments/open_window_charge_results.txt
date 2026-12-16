@@ -1,0 +1,3 @@
+exact mass and period exponent checks: passed
+open non-descent requires m*lambda/N < 0.130316 under stated hypotheses
+step identities: 40960 product identities: 512 boundary checks: 9728

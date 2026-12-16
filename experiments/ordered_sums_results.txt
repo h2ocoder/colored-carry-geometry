@@ -1,0 +1,6 @@
+Gap geometry passed. Maximum width used for seven terms 304501/1000000
+307-step sawtooth oscillation below 3895 /1000
+Summands 4 successive admissible differences [[-4, 0, 4], [0]]
+Summands 7 successive admissible differences [[-4, 0, 4], [-8, 0, 8], [-16, -8, 0, 8, 16], [0]]
+Summands 7 binomial entropy below 30583/12500 lower minus upper bound in bits exceeds 8558 /1000
+Summands 4 binomial entropy below 25383/12500 lower minus upper bound in bits exceeds 107252 /1000

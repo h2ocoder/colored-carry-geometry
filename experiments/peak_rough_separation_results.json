@@ -1,0 +1,302 @@
+{
+  "windows": 60000,
+  "termsChecked": 480000,
+  "nonemptySubsumChecks": 67600,
+  "primeChecks": 120000,
+  "replayedSteps": 256256,
+  "seeds": 4999,
+  "peakVisits": 63881,
+  "actualGapChecks": 282121,
+  "actualSameCoreByGap": [
+    2356,
+    2867,
+    0,
+    48,
+    188,
+    128
+  ],
+  "constructed": 256,
+  "largestBits": 2915,
+  "sharpThreshold": 0.44268297186215516,
+  "samples": [
+    {
+      "S": [
+        "2",
+        "3"
+      ],
+      "d": 128,
+      "a": 102,
+      "h": 1,
+      "lift": "1",
+      "startBits": 292,
+      "endBits": 366,
+      "startRoughExponent": 0.44614679763267007,
+      "endRoughExponent": 0.4453457207899523
+    },
+    {
+      "S": [
+        "2",
+        "3"
+      ],
+      "d": 256,
+      "a": 203,
+      "h": 1,
+      "lift": "1",
+      "startBits": 581,
+      "endBits": 730,
+      "startRoughExponent": 0.4456990530867075,
+      "endRoughExponent": 0.44357273526283175
+    },
+    {
+      "S": [
+        "2",
+        "3"
+      ],
+      "d": 512,
+      "a": 407,
+      "h": 1,
+      "lift": "2",
+      "startBits": 1161,
+      "endBits": 1460,
+      "startRoughExponent": 0.4441751473657038,
+      "endRoughExponent": 0.44382773763508776
+    },
+    {
+      "S": [
+        "2",
+        "3"
+      ],
+      "d": 1024,
+      "a": 813,
+      "h": 1,
+      "lift": "1",
+      "startBits": 2316,
+      "endBits": 2914,
+      "startRoughExponent": 0.4434333415269617,
+      "endRoughExponent": 0.44288434974527735
+    },
+    {
+      "S": [
+        "2",
+        "3",
+        "5",
+        "7",
+        "11",
+        "13"
+      ],
+      "d": 128,
+      "a": 102,
+      "h": 1,
+      "lift": "10",
+      "startBits": 296,
+      "endBits": 369,
+      "startRoughExponent": 0.4520023287682646,
+      "endRoughExponent": 0.4500353687345947
+    },
+    {
+      "S": [
+        "2",
+        "3",
+        "5",
+        "7",
+        "11",
+        "13"
+      ],
+      "d": 256,
+      "a": 203,
+      "h": 1,
+      "lift": "3",
+      "startBits": 582,
+      "endBits": 731,
+      "startRoughExponent": 0.4467978796824009,
+      "endRoughExponent": 0.4444511233847618
+    },
+    {
+      "S": [
+        "2",
+        "3",
+        "5",
+        "7",
+        "11",
+        "13"
+      ],
+      "d": 512,
+      "a": 407,
+      "h": 1,
+      "lift": "3",
+      "startBits": 1162,
+      "endBits": 1460,
+      "startRoughExponent": 0.4443840856376135,
+      "endRoughExponent": 0.4439940477161377
+    },
+    {
+      "S": [
+        "2",
+        "3",
+        "5",
+        "7",
+        "11",
+        "13"
+      ],
+      "d": 1024,
+      "a": 813,
+      "h": 1,
+      "lift": "4",
+      "startBits": 2317,
+      "endBits": 2915,
+      "startRoughExponent": 0.4438044066914535,
+      "endRoughExponent": 0.44317957707506683
+    }
+  ],
+  "stats": [
+    [
+      {
+        "windows": 10000,
+        "equal": 3,
+        "largestEqualStart": "81",
+        "minNoveltyExponent": 0,
+        "minExample": [
+          "3",
+          "3",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "windows": 10000,
+        "equal": 6,
+        "largestEqualStart": "405",
+        "minNoveltyExponent": 0,
+        "minExample": [
+          "3",
+          "3",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "windows": 10000,
+        "equal": 4,
+        "largestEqualStart": "81",
+        "minNoveltyExponent": 0,
+        "minExample": [
+          "3",
+          "3",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "windows": 10000,
+        "equal": 5,
+        "largestEqualStart": "6561",
+        "minNoveltyExponent": 0,
+        "minExample": [
+          "3",
+          "3",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "windows": 10000,
+        "equal": 5,
+        "largestEqualStart": "2187",
+        "minNoveltyExponent": 0,
+        "minExample": [
+          "3",
+          "3",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "windows": 10000,
+        "equal": 8,
+        "largestEqualStart": "59049",
+        "minNoveltyExponent": 0,
+        "minExample": [
+          "3",
+          "3",
+          "1",
+          "1"
+        ]
+      }
+    ],
+    [
+      {
+        "windows": 10000,
+        "equal": 51,
+        "largestEqualStart": "50625",
+        "minNoveltyExponent": 0,
+        "minExample": [
+          "3",
+          "3",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "windows": 10000,
+        "equal": 90,
+        "largestEqualStart": "58695",
+        "minNoveltyExponent": 0,
+        "minExample": [
+          "3",
+          "3",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "windows": 10000,
+        "equal": 94,
+        "largestEqualStart": "59049",
+        "minNoveltyExponent": 0,
+        "minExample": [
+          "3",
+          "3",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "windows": 10000,
+        "equal": 111,
+        "largestEqualStart": "59319",
+        "minNoveltyExponent": 0,
+        "minExample": [
+          "3",
+          "3",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "windows": 10000,
+        "equal": 129,
+        "largestEqualStart": "55125",
+        "minNoveltyExponent": 0,
+        "minExample": [
+          "3",
+          "3",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "windows": 10000,
+        "equal": 159,
+        "largestEqualStart": "59049",
+        "minNoveltyExponent": 0,
+        "minExample": [
+          "3",
+          "3",
+          "1",
+          "1"
+        ]
+      }
+    ]
+  ],
+  "allAssertionsPassed": true
+}

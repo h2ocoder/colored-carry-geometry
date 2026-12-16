@@ -4,6 +4,211 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After affine closing clocks (16 December 2026)
+
+1. [Affine closing clocks](Affine-closing-clocks.md) identifies the entire reduced denominator as the affine/multiplicative order ratio at every D-adic precision and gives complete prime-power spectra. This is equivalent to exact closure, not an independent filter.
+2. Packed primitive positive rational cycles retain exponentially large uncancelled denominators with almost all mass short-relation-free despite the global primitive relation. Do not assume the relation on D forces short relations on shifted peaks or its own prime-power layers.
+3. Seek a constraint on the additive translation defects of CORRELATED windows along one trajectory; nonzero near returns give exact q=D/gcd(D,y-x). Need a forced return or fixed-seed bound beyond this identity. Keep Lean checkpoint and manuscript intact.
+
+## After totient and multiplicative-relation budgets (16 December 2026)
+
+1. [Totient order budget](Totient-order-budget.md) proves a uniform ordinary-clock large-prime totient tail bound, contrasting bounded totient loss per step with unbounded log prime renewal. Finite-prime frequency convergence is not established.
+2. Exclusive blocks pay once for the lcm of all short multiplicative relations. Almost all height mass lies in high-order, jointly 2/3-dissociated prime-power layers at growing thresholds. Seek a genuinely forced short relation from the exact closing denominator or fixed-seed arithmetic, not merely the global relation (period, odd count).
+3. Exact repeated affine zero-return clocks include the ramified p|P-Q case. Test their usefulness on coherent repeated windows with changing multipliers; do not assume such synchronized blocks occur. Keep passing Lean checkpoint and manuscript intact.
+
+## After growing-window exclusive prime powers (16 December 2026)
+
+1. [Growing peak overlap](Growing-peak-overlap.md) extends fixed-window novelty to ANY consecutive partition with adaptive block size r=o(sqrt(T)), T=total peak log height/elapsed time. Almost all logarithmic peak mass is in exclusive top prime-power layers within its block, with pairwise coprime exclusive factors. The finite normalized carry removes the last odd run from each pair's gcd budget; cyclic sliding-window multiplicities are explicit.
+2. A CRT construction with all adjacent rough gcds one but unbounded full-block lcm deficit per step disproves a constant clock budget for nonlocal reuse. Do not promote adjacency bounds to arbitrary lags. Seek an upper estimate closer to linear in r rather than quadratic, using actual carry or clock profiles, or combine the exclusive factors with the single fixed-seed carry and exact closing denominator. Low-B closure and general scalar descent remain open.
+3. Maintain the passing Lean checkpoint and manuscript; the normalized carry and elementary divisibility lattice identities are candidates for formalization when a build can be checked.
+
+## After global height-weighted peak novelty (16 December 2026)
+
+1. [Global peak novelty](Global-peak-novelty.md) removes the positive-B premise for an aggregate arithmetic restriction: T=sum log2 shifted peaks / elapsed steps tends to infinity; adaptive prime smooth mass is o(total height) for k=o(T/(1+ln T)); exact consecutive shared rough gcds cost at most the total even-clock budget. Consequently cumulative symmetric prime novelty per step diverges, normalized by total peak height it tends to 2. This is not scalar growth or descent.
+2. Find a fixed-seed or exact-cycle upper bound on renewal, or exploit the Mersenne overlap divisibility for nonadjacent correlated peak arcs. Repeated expanding finite lifts already refute a universal bound independent of seed; do not assert a contradiction from novelty alone. The earlier positive-B forcing versus low-B dichotomy remains open for closure-weighted mass.
+3. Keep existing Lean checkpoint intact; formalize the adjacent gcd identity and finite disjoint-gap accounting when a build and axiom audit can be checked. No new verified Lean result, manuscript unchanged.
+
+## After reciprocal-weighted adaptive prime mass (16 December 2026)
+
+1. [Reciprocal prime mass](Reciprocal-prime-mass.md) charges whole odd groups at most once in the actual cycle correction and gives a uniform adaptive alphabet budget. The ordinary-time long-run obstruction does not obstruct normalized reciprocal mass, but m*Lambda/n may tend to zero; do not normalize by Lambda without controlling this denominator.
+2. Equation (9) forces linearly many complete bounded-clock rough arcs in a fixed multiplicative band IF B=m*Lambda/n stays bounded below. Seek either an independent lower bound on B, a growing-width synchronized obstruction, or a separate low-B exact-integrality contradiction. No fixed-width cluster forced. Investigate whether actual prime valuation recurrence improves the synthetic hierarchical spacing loss.
+3. Keep verified Lean checkpoint intact. Elementary shifted carry spacing and group-weight charge are useful formalization targets when a build and audit can be checked. Manuscript critical dimension and complementary product preserved. Both scalar problems remain open.
+
+## After amortized peak clocks (16 December 2026)
+
+1. [Peak clock amortization](Peak-clock-amortization.md) converts the fixed-R length bound to mean L_i/log X_i -> 0 on every divergent fixed orbit and uniform high-cycle mean <=5 ln5/R. No comparable-height assumption, and disjoint block potentials telescope. Try coupling this actual trajectory budget to complementary-product inverse summability, coherent valley bounds and ordinary-time counts. Rare long arcs may dominate time; do not transfer peak density to time density without a proof.
+2. For fixed S, rough exponents tend to 1, symmetric novelty exponents to 2 and fixed-window lcm exponents to window size in peak density and mean, via exact carry gcd bound and separated marked peaks. This strengthens the density result but not pairwise repulsion. Repeated expanding (h,d)=(1,2) finite CRT arcs realize maximal novelty with varying seeds, so mere novelty and short clocks are insufficient. Seek independent cumulative constraints with a fixed seed, or growing-window bounds; no uniform S-unit constants in R.
+3. Keep the passing Lean checkpoint and manuscript critical dimension/complementary product. Formalize the elementary positive shifted carry and gcd bound, and finite potential telescoping, when an actual build and audit can be checked. New results paper only; both general scalar questions open.
+
+## After quantitative peak rough-part separation (16 December 2026)
+
+1. [Peak rough separation](Peak-rough-separation.md) proves the entire fixed-r peak clock is paid by starting rough mass: 2^N Y/(3^d_last w)<=C q X^epsilon. Use this retained terminal factor in coherent valley and complementary product bounds. Investigate an upper bound on cumulative prime-exponent novelty along disjoint arcs of an actual orbit rather than counting independent modular observations.
+2. Rough parts <=X^theta at theta<0.442682971862... have zero peak-index density on every divergent fixed orbit for each finite S. Explicit CRT shows this threshold is sharp for adjacent-pair repulsion, not for density. Stronger directional novelty a^3 b>=c X^(1-delta)4^d_last 3^B(4/3)^D for reduced rough cofactors a,b yields weighted prime-exponent distance >=(1/3-delta)log X+O(1) at every fixed bounded gap. Seek a contradiction via an independent upper bound on that distance, or forced nearby peak labels from exact cycle closure. No such bound yet; do not let r grow with height inside the ineffective constants.
+3. Formalize the elementary normalized trace, distinct dyadic valuation and exact minimum ternary valuation, and valley propagation when a checked Lean build is available; the imported Evertse estimates remain paper inputs. Preserve manuscript critical dimension and complementary product. Both general scalar questions remain open.
+
+## After peak core clocks and prime-support escape (16 December 2026)
+
+1. [Peak core clocks](Peak-core-clocks.md) gives a complete same-length two-peak core signature collision classification (merge or factor-nine/factor-one-third reversal), forbids repeating two consecutive signatures on one nonrepeating orbit, and gives the exact disjoint peak-width diversity budget. Seek a forced repeated signature or improved joint signature caps from actual coherent valleys, not independent peak lifts.
+2. The nondegenerate normalized multi-peak trace and ESS uniform count force fixed-S-smooth peak density zero on any divergent individual orbit, Omega(log K) adaptive prime alphabet for a positive-density subset, and Omega(sqrt(K)) core labels on such subsets. Try quantitative upper bounds on prime incidence/size at actual low valleys or near the least positive seed, especially a growing-dimension replacement for the huge fixed-R constants. Distinguish peak-index density from ordinary-time density; prime diversity alone does not contradict growth.
+3. Preserve the passing Lean checkpoint and manuscript; formalize the single peak affine identity, dyadic distinct-valuation nonvanishing, and finite Mersenne classification when the build is checkable. External ESS theorem remains an explicit paper input. Both scalar questions remain open.
+
+## After critical zero returns (16 December 2026)
+
+1. [Critical zero returns](Critical-zero-returns.md) refutes universal local fixed-width synchronization exclusion at the critical density for two and three rows, even with distinct states and bounded (large) bands and fixed endpoint widths. Do not extrapolate the sparse-clock caps to this regime. The explicit mechanical-padded families strictly descend on each distinct row, so they do not close or provide divergent fixed seeds.
+2. Investigate proportional shifted states on a SINGLE orbit: their identical prime-to-six parts force repeated prime incidences across different odd runs, but no large rough part or low-complexity connecting arc is yet guaranteed. Combine with coherent valley bounds, or derive a narrow-band restriction that rules out live zero states and forces a genuine one-orbit contradiction.
+3. Preserve the passing Lean checkpoint. The new result is a paper proof with exact checks; formalize the finite determinant recurrence and proportional carry lemma when a build can be checked. General cycle exclusion and fixed-seed divergence remain open.
+
+## After joint sparse clocks (16 December 2026)
+
+1. [Joint sparse clocks](Joint-sparse-clock.md) now gives sharp fixed-width duration thresholds at E=2,5,7,13 for 2,3,4,5 simultaneous rows and exact shared-lift witnesses at the next budgets. Use complete joint terminal sets in consecutive phase transitions, carrying the common dyadic lift and ternary residue constraints forward; do not combine independent pair witnesses.
+2. Apply three-row packing at the actual alternating reset residues. Width<=32 triples at E<=5 cannot last 28 steps with a common count and distinct endpoints. Seek stronger bounds for the specific reset output gaps and coherent valley constraints, including a forced synchronized cluster or a uniform relation between row count and zero-state viability.
+3. Keep the passing Lean checkpoint intact; formalize the determinant update and finite zero reachability when a build can be checked. No general cycle exclusion or fixed-seed descent proof; the manuscript remains unchanged.
+
+## After sparse pair clocks and alternating reset transport (15 December 2026)
+
+1. [Sparse pair clocks](Sparse-pair-clock.md) proves the nonzero shifted-determinant barrier and terminating exact pair automaton for <=2 evens per path, giving l<16(log2(d+9)+1). Extend to consecutive triples or five ranks with ONE shared dyadic lift and actual adjacent-boundary compatibility, not Cartesian products of pair reachability sets.
+2. Exactly two alternating resets with r>=5 now need >=77 template steps, and >=2 separate expansive nonreset phases in each interval (>=3 with block cap 8). Use joint rank gap transport, actual phase residue spacing and coherent valley bounds to attack arbitrary numbers/lengths of expansion phases. No forced repeated skeleton.
+3. Three even steps per path allow arbitrarily long same-count inversions of adjacent three-unit starts (explicit CRT family), so extending the sparse-clock order theorem to three evens without extra hypotheses is false. Seek fixed-seed or single-orbit restrictions rather than a universal pair bound.
+4. Keep current Lean checkpoint intact; formalize the determinant recurrence and zero-barrier when a verified build is available. Both general scalar problems remain open.
+
+## After rank-gap resets (15 December 2026)
+
+1. [Rank-gap resets](Rank-gap-resets.md) shows that among all previously allowed clocks only (6,4),(7,5),(8,6) can grow an adjacent pair; their entire output sets have no adjacency. Nine-step finite certificate and shifted relations handle arbitrarily long sparse clocks; reverse ternary separation is all-length. Every boundary in a repeated primitive skeleton needs a reset, and exactly two reset phases force alternating rank matchings (r>=3). Seek a joint width transport obstruction between these alternating matchings and enforce actual predecessor/successor compatibility; do not treat phase ranks as independent.
+2. The fixed-pair no-reset duration is O(log m_start), with an exact contraction inequality. CRT realizes arbitrarily long strings of local inversion blocks by changing the initial pair, so no seed-independent finite bound follows. Find a forced adjacent pair or aligned short-clock structure on a single actual orbit, or extend the local classification to more nonmonotone clocks without losing the joint budget.
+3. Preserve the passing Lean checkpoint and manuscript's critical dimension/complementary product. Formalize the finite nine-step certificate and sparse-clock recurrence when a checked build is available; no new kernel result this iteration.
+
+## After the short-clock order theorem (15 December 2026)
+
+1. [Order transport](Short-clock-order.md) replaces auxiliary carry selections with comparisons of actual integer states. Any repeated clock template composed of nondecreasing count fibers is impossible in a primitive cycle. All lengths <=5 and arbitrary lengths with <=1 odd or <=2 evens qualify. Try extending the monotonicity classification, or force a repeated clock skeleton without assuming short parity repetition.
+2. At length six only count-two fibers can reverse ranks, and only at adjacent three-unit starts 112,113 mod 192. Every rank boundary must be crossed somewhere in a repeated template. Combine the exact rank-flow budget with coherent phase height/width bounds and predecessor/successor residue constraints. Do not count overlapping rank exchanges independently or infer that arbitrary cycles have repeated templates.
+3. Open paths with repeated good clocks have monotone aligned states, but supercritical templates and nonperiodic count schedules remain open. Formalize the local monotonicity and finite six-step certificate when a passing build and audit are available. Keep the manuscript's critical dimension and complementary product unchanged.
+
+## After fixed-word carry coverage (15 December 2026)
+
+1. [Carry partition Fourier](Carry-partition-fourier.md) improves modular coverage to exp(c*n/log n) on a single fixed carry word, even with prescribed central cardinality and composite moduli. The random choices are auxiliary carry selections, never random parities of an actual orbit. Seek arithmetic constraints on selections realizable as actual parity changes at the same clocks, or exploit the full D and small minimum quotient to force an uncancelled component.
+2. The threshold is below the typical exponential D. Simultaneous CRT coverage pays the joint modulus; do not multiply marginal probabilities or treat full coverage of one factor as coverage of D. If C=0 mod D all complementary clipped valuations match identically; no contradiction yet.
+3. Retain individual-path upper-exit and fixed-seed descent questions. Existing CarryFrequency verifies local t=2 centered-digit lemmas; formalize the new block argument only with a checkable Lean build and axiom audit. Keep critical dimension and complementary product intact.
+
+## After the coherent odd-block budget (15 December 2026)
+
+1. [Coherent odd blocks](Coherent-odd-blocks.md) bounds the joint dyadic valuation and common odd divisor on a fixed actual window by one trace, even with M=1. The sharp r-block Mersenne minimum exponent is r+1+r/log_2(3/2). Seek a comparable joint bound for varying local edge gcds, or couple the forward expansion budget to the backward ternary contraction window budget at actual upper exits.
+2. The cyclic averaging argument counts every endpoint r+1 times explicitly. Seek an independently forced high valuation sum or residue size at a common height scale. Do not send r to infinity with an uncontrolled constant, add overlapping windows as disjoint costs, or infer contraction from the asymptotic seed exponent.
+3. Formalize the quotient trace and exact lift (including the final odd quotient) when a Lean build can be checked. Retain prior passing checkpoint, critical dimension and complementary product. The new analytic proof is outside Lean.
+
+## After the sharp dynamic residue cost (15 December 2026)
+
+1. [Valley residue cost](Valley-residue-cost.md) derives a second cofactor size charge via the two-term inequality of Evertse, even for a modulus chosen from actual endpoints. The sharp nondecreasing-block exponent is about .26957; the Mersenne least-seed exponent is 3.709511. Develop a chain bound using exact common factors at multiple blocks, with shared endpoints charged only once. Do not multiply marginal constraints or assume a large common gcd is forced.
+2. Combine the minimum-cycle bound retaining L0=(2^g-1)/gcd(2^g-1,D) with the actual large-valuation and upper-exit restrictions. g=1 and small L0 evade the result. The ineffective constants are not finite numerical exclusions.
+3. Formalize the local shift and cofactor congruence separately from the external Subspace Theorem when a Lean build can be checked. Preserve the successful checkpoint and existing manuscript results.
+
+## After the fixed-seed common residue cost (15 December 2026)
+
+1. [Common residue cost](Common-residue-cost.md) identifies the entire common odd divisor of shifted states in one exact gcd and bounds the seed cost of retaining a Mersenne modulus at the first non-unit halving. Try variable residue observations or modulus selection from actual consecutive valley endpoints; do not infer that a fixed orbit must preserve one residue, or charge a prime repeatedly on overlapping windows.
+2. The conditional cycle bound needs gcd(D,2^g-1)=1 and g>=2. Explore cancellation when this gcd is nontrivial or g=1, retaining the full denominator. The literature already excludes balanced binary halving words by rotation swaps; avoid duplicating that result.
+3. Formalize the shifted congruence and gcd identity if a local Lean build or CI can be checked. Keep the coherent valley and upper-exit problems active; no manuscript alteration was necessary.
+
+## After the finite prime avoidance barrier (15 December 2026)
+
+1. [Prime avoidance](Finite-prime-avoidance.md) defeats forced positive rewards for fixed selected divisors at near-critical mean, even with arbitrarily long above-start integer stretches and large rational cycles. Attack the least lift and the growing full denominator, or force a restriction on exponents using a single fixed seed. The construction uses exponents 1 and 1+h and a band depending exponentially on h; do not assume it rules out narrow-band or fixed-small-exponent approaches.
+2. [Pair entropy gap](Pair-entropy-gap.md) improves the asymptotic coefficient below .18728 using a published concavity theorem. Seek an effective bound at the existing cutoff; separately attack successive upper exits using their shared endpoints. Do not infer descent from a residence-time bound.
+3. Formalize the residue -1 invariance and the affine lift when practical; retain the existing successful Lean CI and audit.
+
+## After the grouped-pair entropy saving (15 December 2026)
+
+1. [Weighted-pair entropy](Weighted-pair-entropy.md) gives a strict loss without assuming independence of adjacent counts. Improve the conservative explicit constant using Poisson-binomial marginal probabilities; test three-category adjacent choices and whether a common-orbit block invariant survives consecutive variable times.
+2. Retain the separate upper-exit/return problem; an improved residence-time exponent by itself does not prove descent. Check exact shared endpoint constraints and pay each block only once.
+3. Formalize finite weighted-pair decoding and entropy lemmas separately when practical, with passing CI and axiom audit. The existing local weighted_pair lemma does not verify the new entropy transfer.
+
+## After the weighted dilation argument (15 December 2026)
+
+1. [Escape time](Escape-time.md) leaves an upward exit possible. Normalize the first exit above $4.499999m$ and the next return from above. Use the exact integer endpoint and common suffix constraints to test whether repeated upper exits force a lower exit. A bound on the duration of each visit by itself cannot do this.
+2. In [Dilated sums](Dilated-sums.md) the four-term pair is forced to return to zero by the next gap. When consecutive choices are allowed, find a replacement for the weighted count on a common time shift. Test proposals against the [six-prime example](Prime-fragments.md) and the [two-term boundary](Two-sum-barrier.md). Independent fragments can have equal endpoint sums without obeying the common polynomial.
+3. Audit the two-sided logarithmic estimate and the [adaptive endpoint count](Adaptive-period.md). Formalize the common frame, the transfer to the shifted digit functions, polynomial recovery and the entropy inequalities separately. The existing Lean verification covers local algebra only.
+
+## After the nine-position test (15 December 2026)
+
+1. [Signed sums](Nine-signs.md) cross the first adjacent-choice boundary. The next bottleneck is the loss in the two information bounds as the variable interval widens. Examine attainable adjacent counts jointly, using the fact that the second digit cannot exceed the first. In the sparse case bound the actual size of the triple sumset for each surviving family instead of allowing all 364 unordered triples.
+2. Formalize the reverse induction across a full period and the finite signed support test. Audit the [signed Padé argument](Signed-pade.md) separately, especially the residue positivity and scaling. The local Lean lemmas alone do not prove the range bound.
+3. A history used to prevent a collision of sums is not a forbidden parity substring. Seek a direct restriction on realizable words outside the multiplier band, keeping the [full-denominator obstruction](Clock-resultants.md) distinct.
+
+## After the height test (15 December 2026)
+
+1. [Precision budget](Precision-budget.md) shifts the question to a joint bound on gap and height. For one decoded pair, seek a cut with $2^g z/y\le 2^{86}(1-n/(3X))$ or reject the candidate. Apply this to a specified family of candidate words before assuming a trajectory. On an already genuine path a touching cut is automatic and gives no descent.
+2. Test a restriction on the intermediate peak using both ends of a single excursion. The long false match spends enormous homogeneous growth in the unchecked middle. Bound the loss from this excursion only once against the existing weighted charge. Check also the zero-displacement case for a primitive return.
+3. The generic bounded-realization lemma has now passed CI and audit. The finite cover proves existence of inverse paths, with no typicality assumption and no constraint on the inverse path selected by a particular integer.
+
+## After the extended fixed-endpoint gate (15 December 2026)
+
+1. [Extended suffix](Endpoint-suffix-extension.md) shows that thousands of genuine reverse odd inversions and the original prime gate can coexist with the same incorrect forward branch. The sufficient modulus threshold is explicit but near the full length. Seek a forced upper bound on the unmatched middle for one fixed pair, using actual cut heights or carry defects rather than merely growing the modulus.
+2. Preserve the successful inverse-lift build; check the concurrent bounded-realization lemma's actual logs before calling it verified. Do not reimplement the same generic lemma.
+3. The excursion charge and individual-trajectory contraction remain separate obligations. Test whether any stronger height/frequency restriction exceeds the existing overlap-aware mass bound.
+
+## After the displaced endpoint test (15 December 2026)
+
+1. [The 430-bit test](Endpoint-defect.md) can recover a candidate pair and still fail to enforce even the next parity. Use the same decoded pair through successive growing dyadic and ternary moduli. Seek a bound on how long both matches can persist before one excludes the proposed displacement. Rechoosing the pair as the moduli grow defeats this test.
+2. Incorporate the compulsory visits above $5x$ into the weighted open-path proof. Charge overlapping windows once. A loss small enough to follow automatically from the existing mass bound gives no extra exclusion.
+3. Formalize the ternary backward progression and its unique odd lift. The 120/124 depths are finite search bounds at one scale. They do not justify any universal height or descent statement.
+
+## After the seven-term obstruction (15 December 2026)
+
+1. [Ordered sums](Ordered-sums.md) use a simultaneous maximum to expose a unique digit in a difference of sums. At normalized phase width $1-\log_3 2$ and above, consecutive variable times can first occur. Characterize whether a carry arriving from a preceding variable time can cancel that exposed digit, accounting for the ordering of all participating starts. A larger range admits that gap, so the present proof stops there.
+2. For [clock resultants](Clock-resultants.md), replace the Hadamard estimate on one matrix by bounds on common factors of two determinants at adjacent approximants. The sparse-height range already has a lower bound on the size of the remaining denominator. The challenge is to show that some factor survives for dense height patterns, including words with multiple levels.
+3. Formalize the normalized trajectory construction, rotation geometry and sum entropy inequalities beyond the verified local carry bounds. Check the two-integral denominator proof independently of the optional preprint inputs.
+
+## After ordering open prefixes (15 December 2026)
+
+1. [First possible failure](Open-prefix.md) has counts (10439860591,6586818670). Its two endpoints would be uniquely close. Use $2^k e=B(w)-(2^k-3^s)x$ together with the ordering of every proper pair to constrain the least lift and displacement e jointly. A large lower bound on distances between other states alone leaves small positive e possible.
+2. For higher floors test the length-dependent progression bound in §2 with its explicit logarithmic loss. Find an independent reason for a fixed seed to violate the resulting prefix inequality. Removing repeated laps works for a constant ratio threshold, and needs a new argument if the threshold depends on length.
+3. The quarter-shift product is formalized. Next formalize the two-vector ordering argument or the finite shared-lift maximum. Keep the analytic comparisons separate from the verified integer identities.
+
+## After reversal and finite prime tests (15 December 2026)
+
+1. [Reversal](Dual-sum.md) rules out a universal incompatibility of the two carries based only on fixed primes, prefix height and first-contraction counts. Seek a divisor chosen from the particular $D$, or constraints coupling the least positive lift to the full $D$. The reverse carry need not vanish for a forward integer cycle.
+2. For the independent 01 swaps, the image modulo $m$ first fills both coordinates and later becomes sparse as $m$ grows. Bound the multiplicity of the single forward zero at moduli approaching $D$, using the [integer recurrence](Dual-sum-bounds.md) across scales. Fourier control at small moduli does not settle this. Treat words with larger height or multiple first contractions separately.
+
+## After the first-drop count and sum decoder (15 December 2026)
+
+1. [Count proof](First-drop-counts.md) bounds the endpoint ratio $2^k/3^s$ below six. Control the first contracting prefix separately. For an atom with carry $B$ and $D=2^k-3^s>0$, only its least positive residue $x_0$ can fail to drop. Decide whether $Dx_0\le B$ forces $x_0=1$. Equality is integral closure, while strict inequality is a delayed drop or a failure of descent. See [factor counts](Drop-factor-counts.md).
+2. [Sum decoder](Drop-sum-decoder.md) makes $B$ and the reversed carry accessible from complementary measurements. Seek a bound linking the two **at the least lift**. An integrality test on the reversed word alone does not test forward closure. Formalize the last-bit denominator and mod-five count selection in Lean separately from the analytic proof.
+
+## After the open-window charge (15 December 2026)
+
+1. [Shifted growth](Open-window-charge.md) removes the cyclic reciprocal cancellation and pays finite overlap boundaries. Seek a length/floor-scaled transfer estimate rather than a fixed band, and independently force a sufficient homogeneous gap on a single escaping trajectory. Do not infer it from averages over lifts.
+2. Formalize the parity-independent integer identity and finite telescoping product; keep the analytic weighted bound separate. The common-prefix progression coupling and cycle exclusions remain independent priorities.
+
+## After the shared progression (15 December 2026)
+
+1. [The common suffix bound](Shared-lifts.md) retains the stride and forbidden index class within a 56+14 window. The maximizing offset still varies freely between prefixes. Couple the parent and both child progressions by a common initial representative. Compare the weighted sum to the present maximum before making any further density deduction.
+2. The first survivor now needs $m<2343\cdot2^{60}$. Closing the remaining gap requires more than the present cyclic loss. Test whether the high-cost constraints persist on an individual open trajectory after explicitly paying the two boundary terms of the redistributed cost.
+3. [EvenCharge.lean](../lean/ColoredCarry/EvenCharge.lean) proves monotonicity and exact closure in shifted coordinates. Formalize the stronger remaining-tail subtraction in Shift-floor (2) and the finite weighted recurrence separately.
+
+## After redistributing the cyclic cost (15 December 2026)
+
+1. [The shortest surviving pair](Odd-density.md) has $(n,s)=(114208327604,72057431991)$ and $2^{71}\lambda/n\approx0.1139341$. At the verified floor, (1) would rule it out if $E/n$ were forced above $1.8205-12(0.1139340)=0.453292$. The [65-step refinement](Cyclic-weights.md) restricts $m$ to below $2376\cdot2^{60}$ for this pair. Try keeping the exact ternary residue from one block to the next, or proving a loss from the same lifts having to satisfy both ends of a window.
+2. [The prefix inequality](Shift-floor.md) applies at every rotation. Test compatibility of adjacent starts with the same remaining sequence of even charges. The present exclusion near the 38-digit lower edge is only about $1.59\cdot10^{-12}$ in relative terms.
+3. Formalize the exact nonnegative even-charge identity and the weighted finite-tree recurrence separately. The seven Python runs check specific rational inequalities and counts. Cycle exclusion and unbounded escape remain open here.
+
+## After the merged endpoint count (15 December 2026)
+
+1. [The key at one cut determines every later key](Merged-endpoint-budget.md). A fixed cut can only improve the constant. For a growing cut, track the occupied ternary lifts conditional on the same suffix. Test whether a positive proportion of surviving keys must merge over successive blocks, or exhibit large families avoiding that loss. Do not reset the ternary residue at block boundaries.
+2. For a specified primitive clock or fixed seed, try forcing an equal-return collision via the actual rotated valley congruences. The shifted 305/307 pair is an explicit exclusion, with no proof both states occur. Keep this separate from average occupancy and the conditional 1.0144 drop criterion.
+
+## After floor-conditioned shared budgets (15 December 2026)
+
+1. [Joint prefix DP](Floor-conditioned-budget.md) refines the shared-target injection while retaining the floor and charging the finite terminal boundary. Test further improvements with incoming congruences on the SAME high-frequency words or intermediate low-height visits, with explicit shared charges; do not multiply the marginal exclusions.
+2. Use the explicit tail distortion factor in a conditional drop test on a fixed actual trajectory; seek an independently forced low homogeneous multiplier. A better collective bound alone cannot defeat a sufficiently small positive closing gap. Preserve existing critical dimension and complementary product results.
+
+## After the question model (15 December 2026)
+
+1. [Compare equal rule keys](Collatz-questions.md) for different closure answers. When adding a derived attribute, supply two examples separated by that attribute and identify the question that changes. Keep observations, bounded searches and proofs distinct.
+2. [Complete first-O groups](Inverse-rules.md) have no minimal conflicts larger than three through depth 27. Seek a structural proof or a counterexample. The selected-group construction rules out proving this solely from the sibling matrix or arbitrary score masks.
+3. Test whether a necessary property of cycle gap data forces any of the [shared-key dependencies](Seven-adic-rule.md). The current theorem is conditional. Trace explicit counterexamples to any proposed dependency with the last required level omitted.
+
+## After the collective cycle bound (15 December 2026)
+
+1. [Shared targets](Shared-targets.md) gives a finite cost for all cycles above the minimum threshold. The interval argument allows a different injective assignment on each scale. Test whether requiring the same odd-return permutation on overlapping scales reduces the cost for a single specified $(n,s)$, with explicit control of how many times each input is used.
+2. Carry the common ternary digit from the eight-step example into mandatory local tests. The example bounds the size of an inverse layer. Only one predecessor must actually occur on the cycle, so reducing an upper bound from 11 to 10 alone cannot eliminate the target.
+
 ## After the backward construction (15 December 2026)
 
 1. Use [the constructor](Inverse-layers.md) with both fixed and unknown targets. For a word with $r$ odd inversions, the input condition on the target is one residue modulo $3^r$ and one forbidden lift modulo $3^{r+1}$ for a cycle path. The forward prefix fixes bits of that same target. Preserve [this joint arithmetic](Reverse-anchor.md) across larger backward trees.

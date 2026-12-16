@@ -1,0 +1,27 @@
+Contracting nonzero words checked through 14 bits 26419
+11010 D,B,R 5 23 58 denominators 5 5 shortened sum 193/5 ordinary sum 95
+00010011101 D,B,R 1805 5320 437 denominators 19 95 shortened sum 15 ordinary sum 35
+000100101 D,B,R 485 520 53 denominators 97 485 shortened sum 425/97 ordinary sum 917/97
+k,s,m 27 17 5 swaps 9 words 512 pairs 25
+First (0,0) at 7 cap 129140163/33554432 all pairs at 8 cap 531441/131072 previous pair count 20
+min/max multiplicity 2 60 forward zero 102 both zero 2
+k,s,m 65 41 19 swaps 23 words 8388608 pairs 361
+First (0,0) at 5 cap 3486784401/1073741824 all pairs at 12 cap 31381059609/8589934592 previous pair count 355
+min/max multiplicity 21926 25577 forward zero 441506 both zero 25277
+k,s,m 65 41 29 swaps 23 words 8388608 pairs 841
+First (0,0) at 8 cap 14348907/4194304 all pairs at 12 cap 31381059609/8589934592 previous pair count 829
+min/max multiplicity 9812 10200 forward zero 289262 both zero 9919
+k,s,m 65 41 551 swaps 23 words 8388608 pairs 303601
+First (0,0) at 18 cap 531441/131072 all pairs at 22 cap 1162261467/268435456 previous pair count 302774
+min/max multiplicity 5 62 forward zero 15232 both zero 39
+Sample passing both mod 551 11101101100111010101101110110101011011010111011010101101011011010
+B,R 310236748972416847211 1328798264934841112938 mod 17021 12188 10693
+All 15232 forward survivors fail mod 17021. Both directions fail there on all 39 dual survivors.
+Distinct recurrence error vectors in every 12-site window mod 5 25
+Distinct recurrence error vectors in every 12-site window mod 7 49
+Distinct recurrence error vectors in every 12-site window mod 17 289
+Distinct recurrence error vectors in every 12-site window mod 35 1225
+Distinct recurrence error vectors in every 12-site window mod 49 2401
+Distinct recurrence error vectors in every 12-site window mod 119 14161
+Explicit length bound 114208327604 sites needed 41250000000 guaranteed 41876386787
+Verified constants for all moduli coprime to 6 through 10^7100

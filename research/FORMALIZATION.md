@@ -1,0 +1,532 @@
+# Formalization and proof-audit sprint
+
+Started 16 December 2026, at the user's explicit request. **Discovery mode is paused.**
+The task is to audit and formalize the existing mathematical work before continuing
+Collatz research. Do not introduce new conjecture attacks. Work on
+`research/su3-weight-lattice` only; preserve main, the manuscript, and prior work.
+The hourly automation now performs formalization and audit, not discovery.
+
+## Acceptance gate
+
+- Every mathematical claim must have a source, exact statement and hypotheses,
+  dependency list, and specific Lean declaration(s), or an explicit gap/exception.
+- A successful executable check or a paper proof is not a Lean proof. Do not
+  silently replace the claim by a weaker theorem or use an external result as
+  a new axiom. If an external result is not formalized, label its downstream
+  conclusion conditional, even if its implication is checked by Lean.
+- No sorry/admit, new axioms, or disabling the audit. Require the normal
+  `lean-research.yml` build and root axiom audit on the exact source commit.
+- Distinguish primitive cycles, arbitrary returns, rational closures, finite
+  witnesses and asymptotic families. Open scalar Collatz goals remain OPEN.
+- On CI failure stop adding math and repair/revert the candidate only.
+- Do not resume research automatically after completion.
+
+## Reproducible baseline and current candidate
+
+Pre-sprint successful source checkpoint:
+[bc13ec4d0c99f0d2a5a9aace9c8fc0a9f948948f](https://github.com/h2ocoder/colored-carry-geometry/commit/bc13ec4d0c99f0d2a5a9aace9c8fc0a9f948948f),
+[actual CI job log](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49645137935/job/152902375217).
+The logs were retrieved again in this sprint: 1219 build jobs succeeded;
+1517 declarations under ColoredCarry passed the allowlist
+(propext, Classical.choice, Quot.sound). This is a declaration count, NOT a count
+of separately verified research claims. Lint is not a substitute for the axiom
+audit. At the verified pre-sprint head `170929d76889713b5aa38062424c3356d73ebbd3`, the branch was 104 commits ahead of the checkpoint with no reported changes to lean/, paper/, or .github/. Local Lean/lake unavailable in the scratch environment; rely on actual GitHub Actions.
+
+Verified pre-sprint HEAD: `170929d76889713b5aa38062424c3356d73ebbd3`.
+New successful checkpoint [95642b62f471568c143860b75f7f628bb2d672ec](https://github.com/h2ocoder/colored-carry-geometry/commit/95642b62f471568c143860b75f7f628bb2d672ec):
+five declarations in `lean/ColoredCarry/EvenCharge.lean` (see below).
+[CI run 49814655607](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49814655607)
+completed successfully. [Actual job log](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49814655607/job/153480595780) confirms 1219 build jobs, 1530 audited declarations, and all five named declarations below depend only on propext, Classical.choice, Quot.sound. **VERIFIED** at this exact commit. Subsequent documentation-only commits do not change Lean sources. Next patch may proceed in the next formalization run.
+
+
+### Source coverage check
+
+At candidate commit `95642b62f471568c143860b75f7f628bb2d672ec` the Lean directory inventory contains exactly 48 .lean files; all 48 are directly imported by ColoredCarry.lean, no missing/orphan modules. All 48 source files were fetched and scanned for explicit axiom/constant declarations and sorry/admit text. The only three hits were explanatory comments in CompanionBound, ParityCoding and TotientBound. This lexical scan is not a kernel check (macros/generated declarations can evade lexical checks). The baseline actual axiom audit is authoritative; candidate CI initially returned 404 for logs mid-run, then completed successfully and actual logs were retrieved.
+
+
+### 16 December 2026 — closing-displacement audit
+
+Re-read actual job 153480595780: 1,219 successful build jobs and 1,530
+declarations audited under ColoredCarry, allowlist propext, Classical.choice,
+Quot.sound. The five shifted-carry declarations print only allowed axioms.
+Comparison from 95642b62f471568c143860b75f7f628bb2d672ec to starting head
+d59f3d316f8647857b1096ad3433fc92cca643dd reports only the two research
+status files changed. Lint and standalone kernel rechecker were skipped.
+
+New candidate [e44fd66faca74ebe61e5147b37e9211495a69855](https://github.com/h2ocoder/colored-carry-geometry/commit/e44fd66faca74ebe61e5147b37e9211495a69855),
+[CI run 49815988138, job 153485295674](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49815988138/job/153485295674).
+**VERIFIED** at this exact commit. Actual logs checked 16 December 2026: checkout matches e44fd66faca74ebe61e5147b37e9211495a69855, 1,219 successful build jobs, 1,538 declarations audited within propext, Classical.choice, Quot.sound. All three new names print only allowed axioms (the first two require propext and Quot.sound; the gcd also uses Classical.choice). Lint and independent rechecker skipped; no local Lean/lake executable. Next batch may proceed after this checkpoint.
+
+| Exact statement | Proof source / dependencies | Status / declaration |
+|---|---|---|
+| For every word w and length k>0, D(w,k) mod 2 = 1 | Affine-closing-clocks §1; D=2^k-3^s, elementary parity induction | V (e44fd66): `ColoredCarry.ResonantClosure.denominator_odd` |
+| For a realized integer arc x to y=T^k(x), k>0, every integer m dividing D satisfies m divides C iff m divides y-x | Affine-closing-clocks §3; carry_displacement, oddness of m, private remove_twos | V (e44fd66): `ColoredCarry.ResonantClosure.carry_dvd_iff_displacement` |
+| Under the same arc hypotheses, gcd(|D|,|C|)=gcd(|D|,|y-x|) | Affine-closing-clocks §3; previous lemma, gcd divisibility in both directions | V (e44fd66): `ColoredCarry.ResonantClosure.carry_displacement_gcd` |
+| For D>0 the reduced denominator q=D/gcd(D,C)=D/gcd(D,y-x) and for y≠x, q≥D/|y-x| | Same §3; gcd equality plus elementary positive division; inequality still paper-only | V (e44fd66) for gcd; P for quotient inequality |
+
+**Correction to source:** the assertion D coprime to six in §1 was missing
+s>0. All-even words of even length give 3|D (n=2 gives D=3).
+The affine order/spectrum proof works for every odd D>1 including p=3:
+the binomial estimate uses v_p(j)≤j−2 for odd p and j≥2, not p≥5.
+[Correction commit](https://github.com/h2ocoder/colored-carry-geometry/commit/eff38d7fcc062b8b1be14043a1a0842260104431)
+retains the full theorem, rather than restricting its hypotheses. At k=0,
+D=C=0 and the oddness argument is inapplicable. Neither actual positive
+cycle exclusion nor fixed-seed descent follows from the gcd theorem.
+
+### Manuscript theorem-level audit: period, dimension, complementary pairs
+
+These entries refer to the unchanged manuscript blob
+6a5dda3983e111a7a380df35ef5b1765ce3db3e9 and the successful Lean checkpoint
+95642b62f471568c143860b75f7f628bb2d672ec. V refers to precisely the listed
+Lean statement, not the entire manuscript theorem when only a bridge is proved.
+
+| Manuscript label / statement | Verified declarations and exact scope | Remaining dependency / status |
+|---|---|---|
+| thm:periodlock: integer periodic F-point has least full period equal to least binary period | Period.rational_period_lock (namespace ColoredCarry): for q odd positive, return at d*k (d>0), binary k-periodic, return at k iff q divides D times each numerator coordinate; q=1 suffices | V for block criterion; P for explicit least-period wrapper and integer F representation |
+| thm:order: periodic rational z with binary k-block, s ones, reduced denominator q; for e≥1, F^(ek)z=z iff q divides 2^(ek)-3^(es); least full period k ord_q(3^s/2^k) if k least binary period | `ColoredCarry.rational_period_lock` handles coordinate divisibility for one block under periodicity | P for least common reduced denominator, repeated counts and order/least-period bridge. Need coprimality from periodicity, not arbitrary rational state |
+| thm:fiberdim: for every infinite binary w, dim_H X_w = liminf (s_k/k) log_2 3; lower homogeneous log growth=(dim−1)log 2 | Entropy.adjusted_eq establishes finite integer-power product, no Hausdorff theory | P for both analytic limits, p-adic full coding, covers and mass distribution; do not mark dimension theorem V |
+| thm:subcritical: d_w<1 implies every rational point in fiber eventually periodic | `ColoredCarry.subcritical_eventuallyPeriodic` for integer pairs and `ColoredCarry.rational_subcritical_repeat` for fixed odd numerator denominator, under Subcritical(w): ∃K>0, ∀C N, ∃n≥N, C*(K+1)^n*3^s_n < (2K)^n | V for discrete implication; P for equivalence with d_w<1 and rational-coordinate representation |
+| thm:growthdistortion: fixed positive odd q, N distinct input states, all N+1 nonzero, R_i=max numerator absolute coordinates, B=#input R_i<q: absolute log distortion ≤2√2 q√N+B log(3q), B≤(2q−1)^2−1; normalized lower/upper limit identity on nonperiodic paths | `ColoredCarry.numerator_equations`, `ColoredCarry.numerator_height` supply one-step cleared equations and upper bound | P for lower distortion, radius packing, logarithmic summation and limit; fixed point −1 invalidates dropping distinctness |
+| thm:product: complementary infinite parity rational scalars x,y in Q∩Z_2 both eventually periodic | `ColoredCarry.complementary_product_drop` for odd denominators q,r and numerator magnitudes exceeding respective |q|,|r|; `ColoredCarry.complementary_one_periodic`, `ColoredCarry.complementary_both_periodic` with opposite numerator parity at every index | V for discrete theorem with odd fixed denominator; P for explicit Q∩Z_2 coordinate transport. Does not assert existence of rational complement |
+| thm:s4: permutations preserving all rational-coordinate points exactly those fixing zero; each other permutation sends an actual Eisenstein integer to a nonrational coordinate | `ColoredCarry.expanding_line_not_periodic` for (a,−1−a), a>0; complementary_both_periodic | P for full four-symbol coding, Weyl actions and coordinate transport; global result is disjunctive, not positive scalar irrationality |
+| thm:pairinteger: infinite opposite parity integer pairs exactly (0,−1),(−1,0),(1,2),(2,1) | `ColoredCarry.integral_complementary_iff` with all-index opposite parity iff SpecialPair | V at exact checkpoint (definition of SpecialPair gives list) |
+| thm:pairinteger finite clause: nonspecial nonzero x,y with L opposite-parity steps, j=floor(L/2), 6^j ≤ |xy|5^j | `ColoredCarry.special_predecessor`, `ColoredCarry.integral_complement_two_step` prove two-step product contraction and prevent entry into special set | P for explicit finite exponent inequality wrapper; infinite classification already V. Nonzero premise essential |
+
+The latter table is a first mapping of exact manuscript claims, not an
+independent certification of the p-adic/analytic proofs. No manuscript
+content was removed or modified.
+
+
+## Claim/dependency audit: first batch
+
+Status codes: V = module checked at the verified checkpoint (only the named
+declaration, not surrounding paper claims); P = paper proof; C = candidate,
+CI pending; E = external analytic theorem dependency; U = unreviewed.
+
+| Claim / exact scope | Source | Dependencies / caveat | Status / declaration |
+|---|---|---|---|
+| Scalar parity coding injectivity with a fixed odd denominator | ParityCoding | fixed denominator, not rationality of complement | V: see module |
+| Opposite parities force product contraction above numerator-height thresholds; two complementary fixed-odd-denominator orbits cannot both be nonperiodic | Symbolic | complementary parity at every step; does not prove every integer has rational complement | V: `complementary_product_drop`, `complementary_one_periodic` |
+| A closed modular walk at its own positive D iff there is a positive integral return with prescribed word | ResonantClosure | positive odd count; specified length need not be least period | V: `closed_iff_cycle`, `closed_iff_dvd`, `quotient_realizes` |
+| Exact carry displacement C=D*x+2^n(y-x) for a realized parity word | EndpointDefect | actual parity realization | V: `carry_displacement` |
+| Shifted carry E=C+D and its cycle equation | EvenCharge | actual return for cycle statement | V: `evenCharge_eq`, `cycle_evenCharge` |
+| E>=0, E+2^n<=3^n, E>0 given an even-input witness | Ordinary-time-prime-spacing §1 | all-odd arcs have E=0 | V (new checkpoint): `evenCharge_nonneg`, `evenCharge_bound`, `evenCharge_pos` |
+| 2^n(y+1)=3^s(x+1)+E for an actual realized arc | Ordinary-time-prime-spacing §1 | verified prefix numerator and E=C+D | V (new checkpoint): `evenCharge_endpoint` |
+| Common divisor m of x+1 and y+1 is <=3^n-2^n when at least one even input | Ordinary-time-prime-spacing §1 | previous candidates and Int.le_of_dvd; no pure-odd assertion | V (new checkpoint): `evenCharge_common_bound` |
+| Marked gap N>delta log2(X)/(log2 3+delta), disjoint-gap density and short-tail bound | Ordinary-time-prime-spacing §§1–3 | common divisor bound, log monotonicity, X_j>=X_i/2^N, marked gap accounting, separate cyclic/open endpoints | P, finite arithmetic reviewed; not kernel verified |
+| T=A/n tends to infinity | Global-peak-novelty §1 | fixed-R Evertse estimate from Peak-rough-separation; order of limits essential | E; not formalized |
+| Height-weighted adaptive prime mass, exact Mersenne overlap, novelty limit | Global-peak-novelty §§2–3 | spacing, finite layer integration, exact h/d peak equation, T->infty for limit | P/E; finite algebra reviewed; no new Lean proof |
+| Normalized carry B_ij<2^E 3^(O-d_last); exclusive product L/L2 and quadratic cut cost | Growing-peak-overlap §§1–2 | pairwise valuations and actual peak arcs; must not double count overlapping windows | P; reviewed finite identities; build valuation framework next |
+| r=o(sqrt T) exclusive mass | Growing-peak-overlap §3 | previous exact budget and external clock-derived T->infty | P/E |
+| Large-prime totient loss <=8n/(J-1) plus O(log n) open boundary | Totient-order-budget §1 | cyclic prime spacing, binomial bin bound, actual fixed seed for boundary | P; elementary proof reviewed |
+| Low-order layers gcd(q,M_L); joint signed short relation modulus and grid injectivity | Totient-order-budget §§2–3 | pairwise coprime exclusive factors; higher valuation layers refer to ORIGINAL exponent | P; elementary proof reviewed |
+| Exact repeated affine zero return clocks | Totient-order-budget §4 | odd prime LTE; only actually repeated modular block; zero starting residue | P; reviewed, formalize LTE dependency |
+| Affine order D^(k-1)*q and residue period D^k/gcd(D^k,C-Dz) | Affine-closing-clocks §§1–2 | D>1 odd (coprime six if s>0); p-adic LTE and CRT; equivalent closure test, not independent incompatibility | P; reviewed; use mathlib LTE and modular group API |
+| q=D/gcd(D,y-x) for true integer arc | Affine-closing-clocks §3 | EndpointDefect.carry_displacement, odd D for n>0 | V (e44fd66): carry_displacement_gcd; quotient bound P |
+| Primitive packed rational word counterfamily | Affine-closing-clocks §4 | prime s, chosen n, nonintegral rational closure; no actual positive cycle witness | P; reviewed |
+| Evertse fixed-window roughness budget | Peak-rough-separation §1 | published theorem with nondegeneracy, finite prime places, ordinary max height; verify cited statement independently before formalizing, no new axioms | E; pending source-level audit |
+
+First-pass reviews above check local algebra, signs, divisibility,
+scope and limit dependencies; they are not completed independent
+claim-by-claim proof certifications. Nothing on the list is promoted
+to V merely because it has been tested. Unverified analytic theorem dependencies
+may require substantial mathlib development. Neither scalar problem is solved.
+
+## Order of work
+
+1. Check candidate CI and repair if necessary. Formalize actual-arc displacement
+   divisor equivalence via EndpointDefect.remove_twos; prove the gcd formulation
+   with exact hypotheses. Confirm elementary shifted arc bounds.
+2. Formalize peak arc clocks, normalized even carry, shared rough gcd and
+   prime-power valuation layers; finite list/window counting and CRT before logs.
+3. Formalize totient tail and Mersenne/relation lcm facts; affine spectrum via
+   existing mathlib LTE and ZMod units, proving every required bridge.
+4. Audit external S-unit results, standard log bounds, asymptotic and
+   averaging steps, exact certificates and counterexamples. Mark conditional
+   theorems explicitly until all prerequisites are proved.
+5. Older 171-note corpus and manuscript: map every theorem statement to its
+   exact formalization, not just its closest module. Resolve gaps transparently.
+   Critical fiber dimension and complementary-product manuscript statements
+   must not be silently strengthened or removed. Final completion requires
+   full coverage and a fresh successful audit, not just a green build.
+
+## Baseline module import inventory (48, checked at baseline)
+
+- `ColoredCarry.Entropy`
+- `ColoredCarry.Symbolic`
+- `ColoredCarry.CompanionBound`
+- `ColoredCarry.ParityCoding`
+- `ColoredCarry.IntegralComplement`
+- `ColoredCarry.DenominatorClock`
+- `ColoredCarry.GlobalClock`
+- `ColoredCarry.TotientBound`
+- `ColoredCarry.SuccessorCapacity`
+- `ColoredCarry.FiniteHeight`
+- `ColoredCarry.Parity`
+- `ColoredCarry.Rational`
+- `ColoredCarry.Sparsity`
+- `ColoredCarry.Precision`
+- `ColoredCarry.Contraction`
+- `ColoredCarry.Period`
+- `ColoredCarry.Valley`
+- `ColoredCarry.ValleyTrace`
+- `ColoredCarry.ResidueOperator`
+- `ColoredCarry.VisitPacking`
+- `ColoredCarry.HeightOperator`
+- `ColoredCarry.PairedWindows`
+- `ColoredCarry.ThreeWindows`
+- `ColoredCarry.WindowCertificate`
+- `ColoredCarry.AgreementBudget`
+- `ColoredCarry.Overlap`
+- `ColoredCarry.Shear`
+- `ColoredCarry.PrimeCuts`
+- `ColoredCarry.CarryFrequency`
+- `ColoredCarry.WindowDivisors`
+- `ColoredCarry.MixedDigits`
+- `ColoredCarry.ShellCrossing`
+- `ColoredCarry.TraceRecovery`
+- `ColoredCarry.Transition`
+- `ColoredCarry.ResonantClosure`
+- `ColoredCarry.PrefixGap`
+- `ColoredCarry.TraceRatio`
+- `ColoredCarry.RotationGap`
+- `ColoredCarry.OrbitFingerprint`
+- `ColoredCarry.MergedEndpoint`
+- `ColoredCarry.RuleQueries`
+- `ColoredCarry.EvenCharge`
+- `ColoredCarry.DropSum`
+- `ColoredCarry.DualSum`
+- `ColoredCarry.QuarterShift`
+- `ColoredCarry.OrderedSums`
+- `ColoredCarry.EndpointDefect`
+- `ColoredCarry.InverseLift`
+
+## Explicit declarations printed by the baseline log (109)
+
+The full audit covered 1517 declarations; the following are the unique
+explicit print-axiom names in the build log, not an exhaustive declaration list.
+
+- `ColoredCarry.subcritical_eventuallyPeriodic`
+- `ColoredCarry.expanding_line_not_periodic`
+- `ColoredCarry.complementary_one_periodic`
+- `ColoredCarry.rank_factor_bound`
+- `ColoredCarry.companion_period_power_bound`
+- `ColoredCarry.companion_period_bit_bound`
+- `ColoredCarry.companion_denominator_gt_245b`
+- `ColoredCarry.scalar_parity_prefix_dvd`
+- `ColoredCarry.scalar_parity_injective`
+- `ColoredCarry.complement_repeat_of_repeat`
+- `ColoredCarry.complementary_both_periodic`
+- `ColoredCarry.special_predecessor`
+- `ColoredCarry.integral_complement_two_step`
+- `ColoredCarry.integral_complementary_iff`
+- `ColoredCarry.inverse_odd_numerator`
+- `ColoredCarry.inverse_odd_preserves_three_unit`
+- `ColoredCarry.forward_odd_clock`
+- `ColoredCarry.forward_odd_preserves_three_unit`
+- `ColoredCarry.global_three_clock`
+- `ColoredCarry.positive_even_later`
+- `ColoredCarry.power_three_companion_reaches_trivial`
+- `ColoredCarry.divisor_rank_factor`
+- `ColoredCarry.divisor_period_power_bound`
+- `ColoredCarry.successor_distinct_capacity`
+- `ColoredCarry.successor_region_capacity`
+- `ColoredCarry.scalar_parity_prefix_eq_of_small_diff`
+- `ColoredCarry.complementary_repeat_transfers_in_window`
+- `ColoredCarry.finite_height_budget`
+- `ColoredCarry.distinct_odd_rank_square`
+- `ColoredCarry.line_prefix_no_repeat`
+- `ColoredCarry.line_pair_obstruction`
+- `ColoredCarry.numerator_equations`
+- `ColoredCarry.rational_subcritical_repeat`
+- `ColoredCarry.scalar_sparse`
+- `ColoredCarry.segment_shift`
+- `ColoredCarry.reciprocal_bound`
+- `ColoredCarry.scalar_distortion`
+- `ColoredCarry.uniform_complement`
+- `ColoredCarry.scalar_escape_multiplier`
+- `ColoredCarry.line_uniform`
+- `ColoredCarry.rational_period_lock`
+- `ColoredCarry.Valley.pair_chain`
+- `ColoredCarry.Valley.valley_residue`
+- `ColoredCarry.Valley.propagate_next`
+- `ColoredCarry.Valley.many_arcs`
+- `ColoredCarry.Valley.bracket`
+- `ColoredCarry.Valley.complete_run`
+- `ColoredCarry.Valley.expansion_bounds`
+- `ColoredCarry.Valley.trace_eq`
+- `ColoredCarry.Valley.separated_sum`
+- `ColoredCarry.Residue.exact_contrast`
+- `ColoredCarry.Residue.no_three_after_odd`
+- `ColoredCarry.Residue.incompatible`
+- `ColoredCarry.VisitPacking.row_injective`
+- `ColoredCarry.VisitPacking.shift_packing`
+- `ColoredCarry.VisitPacking.prefix_unique`
+- `ColoredCarry.VisitPacking.high_prefix`
+- `ColoredCarry.VisitPacking.capped_prefix`
+- `ColoredCarry.PairedWindows.pooled_mass`
+- `ColoredCarry.PairedWindows.stride_mass`
+- `ColoredCarry.PairedWindows.incoming`
+- `ColoredCarry.PairedWindows.translate_mass`
+- `ColoredCarry.PairedWindows.suffix_gap`
+- `ColoredCarry.ThreeWindows.three_forms`
+- `ColoredCarry.ThreeWindows.exclude_plane`
+- `ColoredCarry.ThreeWindows.three_mass`
+- `ColoredCarry.ThreeWindows.short_vector_64`
+- `ColoredCarry.ThreeWindows.address_64`
+- `ColoredCarry.ThreeWindows.carry_floor`
+- `ColoredCarry.ThreeWindows.unique_orbit_64`
+- `ColoredCarry.ThreeWindows.witness_64`
+- `ColoredCarry.AgreementBudget.scaled_carry`
+- `ColoredCarry.AgreementBudget.line_cost`
+- `ColoredCarry.AgreementBudget.total_gain`
+- `ColoredCarry.TraceRatio.ratio_step`
+- `ColoredCarry.TraceRatio.ratio_path`
+- `ColoredCarry.TraceRatio.modulus_at_anchor`
+- `ColoredCarry.merged_endpoint_window`
+- `ColoredCarry.merged_endpoint_card`
+- `ColoredCarry.ResonantClosure.evenCharge_eq`
+- `ColoredCarry.ResonantClosure.evenCharge_prefix`
+- `ColoredCarry.ResonantClosure.cycle_evenCharge`
+- `ColoredCarry.DropSum.fullSum_eq`
+- `ColoredCarry.DropSum.fullSum_gap`
+- `ColoredCarry.DropSum.stride_inj`
+- `ColoredCarry.DualSum.product_mod`
+- `ColoredCarry.DualSum.reverse_sum_eq`
+- `ColoredCarry.QuarterShift.step`
+- `ColoredCarry.QuarterShift.telescope`
+- `ColoredCarry.ResonantClosure.carry_displacement`
+- `ColoredCarry.ResonantClosure.displacement_unique`
+- `ColoredCarry.InverseLift.digit_unique`
+- `ColoredCarry.InverseLift.odd_family`
+- `ColoredCarry.ResonantClosure.bounded_displacement_realizes`
+- `ColoredCarry.OrderedSums.adjacent_three_reset`
+- `ColoredCarry.OrderedSums.reverse_four_bounds`
+- `ColoredCarry.OrderedSums.minimum_exposure`
+- `ColoredCarry.OrderedSums.reverse_power`
+- `ColoredCarry.OrderedSums.no_split`
+- `ColoredCarry.OrderedSums.keep_order`
+- `ColoredCarry.OrderedSums.four_reset`
+- `ColoredCarry.OrderedSums.seven_reset`
+- `ColoredCarry.OrderedSums.isolated_three_reset`
+- `ColoredCarry.OrderedSums.prime_shift`
+- `ColoredCarry.OrderedSums.lift_count`
+- `ColoredCarry.OrderedSums.weighted_pair`
+- `ColoredCarry.OrderedSums.shiftSum_vanish`
+- `ColoredCarry.OrderedSums.shiftSum_frobenius`
+- `ColoredCarry.OrderedSums.prime_shift_on_sumset`
+
+## Research note inventory (171 files at sprint start)
+
+This is file-level coverage tracking, NOT completed theorem-level audit.
+Every U entry must be split into claims, prerequisites, precise names and
+status; even partly formalized material remains U here until reviewed.
+No inference from a filename is made.
+
+| File | First-pass status |
+|---|---|
+| [Adaptive-period.md](Adaptive-period.md) | U — not independently audited in this sprint |
+| [Affine-closing-clocks.md](Affine-closing-clocks.md) | Affine order/spectrum proof reviewed; open-path displacement identity already verified, new order and spectra paper only. |
+| [Agreement-budget.md](Agreement-budget.md) | U — not independently audited in this sprint |
+| [Arithmetic-copy-budgets.md](Arithmetic-copy-budgets.md) | U — not independently audited in this sprint |
+| [Arithmetic-tensor-observations.md](Arithmetic-tensor-observations.md) | U — not independently audited in this sprint |
+| [Asymptotic-phase-transfer.md](Asymptotic-phase-transfer.md) | U — not independently audited in this sprint |
+| [Backlog.md](Backlog.md) | Priority log, not a theorem. |
+| [Band-capacity.md](Band-capacity.md) | U — not independently audited in this sprint |
+| [Bidirectional-dimer-bound.md](Bidirectional-dimer-bound.md) | U — not independently audited in this sprint |
+| [Block-clock.md](Block-clock.md) | U — not independently audited in this sprint |
+| [Block-dilations.md](Block-dilations.md) | U — not independently audited in this sprint |
+| [Branch-nullity.md](Branch-nullity.md) | U — not independently audited in this sprint |
+| [Carry-partition-fourier.md](Carry-partition-fourier.md) | U — not independently audited in this sprint |
+| [Clock-join.md](Clock-join.md) | U — not independently audited in this sprint |
+| [Clock-resultants.md](Clock-resultants.md) | U — not independently audited in this sprint |
+| [Coarse-CRT.md](Coarse-CRT.md) | U — not independently audited in this sprint |
+| [Coherent-odd-blocks.md](Coherent-odd-blocks.md) | U — not independently audited in this sprint |
+| [Coherent-single-even-clusters.md](Coherent-single-even-clusters.md) | U — not independently audited in this sprint |
+| [Coherent-valley-propagation.md](Coherent-valley-propagation.md) | U — not independently audited in this sprint |
+| [Collatz-questions.md](Collatz-questions.md) | U — not independently audited in this sprint |
+| [Common-residue-cost.md](Common-residue-cost.md) | U — not independently audited in this sprint |
+| [Companion-chain-capacity.md](Companion-chain-capacity.md) | U — not independently audited in this sprint |
+| [Companion-coset-collision.md](Companion-coset-collision.md) | U — not independently audited in this sprint |
+| [Companion-denominator-clock.md](Companion-denominator-clock.md) | U — not independently audited in this sprint |
+| [Companion-denominator-sieve.md](Companion-denominator-sieve.md) | U — not independently audited in this sprint |
+| [Companion-exit-tree-packing.md](Companion-exit-tree-packing.md) | U — not independently audited in this sprint |
+| [Companion-multistep-capacity.md](Companion-multistep-capacity.md) | U — not independently audited in this sprint |
+| [Companion-period-bound.md](Companion-period-bound.md) | U — not independently audited in this sprint |
+| [Companion-real-window.md](Companion-real-window.md) | U — not independently audited in this sprint |
+| [Companion-subgroup-bound.md](Companion-subgroup-bound.md) | U — not independently audited in this sprint |
+| [Companion-successor-bound.md](Companion-successor-bound.md) | U — not independently audited in this sprint |
+| [Complementary-cut-prime-sieve.md](Complementary-cut-prime-sieve.md) | U — not independently audited in this sprint |
+| [Consecutive-pair-determinant.md](Consecutive-pair-determinant.md) | U — not independently audited in this sprint |
+| [Context-order.md](Context-order.md) | U — not independently audited in this sprint |
+| [Critical-growth-distortion.md](Critical-growth-distortion.md) | U — not independently audited in this sprint |
+| [Critical-zero-returns.md](Critical-zero-returns.md) | U — not independently audited in this sprint |
+| [Cycle-spread.md](Cycle-spread.md) | U — not independently audited in this sprint |
+| [Cyclic-weights.md](Cyclic-weights.md) | U — not independently audited in this sprint |
+| [Dilated-sums.md](Dilated-sums.md) | U — not independently audited in this sprint |
+| [Dilated-triples.md](Dilated-triples.md) | U — not independently audited in this sprint |
+| [Distinct-lifts.md](Distinct-lifts.md) | U — not independently audited in this sprint |
+| [Drop-factor-counts.md](Drop-factor-counts.md) | U — not independently audited in this sprint |
+| [Drop-sum-decoder.md](Drop-sum-decoder.md) | U — not independently audited in this sprint |
+| [Dual-sum-bounds.md](Dual-sum-bounds.md) | U — not independently audited in this sprint |
+| [Dual-sum.md](Dual-sum.md) | U — not independently audited in this sprint |
+| [Edit-factor-packing.md](Edit-factor-packing.md) | U — not independently audited in this sprint |
+| [Effective-compressed-recurrence.md](Effective-compressed-recurrence.md) | U — not independently audited in this sprint |
+| [Effective-prefix-gaps.md](Effective-prefix-gaps.md) | U — not independently audited in this sprint |
+| [Endpoint-defect.md](Endpoint-defect.md) | U — not independently audited in this sprint |
+| [Endpoint-suffix-extension.md](Endpoint-suffix-extension.md) | U — not independently audited in this sprint |
+| [Entropy-bridge.md](Entropy-bridge.md) | U — not independently audited in this sprint |
+| [Entropy-height-and-arithmetic-clocks.md](Entropy-height-and-arithmetic-clocks.md) | U — not independently audited in this sprint |
+| [Escape-time.md](Escape-time.md) | U — not independently audited in this sprint |
+| [Exact-phase-transfer.md](Exact-phase-transfer.md) | U — not independently audited in this sprint |
+| [Finite-band.md](Finite-band.md) | U — not independently audited in this sprint |
+| [Finite-certification-and-group-counterfamily.md](Finite-certification-and-group-counterfamily.md) | U — not independently audited in this sprint |
+| [Finite-companion-height.md](Finite-companion-height.md) | U — not independently audited in this sprint |
+| [Finite-prime-avoidance.md](Finite-prime-avoidance.md) | U — not independently audited in this sprint |
+| [First-drop-counts.md](First-drop-counts.md) | U — not independently audited in this sprint |
+| [Fixed-depth-counterfamily.md](Fixed-depth-counterfamily.md) | U — not independently audited in this sprint |
+| [Floor-conditioned-budget.md](Floor-conditioned-budget.md) | U — not independently audited in this sprint |
+| [Gap-decoder.md](Gap-decoder.md) | U — not independently audited in this sprint |
+| [Gap-lattice.md](Gap-lattice.md) | U — not independently audited in this sprint |
+| [Geometric-crossing-codes.md](Geometric-crossing-codes.md) | U — not independently audited in this sprint |
+| [Global-peak-novelty.md](Global-peak-novelty.md) | Finite spacing/overlap algebra reviewed; external fixed-window S-unit clock premise not formalized. |
+| [Grammar-height.md](Grammar-height.md) | U — not independently audited in this sprint |
+| [Growing-peak-overlap.md](Growing-peak-overlap.md) | Finite carry/valuation and cut-count argument reviewed; asymptotic relies on Global-peak-novelty. |
+| [Height-and-return-images.md](Height-and-return-images.md) | U — not independently audited in this sprint |
+| [Heterogeneous-motif-position-bounds.md](Heterogeneous-motif-position-bounds.md) | U — not independently audited in this sprint |
+| [Interlacing.md](Interlacing.md) | U — not independently audited in this sprint |
+| [Intermediate-prime-budget.md](Intermediate-prime-budget.md) | U — not independently audited in this sprint |
+| [Inverse-layers.md](Inverse-layers.md) | U — not independently audited in this sprint |
+| [Inverse-rules.md](Inverse-rules.md) | U — not independently audited in this sprint |
+| [Joint-shift-anchors.md](Joint-shift-anchors.md) | U — not independently audited in this sprint |
+| [Joint-sparse-clock.md](Joint-sparse-clock.md) | U — not independently audited in this sprint |
+| [Logarithmic-projective-gap.md](Logarithmic-projective-gap.md) | U — not independently audited in this sprint |
+| [Mechanical-extremum-stability.md](Mechanical-extremum-stability.md) | U — not independently audited in this sprint |
+| [Mechanical-factor-budgets.md](Mechanical-factor-budgets.md) | U — not independently audited in this sprint |
+| [Merged-endpoint-budget.md](Merged-endpoint-budget.md) | U — not independently audited in this sprint |
+| [Mixed-blocks.md](Mixed-blocks.md) | U — not independently audited in this sprint |
+| [Mixed-center-budget.md](Mixed-center-budget.md) | U — not independently audited in this sprint |
+| [Mixed-height-frequencies.md](Mixed-height-frequencies.md) | U — not independently audited in this sprint |
+| [Multi-conflict.md](Multi-conflict.md) | U — not independently audited in this sprint |
+| [Multirun-matching-sieve.md](Multirun-matching-sieve.md) | U — not independently audited in this sprint |
+| [Narrow-shell-balance.md](Narrow-shell-balance.md) | U — not independently audited in this sprint |
+| [Near-mechanical-denominators.md](Near-mechanical-denominators.md) | U — not independently audited in this sprint |
+| [Near-prime.md](Near-prime.md) | U — not independently audited in this sprint |
+| [Nine-signs.md](Nine-signs.md) | U — not independently audited in this sprint |
+| [Noncontiguous-carry-partitions.md](Noncontiguous-carry-partitions.md) | U — not independently audited in this sprint |
+| [Odd-density.md](Odd-density.md) | U — not independently audited in this sprint |
+| [One-branch.md](One-branch.md) | U — not independently audited in this sprint |
+| [Open-mechanical-packing.md](Open-mechanical-packing.md) | U — not independently audited in this sprint |
+| [Open-prefix.md](Open-prefix.md) | U — not independently audited in this sprint |
+| [Open-stretches.md](Open-stretches.md) | U — not independently audited in this sprint |
+| [Open-window-charge.md](Open-window-charge.md) | U — not independently audited in this sprint |
+| [Orbit-fingerprint.md](Orbit-fingerprint.md) | U — not independently audited in this sprint |
+| [Ordered-sums.md](Ordered-sums.md) | U — not independently audited in this sprint |
+| [Ordinary-time-prime-spacing.md](Ordinary-time-prime-spacing.md) | First-pass elementary arithmetic reviewed; five Lean declarations passed build and axiom audit; density proof not formalized. |
+| [Overlapping-mismatches.md](Overlapping-mismatches.md) | U — not independently audited in this sprint |
+| [Pade-height-cap.md](Pade-height-cap.md) | U — not independently audited in this sprint |
+| [Pair-entropy-gap.md](Pair-entropy-gap.md) | U — not independently audited in this sprint |
+| [Paired-windows.md](Paired-windows.md) | U — not independently audited in this sprint |
+| [Parity-mismatch-certificates.md](Parity-mismatch-certificates.md) | U — not independently audited in this sprint |
+| [Peak-clock-amortization.md](Peak-clock-amortization.md) | U — not independently audited in this sprint |
+| [Peak-core-clocks.md](Peak-core-clocks.md) | U — not independently audited in this sprint |
+| [Peak-rough-separation.md](Peak-rough-separation.md) | External Evertse theorem dependency identified; no full formalization or new source-level audit. |
+| [Period-locking-and-Weyl-twists.md](Period-locking-and-Weyl-twists.md) | U — not independently audited in this sprint |
+| [Period-thinning.md](Period-thinning.md) | U — not independently audited in this sprint |
+| [Phase-reciprocal-budget.md](Phase-reciprocal-budget.md) | U — not independently audited in this sprint |
+| [Pooled-anchor-packing.md](Pooled-anchor-packing.md) | U — not independently audited in this sprint |
+| [Pooled-lifts.md](Pooled-lifts.md) | U — not independently audited in this sprint |
+| [Precision-budget.md](Precision-budget.md) | U — not independently audited in this sprint |
+| [Prime-cuts.md](Prime-cuts.md) | U — not independently audited in this sprint |
+| [Prime-fragments.md](Prime-fragments.md) | U — not independently audited in this sprint |
+| [Primitive-sums.md](Primitive-sums.md) | U — not independently audited in this sprint |
+| [Projective-window-rigidity.md](Projective-window-rigidity.md) | U — not independently audited in this sprint |
+| [Rank-gap-resets.md](Rank-gap-resets.md) | U — not independently audited in this sprint |
+| [Ranked-valleys.md](Ranked-valleys.md) | U — not independently audited in this sprint |
+| [Reciprocal-prime-mass.md](Reciprocal-prime-mass.md) | U — not independently audited in this sprint |
+| [Reduced-shift-anchors.md](Reduced-shift-anchors.md) | U — not independently audited in this sprint |
+| [Renyi-bound.md](Renyi-bound.md) | U — not independently audited in this sprint |
+| [Repeat-compressed-projective-windows.md](Repeat-compressed-projective-windows.md) | U — not independently audited in this sprint |
+| [Repeated-expansion-blocks.md](Repeated-expansion-blocks.md) | U — not independently audited in this sprint |
+| [Residue-operators-and-visits.md](Residue-operators-and-visits.md) | U — not independently audited in this sprint |
+| [Resonant-flow.md](Resonant-flow.md) | U — not independently audited in this sprint |
+| [Reverse-addresses.md](Reverse-addresses.md) | U — not independently audited in this sprint |
+| [Reverse-anchor.md](Reverse-anchor.md) | U — not independently audited in this sprint |
+| [Rotation-gap.md](Rotation-gap.md) | U — not independently audited in this sprint |
+| [Run-signature-integrality.md](Run-signature-integrality.md) | U — not independently audited in this sprint |
+| [STATUS.md](STATUS.md) | Progress log, not a theorem. |
+| [SU3-weight-lattice.md](SU3-weight-lattice.md) | U — not independently audited in this sprint |
+| [Saturated-prime-escape.md](Saturated-prime-escape.md) | U — not independently audited in this sprint |
+| [Seven-adic-rule.md](Seven-adic-rule.md) | U — not independently audited in this sprint |
+| [Shared-lifts.md](Shared-lifts.md) | U — not independently audited in this sprint |
+| [Shared-targets.md](Shared-targets.md) | U — not independently audited in this sprint |
+| [Sharp-trace-exponent.md](Sharp-trace-exponent.md) | U — not independently audited in this sprint |
+| [Shell-excursion-packing.md](Shell-excursion-packing.md) | U — not independently audited in this sprint |
+| [Shell-residue-law.md](Shell-residue-law.md) | U — not independently audited in this sprint |
+| [Shift-counts-and-periods.md](Shift-counts-and-periods.md) | U — not independently audited in this sprint |
+| [Shift-floor.md](Shift-floor.md) | U — not independently audited in this sprint |
+| [Short-clock-order.md](Short-clock-order.md) | U — not independently audited in this sprint |
+| [Signed-pade.md](Signed-pade.md) | U — not independently audited in this sprint |
+| [Sparse-expansion-defects.md](Sparse-expansion-defects.md) | U — not independently audited in this sprint |
+| [Sparse-gap-CRT.md](Sparse-gap-CRT.md) | U — not independently audited in this sprint |
+| [Sparse-pair-clock.md](Sparse-pair-clock.md) | U — not independently audited in this sprint |
+| [Sparse-sampled-traces.md](Sparse-sampled-traces.md) | U — not independently audited in this sprint |
+| [Tensor-normal-form.md](Tensor-normal-form.md) | U — not independently audited in this sprint |
+| [Ternary-carry-trees.md](Ternary-carry-trees.md) | U — not independently audited in this sprint |
+| [Ternary-height-operator.md](Ternary-height-operator.md) | U — not independently audited in this sprint |
+| [Three-sum-barrier.md](Three-sum-barrier.md) | U — not independently audited in this sprint |
+| [Three-windows.md](Three-windows.md) | U — not independently audited in this sprint |
+| [Totient-companion-bound.md](Totient-companion-bound.md) | U — not independently audited in this sprint |
+| [Totient-order-budget.md](Totient-order-budget.md) | Finite order layers, dyadic tail count, and affine clock proof reviewed; no new Lean declarations for these. |
+| [Trace-injectivity.md](Trace-injectivity.md) | U — not independently audited in this sprint |
+| [Trace-period-height.md](Trace-period-height.md) | U — not independently audited in this sprint |
+| [Trace-period-lattice.md](Trace-period-lattice.md) | U — not independently audited in this sprint |
+| [Transition-tensor.md](Transition-tensor.md) | U — not independently audited in this sprint |
+| [Transition-witnesses.md](Transition-witnesses.md) | U — not independently audited in this sprint |
+| [Two-sided-shell-packing.md](Two-sided-shell-packing.md) | U — not independently audited in this sprint |
+| [Two-sum-barrier.md](Two-sum-barrier.md) | U — not independently audited in this sprint |
+| [Uniform-phase-transfer.md](Uniform-phase-transfer.md) | U — not independently audited in this sprint |
+| [Valley-price.md](Valley-price.md) | U — not independently audited in this sprint |
+| [Valley-residue-cost.md](Valley-residue-cost.md) | U — not independently audited in this sprint |
+| [Valley-windows.md](Valley-windows.md) | U — not independently audited in this sprint |
+| [Variable-shift-packing.md](Variable-shift-packing.md) | U — not independently audited in this sprint |
+| [Weighted-pair-entropy.md](Weighted-pair-entropy.md) | U — not independently audited in this sprint |
+| [Weighted-shell-excursions.md](Weighted-shell-excursions.md) | U — not independently audited in this sprint |
+| [Window-prime-cancellation.md](Window-prime-cancellation.md) | U — not independently audited in this sprint |
+| [interior_records.md](interior_records.md) | U — not independently audited in this sprint |
+| [rec_entropy.md](rec_entropy.md) | U — not independently audited in this sprint |
+| [return_complexity.md](return_complexity.md) | U — not independently audited in this sprint |
+
+## Manuscript coverage index
+
+The manuscript blob was fetched (size 396869 characters). No full
+manuscript claim audit or recompilation performed in this pass. The
+following section inventory is a tracking aid, not a verification statement.
+
+- Introduction
+- The lattice map and its affine certificates
+- The colored-carry triangle theorem
+- Sector polarity and the obstruction to off-axis merging
+- Exact examples and finite enumeration
+- Finite two-color lifts and their limits
+- Period locking and critical fiber dimension
+- Complementary trajectories and limits of symbolic symmetry
+- Counting low valleys and controlling long contraction windows
+- Averaging residues and excluding individual visits
+- Common sets of possible targets at bounded height
+- A power saving from paired parity windows
+- Three correlated parity windows
+- Parity mismatches without a height floor
+- Rigidity of paired projective windows
+- Overlapping comparisons on one trajectory
+- Arithmetic height and reusable parity grammars
+- Prime observations of individual branches
+- Prime cancellation in scalar windows
+- Parity complexity of a narrow height shell
+- A height restriction past the parity coding length
+- Edit-robust factor budgets and joint congruences
+- Shell crossings and the joint distribution of phase and residues
+- Arithmetic tensor geometry of orbit observations
+- A sharp exponent for complete traces
+- Transition tensors and closed modular walks
+- Conclusions and open problems

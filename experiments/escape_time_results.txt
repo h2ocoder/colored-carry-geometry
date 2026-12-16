@@ -1,0 +1,3 @@
+Spacing, power-sum precision and time margins passed
+Four disjoint pools, occupancy and separation passed
+Entropy margin at the cutoff is 1040823123/156250000 bits and increases with log height

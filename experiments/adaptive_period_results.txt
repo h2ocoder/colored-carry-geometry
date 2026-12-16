@@ -1,0 +1,5 @@
+Small threshold and image-capacity groups checked: 6633
+Grid intervals: 8962
+Collective log gap below 51902191 / 10^9
+Fewer than 336000 distinct periods in any trillion consecutive lengths
+No period differences 1 through 18 and at most three pairs at difference 19

@@ -1,0 +1,81 @@
+Running odd_density
+69 cells, 68 steps, upper mass times 2^256 = 268423318678828404743628274478264083462961885461062387073712885319641377625292193906
+Upper mass before removing multiples of three times 2^256 = 280029599833229801993353416084190595171785480915743699818886799192689215699768179712
+Assuming scaled gap >= 0.128 and log2(n) >= 393/10 gives scaled gap < 1303/10000
+Assuming scaled gap >= 0.128 and log2(n) >= 202/5 gives scaled gap < 129/1000
+Assuming scaled gap >= 0.128 and log2(n) >= 2027/50 gives scaled gap < 16/125
+Upper mass times 2^256 at floor multiplier 4/3 = 274136460270900286818547747279361435268944821432212984973369546230804530275073017970
+First period 114208327604 requires m < 2384 * 2^60
+Through 1099511627776 old admissible 34 new admissible 30
+Removed [695689826215, 809898153819, 924106481423, 1038314809027]
+Through 2199023255552 old admissible 141 new admissible 120
+Removed [695689826215, 809898153819, 924106481423, 1038314809027, 1152523136631, 1266731464235, 1277171324826, 1380939791839, 1391379652430, 1495148119443, 1505587980034, 1609356447047, 1619796307638, 1734004635242, 1848212962846, 1858652823437, 1962421290450, 1972861151041, 2076629618054, 2087069478645, 2190837945658]
+Running cyclic_weights
+66 cells, 65 steps, m/M < 6/5 upper mass times 2^256 = 343240971464901296013530754900522523406296345214778325520658533937368229395736744592
+66 cells, 65 steps, m/M < 101/100 upper mass times 2^256 = 306596310100076939481454099714889087753333331890940603938691539931651993834116624388
+Verified scaled gap cap 127/1000 given the base lemma.
+66 cells, 65 steps, m/M < 149/128 upper mass times 2^256 = 334117919782593907175215858323183090831606500862181614565789094992926623345331416598
+At the first surviving odd fraction, m < 2376 * 2^60
+Through 1099511627776 old admissible 34 new admissible 30
+Removed [695689826215, 809898153819, 924106481423, 1038314809027]
+Through 2199023255552 old admissible 141 new admissible 119
+Removed [695689826215, 809898153819, 924106481423, 1038314809027, 1152523136631, 1266731464235, 1277171324826, 1380939791839, 1391379652430, 1495148119443, 1505587980034, 1609356447047, 1619796307638, 1723564774651, 1734004635242, 1848212962846, 1858652823437, 1962421290450, 1972861151041, 2076629618054, 2087069478645, 2190837945658]
+Running cycle_spread
+Minimum period from the 2^71 premise: 114208327604
+Period through 2^256: 165 verified fractions, ratio <= 56, m < 2^6 n^2
+Period through 2^4096: 2420 verified fractions, ratio <= 3309, m < 2^12 n^2
+All periods
+ W=3      u>1/125     k=16 r= 7  slack >= 14402872 millionths of a bit
+ W=3.1    u>1/250     k=16 r= 8  slack >= 14475401 millionths of a bit
+ W=3.2    u>1/1100    k=16 r=10  slack >= 14414687 millionths of a bit
+ W=3.23   u>1/6000    k=16 r=12  slack >= 1909925 millionths of a bit
+ W=3.238  u>1/200000  k=16 r=17  slack >= 1486697 millionths of a bit
+Through 2^4096
+ W=3      u>3/50      k= 7 r= 4  slack >= 994421 millionths of a bit
+ W=3.2    u>1/20      k= 7 r= 4  slack >= 203266 millionths of a bit
+ W=4      u>1/80      k= 7 r= 6  slack >= 3726 millionths of a bit
+ W=4.3    u>3/1000    k= 7 r= 8  slack >= 87152 millionths of a bit
+ W=4.4    u>1/1500    k= 7 r=10  slack >= 95215 millionths of a bit
+From 2^125 through 2^4096
+ W=3      u>17/200    k= 9 r= 3  slack >= 1252603 millionths of a bit
+ W=4      u>1/35      k= 9 r= 5  slack >= 1243693 millionths of a bit
+ W=4.5    u>1/100     k= 9 r= 6  slack >= 1693485 millionths of a bit
+ W=5      u>1/400     k= 9 r= 8  slack >= 763396 millionths of a bit
+ W=5.25   u>1/10000   k= 9 r=12  slack >= 144946 millionths of a bit
+Specified pair
+ W=3      u>9/100     k= 9 r= 3  slack >= 113484 millionths of a bit
+ W=4      u>4/125     k= 9 r= 4  slack >= 206598 millionths of a bit
+ W=5      u>1/230     k= 9 r= 7  slack >= 238188 millionths of a bit
+ W=5.35   u>1/3000    k= 9 r=10  slack >= 160695 millionths of a bit
+Running exact_phase_transfer
+General bound verified conditional on the transfer below.
+Upper bound times scale 120114327676116883824677416861020329646171715884680030909484201285568027496109202743239029576546
+Scale 115792089237316195423570985008687907853269984665640564039457584007913129639936
+Upper coefficient 7549/58125 strictly below 13/100
+Running shift_floor
+suffix bits, ballot bound, charge bound 20 126743 26856
+lower edge, new bound, width 115559895576511924111805073135966251221 115559895576695871143445961397827517575 183947031640888261861266354
+lifts, multiples of 3, breaches, maximum steps 623237 207745 415492 309
+Running uniform_phase_transfer
+Minimum period from the 2^71 premise: 114208327604
+Period through 2^256: 165 verified fractions, ratio <= 56, m < 2^6 n^2
+Period through 2^4096: 2420 verified fractions, ratio <= 3309, m < 2^12 n^2
+General bound verified conditional on the transfer below.
+61752 prefix masses checked for beta 1
+Largest full block mass times scale 508188796043777025652006015333726080258528361449570856777451325213199673595681283926904467812
+Scale 115792089237316195423570985008687907853269984665640564039457584007913129639936
+General bound verified conditional on the transfer below.
+61752 prefix masses checked for beta 3
+Largest full block mass times scale 7088957086107397399108055330852530537342682049900891074840048497639422794373362
+Scale 115792089237316195423570985008687907853269984665640564039457584007913129639936
+T = 36 A = 2 C = 6 loss > 103/1000 cap < 179/1250
+T = 125 A = 2 C = 6 loss > 29/125 cap < 331/2500
+T = 256 A = 2 C = 12 loss > 127/500 cap < 653/5000
+T = 4096 A = 143/10 C = 9 loss > 3/200 cap < 301/2000
+T = 125 A = 2 C = 0 loss > 243/1000 cap < 263/2000
+T = 256 A = 2 C = 0 loss > 53/200 cap < 1297/10000
+Running asymptotic_phase_transfer
+Cells checked 2001
+Largest rounded upper bound times scale 26305203584918288593433500787745745980902734686537102682793765325786332499
+Scale 340282366920938463463374607431768211456
+Verified limiting ratio bound < 0.9632 conditional on the paper proof.

@@ -1,0 +1,14 @@
+{
+  "paths": 1512,
+  "arcs": 18758,
+  "steps": 72430,
+  "primeLayers": 14039,
+  "markedGaps": 19522,
+  "layerChecks": 14039,
+  "dyadicChecks": 93083,
+  "mersenneGcdChecks": 18758,
+  "pooledNoveltyChecks": 1512,
+  "expandingWitnesses": 15,
+  "cyclicChecks": 1,
+  "largestWitnessBits": 273
+}

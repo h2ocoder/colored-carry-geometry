@@ -1,0 +1,11 @@
+Rooted words through 16 bits by gcd [(1, 2196), (2, 728), (3, 280), (4, 70), (5, 62), (6, 16), (7, 32), (8, 64)]
+Words 3448 integer determinants 6768
+Sample (length, ones, D, B, G, N, L, a, b, abs determinant) (10, 6, 295, 1085, 5, 4, 2, 2, 1, 25)
+Sample (length, ones, D, B, G, N, L, a, b, abs determinant) (15, 9, 13085, 51695, 5, 3, 1, 2, 1, 10)
+Sample (length, ones, D, B, G, N, L, a, b, abs determinant) (12, 4, 4015, 415, 5, 4, 1, 1, 1, 975)
+k,s 114208327604 72057431991 g,h 1 100 a,b 19 12 L at most 1142083278
+At least 2^1142083276 words. log2 G/k below 3807/10000. log2 Q/k above 61/100.
+k,s 435953589234 275056090624 g,h 2 100 a,b 19 12 L at most 2179767948
+At least 2^4359535892 words. log2 G/k below 3926/10000. log2 Q/k above 60/100.
+k,s 58747876685935641174643852319853461199 37065783360303743706198517700062797662 g,h 1 1000 a,b 84 53 L at most 58747876685935641174643852319853463
+At least 2^58747876685935641174643852319853461 words. log2 G/k below 1943/10000. log2 Q/k above 80/100.

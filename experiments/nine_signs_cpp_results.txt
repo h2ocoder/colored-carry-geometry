@@ -1,0 +1,7 @@
+anchors checked: 512
+permitted count words: 1038429 of 1953125
+maximum singleton pool (classes): 163
+maximum surviving support (classes): 6
+maximum surviving support (codes): 12
+example anchor: 4
+example codes: 4 59 63 68 123 127 384 388 443 448 452 507

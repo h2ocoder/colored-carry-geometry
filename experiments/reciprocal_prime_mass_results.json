@@ -1,0 +1,14 @@
+{
+  "paths": 2290,
+  "states": 138754,
+  "oddGroups": 69848,
+  "groupWeightChecks": 69848,
+  "primeLayers": 14135,
+  "markGaps": 35956,
+  "weightedLayerChecks": 14135,
+  "weightedMassChecks": 11450,
+  "poorGroupChecks": 2290,
+  "longWitnesses": 9,
+  "adaptiveLists": 2290,
+  "cyclicChecks": 1
+}

@@ -1,0 +1,5 @@
+Variable arc covered by {7425 beta}, oscillation below 10
+One-row margin above 100 bits, small-drift and scale tests passed
+Power sums at 1,5,7: coefficient norms [4, 184, 1488] inverse norm 1
+B 11/4 triple-sum margin at L=1000000 exceeds 140402 bits
+B 513/100 triple-sum margin at L=1000000 exceeds 1180 bits
