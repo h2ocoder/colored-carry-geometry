@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After quantitative peak rough-part separation (16 December 2026)
+
+1. [Peak rough separation](Peak-rough-separation.md) proves the entire fixed-r peak clock is paid by starting rough mass: 2^N Y/(3^d_last w)<=C q X^epsilon. Use this retained terminal factor in coherent valley and complementary product bounds. Investigate an upper bound on cumulative prime-exponent novelty along disjoint arcs of an actual orbit rather than counting independent modular observations.
+2. Rough parts <=X^theta at theta<0.442682971862... have zero peak-index density on every divergent fixed orbit for each finite S. Explicit CRT shows this threshold is sharp for adjacent-pair repulsion, not for density. Stronger directional novelty a^3 b>=c X^(1-delta)4^d_last 3^B(4/3)^D for reduced rough cofactors a,b yields weighted prime-exponent distance >=(1/3-delta)log X+O(1) at every fixed bounded gap. Seek a contradiction via an independent upper bound on that distance, or forced nearby peak labels from exact cycle closure. No such bound yet; do not let r grow with height inside the ineffective constants.
+3. Formalize the elementary normalized trace, distinct dyadic valuation and exact minimum ternary valuation, and valley propagation when a checked Lean build is available; the imported Evertse estimates remain paper inputs. Preserve manuscript critical dimension and complementary product. Both general scalar questions remain open.
+
 ## After peak core clocks and prime-support escape (16 December 2026)
 
 1. [Peak core clocks](Peak-core-clocks.md) gives a complete same-length two-peak core signature collision classification (merge or factor-nine/factor-one-third reversal), forbids repeating two consecutive signatures on one nonrepeating orbit, and gives the exact disjoint peak-width diversity budget. Seek a forced repeated signature or improved joint signature caps from actual coherent valleys, not independent peak lifts.
