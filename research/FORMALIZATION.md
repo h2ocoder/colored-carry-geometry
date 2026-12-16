@@ -271,19 +271,35 @@ Re-read manuscript thm:periodlock, thm:order, thm:fiberdim, thm:subcritical, thm
 
 Re-read actual job 153805986111 at verified source 961579e34f88340eb4e10d64d28c7b51fc89548d: 1,219 build jobs, 1,794 audited declarations, allowed axioms only. The comparison to starting head 0406c5e915ff9d2041d942c70b14fcd245c5ec31 reports only the two status Markdown files changed. Root imports re-read; manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 re-read, especially cor:projection and lattice-map equivariance. Local lean/lake absent and direct git DNS failed; no local build.
 
-New [candidate 898727b7154fb849f3fd060dd0efd57585663815](https://github.com/h2ocoder/colored-carry-geometry/commit/898727b7154fb849f3fd060dd0efd57585663815), [actual CI job 153812067593](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49907727733/job/153812067593) in progress at first check; no verification claimed. Seven public theorems and two definitions appended to Symbolic.lean; all prior declarations unchanged. R(a,b)=(-b,a-b) is multiplication by omega in the integer basis, and r cycles one→omega→omegaSq→one while fixing zero.
+New [candidate 898727b7154fb849f3fd060dd0efd57585663815](https://github.com/h2ocoder/colored-carry-geometry/commit/898727b7154fb849f3fd060dd0efd57585663815), [actual CI job 153812067593](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49907727733/job/153812067593) **VERIFIED** at this exact commit: raw job logs retrieved 16 December 2026, checkout matches 898727b7154fb849f3fd060dd0efd57585663815, 1,219 successful build jobs, 1,822 declarations audited under ColoredCarry, all within propext, Classical.choice, Quot.sound. All seven named declarations printed only allowed axioms. Lint and standalone leanchecker skipped. Seven public theorems and two definitions appended to Symbolic.lean; all prior declarations unchanged. R(a,b)=(-b,a-b) is multiplication by omega in the integer basis, and r cycles one→omega→omegaSq→one while fixing zero.
 
 | Exact statement | Source, dependencies and status |
 |---|---|
-| For every integer point z, R(R(R(z)))=z | C: ColoredCarry.carryRotate_point_cube; omega^3=1, coordinate arithmetic |
-| If colorOf x=c and step x=y, then colorOf(Rx)=r(c) and step(Rx)=Ry | C: ColoredCarry.carryRotate_branch; manuscript lattice map equivariance, colored_branch_iff in both directions, four correction-vector cases and linear arithmetic |
-| For every x, step(Rx)=R(step x) | C: ColoredCarry.carryRotate_step; carryRotate_branch with actual color and successor |
-| If coloredFollows w x y, then coloredFollows (map r w) (R x) (R y) | C: ColoredCarry.carryRotate_follows; exact branch transport and list induction |
-| For every word w, colorScale(map r w)=colorScale(w) | C: ColoredCarry.carryRotate_scale; r fixes zero and preserves colorMul, induction |
-| For every word w, colorDenom(map r w)=colorDenom(w) | C: ColoredCarry.carryRotate_denom; scale invariance and length_map |
-| For every word w, colorWeightSum(map r w)=colorWeightSum(w) | C: ColoredCarry.carryRotate_weight; scale invariance, r fixes zero, recursive sum induction |
+| For every integer point z, R(R(R(z)))=z | V (898727b): ColoredCarry.carryRotate_point_cube; omega^3=1, coordinate arithmetic |
+| If colorOf x=c and step x=y, then colorOf(Rx)=r(c) and step(Rx)=Ry | V (898727b): ColoredCarry.carryRotate_branch; manuscript lattice map equivariance, colored_branch_iff in both directions, four correction-vector cases and linear arithmetic |
+| For every x, step(Rx)=R(step x) | V (898727b): ColoredCarry.carryRotate_step; carryRotate_branch with actual color and successor |
+| If coloredFollows w x y, then coloredFollows (map r w) (R x) (R y) | V (898727b): ColoredCarry.carryRotate_follows; exact branch transport and list induction |
+| For every word w, colorScale(map r w)=colorScale(w) | V (898727b): ColoredCarry.carryRotate_scale; r fixes zero and preserves colorMul, induction |
+| For every word w, colorDenom(map r w)=colorDenom(w) | V (898727b): ColoredCarry.carryRotate_denom; scale invariance and length_map |
+| For every word w, colorWeightSum(map r w)=colorWeightSum(w) | V (898727b): ColoredCarry.carryRotate_weight; scale invariance, r fixes zero, recursive sum induction |
 
 These are the finite rotation bridge for cor:projection; they do not yet assert the arbitrary-two-color existential normalization or identical original binary itinerary after rotation. Need to prove membership transport, binary word invariance, and combine the normalized return lemma with the three missing-color cases. No primitive-period assertion. No discovery work, no manuscript edit. Check actual job output and repair any failing declaration before further source changes.
+
+
+### 16 December 2026 — arbitrary two-color projection and original binary itinerary
+
+Confirmed the successful rotation checkpoint above from the actual job logs. Comparison of 898727b7154fb849f3fd060dd0efd57585663815 to starting head 3276aaee91a4264387c0ac684a32140a32bcf79b reports only FORMALIZATION.md and STATUS.md changes. Re-read root imports, the current Entropy and Symbolic modules, status/backlog and manuscript (especially cor:projection, thm:triangle, thm:lifts). Local lean/lake absent, direct git ls-remote failed DNS resolution, so no local build claimed.
+
+New [candidate 3e1e331d7474b7496086e240b30879232a4d7a84](https://github.com/h2ocoder/colored-carry-geometry/commit/3e1e331d7474b7496086e240b30879232a4d7a84) appends four theorems to Symbolic.lean; no prior declaration or manuscript changed. **CANDIDATE / UNVERIFIED.** [CI run 49910073040](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49910073040) status in_progress, conclusion not yet available; raw new job log not yet verified.
+
+| Exact statement | Source, dependencies and status |
+|---|---|
+| carryRotateColor is injective on all four CarryColor constructors | C: ColoredCarry.carryRotate_color_injective; four-color rotation, finite constructor cases |
+| For every c,w, r(c) is in map r w iff c is in w | C: ColoredCarry.carryRotate_mem; previous lemma, List.mem_map |
+| For every w and integers a,b, scalarColorFollows (map r w) a b iff scalarColorFollows w a b | C: ColoredCarry.scalarColorFollows_rotate_iff; r fixes zero and permutes nonzero colors, induction over the word |
+| If coloredFollows w x x and exactly two of one, omega, omegaSq occur, there exists integer m with scalarColorFollows w m m, scalarOrbit 1 m w.length=m, colorDenom w*m=colorWeightSum w, and if D>0 then for every i≤w.length, scalarOrbit 1 m i>1 | C: ColoredCarry.twoColor_return_projection_any; manuscript cor:projection, twoColor_return_projection, twoColor_positive_return_nontrivial, rotation of words/points, membership and binary predicate transport. One rotation for missing omega, two for missing one, none for missing omegaSq. |
+
+The cleared equality D*m=H determines the rational value H/D when D is nonzero (nonempty word is forced by the two-color hypothesis and colorDenom_ne_zero). The recursive scalarColorFollows predicate is the exact original ordered zero/nonzero itinerary, not just matching the odd count. The theorem asserts a returning block, not equality of primitive periods; the trivial 1,2 cycle is excluded when D>0. This is an integer-point corollary, not an assertion for rational two-color cycles. Indexed scalar weights versus recursive H, rational/2-adic realization and geometry, explicit periodic-block extension, and finite split-lift residue enumeration still need their own audit and proofs. No discovery or new conjecture attack. Next check exact CI job logs, fix failures before extending the Lean code.
 
 ## Claim/dependency audit: first batch
 
