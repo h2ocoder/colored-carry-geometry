@@ -138,3 +138,24 @@ find many more disjoint separating windows or classify the stretches
 of rational approximation preventing them. In the other direction,
 ask if the two weighted tests constrain high-rank schedules jointly.
 No integer closure or universal incompatibility follows.
+
+## 16 December · Five-prime tests and zero lifts together
+
+* [Prime-preserving switches](Drop-prime-switches.md) retain
+  power-length canonical zero runs with standard placements,
+  $m\equiv1\bmod385$ and the two shared-distance tests extended
+  to 5, 7 and 11. The [checker](../experiments/drop_prime_switches.py)
+  verifies two zero lifts at cuts 999–1001, all 1001 exposed
+  landing tests, and a strict real interval. Both the checkpoint
+  certificate and the new checker passed.
+* [Completion proof](Drop-prime-completions.md) preserves those
+  five tests, real proximity, denominator size and pairwise
+  spacing at least a constant times the minimum times the full
+  2- and 3-parts. Reserving sparse switches protects the spacing
+  estimates before selecting the CRT representative. These are
+  rational cycles with counts chosen after the exterior.
+
+Next test the role of the count budget. Can one force the drift
+interval hit with $q$ only a small power of $m$ or when $n/q$
+must be a convergent? The new construction uses much larger counts
+and does not decide exact integer compatibility.
