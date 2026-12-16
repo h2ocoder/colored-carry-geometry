@@ -337,3 +337,36 @@ or a long single-line example with prescribed convergent counts.
   afterward. The paired-line hypotheses remain essential here.
   No conclusion on integer closure or on the phase distribution
   of $P(P(j))$ follows.
+
+## 16 December · Prime-index graph and first appearances
+
+* Start with [the five-step square](Drop-index-square.md).
+  $T^5(83)=T^5(27)=71=P(T^5(23))$. The only returns from
+  $P(n)$ to index $n$ as a strict record with counts $(59,36)$
+  are $n=20,23$. The [census](Drop-index-returns.md) through
+  50 million finds only 3, 7 and 27 going uphill to $P(n)$
+  before their first drop. The uphill cutoff is finite.
+* [Prime graph](Drop-stride-chains.md). A finite set divides
+  a stride with coprime counts iff every pair does. For
+  $23,83,431,3001$ only the skipped pair $83,3001$ obstructs.
+  Only $23,83$ debut together in 5,131 sampled index links.
+  Matched controls give no strong evidence of a general excess.
+* [First appearances](Drop-first-appearances.md) covers least
+  members and recursive prime positions. The first prime starts
+  at lengths 114, 109, 104 and 99 first drop to 20098.
+  [Earliest odd starts for prime distances](Drop-first-gap.md)
+  have a limiting length-19 frequency between 1.596% and 1.600%.
+* [All-landing theorem](Drop-prime-tree.md) and
+  [prime selection](Drop-prime-common-landing.md). On open
+  integer paths, arbitrarily many primes can first drop to one
+  value with any fixed finite chain above three dividing their
+  strides and gaps, the optimum exponent gcd, **cap four and
+  both avoidance conditions throughout**. Uses Maynard's
+  theorem. The [checker](../experiments/drop_prime_tree.py)
+  traces 5388-bit examples for the geometry. These examples
+  have no asserted primality.
+* **Next target.** For a candidate cycle, require the branching
+  segment to meet its own return equation at the same minimum.
+  The open construction can choose an arbitrarily large lift.
+  It leaves that coupling unresolved. Separately, test whether
+  the multiplicity for the first prime of each length is unbounded.
