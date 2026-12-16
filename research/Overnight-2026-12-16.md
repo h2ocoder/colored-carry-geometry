@@ -181,3 +181,71 @@ The whole side child supplied many digits at bounded gain. Without it,
 a deep switch changes the real target on the scale of the remaining
 width. Seek a joint constraint on the high-rank schedules using
 the backward recurrence. No integer closure or general exclusion follows.
+
+## 16 December · Polynomial counts on a whole line
+
+* [Whole-line polynomial counts](Drop-polynomial-line.md) answer the
+  polynomial-budget question without branching. There are unbounded
+  examples with $m<q<m^{13/12}$ and power-length canonical zero runs
+  passing the finite real hull, with nonintegral completions within
+  $2^{-\Omega(q)}$. At the next layer the real extreme placement
+  conflicts with the integer's bits. The
+  [checker](../experiments/drop_polynomial_line.py) verifies actual
+  counts of 12,439 bits for $q$ against an 11,471-bit $m$ and four
+  zero lifts at cuts 666–670. The actual count ratio need not be a
+  convergent. The finite example satisfies $q<m^{12/11}$.
+* [Five-prime polynomial counts](Drop-polynomial-primes.md) preserve
+  the earlier uniform pairwise spacing and all five landing tests
+  with $m<q<m^{201}$ and $0<|m'-m|<1/m$. Both count congruences
+  and the exposed tests hold in the
+  [finite checker](../experiments/drop_polynomial_primes.py) for
+  $m,q$ of 17,158 and 18,651 bits respectively. This finite example
+  has $q<m^{11/10}$ and two zero lifts. Its full tail is not expanded.
+  Arbitrary inverse powers of proximity are possible with a larger
+  polynomial exponent in the theorem.
+
+## Morning synthesis
+
+**What has been established.** The lattice spacing in
+[the real/CRT equation](Drop-middle-interval.md) makes the minimum
+unique once the exterior is long enough. Several finite families
+are excluded by [pruned CRT enumeration](Drop-pruned-lifts.md).
+The [branching drift budget](Drop-branch-budget.md) controls the
+correction even without the exponent cap under avoidance at two.
+The [weighted rank theorem](Drop-weighted-rank.md) requires almost
+full column rank even in changing paired placements. This and the
+[local-rule obstruction](Drop-zero-lifts.md) rule out substantial
+classes of simple continuations, but not arbitrary schedules.
+
+**What cannot be sufficient by itself.** Absolute bounds on the
+number of consecutive zero lifts are refuted at the level of
+the necessary tests. [Power-length lifts](Drop-power-lifts.md)
+give arbitrarily long runs with a genuine near return. A single
+branch allows this at [prescribed upper convergent counts](Drop-convergent-branch.md).
+Even without branching, a polynomial count budget very close to
+linear in $m$ is compatible with the two-ended residue and real
+interval tests. The five-prime construction with polynomial counts
+also passes the entire pairwise spacing inequality. The retained
+rational denominators are almost as large as the raw return
+denominator. These examples therefore do not supply integer cycles.
+
+**The unresolved gap.** The real hull can contain the sole CRT
+candidate for a very long time. It remains to prove that in an
+actual positive integer cycle the remaining discrete offset cannot
+equal the target exactly. The backward affine coefficients change
+with the counts, so they cannot simply share the shift polynomial
+used for the constant-slope forward rank proof. Whether the
+single-line construction can have counts *themselves* upper
+convergents remains open. Nor is there a general exclusion of
+arbitrarily branching integer trees or the shared-prime avoidance
+condition at every prime.
+
+**Next mathematical target.** Develop an integer obstruction to
+the simultaneous weighted offset equations for changing forward
+and backward slopes, ideally using the full return equation to
+control the rank or height of the relevant integer relations.
+A proof must distinguish the exact discrete affine offset from
+its convex hull, and cannot infer impossibility merely from a
+small surviving fraction. A complementary precise test is to
+seek a fixed fractional saving in the normalized CRT modulus
+or a long single-line example with prescribed convergent counts.
