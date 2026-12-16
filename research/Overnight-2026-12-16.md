@@ -370,3 +370,33 @@ or a long single-line example with prescribed convergent counts.
   The open construction can choose an arbitrarily large lift.
   It leaves that coupling unresolved. Separately, test whether
   the multiplicity for the first prime of each length is unbounded.
+
+## 16 December · Swapping one prime factor
+
+* [Start at 345](Drop-factor-swaps.md). Swapping $23\to37$
+  changes the word and preserves distance 86, on the exact
+  line $(p,q)=(3+20n,5+32n)$ for starts $15p,15q$.
+  [Prime-index successors](Drop-factor-mergers.md) always
+  raise the first landing when both exist.
+* [The triangle](Drop-factor-triangle.md) is the strongest
+  obstruction. Seek $F(pa)=pb,F(qa)=qb$ for odd $a$, with $F$
+  the first strict drop. Every pair of $23,83,431$ works for
+  arbitrarily many drops, with minimum larger ordinary lengths
+  55, 83 and 256 for the two adjacent links and the skipped link.
+  Yet five bits force one of the three to lose its factor at a
+  common $a$. The [checker](../experiments/drop_factor_triangle.py)
+  allows unequal clocks. It also verifies all 17 eligible links
+  $p\to P(p)$ for $5\le p\le113$.
+* [All counts for 23 and 83](Drop-factor-ladder.md). Any finite
+  list of odd counts at least 21 occurs, even starting with a
+  variable prime power cofactor of fixed positive exponent $e$
+  iff $8\nmid e$. [Minima](Drop-factor-pairs.md) and
+  [bounds](Drop-factor-bound.md) include the earlier $29\to109$
+  at 52 operations and $49\to17$ at 42. Run all six Python
+  checkers matching `experiments/drop_factor_*.py`.
+* **Next target.** [Matching pre-drop odd counts](Drop-factor-prefix.md)
+  works for any two odd factors equal modulo four. Can the
+  weighted offset discrepancy in the last section of the triangle
+  note always return to zero for primes above three in that case?
+  The triple obstruction concerns simultaneous multiples of one
+  cofactor. No proof forces a cycle to contain them.
