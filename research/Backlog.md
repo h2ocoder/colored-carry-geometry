@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After joint sparse clocks (16 December 2026)
+
+1. [Joint sparse clocks](Joint-sparse-clock.md) now gives sharp fixed-width duration thresholds at E=2,5,7,13 for 2,3,4,5 simultaneous rows and exact shared-lift witnesses at the next budgets. Use complete joint terminal sets in consecutive phase transitions, carrying the common dyadic lift and ternary residue constraints forward; do not combine independent pair witnesses.
+2. Apply three-row packing at the actual alternating reset residues. Width<=32 triples at E<=5 cannot last 28 steps with a common count and distinct endpoints. Seek stronger bounds for the specific reset output gaps and coherent valley constraints, including a forced synchronized cluster or a uniform relation between row count and zero-state viability.
+3. Keep the passing Lean checkpoint intact; formalize the determinant update and finite zero reachability when a build can be checked. No general cycle exclusion or fixed-seed descent proof; the manuscript remains unchanged.
+
 ## After sparse pair clocks and alternating reset transport (15 December 2026)
 
 1. [Sparse pair clocks](Sparse-pair-clock.md) proves the nonzero shifted-determinant barrier and terminating exact pair automaton for <=2 evens per path, giving l<16(log2(d+9)+1). Extend to consecutive triples or five ranks with ONE shared dyadic lift and actual adjacent-boundary compatibility, not Cartesian products of pair reachability sets.
