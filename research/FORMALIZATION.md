@@ -23,7 +23,7 @@ The hourly automation now performs formalization and audit, not discovery.
 
 ## Reproducible baseline and current candidate
 
-Last confirmed successful source checkpoint:
+Pre-sprint successful source checkpoint:
 [bc13ec4d0c99f0d2a5a9aace9c8fc0a9f948948f](https://github.com/h2ocoder/colored-carry-geometry/commit/bc13ec4d0c99f0d2a5a9aace9c8fc0a9f948948f),
 [actual CI job log](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49645137935/job/152902375217).
 The logs were retrieved again in this sprint: 1219 build jobs succeeded;
@@ -33,16 +33,15 @@ of separately verified research claims. Lint is not a substitute for the axiom
 audit. At the verified pre-sprint head `170929d76889713b5aa38062424c3356d73ebbd3`, the branch was 104 commits ahead of the checkpoint with no reported changes to lean/, paper/, or .github/. Local Lean/lake unavailable in the scratch environment; rely on actual GitHub Actions.
 
 Verified pre-sprint HEAD: `170929d76889713b5aa38062424c3356d73ebbd3`.
-Candidate [95642b62f471568c143860b75f7f628bb2d672ec](https://github.com/h2ocoder/colored-carry-geometry/commit/95642b62f471568c143860b75f7f628bb2d672ec):
+New successful checkpoint [95642b62f471568c143860b75f7f628bb2d672ec](https://github.com/h2ocoder/colored-carry-geometry/commit/95642b62f471568c143860b75f7f628bb2d672ec):
 five declarations in `lean/ColoredCarry/EvenCharge.lean` (see below).
 [CI run 49814655607](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49814655607)
-was in progress when checked. **PENDING; no new kernel verification yet.**
-Do not start another Lean patch until the actual run is checked.
+completed successfully. [Actual job log](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49814655607/job/153480595780) confirms 1219 build jobs, 1530 audited declarations, and all five named declarations below depend only on propext, Classical.choice, Quot.sound. **VERIFIED** at this exact commit. Subsequent documentation-only commits do not change Lean sources. Next patch may proceed in the next formalization run.
 
 
 ### Source coverage check
 
-At candidate commit `95642b62f471568c143860b75f7f628bb2d672ec` the Lean directory inventory contains exactly 48 .lean files; all 48 are directly imported by ColoredCarry.lean, no missing/orphan modules. All 48 source files were fetched and scanned for explicit axiom/constant declarations and sorry/admit text. The only three hits were explanatory comments in CompanionBound, ParityCoding and TotientBound. This lexical scan is not a kernel check (macros/generated declarations can evade lexical checks). The baseline actual axiom audit is authoritative; candidate CI remains in progress as of the last check. The log endpoint for job 153480595780 was not yet available (404 while running).
+At candidate commit `95642b62f471568c143860b75f7f628bb2d672ec` the Lean directory inventory contains exactly 48 .lean files; all 48 are directly imported by ColoredCarry.lean, no missing/orphan modules. All 48 source files were fetched and scanned for explicit axiom/constant declarations and sorry/admit text. The only three hits were explanatory comments in CompanionBound, ParityCoding and TotientBound. This lexical scan is not a kernel check (macros/generated declarations can evade lexical checks). The baseline actual axiom audit is authoritative; candidate CI initially returned 404 for logs mid-run, then completed successfully and actual logs were retrieved.
 
 ## Claim/dependency audit: first batch
 
@@ -57,9 +56,9 @@ CI pending; E = external analytic theorem dependency; U = unreviewed.
 | A closed modular walk at its own positive D iff there is a positive integral return with prescribed word | ResonantClosure | positive odd count; specified length need not be least period | V: `closed_iff_cycle`, `closed_iff_dvd`, `quotient_realizes` |
 | Exact carry displacement C=D*x+2^n(y-x) for a realized parity word | EndpointDefect | actual parity realization | V: `carry_displacement` |
 | Shifted carry E=C+D and its cycle equation | EvenCharge | actual return for cycle statement | V: `evenCharge_eq`, `cycle_evenCharge` |
-| E>=0, E+2^n<=3^n, E>0 given an even-input witness | Ordinary-time-prime-spacing §1 | all-odd arcs have E=0 | C: `evenCharge_nonneg`, `evenCharge_bound`, `evenCharge_pos` |
-| 2^n(y+1)=3^s(x+1)+E for an actual realized arc | Ordinary-time-prime-spacing §1 | verified prefix numerator and E=C+D | C: `evenCharge_endpoint` |
-| Common divisor m of x+1 and y+1 is <=3^n-2^n when at least one even input | Ordinary-time-prime-spacing §1 | previous candidates and Int.le_of_dvd; no pure-odd assertion | C: `evenCharge_common_bound` |
+| E>=0, E+2^n<=3^n, E>0 given an even-input witness | Ordinary-time-prime-spacing §1 | all-odd arcs have E=0 | V (new checkpoint): `evenCharge_nonneg`, `evenCharge_bound`, `evenCharge_pos` |
+| 2^n(y+1)=3^s(x+1)+E for an actual realized arc | Ordinary-time-prime-spacing §1 | verified prefix numerator and E=C+D | V (new checkpoint): `evenCharge_endpoint` |
+| Common divisor m of x+1 and y+1 is <=3^n-2^n when at least one even input | Ordinary-time-prime-spacing §1 | previous candidates and Int.le_of_dvd; no pure-odd assertion | V (new checkpoint): `evenCharge_common_bound` |
 | Marked gap N>delta log2(X)/(log2 3+delta), disjoint-gap density and short-tail bound | Ordinary-time-prime-spacing §§1–3 | common divisor bound, log monotonicity, X_j>=X_i/2^N, marked gap accounting, separate cyclic/open endpoints | P, finite arithmetic reviewed; not kernel verified |
 | T=A/n tends to infinity | Global-peak-novelty §1 | fixed-R Evertse estimate from Peak-rough-separation; order of limits essential | E; not formalized |
 | Height-weighted adaptive prime mass, exact Mersenne overlap, novelty limit | Global-peak-novelty §§2–3 | spacing, finite layer integration, exact h/d peak equation, T->infty for limit | P/E; finite algebra reviewed; no new Lean proof |
@@ -369,7 +368,7 @@ No inference from a filename is made.
 | [Open-window-charge.md](Open-window-charge.md) | U — not independently audited in this sprint |
 | [Orbit-fingerprint.md](Orbit-fingerprint.md) | U — not independently audited in this sprint |
 | [Ordered-sums.md](Ordered-sums.md) | U — not independently audited in this sprint |
-| [Ordinary-time-prime-spacing.md](Ordinary-time-prime-spacing.md) | First-pass elementary arithmetic reviewed; five Lean candidates submitted; density proof not formalized. |
+| [Ordinary-time-prime-spacing.md](Ordinary-time-prime-spacing.md) | First-pass elementary arithmetic reviewed; five Lean declarations passed build and axiom audit; density proof not formalized. |
 | [Overlapping-mismatches.md](Overlapping-mismatches.md) | U — not independently audited in this sprint |
 | [Pade-height-cap.md](Pade-height-cap.md) | U — not independently audited in this sprint |
 | [Pair-entropy-gap.md](Pair-entropy-gap.md) | U — not independently audited in this sprint |
