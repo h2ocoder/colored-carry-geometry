@@ -1,0 +1,60 @@
+{
+  "paths": 1190,
+  "arcs": 13101,
+  "pairs": 312580,
+  "blocks": 39920,
+  "exclusiveChecks": 142988,
+  "cutChecks": 39920,
+  "partitions": 11900,
+  "crtWitnesses": [
+    {
+      "K": 8,
+      "primeLags": 2,
+      "seedBits": 42,
+      "deficitLowerBits": 31,
+      "elapsed": 24,
+      "actualDeficitBits": 34
+    },
+    {
+      "K": 16,
+      "primeLags": 4,
+      "seedBits": 102,
+      "deficitLowerBits": 158,
+      "elapsed": 48,
+      "actualDeficitBits": 190
+    },
+    {
+      "K": 32,
+      "primeLags": 6,
+      "seedBits": 226,
+      "deficitLowerBits": 467,
+      "elapsed": 96,
+      "actualDeficitBits": 505
+    },
+    {
+      "K": 64,
+      "primeLags": 11,
+      "seedBits": 698,
+      "deficitLowerBits": 1864,
+      "elapsed": 192,
+      "actualDeficitBits": 1986
+    },
+    {
+      "K": 96,
+      "primeLags": 15,
+      "seedBits": 1327,
+      "deficitLowerBits": 4057,
+      "elapsed": 288,
+      "actualDeficitBits": 4423
+    },
+    {
+      "K": 128,
+      "primeLags": 18,
+      "seedBits": 1972,
+      "deficitLowerBits": 6354,
+      "elapsed": 384,
+      "actualDeficitBits": 6832
+    }
+  ],
+  "replayedWitnessSteps": 1032
+}
