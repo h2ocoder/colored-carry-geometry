@@ -473,3 +473,29 @@ or a long single-line example with prescribed convergent counts.
   $2^N-3^s$, study simultaneous cancellation at primes dividing
   that specific denominator, particularly when their orders vary
   with the counts. Any fixed set of local tests leaves this free.
+
+## December 16 · Cancellation at the actual return denominator
+
+* [Two-sided phase bound](Denominator-phase.md). A primitive integer
+  return needs at least $1.52\sqrt s-O(\log s)$ mismatched windows
+  on average over the inverse shifts, or $1.78\sqrt s-O_A(\log s)$
+  at fixed exponent cap. [Changing blocks](Successor-cancellation.md)
+  gives a separate range test even with unequal counts.
+  [Block boundaries](Rank-cyclotomic-converse.md#5-each-block-determines-both-integer-boundaries)
+  are uniquely decoded in an equal-count tiling. Section 6 allows
+  overlapping incoming arcs of positive drift.
+* [23 and 83](Denominator-83.md). Exactly 83 rational cycles at
+  mean $12/7$ have denominator dividing 1909, counting all least
+  periods. Every one retains 83. The equality is unique even for
+  arbitrary divisors through $D^{2/3}$. This post hoc statistic
+  gives no prime-index mechanism.
+* [One swap](Denominator-switch.md) changes 2,596,328 denominator
+  bits to 47,203,839 with the same integer exterior and real error
+  below $2^{-116}$. [Intermediate levels](Rank-cyclotomic-mask.md)
+  can all cancel. [Prescribed divisors](Rank-packet.md) can coexist
+  with high ranks and marked residues. All are rational examples.
+* **Gap and next target.** Dense mismatches remain uncontrolled.
+  At a high phase level, combine the two actual odd residues from
+  the neighboring mismatch gaps, keeping their signs and offsets.
+  Test whether simultaneous agreement forces a repeated integer
+  boundary even when neither gap alone determines its endpoints.
