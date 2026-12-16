@@ -95,3 +95,24 @@ Next isolate the freedom supplied by the long initial run. Under
 the three test, count how many non-single children must interrupt
 it in alternating dyadic bands. For the capped case the outstanding
 question is still canonical zero lifts, not just interval survival.
+
+## 16 December · Capped zero lifts and nearby rational cycles
+
+* [Switch proof](Drop-switch-lifts.md) answers the local question.
+  Even with the cap, $S$ last and $p=1,2$, there are arbitrarily
+  long runs of canonical zero lifts. Paired placement swaps keep
+  both moduli fixed. Their binary and ternary shifts have different
+  multipliers, giving a Fourier bound on their sum. The
+  [checker](../experiments/drop_switch_lifts.py) verifies four zero
+  lifts from cuts 666 to 670 and a strict interval of slopes.
+* [Close completions](Drop-close-completions.md) give genuine
+  nonintegral rational cycles obeying both avoidance rules and
+  within $2^{-\lfloor m^{1/41}\rfloor}$ of the surviving integer.
+  Counts are selected after the exterior. The decoder agrees through
+  the exposed layers and a subsequent binary mismatch is deliberate.
+
+Next seek a bound relative to $\log m$ or the total depth, not a
+constant. In particular, can the least representative be smaller
+than $M_D^{1-\epsilon}$ infinitely often for fixed $\epsilon>0$?
+The Fourier estimate only supplies a polynomial saving in $D$
+against an exponential modulus. Exact integer closure remains open.
