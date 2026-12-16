@@ -1,0 +1,58 @@
+{
+  "multi_run_trace_checks": 40000,
+  "trace_terms": 240000,
+  "nonempty_subsum_checks": 676000,
+  "mersenne_quotient_checks": 32640,
+  "ratios": [
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      6
+    ]
+  ],
+  "peak_count": 83334,
+  "distinct_signatures": 76245,
+  "collision_pair_checks": 7089,
+  "merging_groups": 6944,
+  "reversing_groups": 145,
+  "collision_examples": {
+    "merge": [
+      14,
+      26,
+      44,
+      26,
+      [
+        5,
+        1,
+        4
+      ]
+    ],
+    "reverse": [
+      248,
+      242,
+      2240,
+      80,
+      [
+        83,
+        1,
+        8
+      ]
+    ]
+  },
+  "constructed_witnesses": 2645,
+  "replayed_steps": 357012,
+  "matching_continuations_that_merge": 375,
+  "largest_constructed_core_bits": 136,
+  "seeds": 19999,
+  "peak_visits": 303174,
+  "same_core_return_visits": 33763,
+  "actual_signature_repeats": 0,
+  "actual_repeat_examples": [],
+  "consecutive_signature_checks": 263275,
+  "max_steps": 176,
+  "packing_checks": 19914
+}
+all assertions passed

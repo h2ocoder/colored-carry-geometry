@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After peak core clocks and prime-support escape (16 December 2026)
+
+1. [Peak core clocks](Peak-core-clocks.md) gives a complete same-length two-peak core signature collision classification (merge or factor-nine/factor-one-third reversal), forbids repeating two consecutive signatures on one nonrepeating orbit, and gives the exact disjoint peak-width diversity budget. Seek a forced repeated signature or improved joint signature caps from actual coherent valleys, not independent peak lifts.
+2. The nondegenerate normalized multi-peak trace and ESS uniform count force fixed-S-smooth peak density zero on any divergent individual orbit, Omega(log K) adaptive prime alphabet for a positive-density subset, and Omega(sqrt(K)) core labels on such subsets. Try quantitative upper bounds on prime incidence/size at actual low valleys or near the least positive seed, especially a growing-dimension replacement for the huge fixed-R constants. Distinguish peak-index density from ordinary-time density; prime diversity alone does not contradict growth.
+3. Preserve the passing Lean checkpoint and manuscript; formalize the single peak affine identity, dyadic distinct-valuation nonvanishing, and finite Mersenne classification when the build is checkable. External ESS theorem remains an explicit paper input. Both scalar questions remain open.
+
 ## After critical zero returns (16 December 2026)
 
 1. [Critical zero returns](Critical-zero-returns.md) refutes universal local fixed-width synchronization exclusion at the critical density for two and three rows, even with distinct states and bounded (large) bands and fixed endpoint widths. Do not extrapolate the sparse-clock caps to this regime. The explicit mechanical-padded families strictly descend on each distinct row, so they do not close or provide divergent fixed seeds.
