@@ -90,12 +90,37 @@ Lean statement, not the entire manuscript theorem when only a bridge is proved.
 | thm:product: complementary infinite parity rational scalars x,y in Q∩Z_2 both eventually periodic | `ColoredCarry.complementary_product_drop` for odd denominators q,r and numerator magnitudes exceeding respective |q|,|r|; `ColoredCarry.complementary_one_periodic`, `ColoredCarry.complementary_both_periodic` with opposite numerator parity at every index | V for discrete theorem with odd fixed denominator; P for explicit Q∩Z_2 coordinate transport. Does not assert existence of rational complement |
 | thm:s4: permutations preserving all rational-coordinate points exactly those fixing zero; each other permutation sends an actual Eisenstein integer to a nonrational coordinate | `ColoredCarry.expanding_line_not_periodic` for (a,−1−a), a>0; complementary_both_periodic | P for full four-symbol coding, Weyl actions and coordinate transport; global result is disjunctive, not positive scalar irrationality |
 | thm:pairinteger: infinite opposite parity integer pairs exactly (0,−1),(−1,0),(1,2),(2,1) | `ColoredCarry.integral_complementary_iff` with all-index opposite parity iff SpecialPair | V at exact checkpoint (definition of SpecialPair gives list) |
-| thm:pairinteger finite clause: nonspecial nonzero x,y with L opposite-parity steps, j=floor(L/2), 6^j ≤ |xy|5^j | `ColoredCarry.special_predecessor`, `ColoredCarry.integral_complement_two_step` prove two-step product contraction and prevent entry into special set | P for explicit finite exponent inequality wrapper; infinite classification already V. Nonzero premise essential |
+| thm:pairinteger finite clause: nonspecial nonzero x,y with L opposite-parity steps, j=floor(L/2), 6^j ≤ |xy|5^j | `ColoredCarry.special_predecessor`, `ColoredCarry.integral_complement_two_step` prove two-step product contraction and prevent entry into special set | C (483af5e) for exact finite exponent inequality wrapper; infinite classification already V. Nonzero premise essential |
 
 The latter table is a first mapping of exact manuscript claims, not an
 independent certification of the p-adic/analytic proofs. No manuscript
 content was removed or modified.
 
+
+
+### 16 December 2026 — finite complementary-prefix obstruction and manuscript coverage
+
+Re-read actual [job 153485295674](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49815988138/job/153485295674): 1,219 successful build jobs, 1,538 declarations under the root within propext, Classical.choice, Quot.sound; all three closing-displacement declarations printed permitted axioms. Comparison from e44fd66 to starting head 071d9513370a4baaa8d792d463655c428c5c590a shows only three research Markdown files changed; no Lean, workflow or manuscript changes. The local scratch container in this run does not retain the interactive Lean installation: lean/lake absent, git ls-remote failed DNS resolution. No local check claimed.
+
+[Candidate 483af5ed88e00103be67fa3a1db6e878cb8a3723](https://github.com/h2ocoder/colored-carry-geometry/commit/483af5ed88e00103be67fa3a1db6e878cb8a3723), [CI run 49828621895](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49828621895), pending. Adds two declarations in IntegralComplement.lean. No additional Lean edits until the actual build and audit are retrieved.
+
+| Exact statement / source | Dependencies and status |
+|---|---|
+| For integers x,y nonzero and not SpecialPair, opposite parity at indices i<2j implies 6^j ≤ (abs x abs y)5^j | C: ColoredCarry.integral_complement_prefix_product; special_predecessor, integral_complement_two_step, orbit_ne_zero, induction and Nat inequalities |
+| Same hypotheses with opposite parity at indices i<L imply 6^(L/2) ≤ (abs x abs y)5^(L/2), division in Nat | C: ColoredCarry.integral_complement_finite_prefix; exact finite clause of manuscript thm:pairinteger, previous candidate; no parity at the last endpoint required |
+
+Additional manuscript statement coverage (read the theorem and proof, matched finite declarations at e44fd66; no new certification of unformalized claims):
+
+| Manuscript label / exact scope | Lean coverage and remaining dependencies |
+|---|---|
+| thm:triangle: fixed binary word with s>0, each coloring has distinct rational periodic candidate ((A-G)+(B-G)ω)/D, in convex hull of (H/D) times 1,ω,ω²; integral iff A≡B≡G mod abs D; vertex/edge/interior corresponds to 1/2/3 colors; boundary integrality implies D divides H; axis periodic point is vertex | P; Entropy.step_equations provides only bounded local coordinate errors, not exact labeled vector carry or its converse. Need F4 parity coding, first-differing valuation, convex geometry, integral certificate, axis transport. |
+| thm:pol: signs of (2a-b)(a-2b)(a+b) preserved when nonzero; nonzero neutral point eventually negative; three axes a=0,b=0,a=b completely invariant | P; explicit integer parity cases and neutral-line halving termination need declarations. Entropy.step_equations is weaker than the correlated correction bounds for all six forms. Origin exception essential. |
+| thm:lifts: scalar prefix of k steps, s odd, no-third-color splits a exactly residues −3^(−s) sum of selected weights mod 2^k, 2^s distinct residues, positive splits 1≤a≤n−1 | P; scalar PrefixGap not a colored lift theorem. Need vector endpoint realization, exact scalar projection, subset-sum valuation injectivity, invertibility of 3 mod 2^k and positivity. |
+| thm:sparse first clause: q positive odd, Q≥q, finite integer S in abs x<Q32^h with T_q^(5h) injective on S, card S≤4Q27^h+2Q29^h | V: ColoredCarry.scalar_sparse, exact finite set statement, actually stronger signed odd q with abs q≤Q. |
+| thm:sparse second clause: sum of reciprocal abs x over abs x≥Q in any finite distinct-input segment or finite set of periodic points ≤1824 | V for ColoredCarry.reciprocal_bound with ShiftBound and all abs x≥Q, ShiftBound.subset and segment_shift for distinct segments. P for explicit periodic-set ShiftBound wrapper and full filtered-sum theorem as printed. The bound does not require an invariant finite set of all orbit points. |
+| thm:precision: a>0, q,r positive odd, first L bits of two numerator orbits match line U^i(a) and its complement; 1≤m≤L and 2^(L−m)>U^m(a)−a; n=m−1; B_q(n)=product_{j=1}^n(1+q/(3(2ceil(j/2)−1))); abs(xy)≥(4/3)^n/(B_q(n)B_r(n)), n<60 max(abs x,abs y,q,r) | V for ColoredCarry.line_prefix_no_repeat (finite parity obstruction), and scalar numerator one-step bounds. P for distinct signed odd-magnitude ranking, corrected product, binomial estimate and final explicit 60 bound; no full theorem name. Positive a and strict precision inequality essential. |
+
+Review note: the finite complementary inequality uses the product at time 2 floor(L/2), not a required parity at time L. The candidate preserves the exact manuscript hypotheses. Manuscript and main remain unchanged; no discovery research.
 
 ## Claim/dependency audit: first batch
 
