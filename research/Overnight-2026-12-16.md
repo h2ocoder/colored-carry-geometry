@@ -159,3 +159,25 @@ Next test the role of the count budget. Can one force the drift
 interval hit with $q$ only a small power of $m$ or when $n/q$
 must be a convergent? The new construction uses much larger counts
 and does not decide exact integer compatibility.
+
+## 16 December · Prescribed counts and near-full rank
+
+* [One branching root](Drop-convergent-branch.md) permits unbounded
+  canonical zero runs **for every sufficiently large upper convergent**
+  with $q\ll m\ll q^{40}$. At the next step the modular and real
+  choices can be forced apart. The [exact checker](../experiments/drop_convergent_branch.py)
+  verifies two 4,751-bit candidates, including a CRT-only placement 1
+  versus a hull-only placement 4. Rational completions can be
+  exponentially close. This result retains the two and three tests,
+  without the earlier simultaneous five-prime and pairwise guarantees.
+* [Weighted rank](Drop-weighted-rank.md) forces rank greater than
+  $L-\log_2 L$ on the difference matrix for $6L$ paired choices
+  with starting value at most $2^{59L}$, $L>1$. Longer runs force
+  full column rank. The [checker](../experiments/drop_weighted_rank.py)
+  verifies a rank-57 exclusion without repeated 64-level windows.
+
+Next try the prescribed-convergent question on a **single line**.
+The whole side child supplied many digits at bounded gain. Without it,
+a deep switch changes the real target on the scale of the remaining
+width. Seek a joint constraint on the high-rank schedules using
+the backward recurrence. No integer closure or general exclusion follows.
