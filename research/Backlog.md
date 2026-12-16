@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After global height-weighted peak novelty (16 December 2026)
+
+1. [Global peak novelty](Global-peak-novelty.md) removes the positive-B premise for an aggregate arithmetic restriction: T=sum log2 shifted peaks / elapsed steps tends to infinity; adaptive prime smooth mass is o(total height) for k=o(T/(1+ln T)); exact consecutive shared rough gcds cost at most the total even-clock budget. Consequently cumulative symmetric prime novelty per step diverges, normalized by total peak height it tends to 2. This is not scalar growth or descent.
+2. Find a fixed-seed or exact-cycle upper bound on renewal, or exploit the Mersenne overlap divisibility for nonadjacent correlated peak arcs. Repeated expanding finite lifts already refute a universal bound independent of seed; do not assert a contradiction from novelty alone. The earlier positive-B forcing versus low-B dichotomy remains open for closure-weighted mass.
+3. Keep existing Lean checkpoint intact; formalize the adjacent gcd identity and finite disjoint-gap accounting when a build and axiom audit can be checked. No new verified Lean result, manuscript unchanged.
+
 ## After reciprocal-weighted adaptive prime mass (16 December 2026)
 
 1. [Reciprocal prime mass](Reciprocal-prime-mass.md) charges whole odd groups at most once in the actual cycle correction and gives a uniform adaptive alphabet budget. The ordinary-time long-run obstruction does not obstruct normalized reciprocal mass, but m*Lambda/n may tend to zero; do not normalize by Lambda without controlling this denominator.
