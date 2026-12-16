@@ -23,7 +23,21 @@ L=lcm(*(x.denominator for x in centers.values()))
 c={w:int(L*z) for w,z in centers.items()}
 B=max(abs(i-j) for i in c.values() for j in c.values())
 rng=Random(45123)
-trials=20000;bits=0;deleted=0;min_ratio=None;max_ratio=Fraction(0)
+trials=20000;bits=0;deleted=0;min_ratio=None;max_ratio=Fraction(0); prime_choices=0; max_prime_ratio=Fraction(0)
+S={2,3,5,7,11,13}
+for z in c.values():
+    for t in c.values():
+        n=abs(z-t)
+        if not n: continue
+        d=2
+        while d*d<=n:
+            while n%d==0: S.add(d); n//=d
+            d+=1
+        if n>1: S.add(n)
+def rough(v):
+    v=abs(v)
+    for p in S: v//=p**vp(v,p)
+    return v
 for _ in range(trials):
     r=rng.randint(1,7)
     blocks=[(rng.choice(D),rng.randint(1,15)) for j in range(r)]
@@ -59,9 +73,20 @@ for _ in range(trials):
     # The two rational budget expressions differ by at most the dominance factor.
     assert ratio2/ratio==Fraction(A,Z)
     max_ratio=max(max_ratio,ratio,ratio2)
+    # At each fixed extra prime choose the larger endpoint valuation.
+    extra=S-{2,3}; T={2}|{p for p in extra if vp(Y,p)>vp(X,p)}
+    prime_factor=prod(p**max(vp(X,p),vp(Y,p)) for p in extra)
+    vals=[A,*terms]
+    local=Fraction(prod(rough(v) for v in vals))
+    for p in T: local*=Fraction(p**min(vp(v,p) for v in vals),p**vp(Z,p))
+    assert local<=Fraction(X,prod(qs)*cross*prime_factor)
+    assert all(rough(t)==1 for t in terms)
+    prime_choices+=len(extra)
+    max_prime_ratio=max(max_prime_ratio,ratio*prime_factor)
 print('templates:',D,'L=',L,'centers:',centers)
 print('windows:',trials,'verified parity steps:',bits,'zero subsums removed:',deleted)
 print('largest exact budget-to-height ratio:',max_ratio)
+print('fixed extra-prime choices:',prime_choices,'S=',sorted(S),'max prime-weighted ratio:',max_prime_ratio)
 # A literal sharp one-chunk family.
 for k in range(1,1001):
     x=2**k-1;y=3**k-1
