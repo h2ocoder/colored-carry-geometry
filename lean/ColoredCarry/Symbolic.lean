@@ -345,4 +345,81 @@ theorem twoColor_positive_return_nontrivial (w : List CarryColor) (x : Point)
 #print axioms twoColor_return_projection
 #print axioms twoColor_positive_return_nontrivial
 
+
+/-! Rotation by omega in the integer basis (1, omega).
+This transports the exact colored branch and word equations without
+using an analytic representation of Eisenstein integers. -/
+
+def carryRotatePoint (z : Point) : Point := (-z.2,z.1-z.2)
+
+def carryRotateColor : CarryColor → CarryColor
+  | .zero => .zero
+  | .one => .omega
+  | .omega => .omegaSq
+  | .omegaSq => .one
+
+theorem carryRotate_point_cube (z : Point) :
+    carryRotatePoint (carryRotatePoint (carryRotatePoint z)) = z := by
+  rcases z with ⟨a,b⟩
+  apply Prod.ext <;> simp [carryRotatePoint] <;> omega
+
+theorem carryRotate_branch (c : CarryColor) (x y : Point)
+    (h : colorOf x = c ∧ step x = y) :
+    colorOf (carryRotatePoint x) = carryRotateColor c ∧
+      step (carryRotatePoint x) = carryRotatePoint y := by
+  have he := (colored_branch_iff c x y).mpr h
+  apply (colored_branch_iff (carryRotateColor c)
+    (carryRotatePoint x) (carryRotatePoint y)).mp
+  rcases x with ⟨a,b⟩
+  rcases y with ⟨u,v⟩
+  obtain ⟨h₁,h₂⟩ := he
+  cases c <;> constructor <;>
+    simp [carryRotatePoint,carryRotateColor,colorMul,colorCorrection] at h₁ h₂ ⊢ <;>
+    omega
+
+theorem carryRotate_step (x : Point) :
+    step (carryRotatePoint x) = carryRotatePoint (step x) :=
+  (carryRotate_branch (colorOf x) x (step x) ⟨rfl,rfl⟩).2
+
+theorem carryRotate_follows (w : List CarryColor) (x y : Point)
+    (h : coloredFollows w x y) :
+    coloredFollows (w.map carryRotateColor) (carryRotatePoint x) (carryRotatePoint y) := by
+  induction w generalizing x with
+  | nil =>
+    change x = y at h
+    exact congrArg carryRotatePoint h
+  | cons c w ih =>
+    have hr := carryRotate_branch c x (step x) ⟨h.1,rfl⟩
+    change colorOf (carryRotatePoint x) = carryRotateColor c ∧
+      coloredFollows (w.map carryRotateColor) (step (carryRotatePoint x)) (carryRotatePoint y)
+    refine ⟨hr.1,?_⟩
+    rw [hr.2]
+    exact ih (step x) h.2
+
+theorem carryRotate_scale (w : List CarryColor) :
+    colorScale (w.map carryRotateColor) = colorScale w := by
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    cases c <;> simp [List.map_cons,carryRotateColor,colorScale,colorMul,ih]
+
+theorem carryRotate_denom (w : List CarryColor) :
+    colorDenom (w.map carryRotateColor) = colorDenom w := by
+  simp [colorDenom,carryRotate_scale]
+
+theorem carryRotate_weight (w : List CarryColor) :
+    colorWeightSum (w.map carryRotateColor) = colorWeightSum w := by
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    cases c <;> simp [List.map_cons,carryRotateColor,colorWeightSum,carryRotate_scale,ih]
+
+#print axioms carryRotate_point_cube
+#print axioms carryRotate_branch
+#print axioms carryRotate_step
+#print axioms carryRotate_follows
+#print axioms carryRotate_scale
+#print axioms carryRotate_denom
+#print axioms carryRotate_weight
+
 end ColoredCarry
