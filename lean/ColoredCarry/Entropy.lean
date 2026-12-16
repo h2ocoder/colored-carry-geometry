@@ -569,4 +569,116 @@ theorem colored_follows_endpoint (w : List CarryColor) (x y : Point)
 #print axioms colored_affine_iff
 #print axioms colored_follows_endpoint
 
+
+/-! Integer arithmetic of the carry triangle (manuscript thm:triangle).
+The mass recursion uses precisely the suffix scale of the weight at
+the current position. Convex geometry and finite counting are separate. -/
+
+def colorMass (c : CarryColor) : List CarryColor → ℤ
+  | [] => 0
+  | d :: w => (if d = c then colorScale w else 0) + 2 * colorMass c w
+
+theorem colorMass_nonneg (c : CarryColor) (w : List CarryColor) :
+    0 ≤ colorMass c w := by
+  induction w with
+  | nil => simp [colorMass]
+  | cons d w ih =>
+    have hp : 0 < colorScale w := by rw [colorScale_eq]; positivity
+    rw [colorMass]
+    split <;> omega
+
+/-- The two carry coordinates are exactly the differences of the three
+labeled sums. Zero symbols contribute to neither side. -/
+theorem colorCarry_partition (w : List CarryColor) :
+    (colorCarry w).1 = colorMass .one w - colorMass .omegaSq w ∧
+    (colorCarry w).2 = colorMass .omega w - colorMass .omegaSq w := by
+  induction w with
+  | nil => simp [colorCarry,colorMass]
+  | cons c w ih =>
+    cases c <;> simp [colorCarry,colorMass,colorCorrection,ih.1,ih.2] <;> ring
+
+private theorem color_head_unique (a b : ℤ) (ha : a % 2 = 1) (hb : b % 2 = 1)
+    (c d : CarryColor) (p q : Point)
+    (h₁ : a*(colorCorrection c).1+2*p.1 = b*(colorCorrection d).1+2*q.1)
+    (h₂ : a*(colorCorrection c).2+2*p.2 = b*(colorCorrection d).2+2*q.2) :
+    c = d := by
+  cases c <;> cases d <;> simp [colorCorrection] at h₁ h₂ ⊢ <;> omega
+
+/-- Same length and homogeneous multiplier suffice for carry injectivity,
+in particular for all colorings of a fixed binary itinerary. -/
+theorem colorCarry_inj (w v : List CarryColor) (hl : w.length = v.length)
+    (hs : colorScale w = colorScale v) (hc : colorCarry w = colorCarry v) :
+    w = v := by
+  induction w generalizing v with
+  | nil =>
+    cases v with
+    | nil => rfl
+    | cons d v => simp at hl
+  | cons c w ih =>
+    cases v with
+    | nil => simp at hl
+    | cons d v =>
+      have h₁ := congrArg Prod.fst hc
+      have h₂ := congrArg Prod.snd hc
+      simp only [colorCarry,Prod.fst,Prod.snd] at h₁ h₂
+      have hh : c = d := color_head_unique (colorScale w) (colorScale v)
+        (colorScale_odd w) (colorScale_odd v) c d (colorCarry w) (colorCarry v) h₁ h₂
+      subst d
+      have hm : colorScale w = colorScale v := by
+        simp only [colorScale] at hs
+        cases c <;> simp [colorMul] at hs <;> omega
+      rw [hm] at h₁ h₂
+      have ht : colorCarry w = colorCarry v := Prod.ext (by omega) (by omega)
+      exact congrArg (List.cons c) (ih v (by simpa using hl) hm ht)
+
+def colorDenom (w : List CarryColor) : ℤ := (2:ℤ)^w.length - colorScale w
+
+theorem colorDenom_ne_zero (w : List CarryColor) (hw : w ≠ []) :
+    colorDenom w ≠ 0 := by
+  cases w with
+  | nil => exact (hw rfl).elim
+  | cons c w =>
+    have h := colorScale_odd (c::w)
+    unfold colorDenom
+    rw [List.length_cons,pow_succ]
+    omega
+
+/-- An integral return is equivalent to the two exact closing equations.
+This does not impose that the indicated return length is the least period. -/
+theorem colored_return_iff (w : List CarryColor) (x : Point) :
+    coloredFollows w x x ↔
+      colorDenom w*x.1 = (colorCarry w).1 ∧
+      colorDenom w*x.2 = (colorCarry w).2 := by
+  rw [← colored_affine_iff]
+  unfold coloredAffine colorDenom
+  simp only [sub_mul]
+  omega
+
+theorem colored_integral_return_iff (w : List CarryColor) :
+    (∃ x : Point, coloredFollows w x x) ↔
+      colorDenom w ∣ (colorCarry w).1 ∧ colorDenom w ∣ (colorCarry w).2 := by
+  constructor
+  · rintro ⟨x,hx⟩
+    obtain ⟨ha,hb⟩ := (colored_return_iff w x).mp hx
+    exact ⟨⟨x.1,ha.symm⟩,⟨x.2,hb.symm⟩⟩
+  · rintro ⟨⟨a,ha⟩,⟨b,hb⟩⟩
+    exact ⟨(a,b),(colored_return_iff w (a,b)).mpr ⟨ha.symm,hb.symm⟩⟩
+
+/-- The three partition sums agree modulo the signed denominator exactly
+when the word has an integral return. Signed divisibility is equivalent
+to divisibility by its absolute value. -/
+theorem colored_partition_return_iff (w : List CarryColor) :
+    (∃ x : Point, coloredFollows w x x) ↔
+      colorDenom w ∣ colorMass .one w - colorMass .omegaSq w ∧
+      colorDenom w ∣ colorMass .omega w - colorMass .omegaSq w := by
+  rw [colored_integral_return_iff,(colorCarry_partition w).1,(colorCarry_partition w).2]
+
+#print axioms colorMass_nonneg
+#print axioms colorCarry_partition
+#print axioms colorCarry_inj
+#print axioms colorDenom_ne_zero
+#print axioms colored_return_iff
+#print axioms colored_integral_return_iff
+#print axioms colored_partition_return_iff
+
 end ColoredCarry
