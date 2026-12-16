@@ -1,4 +1,6 @@
 import ColoredCarry.Entropy
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.FieldSimp
 
 /-! Keep a common odd denominator q, storing only the numerator pair. -/
 
@@ -50,5 +52,63 @@ theorem rational_subcritical_repeat {q : ℤ} (hq : q % 2 = 1) (z : Point)
 
 #print axioms numerator_equations
 #print axioms rational_subcritical_repeat
+
+
+/-! Rational coordinate closing candidates (manuscript thm:triangle).
+These are affine candidates, not a claim about all rational points under
+a separately defined 2-adic dynamical map. -/
+
+def coloredRationalCandidate (w : List CarryColor) : ℚ × ℚ :=
+  (((colorCarry w).1 : ℚ) / (colorDenom w : ℚ),
+   ((colorCarry w).2 : ℚ) / (colorDenom w : ℚ))
+
+theorem coloredRationalCandidate_closes (w : List CarryColor) (hw : w ≠ []) :
+    (colorDenom w : ℚ) * (coloredRationalCandidate w).1 = ((colorCarry w).1 : ℚ) ∧
+    (colorDenom w : ℚ) * (coloredRationalCandidate w).2 = ((colorCarry w).2 : ℚ) := by
+  have hd : (colorDenom w : ℚ) ≠ 0 := by
+    exact_mod_cast colorDenom_ne_zero w hw
+  constructor <;> simp only [coloredRationalCandidate, Prod.fst, Prod.snd] <;>
+    field_simp [hd] <;> ring
+
+/-- The rational solution of the two affine closing equations is unique
+for every nonempty word, regardless of the sign of the denominator. -/
+theorem coloredRationalCandidate_iff (w : List CarryColor) (hw : w ≠ [])
+    (x : ℚ × ℚ) :
+    x = coloredRationalCandidate w ↔
+      (colorDenom w : ℚ) * x.1 = ((colorCarry w).1 : ℚ) ∧
+      (colorDenom w : ℚ) * x.2 = ((colorCarry w).2 : ℚ) := by
+  have hd : (colorDenom w : ℚ) ≠ 0 := by
+    exact_mod_cast colorDenom_ne_zero w hw
+  obtain ⟨ha,hb⟩ := coloredRationalCandidate_closes w hw
+  constructor
+  · rintro rfl
+    exact ⟨ha,hb⟩
+  · rintro ⟨hx,hy⟩
+    exact Prod.ext (mul_left_cancel₀ hd (hx.trans ha.symm))
+      (mul_left_cancel₀ hd (hy.trans hb.symm))
+
+/-- In particular, distinct colorings of a fixed nonempty binary word
+give distinct rational candidates. Equal length and scale suffice. -/
+theorem coloredRationalCandidate_inj (w v : List CarryColor)
+    (hw : w ≠ []) (hl : w.length = v.length) (hs : colorScale w = colorScale v)
+    (hc : coloredRationalCandidate w = coloredRationalCandidate v) : w = v := by
+  have hv : v ≠ [] := by
+    intro he
+    subst v
+    cases w <;> simp_all
+  have hd : colorDenom w = colorDenom v := by
+    simp only [colorDenom,hl,hs]
+  obtain ⟨ha,hb⟩ := coloredRationalCandidate_closes w hw
+  obtain ⟨hva,hvb⟩ := coloredRationalCandidate_closes v hv
+  rw [← hd, ← hc] at hva hvb
+  have ea : (colorCarry w).1 = (colorCarry v).1 := by
+    exact_mod_cast ha.symm.trans hva
+  have eb : (colorCarry w).2 = (colorCarry v).2 := by
+    exact_mod_cast hb.symm.trans hvb
+  exact colorCarry_inj w v hl hs (Prod.ext ea eb)
+
+#print axioms coloredRationalCandidate_closes
+#print axioms coloredRationalCandidate_iff
+#print axioms coloredRationalCandidate_inj
 
 end ColoredCarry
