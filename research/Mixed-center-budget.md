@@ -48,7 +48,7 @@ Set P=product P_j, Q=product Q_j. Composition gives
 
     QY = A + sum_(j=0)^(t-2) C_j,
     A=PX,
-    C_j=(b_j-b_(j+1)) product_(i<=j) Q_i product_(i>j+1) P_i.
+    C_j=(b_j-b_(j+1)) product_(i<=j) Q_i product_(i>j) P_i.
 
 Every nonzero C_j is a signed S-unit. Adjacent chunks with identical
 center may be merged, even when the words differ; only the number
