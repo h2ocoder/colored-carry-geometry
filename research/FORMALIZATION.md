@@ -305,15 +305,30 @@ The cleared equality D*m=H determines the rational value H/D when D is nonzero (
 
 Re-read actual [job 153820559598](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49910073040/job/153820559598) at 3e1e331d7474b7496086e240b30879232a4d7a84: 1219 build jobs, 1833 audited declarations (+11 including generated declarations), all allowed axioms. Compared verified source to starting head e58e77d1af81bb4226dd93a45e155fff65493c0f: only STATUS and FORMALIZATION changed. Read root imports, Entropy, Symbolic, Parity, Rational, ResonantClosure, status/backlog and manuscript thm:triangle and cor:projection, unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9. Local lean/lake absent and direct GitHub DNS failed; no local build or standalone replay claimed.
 
-New [candidate f5354408e41f4900aa9b99d6de8afeaab9cee805](https://github.com/h2ocoder/colored-carry-geometry/commit/f5354408e41f4900aa9b99d6de8afeaab9cee805) appends three elementary theorems to Entropy.lean. [CI run 49916677899](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49916677899) in_progress at first query. **CANDIDATE, not verified.**
+New [candidate f5354408e41f4900aa9b99d6de8afeaab9cee805](https://github.com/h2ocoder/colored-carry-geometry/commit/f5354408e41f4900aa9b99d6de8afeaab9cee805) appends three elementary theorems to Entropy.lean. [CI run 49916677899](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49916677899) in_progress at first query. **VERIFIED** at f5354408e41f4900aa9b99d6de8afeaab9cee805: [actual job 153844125585](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49916677899/job/153844125585) confirms the exact checkout, 1219 build jobs and 1839 declarations audited under ColoredCarry, all within propext, Classical.choice, Quot.sound. All three named theorems printed only allowed axioms. Lint skipped; standalone replay not performed.
 
 | Exact statement | Source, dependencies and status |
 |---|---|
-| For every w, colorOddCount w>0 implies colorWeightSum w>0 | C: ColoredCarry.colorWeightSum_pos; manuscript eq:weights and thm:triangle nondegenerate total mass, colorMass_nonneg, colorMass_total, positive suffix scale, induction. No positivity for all-even words. |
-| For every nonempty w, coloredFollows w x x and coloredFollows w y y imply x=y | C: ColoredCarry.colored_return_unique; thm:triangle, colored_return_iff and colorDenom_ne_zero, integer cancellation. Empty word returns every point; not a rational existence proof. |
-| If w,v have equal length and scale and both return the same integer point x, then w=v | C: ColoredCarry.colored_return_word_unique; thm:triangle, equality of denominators, colored_return_iff, colorCarry_inj. This is the integral specialization, not yet rational candidate injectivity. |
+| For every w, colorOddCount w>0 implies colorWeightSum w>0 | V (f535440): ColoredCarry.colorWeightSum_pos; manuscript eq:weights and thm:triangle nondegenerate total mass, colorMass_nonneg, colorMass_total, positive suffix scale, induction. No positivity for all-even words. |
+| For every nonempty w, coloredFollows w x x and coloredFollows w y y imply x=y | V (f535440): ColoredCarry.colored_return_unique; thm:triangle, colored_return_iff and colorDenom_ne_zero, integer cancellation. Empty word returns every point; not a rational existence proof. |
+| If w,v have equal length and scale and both return the same integer point x, then w=v | V (f535440): ColoredCarry.colored_return_word_unique; thm:triangle, equality of denominators, colored_return_iff, colorCarry_inj. This is the integral specialization, not yet rational candidate injectivity. |
 
 Remaining triangle gaps: explicit indexed weights, rational quotient candidate uniqueness/distinctness, geometric barycentric and face identification, exact edge/interior counts. The two-color integer projection is verified in the recursive word formulation, with indexed H/D identification and infinite periodic block wrapper separate. No manuscript edits, no discovery. Check actual new build and audit before further Lean edits.
+
+
+### 16 December 2026 — rational affine candidate uniqueness
+
+Actual CI job [153844125585](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49916677899/job/153844125585) checked for f5354408e41f4900aa9b99d6de8afeaab9cee805: 1219 successful build jobs and 1839 audited declarations (+6, not six separate research theorems); all three names allowed. Comparison to starting head 6dea85584a3dc7f5beae26570bff7516fee69a42 shows only inventory/status changes. Root imports, Entropy, Rational, Symbolic, status/backlog and manuscript thm:triangle reviewed; manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 unchanged. Local lean/lake absent; actual git ls-remote failed DNS. No local compilation.
+
+New [candidate 16830e9b55c25bc06f8aae8526a783a70895e64a](https://github.com/h2ocoder/colored-carry-geometry/commit/16830e9b55c25bc06f8aae8526a783a70895e64a) in root-imported Rational.lean. **CANDIDATE**. Commit-specific push workflow lookup initially returned no runs; audit not yet available. Check again before any further Lean change.
+
+| Exact statement | Source, dependencies and status |
+|---|---|
+| Define q(w) in ℚ² by (C₁/D,C₂/D); for w nonempty, D q₁=C₁ and D q₂=C₂ | C: ColoredCarry.coloredRationalCandidate_closes; thm:triangle eq:point, colorDenom_ne_zero, integer-to-rational cast and field cancellation. D can have either sign. |
+| For nonempty w and x in ℚ², x=q(w) iff D x₁=C₁ and D x₂=C₂ | C: ColoredCarry.coloredRationalCandidate_iff; previous lemma, cancellation by nonzero D. Equations are exactly the affine closing equations; this is not a separately constructed rational dynamical system. |
+| If w nonempty, length(w)=length(v), scale(w)=scale(v), q(w)=q(v), then w=v | C: ColoredCarry.coloredRationalCandidate_inj; equal denominator, preceding closing theorem, injectivity of integer casts, colorCarry_inj. A fixed nonempty binary itinerary supplies equal length and scale; indexed weight and explicit binary projection wrappers remain outstanding. |
+
+Empty word excluded: D=0, C=0, so every rational coordinate pair solves the closing equations; division by zero in Lean does not recover this uniqueness. No assumptions of positivity of D, lattice integrality or convergence added. Rational coordinate representation does not yet establish the real convex hull or face classification. Next dependency: explicit indexed weights and barycentric formula with H>0, then exact geometric and counting clauses. Critical dimension and complementary product unchanged. Discovery paused; no main/manuscript changes.
 
 ## Claim/dependency audit: first batch
 
