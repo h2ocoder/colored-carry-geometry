@@ -425,3 +425,28 @@ or a long single-line example with prescribed convergent counts.
   nonzero edge directions constrain the scaled offset discrepancy.
   The free-size arguments do not address the shrinking cycle
   return interval. No cycle exclusion is claimed.
+
+## December 16 · Successor steps after the main merge
+
+* [Full polynomial](Successor-steps.md). The displacements at
+  22, 166 and 15766 coincide. This is a complete list for
+  twice a prime with prime index, using an explicit prime bound
+  and an exact sieve. Unrestricted completeness is verified
+  only through successor 2,000,000,000.
+* [First drops](Successor-phase.md). For the edge from $2x$
+  to $2x+1$, alignment before a drop makes the two paths from
+  $x$ and $2x+1$ identical one step apart. An exact parity
+  test gives $12.522\%<d<12.534\%$ for proportional landings
+  among odd $x$. Late alignments matter. No prime conditioning.
+* [Widths](Successor-width.md) and [rank loss](Successor-rank-loss.md).
+  The fixed-window valuation estimate allows unbounded halving
+  counts. At most three states in any fixed sufficiently large-valued
+  odd window coprime to six can have $R(z)\le z^{0.9}$, sharply.
+  There is no effective threshold or uniformity in window length.
+* [Contractions](Successor-ranks.md), [ties](Successor-equality.md),
+  [leaf edits](Successor-edits.md) and [Eisenstein patterns](Successor-lattice.md)
+  distinguish different kinds of agreement.
+* **Next target.** In (3) of the polynomial note, classify composite
+  indices $r$ compatible with both the tree identity and the numerical
+  gap. For the cycle problem, test whether a return forces a fourth
+  large rank loss at bounded separation. No such forcing is known.
