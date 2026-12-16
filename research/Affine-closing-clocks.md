@@ -11,7 +11,10 @@ the genuinely additive condition for a cycle.
 For a nonempty shortened binary word of n steps and s odd
 inputs, use the ordinary carry C: Q y=P x+C, Q=2^n, P=3^s.
 Assume D=Q-P>1 and put q=D/gcd(D,C). (D=1 has no denominator
-obstruction.) D is coprime to 6. The identical arguments work
+obstruction.) D is odd, and is coprime to 6 if s>0. For an
+all-even word (s=0), D may be divisible by 3; for instance n=2
+has D=3. The affine-order argument requires only that D is odd
+and Q is a unit modulo D. The identical arguments work
 for all-step shifted carries preserving q.
 
 For each k>=1 work modulo m=D^k. The full word defines an
@@ -49,7 +52,7 @@ translation:
 To prove this use A=1-D/Q and expand
     (1+A+...+A^(L-1))=sum_(j=1)^L binom(L,j)(A-1)^(j-1).
 For p|D, v_p(binom(L,j))>=v_p(L)-v_p(j) and
-(j-1)d-v_p(j)>=d for j>=2 since p>=5. Thus all terms
+(j-1)d-v_p(j)>=d for j>=2 since p is odd (v_p(j)<=j-2). Thus all terms
 other than j=1 vanish modulo D^k. The translation in
 (3) has order q. This supplies a factorization-free
 certificate: compose and power the affine word at any
