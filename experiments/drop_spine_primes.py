@@ -32,6 +32,19 @@ def convergent():
     print('Upper convergent verified. D modulo 25, 7 and 11 is 20, 2 and 9.')
 
 
+def infinite_family():
+    for modulus, period in ((25, 20), (7, 6), (11, 10)):
+        assert 60 % period == 0 and 2**period % modulus == 9**period % modulus == 1
+        assert (2**10-9**3) % modulus == 295 % modulus != 0
+    assert 295 % 5 == 0
+    # Coarse block lengths and the two decoding directions.
+    assert 8*8*2 >= 128 and (8*9+2)*17 <= 1600
+    assert 16*10 >= 128 and (16+7*9)*19 <= 1600
+    assert 20*128*5 >= 1600*(5+2)
+    assert 1600*(3000+2) < 5_000_000 and 20*64 == 1280
+    assert 3000 > 2*(1280+1)+4 and 64 > 24+4 and 24 > 20+1
+
+
 def choices(b, h):
     """h is the new, outer phase. Count matches on the two sides separately."""
     allowed = []
@@ -182,4 +195,5 @@ if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions.')
     convergent()
+    infinite_family()
     verify()

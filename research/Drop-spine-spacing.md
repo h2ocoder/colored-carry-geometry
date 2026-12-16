@@ -18,6 +18,13 @@ pair passes the size test. These returns fail integer closure.
 The distinction matters because genuine integer cycles could obey
 further restrictions that force a contradiction.
 
+The [prime calculation](Drop-spine-primes.md) pushes the example
+further. There are infinitely many rational cycles with exponential
+peak height and the spacing bound (1) below, on which no two
+distances to a common first-drop landing share **any** of the
+primes $2,3,5,7,11$. These use a wider choice of placements than
+the binary choices used to prove the theorem in §2.
+
 There is also a positive result. In the [changing-block proof](Drop-imperfect-repetitions.md)
 several starts can supply a separation even if no two have the
 required identical blocks. In particular the old 33 interior copies
@@ -370,8 +377,8 @@ for a fraction $1-o(1)$ of all choices. This holds simultaneously
 with (1). The unique minimum fixes the rotation and the $n-1$
 binary choices give distinct words, completing the theorem.
 
-The same estimate gives exponential scarcity at any fixed loss of
-denominator bits. For $0<\tau<1$ choose $J$ fixed with $J\tau>4$,
+The fraction of words losing any fixed positive fraction of
+denominator bits is exponentially small. For $0<\tau<1$ choose $J$ fixed with $J\tau>4$,
 and then $t=\lfloor c_\tau N\rfloor$ with $c_\tau>0$ small enough
 to have $t<n$ and $O(tJ^2)\le N$ in the lcm bound. If $J$ choices
 each gave $\log_2 h\le(1-\tau)N$, their gcd logarithms would sum
@@ -383,8 +390,10 @@ allows exceptions, which matter for the integer problem.
 
 * [Reading from both ends](Drop-spine-crt.md) places a lower
   bound of $2^{340}$ on any positive integer minimum consistent
-  with the first 21 layers of the binary-choice family. It also
-  gives bounds for trees with arbitrary deeper branching.
+  with the first 21 layers of the binary-choice family. When
+  there is only one line of complex blocks, an integer return
+  would require more than $2^{335}$ odd visits. With branching
+  allowed below these layers the bound is $2^{171}$.
 * [Looking at primes 5, 7 and 11](Drop-spine-primes.md) shows
   that the binary choices in §2 force a pair of distances
   divisible by five on any integer realization. Allowing more
