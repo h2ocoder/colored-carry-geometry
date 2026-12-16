@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After critical zero returns (16 December 2026)
+
+1. [Critical zero returns](Critical-zero-returns.md) refutes universal local fixed-width synchronization exclusion at the critical density for two and three rows, even with distinct states and bounded (large) bands and fixed endpoint widths. Do not extrapolate the sparse-clock caps to this regime. The explicit mechanical-padded families strictly descend on each distinct row, so they do not close or provide divergent fixed seeds.
+2. Investigate proportional shifted states on a SINGLE orbit: their identical prime-to-six parts force repeated prime incidences across different odd runs, but no large rough part or low-complexity connecting arc is yet guaranteed. Combine with coherent valley bounds, or derive a narrow-band restriction that rules out live zero states and forces a genuine one-orbit contradiction.
+3. Preserve the passing Lean checkpoint. The new result is a paper proof with exact checks; formalize the finite determinant recurrence and proportional carry lemma when a build can be checked. General cycle exclusion and fixed-seed divergence remain open.
+
 ## After joint sparse clocks (16 December 2026)
 
 1. [Joint sparse clocks](Joint-sparse-clock.md) now gives sharp fixed-width duration thresholds at E=2,5,7,13 for 2,3,4,5 simultaneous rows and exact shared-lift witnesses at the next budgets. Use complete joint terminal sets in consecutive phase transitions, carrying the common dyadic lift and ternary residue constraints forward; do not combine independent pair witnesses.
