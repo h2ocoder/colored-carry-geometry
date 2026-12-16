@@ -75,3 +75,23 @@ fixed? Investigate the dependence on the far end of the count sequence
 before trying to invoke the local-rule obstruction. A test that only
 establishes a unique candidate or a small surviving fraction leaves
 the critical exception unresolved.
+
+## 16 December · Uncapped exteriors and branching
+
+* [Uncapped lifts](Drop-uncapped-lifts.md) give arbitrarily many
+  consecutive **canonical** zero lifts after uniqueness, with one
+  fixed pair of counts per example. This relaxes the three test
+  and exponent cap at the root and tests an interval, not exact
+  realization. The checker verifies the compressed modular and
+  slope certificates at 1, 4 and 12 layers.
+* [Drift budget](Drop-branch-budget.md) bounds the total correction
+  above any height even without a cap or a three test, assuming
+  avoidance at two. For the capped pruned cases, integrating actual
+  starts in the remaining block improves the three arbitrary-interior
+  period exponents to 67, 105 and 227. Both new scripts and the
+  previous pruned and middle checks passed.
+
+Next isolate the freedom supplied by the long initial run. Under
+the three test, count how many non-single children must interrupt
+it in alternating dyadic bands. For the capped case the outstanding
+question is still canonical zero lifts, not just interval survival.
