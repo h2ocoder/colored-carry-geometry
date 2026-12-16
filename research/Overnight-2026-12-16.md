@@ -36,3 +36,42 @@ counts all fail. Those counts were already excluded for this class.
   when counts of halvings can exceed four?
 * A finite exclusion should be labeled with its exact scope. A
   sparsity estimate alone cannot exclude a single exceptional cycle.
+
+## Parallel search before the first scheduled pass
+
+All of the following use the precise assumptions in the linked notes.
+The general positive-integer cycle problem remains open.
+
+* [Pruned lifts](Drop-pruned-lifts.md) eliminate 640 million possible
+  orders at nine levels for minimum at most $2^{120}$. The last 88
+  surviving eight-level orders all fail. Under the two shared-prime
+  avoidance assumptions and the halving cap of four, a cycle with
+  $s\le2^{66}$ must branch in the first nine levels. The restricted
+  binary whole-line case now requires $s>2^{378}$.
+* [Branching interiors](Drop-branch-weight.md) give a uniform bound on
+  the missing contribution even with arbitrarily many children. The
+  prefix count uses the integer spacing of distinct starts.
+* [Offset support](Drop-offset-support.md) separates the two placements
+  in the binary family by a gap greater than $1/80$ after rescaling.
+  All standard placements together instead have interval support in
+  the infinite limit. This concerns a fixed sequence of translations.
+* [Surviving the local tests](Drop-local-survival.md) shows why uniqueness
+  alone cannot finish the proof. With counts allowed to vary, the sole
+  candidate can survive arbitrarily many further interval tests. This
+  construction does not force arbitrarily many consecutive zero digits.
+  An explicit 152-bit minimum does give two consecutive zero digits.
+  Its next interior begins with 110 where 111 is required.
+* [Zero lifts and repeated windows](Drop-zero-lifts.md) rule out any
+  fixed-width placement rule based on nearby simple counts on a
+  sufficiently long line. Equal count windows must sometimes lead to
+  different placements.
+
+The next target is to compare two ways to reconstruct a placement.
+A fixed integer determines the actual bits from the left and constrains
+the end from the right. The real offset in the two-choice family also
+determines one placement at a time, with separated ranges. Can these
+two reconstructions agree at every depth once the counts have been
+fixed? Investigate the dependence on the far end of the count sequence
+before trying to invoke the local-rule obstruction. A test that only
+establishes a unique candidate or a small surviving fraction leaves
+the critical exception unresolved.
