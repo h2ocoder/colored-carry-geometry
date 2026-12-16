@@ -320,7 +320,7 @@ Remaining triangle gaps: explicit indexed weights, rational quotient candidate u
 
 Actual CI job [153844125585](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49916677899/job/153844125585) checked for f5354408e41f4900aa9b99d6de8afeaab9cee805: 1219 successful build jobs and 1839 audited declarations (+6, not six separate research theorems); all three names allowed. Comparison to starting head 6dea85584a3dc7f5beae26570bff7516fee69a42 shows only inventory/status changes. Root imports, Entropy, Rational, Symbolic, status/backlog and manuscript thm:triangle reviewed; manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 unchanged. Local lean/lake absent; actual git ls-remote failed DNS. No local compilation.
 
-New [candidate 16830e9b55c25bc06f8aae8526a783a70895e64a](https://github.com/h2ocoder/colored-carry-geometry/commit/16830e9b55c25bc06f8aae8526a783a70895e64a) in root-imported Rational.lean. **CANDIDATE**. Commit-specific push workflow lookup initially returned no runs; audit not yet available. Check again before any further Lean change.
+New [candidate 16830e9b55c25bc06f8aae8526a783a70895e64a](https://github.com/h2ocoder/colored-carry-geometry/commit/16830e9b55c25bc06f8aae8526a783a70895e64a) in root-imported Rational.lean. **CANDIDATE**. Commit-specific push workflow lookup initially returned no runs; subsequent lookup found [actual CI run 49928334287, job 153884948181](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49928334287/job/153884948181) in progress. Build and audit results not yet available. Check again before any further Lean change.
 
 | Exact statement | Source, dependencies and status |
 |---|---|
