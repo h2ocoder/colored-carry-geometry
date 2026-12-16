@@ -4,6 +4,13 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After sparse pair clocks and alternating reset transport (15 December 2026)
+
+1. [Sparse pair clocks](Sparse-pair-clock.md) proves the nonzero shifted-determinant barrier and terminating exact pair automaton for <=2 evens per path, giving l<16(log2(d+9)+1). Extend to consecutive triples or five ranks with ONE shared dyadic lift and actual adjacent-boundary compatibility, not Cartesian products of pair reachability sets.
+2. Exactly two alternating resets with r>=5 now need >=77 template steps, and >=2 separate expansive nonreset phases in each interval (>=3 with block cap 8). Use joint rank gap transport, actual phase residue spacing and coherent valley bounds to attack arbitrary numbers/lengths of expansion phases. No forced repeated skeleton.
+3. Three even steps per path allow arbitrarily long same-count inversions of adjacent three-unit starts (explicit CRT family), so extending the sparse-clock order theorem to three evens without extra hypotheses is false. Seek fixed-seed or single-orbit restrictions rather than a universal pair bound.
+4. Keep current Lean checkpoint intact; formalize the determinant recurrence and zero-barrier when a verified build is available. Both general scalar problems remain open.
+
 ## After rank-gap resets (15 December 2026)
 
 1. [Rank-gap resets](Rank-gap-resets.md) shows that among all previously allowed clocks only (6,4),(7,5),(8,6) can grow an adjacent pair; their entire output sets have no adjacency. Nine-step finite certificate and shifted relations handle arbitrarily long sparse clocks; reverse ternary separation is all-length. Every boundary in a repeated primitive skeleton needs a reset, and exactly two reset phases force alternating rank matchings (r>=3). Seek a joint width transport obstruction between these alternating matchings and enforce actual predecessor/successor compatibility; do not treat phase ranks as independent.
