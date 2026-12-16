@@ -422,4 +422,82 @@ theorem carryRotate_weight (w : List CarryColor) :
 #print axioms carryRotate_denom
 #print axioms carryRotate_weight
 
+
+/-! Complete arbitrary-two-color projection (manuscript cor:projection).
+The projection is an existential integer scalar return, with the original
+ordered binary itinerary, not a claim of equal primitive periods. -/
+
+theorem carryRotate_color_injective : Function.Injective carryRotateColor := by
+  intro a b h
+  cases a <;> cases b <;> simp_all [carryRotateColor]
+
+theorem carryRotate_mem (c : CarryColor) (w : List CarryColor) :
+    carryRotateColor c ∈ w.map carryRotateColor ↔ c ∈ w := by
+  constructor
+  · intro h
+    obtain ⟨d,hd,he⟩ := List.mem_map.mp h
+    have hdc : d = c := carryRotate_color_injective he
+    simpa only [hdc] using hd
+  · intro h
+    exact List.mem_map.mpr ⟨c,h,rfl⟩
+
+theorem scalarColorFollows_rotate_iff (w : List CarryColor) (a b : ℤ) :
+    scalarColorFollows (w.map carryRotateColor) a b ↔ scalarColorFollows w a b := by
+  induction w generalizing a with
+  | nil => rfl
+  | cons c w ih =>
+    cases c <;> simp [scalarColorFollows,carryRotateColor,ih]
+
+/-- Exactly two of the three nonzero colors occur. In each case rotation
+gives the normalized pair. The projected scalar return follows the
+original binary itinerary and has cleared value D*m=H. If D>0, it avoids
+the trivial positive cycle throughout the returning block. -/
+theorem twoColor_return_projection_any (w : List CarryColor) (x : Point)
+    (h : coloredFollows w x x)
+    (ht : (CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∉ w) ∨
+      (CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∈ w ∧ CarryColor.one ∉ w) ∨
+      (CarryColor.omegaSq ∈ w ∧ CarryColor.one ∈ w ∧ CarryColor.omega ∉ w)) :
+    ∃ m : ℤ, scalarColorFollows w m m ∧ scalarOrbit 1 m w.length = m ∧
+      colorDenom w*m = colorWeightSum w ∧
+      (0 < colorDenom w → ∀ i ≤ w.length, 1 < scalarOrbit 1 m i) := by
+  have finish (v : List CarryColor) (z : Point) (hz : coloredFollows v z z)
+      (ha : CarryColor.one ∈ v) (hb : CarryColor.omega ∈ v)
+      (hc : CarryColor.omegaSq ∉ v) :
+      ∃ m : ℤ, scalarColorFollows v m m ∧ scalarOrbit 1 m v.length = m ∧
+        colorDenom v*m = colorWeightSum v ∧
+        (0 < colorDenom v → ∀ i ≤ v.length, 1 < scalarOrbit 1 m i) := by
+    obtain ⟨hp,hr,he⟩ := twoColor_return_projection v z hz hc
+    exact ⟨z.1+z.2,hp,hr,he,fun hD i hi =>
+      twoColor_positive_return_nontrivial v z hz hc ha hb hD i hi⟩
+  rcases ht with ⟨ha,hb,hc⟩ | ⟨ha,hb,hc⟩ | ⟨ha,hb,hc⟩
+  · exact finish w x h ha hb hc
+  · let v := w.map carryRotateColor
+    have hv := carryRotate_follows w x x h
+    have hR := carryRotate_follows v (carryRotatePoint x) (carryRotatePoint x) hv
+    have h1 : CarryColor.one ∈ v.map carryRotateColor :=
+      (carryRotate_mem .omegaSq v).mpr ((carryRotate_mem .omega w).mpr ha)
+    have h2 : CarryColor.omega ∈ v.map carryRotateColor :=
+      (carryRotate_mem .one v).mpr ((carryRotate_mem .omegaSq w).mpr hb)
+    have h3 : CarryColor.omegaSq ∉ v.map carryRotateColor := by
+      intro hm
+      exact hc ((carryRotate_mem .one w).mp ((carryRotate_mem .omega v).mp hm))
+    simpa only [v,scalarColorFollows_rotate_iff,List.length_map,carryRotate_denom,
+      carryRotate_weight] using
+        finish (v.map carryRotateColor) _ hR h1 h2 h3
+  · have hR := carryRotate_follows w x x h
+    have h1 : CarryColor.one ∈ w.map carryRotateColor :=
+      (carryRotate_mem .omegaSq w).mpr ha
+    have h2 : CarryColor.omega ∈ w.map carryRotateColor :=
+      (carryRotate_mem .one w).mpr hb
+    have h3 : CarryColor.omegaSq ∉ w.map carryRotateColor := by
+      intro hm
+      exact hc ((carryRotate_mem .omega w).mp hm)
+    simpa only [scalarColorFollows_rotate_iff,List.length_map,carryRotate_denom,
+      carryRotate_weight] using finish (w.map carryRotateColor) _ hR h1 h2 h3
+
+#print axioms carryRotate_color_injective
+#print axioms carryRotate_mem
+#print axioms scalarColorFollows_rotate_iff
+#print axioms twoColor_return_projection_any
+
 end ColoredCarry
