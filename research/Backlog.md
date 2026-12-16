@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After amortized peak clocks (16 December 2026)
+
+1. [Peak clock amortization](Peak-clock-amortization.md) converts the fixed-R length bound to mean L_i/log X_i -> 0 on every divergent fixed orbit and uniform high-cycle mean <=5 ln5/R. No comparable-height assumption, and disjoint block potentials telescope. Try coupling this actual trajectory budget to complementary-product inverse summability, coherent valley bounds and ordinary-time counts. Rare long arcs may dominate time; do not transfer peak density to time density without a proof.
+2. For fixed S, rough exponents tend to 1, symmetric novelty exponents to 2 and fixed-window lcm exponents to window size in peak density and mean, via exact carry gcd bound and separated marked peaks. This strengthens the density result but not pairwise repulsion. Repeated expanding (h,d)=(1,2) finite CRT arcs realize maximal novelty with varying seeds, so mere novelty and short clocks are insufficient. Seek independent cumulative constraints with a fixed seed, or growing-window bounds; no uniform S-unit constants in R.
+3. Keep the passing Lean checkpoint and manuscript critical dimension/complementary product. Formalize the elementary positive shifted carry and gcd bound, and finite potential telescoping, when an actual build and audit can be checked. New results paper only; both general scalar questions open.
+
 ## After quantitative peak rough-part separation (16 December 2026)
 
 1. [Peak rough separation](Peak-rough-separation.md) proves the entire fixed-r peak clock is paid by starting rough mass: 2^N Y/(3^d_last w)<=C q X^epsilon. Use this retained terminal factor in coherent valley and complementary product bounds. Investigate an upper bound on cumulative prime-exponent novelty along disjoint arcs of an actual orbit rather than counting independent modular observations.
