@@ -193,7 +193,7 @@ Local Lean/lake not installed in this execution environment; direct git
 ls-remote failed DNS resolution. No local build or standalone replay claimed.
 
 New candidate [350d86c5c14c457dec9fbbada7ad208a864db0d3](https://github.com/h2ocoder/colored-carry-geometry/commit/350d86c5c14c457dec9fbbada7ad208a864db0d3),
-[CI run 49880214038](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49880214038), in progress when checked. Seven public theorem candidates,
+[CI run 49880214038](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49880214038), **FAILED** (see repair entry below). Seven public theorem candidates,
 one private helper and two definitions appended to root-imported Entropy.lean.
 No changes to prior definitions/imports.
 
@@ -218,6 +218,16 @@ merely a rational candidate test. The boundary implication and split
 count need additional hypotheses and are not promoted to verified.
 Check the actual CI result before further Lean changes. Discovery paused;
 main and manuscript unchanged.
+
+### 16 December 2026 — carry triangle CI repair
+
+The actual [job 153713474588](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49880214038/job/153713474588) for source commit [350d86c5c14c457dec9fbbada7ad208a864db0d3](https://github.com/h2ocoder/colored-carry-geometry/commit/350d86c5c14c457dec9fbbada7ad208a864db0d3) **FAILED**. Entropy.lean:597:16 left the goal `True ∧ True` in the four cons cases of `colorCarry_partition` after arithmetic normalization. The failed elaboration caused `sorryAx` to appear in that theorem and its dependent `colored_partition_return_iff`; this was not an explicit admission. The root axiom audit was skipped. The other five new printed declarations reported only permitted axioms, but none of the seven is promoted to V at a failed source checkpoint.
+
+Repair [6d156f5df6bf0cbe938a837ad1e06873aa01f8a7](https://github.com/h2ocoder/colored-carry-geometry/commit/6d156f5df6bf0cbe938a837ad1e06873aa01f8a7) splits the conjunction with `constructor` before simplifying and normalizing each coordinate equality. No statement, hypothesis, import, or axiom policy changes. All seven rows in the preceding table remain C pending the [repair CI run 49892736776](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49892736776), queued at first check. Last confirmed successful source remains [80f39ead8646ff783601aa815f4ef1b82c3c7acd](https://github.com/h2ocoder/colored-carry-geometry/commit/80f39ead8646ff783601aa815f4ef1b82c3c7acd): actual [job 153669504397](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49867775275/job/153669504397) reread, 1219 build jobs and 1709 declarations audited within propext, Classical.choice, Quot.sound. The failed candidate has no completed root audit count.
+
+Re-read the manuscript thm:triangle, cor:count and cor:projection at unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9. Exact count obligations remain paper-only: for s>0 and M=|D|, Z_w counts subsets with weight sum divisible by M. There are 3 integral vertices iff M divides H, otherwise 0; open-edge count is 3(Z_w−2) iff M divides H, otherwise 0. Interior count counts ordered partitions into three nonempty subsets with congruent sums modulo M and is divisible by 6. Dependencies: weight formula and total mass, distinctness, exact face classification, boundary divisibility, finite subset/complement bijections and free label-permutation action. Marked words/points, not primitive cycles. The current repair proves no additional count or geometric theorem.
+
+Comparison from failed source to repair plus documentation shows only the two research Markdown files and the two-line proof replacement in Entropy.lean. Root imports unchanged. Local lean/lake absent and git ls-remote failed DNS resolution; no local build, lint, or standalone replay claimed. Do not add new mathematics until actual repair build and root audit logs are checked.
 
 ## Claim/dependency audit: first batch
 
