@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the coherent odd-block budget (15 December 2026)
+
+1. [Coherent odd blocks](Coherent-odd-blocks.md) bounds the joint dyadic valuation and common odd divisor on a fixed actual window by one trace, even with M=1. The sharp r-block Mersenne minimum exponent is r+1+r/log_2(3/2). Seek a comparable joint bound for varying local edge gcds, or couple the forward expansion budget to the backward ternary contraction window budget at actual upper exits.
+2. The cyclic averaging argument counts every endpoint r+1 times explicitly. Seek an independently forced high valuation sum or residue size at a common height scale. Do not send r to infinity with an uncontrolled constant, add overlapping windows as disjoint costs, or infer contraction from the asymptotic seed exponent.
+3. Formalize the quotient trace and exact lift (including the final odd quotient) when a Lean build can be checked. Retain prior passing checkpoint, critical dimension and complementary product. The new analytic proof is outside Lean.
+
 ## After the sharp dynamic residue cost (15 December 2026)
 
 1. [Valley residue cost](Valley-residue-cost.md) derives a second cofactor size charge via the two-term inequality of Evertse, even for a modulus chosen from actual endpoints. The sharp nondecreasing-block exponent is about .26957; the Mersenne least-seed exponent is 3.709511. Develop a chain bound using exact common factors at multiple blocks, with shared endpoints charged only once. Do not multiply marginal constraints or assume a large common gcd is forced.
