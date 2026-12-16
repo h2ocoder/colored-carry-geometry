@@ -1,0 +1,16 @@
+{
+  "block_cases": 800,
+  "characters": 61600,
+  "digit_injections": 61600,
+  "large_support": 61600,
+  "exact_moment_checks": 128,
+  "coverage_cases": 78,
+  "coverage_steps": 702,
+  "pair_identity_checks": 30948,
+  "balanced_exhaustive": 5460,
+  "max_coverage_steps": {
+    "single": 20,
+    "pair": 25
+  },
+  "largest_modulus": 65537
+}
