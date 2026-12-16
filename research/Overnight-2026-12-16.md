@@ -450,3 +450,26 @@ or a long single-line example with prescribed convergent counts.
   indices $r$ compatible with both the tree identity and the numerical
   gap. For the cycle problem, test whether a return forces a fourth
   large rank loss at bounded separation. No such forcing is known.
+
+## December 16 · Testing the fourth rank loss
+
+* [Arbitrary gaps](Rank-loss-spacing.md). The fixed-window proof
+  checks out. A new valuation bound at any fixed number of widely
+  separated positions charges only the initial log size plus
+  $d\log(3/2)$ and a lower-order error for $d$ odd steps.
+  From a sufficiently large minimum the fourth $R(z)\le z^{0.9}$
+  takes more than $0.767\log m$ forward odd steps even uncapped.
+  Four consecutive marks occur at 141 digits in a finite open path.
+* [Exteriors](Rank-loss-exteriors.md). The five-prime polynomial
+  construction can retain high ranks at every exposed odd integer.
+  A third CRT modulus tests a slot before choosing the representative.
+  [Bounded rational excursions](Rank-rational-balanced.md) can avoid
+  the required prime powers at any fixed set of primes.
+  [Linear-period rational returns](Successor-balanced.md) can be
+  exponentially close with full denominator and high ranks in every
+  numerator. None is an integer cycle.
+* **Gap and next target.** No lower bound on marks follows here.
+  For a return word with raw offset $C$ and denominator
+  $2^N-3^s$, study simultaneous cancellation at primes dividing
+  that specific denominator, particularly when their orders vary
+  with the counts. Any fixed set of local tests leaves this free.
