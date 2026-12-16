@@ -421,4 +421,152 @@ theorem neutral_eventually_negative (z : Point) (hz : z ≠ (0,0))
 #print axioms neutral_even_step
 #print axioms neutral_eventually_negative
 
+
+/-! Exact colored affine realization (manuscript lem:cert).
+The four constructors encode the actual Eisenstein residue representatives
+in the basis 1, omega. No assumption of a scalar axis is made. -/
+
+inductive CarryColor where
+  | zero | one | omega | omegaSq
+  deriving DecidableEq
+
+def colorOf (z : Point) : CarryColor :=
+  if z.1 % 2 = 0 then
+    if z.2 % 2 = 0 then .zero else .omega
+  else
+    if z.2 % 2 = 0 then .one else .omegaSq
+
+def colorCorrection : CarryColor → Point
+  | .zero => (0,0)
+  | .one => (1,0)
+  | .omega => (0,1)
+  | .omegaSq => (-1,-1)
+
+def colorMul : CarryColor → ℤ
+  | .zero => 1
+  | _ => 3
+
+/-- The two cleared equations characterize exactly one legal colored step. -/
+theorem colored_branch_iff (c : CarryColor) (x y : Point) :
+    (colorMul c * x.1 + (colorCorrection c).1 = 2*y.1 ∧
+      colorMul c * x.2 + (colorCorrection c).2 = 2*y.2) ↔
+      colorOf x = c ∧ step x = y := by
+  rcases x with ⟨a,b⟩
+  rcases y with ⟨u,v⟩
+  have ha01 := Int.emod_two_eq_zero_or_one a
+  have hb01 := Int.emod_two_eq_zero_or_one b
+  cases c <;> by_cases ha : a % 2 = 0 <;> by_cases hb : b % 2 = 0 <;>
+    simp [colorMul,colorCorrection,colorOf,step,ha,hb,Prod.mk.injEq] <;> omega
+
+def colorScale : List CarryColor → ℤ
+  | [] => 1
+  | c :: w => colorScale w * colorMul c
+
+def colorOddCount : List CarryColor → ℕ
+  | [] => 0
+  | c :: w => colorOddCount w + (if c = .zero then 0 else 1)
+
+theorem colorScale_eq (w : List CarryColor) :
+    colorScale w = (3:ℤ)^colorOddCount w := by
+  induction w with
+  | nil => simp [colorScale,colorOddCount]
+  | cons c w ih =>
+    cases c <;> simp [colorScale,colorOddCount,colorMul,ih,pow_succ]
+
+theorem colorScale_odd (w : List CarryColor) : colorScale w % 2 = 1 := by
+  induction w with
+  | nil => decide
+  | cons c w ih =>
+    rw [colorScale,Int.mul_emod,ih]
+    cases c <;> decide
+
+/-- Recursive carry: the first correction is multiplied by the scale of
+the remaining word, and the remaining carry is shifted by one binary digit. -/
+def colorCarry : List CarryColor → Point
+  | [] => (0,0)
+  | c :: w =>
+      (colorScale w * (colorCorrection c).1 + 2*(colorCarry w).1,
+       colorScale w * (colorCorrection c).2 + 2*(colorCarry w).2)
+
+def coloredAffine (w : List CarryColor) (x y : Point) : Prop :=
+  colorScale w*x.1 + (colorCarry w).1 = (2:ℤ)^w.length*y.1 ∧
+  colorScale w*x.2 + (colorCarry w).2 = (2:ℤ)^w.length*y.2
+
+/-- Follow the prescribed ordered word, with no freedom in the states. -/
+def coloredFollows : List CarryColor → Point → Point → Prop
+  | [], x, y => x = y
+  | c :: w, x, y => colorOf x = c ∧ coloredFollows w (step x) y
+
+private theorem colored_affine_strip (a m c b x y : ℤ) (n : ℕ)
+    (ha : a % 2 = 1) :
+    (a*m)*x+(a*c+2*b) = (2:ℤ)^(n+1)*y ↔
+      ∃ v : ℤ, m*x+c = 2*v ∧ a*v+b = (2:ℤ)^n*y := by
+  constructor
+  · intro h
+    have he : a*(m*x+c) = 2*((2:ℤ)^n*y-b) := by
+      calc
+        a*(m*x+c) = (a*m)*x+(a*c+2*b)-2*b := by ring
+        _ = (2:ℤ)^(n+1)*y-2*b := by rw [h]
+        _ = _ := by rw [pow_succ]; ring
+    have hu : m*x+c = 2*((2:ℤ)^n*y-b-(a/2)*(m*x+c)) := by
+      calc
+        m*x+c = (a-2*(a/2))*(m*x+c) := by
+          rw [show a-2*(a/2) = 1 by omega,one_mul]
+        _ = a*(m*x+c)-2*(a/2)*(m*x+c) := by ring
+        _ = _ := by rw [he]; ring
+    let v : ℤ := (m*x+c)/2
+    have hv : m*x+c = 2*v := by dsimp [v]; omega
+    have ht : 2*(a*v+b) = 2*((2:ℤ)^n*y) := by
+      calc
+        2*(a*v+b) = a*(2*v)+2*b := by ring
+        _ = _ := by rw [← hv,he]; ring
+    exact ⟨v,hv,by omega⟩
+  · rintro ⟨v,hv,ht⟩
+    calc
+      (a*m)*x+(a*c+2*b) = a*(m*x+c)+2*b := by ring
+      _ = 2*(a*v+b) := by rw [hv]; ring
+      _ = (2:ℤ)^(n+1)*y := by rw [ht,pow_succ]; ring
+
+/-- Full two-coordinate cleared affine equations are necessary AND
+sufficient for realization of an arbitrary finite colored word. -/
+theorem colored_affine_iff (w : List CarryColor) (x y : Point) :
+    coloredAffine w x y ↔ coloredFollows w x y := by
+  induction w generalizing x y with
+  | nil =>
+    simp [coloredAffine,colorScale,colorCarry,coloredFollows,Prod.ext_iff]
+  | cons c w ih =>
+    have ha := colorScale_odd w
+    let strip := colored_affine_strip (colorScale w) (colorMul c)
+    constructor
+    · rintro ⟨h₁,h₂⟩
+      obtain ⟨u,hu,htu⟩ := (strip (colorCorrection c).1 (colorCarry w).1
+        x.1 y.1 w.length ha).mp h₁
+      obtain ⟨v,hv,htv⟩ := (strip (colorCorrection c).2 (colorCarry w).2
+        x.2 y.2 w.length ha).mp h₂
+      obtain ⟨hc,hs⟩ := (colored_branch_iff c x (u,v)).mp ⟨hu,hv⟩
+      refine ⟨hc, (ih (step x) y).mp ?_⟩
+      rw [hs]
+      exact ⟨htu,htv⟩
+    · rintro ⟨hc,hw⟩
+      have hs := (colored_branch_iff c x (step x)).mpr ⟨hc,rfl⟩
+      have ht := (ih (step x) y).mpr hw
+      exact ⟨(strip (colorCorrection c).1 (colorCarry w).1 x.1 y.1 w.length ha).mpr
+        ⟨(step x).1,hs.1,ht.1⟩,
+        (strip (colorCorrection c).2 (colorCarry w).2 x.2 y.2 w.length ha).mpr
+        ⟨(step x).2,hs.2,ht.2⟩⟩
+
+theorem colored_follows_endpoint (w : List CarryColor) (x y : Point)
+    (h : coloredFollows w x y) : orbit x w.length = y := by
+  induction w generalizing x with
+  | nil => simpa [coloredFollows,orbit] using h
+  | cons c w ih =>
+    rw [List.length_cons, ← polarity_orbit_from_step]
+    exact ih (step x) h.2
+
+#print axioms colored_branch_iff
+#print axioms colorScale_eq
+#print axioms colorScale_odd
+#print axioms colored_affine_iff
+#print axioms colored_follows_endpoint
+
 end ColoredCarry
