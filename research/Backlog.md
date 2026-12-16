@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After rank-gap resets (15 December 2026)
+
+1. [Rank-gap resets](Rank-gap-resets.md) shows that among all previously allowed clocks only (6,4),(7,5),(8,6) can grow an adjacent pair; their entire output sets have no adjacency. Nine-step finite certificate and shifted relations handle arbitrarily long sparse clocks; reverse ternary separation is all-length. Every boundary in a repeated primitive skeleton needs a reset, and exactly two reset phases force alternating rank matchings (r>=3). Seek a joint width transport obstruction between these alternating matchings and enforce actual predecessor/successor compatibility; do not treat phase ranks as independent.
+2. The fixed-pair no-reset duration is O(log m_start), with an exact contraction inequality. CRT realizes arbitrarily long strings of local inversion blocks by changing the initial pair, so no seed-independent finite bound follows. Find a forced adjacent pair or aligned short-clock structure on a single actual orbit, or extend the local classification to more nonmonotone clocks without losing the joint budget.
+3. Preserve the passing Lean checkpoint and manuscript's critical dimension/complementary product. Formalize the finite nine-step certificate and sparse-clock recurrence when a checked build is available; no new kernel result this iteration.
+
 ## After the short-clock order theorem (15 December 2026)
 
 1. [Order transport](Short-clock-order.md) replaces auxiliary carry selections with comparisons of actual integer states. Any repeated clock template composed of nondecreasing count fibers is impossible in a primitive cycle. All lengths <=5 and arbitrary lengths with <=1 odd or <=2 evens qualify. Try extending the monotonicity classification, or force a repeated clock skeleton without assuming short parity repetition.
