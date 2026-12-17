@@ -1476,4 +1476,87 @@ theorem integralInteriorWords_six_dvd (b : List Bool) :
 #print axioms integralInteriorWords_closed
 #print axioms integralInteriorWords_six_dvd
 
+
+/-! The fixed-mask marked-word count transfers to distinct integral
+returning points. This is a discrete correspondence, not a convexity claim. -/
+
+theorem colorScale_eq_of_mask_eq (w v : List CarryColor)
+    (h : colorBinaryMask w = colorBinaryMask v) :
+    colorScale w = colorScale v := by
+  induction w generalizing v with
+  | nil =>
+    cases v with
+    | nil => rfl
+    | cons d v => simp [colorBinaryMask] at h
+  | cons c w ih =>
+    cases v with
+    | nil => simp [colorBinaryMask] at h
+    | cons d v =>
+      change decide (c ≠ CarryColor.zero) :: colorBinaryMask w =
+        decide (d ≠ CarryColor.zero) :: colorBinaryMask v at h
+      have hh := List.cons.inj h
+      have ht := ih v hh.2
+      cases c <;> cases d <;>
+        simp [colorScale, colorMul, ht] at hh ⊢
+
+/-- A total representative function, used only on words known to return. -/
+noncomputable def colorReturnPoint (w : List CarryColor) : Point := by
+  classical
+  exact if h : ∃ x : Point, coloredFollows w x x then Classical.choose h else (0, 0)
+
+theorem colorReturnPoint_follows (w : List CarryColor)
+    (h : ∃ x : Point, coloredFollows w x x) :
+    coloredFollows w (colorReturnPoint w) (colorReturnPoint w) := by
+  classical
+  simpa only [colorReturnPoint, dif_pos h] using Classical.choose_spec h
+
+noncomputable def integralInteriorPoints (b : List Bool) : Finset Point :=
+  (integralInteriorWords b).image colorReturnPoint
+
+theorem mem_integralInteriorPoints_iff (b : List Bool) (x : Point) :
+    x ∈ integralInteriorPoints b ↔
+      ∃ w : List CarryColor, colorBinaryMask w = b ∧
+        (∀ c : CarryColor, c ≠ .zero → c ∈ w) ∧ coloredFollows w x x := by
+  classical
+  rw [integralInteriorPoints, Finset.mem_image]
+  constructor
+  · rintro ⟨w, hw, rfl⟩
+    obtain ⟨hm, hs, hr⟩ := (mem_integralInteriorWords_iff b w).mp hw
+    exact ⟨w, hm, hs, colorReturnPoint_follows w hr⟩
+  · rintro ⟨w, hm, hs, hr⟩
+    have he : ∃ y : Point, coloredFollows w y y := ⟨x, hr⟩
+    have hn : w ≠ [] := by
+      intro h
+      have hc := hs .one (by decide)
+      simp [h] at hc
+    exact ⟨w, (mem_integralInteriorWords_iff b w).mpr ⟨hm, hs, he⟩,
+      colored_return_unique w _ x hn (colorReturnPoint_follows w he) hr⟩
+
+theorem integralInteriorPoints_card (b : List Bool) :
+    (integralInteriorPoints b).card = (integralInteriorWords b).card := by
+  classical
+  unfold integralInteriorPoints
+  apply Finset.card_image_iff.mpr
+  intro w hw v hv h
+  obtain ⟨hmw, _, hrw⟩ := (mem_integralInteriorWords_iff b w).mp hw
+  obtain ⟨hmv, _, hrv⟩ := (mem_integralInteriorWords_iff b v).mp hv
+  have hm := hmw.trans hmv.symm
+  have hl : w.length = v.length := by
+    simpa [colorBinaryMask] using congrArg List.length hm
+  have hf := colorReturnPoint_follows v hrv
+  rw [← h] at hf
+  exact colored_return_word_unique w v _ hl (colorScale_eq_of_mask_eq w v hm)
+    (colorReturnPoint_follows w hrw) hf
+
+theorem integralInteriorPoints_six_dvd (b : List Bool) :
+    6 ∣ (integralInteriorPoints b).card := by
+  rw [integralInteriorPoints_card]
+  exact integralInteriorWords_six_dvd b
+
+#print axioms colorScale_eq_of_mask_eq
+#print axioms colorReturnPoint_follows
+#print axioms mem_integralInteriorPoints_iff
+#print axioms integralInteriorPoints_card
+#print axioms integralInteriorPoints_six_dvd
+
 end ColoredCarry
