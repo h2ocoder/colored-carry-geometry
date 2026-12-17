@@ -501,6 +501,22 @@ Re-read root imports (48), Entropy, fetched Symbolic, STATUS/Backlog/inventory a
 
 Re-read STATUS, Backlog, inventory, 48 root imports, Entropy and Symbolic, and manuscript cor:count (unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9). Full module rescan and corpus proof audit incomplete. Next check exact source CI first; no new theorem work before successful build and root audit. Global orbit partition/divisibility, edge subset bijection, real geometry and analytic bridges remain open. Main and manuscript unchanged; discovery paused.
 
+### 17 December — exact six-element orbit repair verified; orbit-class candidates
+
+[Exact source 2875565d9f239f074fb2d57314f56bbebc11414e](https://github.com/h2ocoder/colored-carry-geometry/commit/2875565d9f239f074fb2d57314f56bbebc11414e) passed [actual job 154293897298](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50050056986/job/154293897298): logs show exact checkout, 1222 successful build jobs (including the root rebuild), and 1909 declarations audited under ColoredCarry within propext, Classical.choice, Quot.sound. All four named declarations colorBinaryMask_map_equiv, mem_colorPerms_iff, colorPerms_card, colorMap_orbit_card printed only allowed axioms; V at this exact commit. The declaration count is not a count of paper claims. Nanoda replay skipped; no independent lint/test certification. Comparison from exact source to starting branch showed only STATUS and FORMALIZATION changes. Manuscript cor:count reread; blob remains 6a5dda3983e111a7a380df35ef5b1765ce3db3e9.
+
+New [candidate c808be619941f6a9952a5415dc009bad049b8544](https://github.com/h2ocoder/colored-carry-geometry/commit/c808be619941f6a9952a5415dc009bad049b8544) defines O(w) as the image of colorPerms under e ↦ w.map e. [Exact push job 154330950083](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50060848099/job/154330950083) in progress; raw logs 404 BlobNotFound. No verification claimed. All five new statements are candidates.
+
+| Exact statement | Proof source and dependencies | Status / declaration |
+|---|---|---|
+| w ∈ O(w) for every finite colored word w | cor:count, identity permutation in colorPerms via mem_colorPerms_iff, list induction | C: ColoredCarry.colorOrbit_self_mem |
+| For e fixing zero, O(w.map e) ⊆ O(w) | cor:count; compose e with f fixing zero, mem_colorPerms_iff, Finset.mem_image, List.map_map | C: ColoredCarry.colorOrbit_map_subset |
+| For e fixing zero, O(w.map e)=O(w) | inverse permutation fixes zero, list cancellation, previous subset lemma in both directions | C: ColoredCarry.colorOrbit_map_eq |
+| v ∈ O(w) implies O(v)=O(w) | previous equality, Finset.mem_image | C: ColoredCarry.colorOrbit_eq_of_mem |
+| v ∈ O(w), all nonzero colors occur in w ⇒ equal binary masks, all nonzero colors occur in v, and (∃x, coloredFollows v x x) ↔ (∃x, coloredFollows w x x) | colorBinaryMask_map_equiv, colorMap_full_support, colored_partition_return_map_equiv, membership criterion | C: ColoredCarry.colorOrbit_mem_invariants |
+
+These statements concern marked words, not primitive cycles; full support is required for the existing six-element cardinality theorem, not orbit equality (e.g. all-zero word has singleton orbit). Global finite orbit partition/count and edge subset bijection remain unproved. Re-read STATUS, Backlog, inventory, root imports, Entropy and Symbolic, and manuscript cor:count; full module rescan and mathematical corpus audit not completed this run. No analytic bridge, critical-dimension or complementary-product manuscript edit, main edit or discovery work. Next verify exact candidate build and audit before further theorem work.
+
 ## Claim/dependency audit: first batch
 
 Status codes: V = module checked at the verified checkpoint (only the named
