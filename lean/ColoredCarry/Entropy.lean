@@ -1846,4 +1846,115 @@ theorem colorEdgeWord_return_iff (v : List CarryColor) (t : List Bool) :
 #print axioms colorEdgeWord_proper_iff
 #print axioms colorEdgeWord_return_iff
 
+
+/-! Finite fixed-reference edge families for manuscript cor:count.
+The residue family uses the selected carry mass; the bridge to the
+indexed weights in the manuscript and the two endpoint subtraction
+are separate obligations. -/
+
+def edgeBoolWordsOfLength : ℕ → Finset (List Bool)
+  | 0 => {[]}
+  | n+1 => ({false, true} : Finset Bool).biUnion
+      (fun c => (edgeBoolWordsOfLength n).image (List.cons c))
+
+theorem mem_edgeBoolWordsOfLength_iff (n : ℕ) (t : List Bool) :
+    t ∈ edgeBoolWordsOfLength n ↔ t.length = n := by
+  induction n generalizing t with
+  | zero =>
+    cases t <;> simp [edgeBoolWordsOfLength]
+  | succ n ih =>
+    rw [edgeBoolWordsOfLength, Finset.mem_biUnion]
+    constructor
+    · rintro ⟨c, _, hc⟩
+      obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hc
+      simpa using congrArg Nat.succ ((ih v).mp hv)
+    · intro h
+      cases t with
+      | nil => simp at h
+      | cons c v =>
+        exact ⟨c, (by cases c <;> decide), Finset.mem_image.mpr
+          ⟨v, (ih v).mpr (by simpa using h), rfl⟩⟩
+
+noncomputable def edgeZeroResidueChoices (v : List CarryColor) :
+    Finset (List Bool) := by
+  classical
+  exact (edgeBoolWordsOfLength (colorMaskCount (colorBinaryMask v))).filter
+    (fun t => colorDenom v ∣ colorMass .one (colorEdgeWord (colorBinaryMask v) t))
+
+noncomputable def edgeProperResidueChoices (v : List CarryColor) :
+    Finset (List Bool) := by
+  classical
+  exact (edgeZeroResidueChoices v).filter (fun t => true ∈ t ∧ false ∈ t)
+
+theorem mem_edgeProperResidueChoices_iff (v : List CarryColor) (t : List Bool) :
+    t ∈ edgeProperResidueChoices v ↔
+      t.length = colorMaskCount (colorBinaryMask v) ∧
+      colorDenom v ∣ colorMass .one (colorEdgeWord (colorBinaryMask v) t) ∧
+      true ∈ t ∧ false ∈ t := by
+  classical
+  simp only [edgeProperResidueChoices, edgeZeroResidueChoices, Finset.mem_filter,
+    mem_edgeBoolWordsOfLength_iff, and_assoc]
+
+noncomputable def integralFixedEdgeWords (v : List CarryColor) :
+    Finset (List CarryColor) := by
+  classical
+  exact if colorDenom v ∣ colorWeightSum v then
+    (edgeProperResidueChoices v).image (colorEdgeWord (colorBinaryMask v))
+    else ∅
+
+theorem mem_integralFixedEdgeWords_iff (v w : List CarryColor) :
+    w ∈ integralFixedEdgeWords v ↔
+      colorBinaryMask w = colorBinaryMask v ∧
+      CarryColor.omegaSq ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧
+      (∃ x : Point, coloredFollows w x x) := by
+  classical
+  constructor
+  · intro hw
+    unfold integralFixedEdgeWords at hw
+    split at hw
+    next hd =>
+      obtain ⟨t, ht, rfl⟩ := Finset.mem_image.mp hw
+      obtain ⟨hl, ha, hp⟩ := (mem_edgeProperResidueChoices_iff v t).mp ht
+      obtain ⟨h1, h2⟩ := (colorEdgeWord_proper_iff _ t hl).mpr hp
+      exact ⟨colorEdgeWord_mask _ _, colorEdgeWord_no_omegaSq _ _, h1, h2,
+        (colorEdgeWord_return_iff v t).mpr ⟨ha, hd⟩⟩
+    next _ => simp at hw
+  · rintro ⟨hm, hg, h1, h2, hr⟩
+    let t := colorEdgeChoices w
+    have he : colorEdgeWord (colorBinaryMask v) t = w := by
+      rw [← hm]
+      exact colorEdgeWord_roundtrip w hg
+    have hl : t.length = colorMaskCount (colorBinaryMask v) := by
+      rw [← hm, colorMaskCount_binary]
+      exact colorEdgeChoices_length w
+    have hp : true ∈ t ∧ false ∈ t :=
+      (colorEdgeWord_proper_iff _ t hl).mp (by rw [he]; exact ⟨h1, h2⟩)
+    have hr' : ∃ x : Point, coloredFollows (colorEdgeWord (colorBinaryMask v) t) x x := by
+      rw [he]
+      exact hr
+    obtain ⟨ha, hd⟩ := (colorEdgeWord_return_iff v t).mp hr'
+    rw [integralFixedEdgeWords, if_pos hd]
+    exact Finset.mem_image.mpr ⟨t,
+      (mem_edgeProperResidueChoices_iff v t).mpr ⟨hl, ha, hp⟩, he⟩
+
+theorem integralFixedEdgeWords_card (v : List CarryColor) :
+    (integralFixedEdgeWords v).card =
+      if colorDenom v ∣ colorWeightSum v then (edgeProperResidueChoices v).card else 0 := by
+  classical
+  by_cases hd : colorDenom v ∣ colorWeightSum v
+  · rw [integralFixedEdgeWords, if_pos hd, if_pos hd]
+    apply Finset.card_image_iff.mpr
+    intro t ht u hu h
+    have ht' := ((mem_edgeProperResidueChoices_iff v t).mp ht).1
+    have hu' := ((mem_edgeProperResidueChoices_iff v u).mp hu).1
+    have hh := congrArg colorEdgeChoices h
+    rwa [colorEdgeChoices_roundtrip _ t ht', colorEdgeChoices_roundtrip _ u hu'] at hh
+  · rw [integralFixedEdgeWords, if_neg hd, if_neg hd]
+    simp
+
+#print axioms mem_edgeBoolWordsOfLength_iff
+#print axioms mem_edgeProperResidueChoices_iff
+#print axioms mem_integralFixedEdgeWords_iff
+#print axioms integralFixedEdgeWords_card
+
 end ColoredCarry
