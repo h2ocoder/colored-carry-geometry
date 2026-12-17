@@ -1,5 +1,10 @@
 # Research status and backlog
 
+### 17 December — formalization only: finite orbit family cardinality
+
+Exact source `c808be619941f6a9952a5415dc009bad049b8544` passed [actual CI job 154330950083](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50060848099/job/154330950083): 1222 successful build jobs, 1915 audited declarations, all within standard three-axiom allowlist; five orbit-class theorems verified. New candidate `c7e9a1540b22d92dfc0fcea495af51a027ee7527` adds colorOrbit_filter_eq, colorOrbit_family_card, colorOrbit_family_six_dvd. [Exact job 154371973271](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50072655961/job/154371973271) in progress, raw logs 404 BlobNotFound; all three remain candidates. Generic closed fully supported finite family count, not yet the complete fixed-mask integral interior count; explicit finite enumeration and geometric correspondence outstanding. Full corpus and module rescan incomplete. See FORMALIZATION.md for exact hypotheses and dependencies. No changes to main, manuscript or discovery scope.
+
+
 Updated December 2026. Work on `research/su3-weight-lattice` only. The main branch is intentionally unchanged.
 
 ## Formalization and audit mode (16 December 2026)
