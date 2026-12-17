@@ -987,4 +987,57 @@ theorem colored_vertex_return_iff (w : List CarryColor)
 #print axioms colored_edge_return_iff
 #print axioms colored_vertex_return_iff
 
+/-! Boundary integrality and support separation for the counting proof.
+These are per-assignment facts, not yet the finite cardinality formula. -/
+
+/-- With any missing color, all three masses must be multiples of D,
+and conversely. This includes all three edges and the vertices. -/
+theorem colored_boundary_return_all_dvd_iff (w : List CarryColor)
+    (hz : colorMass .one w = 0 ∨ colorMass .omega w = 0 ∨
+      colorMass .omegaSq w = 0) :
+    (∃ x : Point, coloredFollows w x x) ↔
+      colorDenom w ∣ colorMass .one w ∧
+      colorDenom w ∣ colorMass .omega w ∧
+      colorDenom w ∣ colorMass .omegaSq w := by
+  rw [colored_partition_return_iff]
+  constructor
+  · rintro ⟨⟨a,ha⟩,⟨b,hb⟩⟩
+    have hg : colorDenom w ∣ colorMass .omegaSq w := by
+      rcases hz with h | h | h
+      · refine ⟨-a, ?_⟩
+        calc
+          _ = -(colorMass .one w - colorMass .omegaSq w) := by omega
+          _ = _ := by rw [ha]; ring
+      · refine ⟨-b, ?_⟩
+        calc
+          _ = -(colorMass .omega w - colorMass .omegaSq w) := by omega
+          _ = _ := by rw [hb]; ring
+      · rw [h]
+        exact dvd_zero _
+    obtain ⟨g,hg⟩ := hg
+    refine ⟨⟨a+g, ?_⟩,⟨b+g, ?_⟩,⟨g,hg⟩⟩
+    · calc
+        _ = (colorMass .one w - colorMass .omegaSq w) +
+            colorMass .omegaSq w := by ring
+        _ = _ := by rw [ha,hg]; ring
+    · calc
+        _ = (colorMass .omega w - colorMass .omegaSq w) +
+            colorMass .omegaSq w := by ring
+        _ = _ := by rw [hb,hg]; ring
+  · rintro ⟨ha,hb,hg⟩
+    exact ⟨dvd_sub ha hg,dvd_sub hb hg⟩
+
+/-- The masses of any two distinct occurring colors differ. In
+particular, the three masses of an interior assignment are pairwise
+distinct; no permutation of unequal masses can be hidden by equality. -/
+theorem colorMass_ne_of_mem (a b : CarryColor) (w : List CarryColor)
+    (hab : a ≠ b) (ha : a ∈ w) :
+    colorMass a w ≠ colorMass b w := by
+  intro h
+  exact ((colorMass_zero_iff a w).mp
+    (colorMass_equal_zero a b hab w h).1) ha
+
+#print axioms colored_boundary_return_all_dvd_iff
+#print axioms colorMass_ne_of_mem
+
 end ColoredCarry
