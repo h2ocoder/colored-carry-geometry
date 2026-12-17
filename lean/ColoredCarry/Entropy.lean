@@ -1,4 +1,5 @@
 import Mathlib.Basic.Finite.Prod
+import Mathlib.Data.Fintype.Perm
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Nat.GCD.Basic
@@ -1202,5 +1203,70 @@ theorem colorMap_injective_of_support (w : List CarryColor)
 
 #print axioms colorMap_full_support
 #print axioms colorMap_injective_of_support
+
+
+/-! Exact finite relabeling orbits for manuscript cor:count.
+The binary mask is positionwise, not merely the length and odd count. -/
+
+def colorBinaryMask (w : List CarryColor) : List Bool :=
+  w.map (fun c => decide (c ≠ CarryColor.zero))
+
+theorem colorBinaryMask_map_equiv (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor) :
+    colorBinaryMask (w.map e) = colorBinaryMask w := by
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    have hz : e c = .zero ↔ c = .zero := by
+      constructor
+      · intro h
+        exact e.injective (h.trans he.symm)
+      · intro h
+        exact (congrArg e h).trans he
+    simpa only [colorBinaryMask, List.map_cons, hz] using
+      (congrArg (List.cons (decide (c ≠ CarryColor.zero))) ih)
+
+/-- Precisely the permutations supported on the three nonzero letters. -/
+def colorPerms : Finset (Equiv.Perm CarryColor) :=
+  permsOfFinset {CarryColor.one, CarryColor.omega, CarryColor.omegaSq}
+
+theorem mem_colorPerms_iff (e : Equiv.Perm CarryColor) :
+    e ∈ colorPerms ↔ e .zero = .zero := by
+  unfold colorPerms
+  rw [mem_perms_of_finset_iff]
+  constructor
+  · intro h
+    by_contra hn
+    have hm := h hn
+    exact (by decide : CarryColor.zero ∉
+      ({CarryColor.one, CarryColor.omega, CarryColor.omegaSq} : Finset CarryColor)) hm
+  · intro h c hc
+    cases c with
+    | zero => exact False.elim (hc h)
+    | one => decide
+    | omega => decide
+    | omegaSq => decide
+
+theorem colorPerms_card : colorPerms.card = 6 := by
+  rw [colorPerms, card_perms_of_finset]
+  decide
+
+/-- The relabeling orbit of a fully supported word has exactly six
+distinct marked words. This is not yet the partition of the entire fiber. -/
+theorem colorMap_orbit_card (w : List CarryColor)
+    (hs : ∀ c : CarryColor, c ≠ .zero → c ∈ w) :
+    (colorPerms.image (fun e => w.map e)).card = 6 := by
+  have hcard : (colorPerms.image (fun e => w.map e)).card =
+      colorPerms.card := by
+    apply Finset.card_image_iff.mpr
+    intro e he f hf h
+    exact colorMap_injective_of_support w hs e f
+      ((mem_colorPerms_iff e).mp he) ((mem_colorPerms_iff f).mp hf) h
+  exact hcard.trans colorPerms_card
+
+#print axioms colorBinaryMask_map_equiv
+#print axioms mem_colorPerms_iff
+#print axioms colorPerms_card
+#print axioms colorMap_orbit_card
 
 end ColoredCarry
