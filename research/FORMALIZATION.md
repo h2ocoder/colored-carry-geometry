@@ -2,6 +2,8 @@
 
 ### 17 December — residue-family count verified; endpoint subtraction candidate
 
+Candidate source commit [`a568de1fe428d880566cae00be7889b262a26205`](https://github.com/h2ocoder/colored-carry-geometry/commit/a568de1fe428d880566cae00be7889b262a26205), exact push [CI job 154717387908](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50170623317/job/154717387908): in progress at lookup; raw logs 404 BlobNotFound. All six candidates remain C. The source comparison shows 132 appended Entropy lines and audit-document additions only; no deletions.
+
 Actual [job 154677174238](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50159187274/job/154677174238) raw logs confirm exact checkout `04402550d1ec3e63452d2c92ec399d7a9417b54f`, 1,222 successful build jobs, and 2,030 declarations under ColoredCarry audited against [propext, Classical.choice, Quot.sound] with no exceptions. All four lemmas in the preceding entry are **V at this exact commit**: mem_edgeBoolWordsOfLength_iff, mem_edgeProperResidueChoices_iff, mem_integralFixedEdgeWords_iff, integralFixedEdgeWords_card (all three allowed axioms). The +20 includes auxiliary declarations. Independent nanoda replay was skipped. Comparison to starting head `cc6505a62adb3103540a27602a0b123ff3ec3128` showed only STATUS and FORMALIZATION additions after that source commit.
 
 New candidate proofs in Entropy.lean (this commit) for cor:count, no claims of verification until exact CI logs are retrieved:
