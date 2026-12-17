@@ -405,6 +405,21 @@ Re-read [actual job 154011604587](https://github.com/h2ocoder/colored-carry-geom
 
 New [candidate b59e27a4a8b452698aba9c7968faff4185312e4d](https://github.com/h2ocoder/colored-carry-geometry/commit/b59e27a4a8b452698aba9c7968faff4185312e4d), [CI run 49973884466](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49973884466) (in_progress); [job 154038496246](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49973884466/job/154038496246) running, raw logs returned 404 BlobNotFound mid-run. No verification claimed for either new declaration. No hypotheses in the manuscript or earlier statements weakened. The per-word edge lemma is for G=0; other edges via color permutations, finite subset/word bijections and exact cardinality 3(Z_w-2), free six-label action on interior partitions, real convex geometry, p-adic coding and analytic bridges remain outstanding. For s=0, H=0, all vertices coincide, so the count three cannot be claimed; manuscript's s>0 context essential. Next run must retrieve actual build and audit for the new exact commit before further Lean edits. Main, manuscript, critical dimension and complementary product unchanged; discovery paused.
 
+
+### 16 December 2026 — verified edge/vertex criteria; all-boundary and support separation candidates
+
+Actual [job 154038496246](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49973884466/job/154038496246) retrieved in full: checkout b59e27a4a8b452698aba9c7968faff4185312e4d, 1,219 successful build jobs, 1,889 declarations under ColoredCarry audited within propext, Classical.choice, Quot.sound. Both named declarations printed only allowed axioms. Lint, tests and standalone nanoda replay skipped. Comparison from the verified source to starting head 12c2bcab9ca30041245d00f08937d6154bf1c6c6 shows only FORMALIZATION and STATUS changed. Manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 remains unchanged. Reread cor:count, thm:triangle proof, root imports, Entropy, Symbolic, Rational, Parity and relevant inventory/backlog sections; not an independent audit of all modules or the entire manuscript.
+
+| Exact statement | Source, dependencies, status |
+|---|---|
+| For any word with G=0, integral return exists iff D divides A and H | V (b59e27a): ColoredCarry.colored_edge_return_iff; cor:count, colored_partition_return_iff, colorMass_total. |
+| If at least two masses vanish, integral return exists iff D divides H | V (b59e27a): ColoredCarry.colored_vertex_return_iff; same source/dependencies. |
+| If any of A,B,G vanishes, an integral return following w exists iff D divides A, B and G individually | C: ColoredCarry.colored_boundary_return_all_dvd_iff; thm:triangle and cor:count, colored_partition_return_iff, explicit signed divisibility witnesses and dvd_sub. Covers all three edges and endpoints, even the degenerate all-even case. Missing-color premise needed: manuscript word 11101010 with masses (129,90,64), D=13, has integral return but none of the masses is divisible by 13. |
+| For distinct colors a,b and a occurring in w, mass(a,w) differs from mass(b,w) | C: ColoredCarry.colorMass_ne_of_mem; thm:triangle disjoint subset sums, colorMass_equal_zero and colorMass_zero_iff. Applies in particular to any pair in a three-color assignment; if both colors are absent their masses coincide at zero. |
+
+New [candidate cb8096a5c2b36e279ad0137024d0668fd2d8d80d](https://github.com/h2ocoder/colored-carry-geometry/commit/cb8096a5c2b36e279ad0137024d0668fd2d8d80d). [CI run 49981812359](undefined) status in_progress, conclusion pending. [Job 154064416762](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49981812359/job/154064416762). No verification claimed for new declarations. The mass inequality is not the free-action/cardinality proof. Remaining: finite subset/word bijections, exact edge and interior enumeration, permutation transport for all six label permutations, real convex faces, p-adic coding, analytic bridges and full corpus audit. No new discovery or manuscript changes.
+
+
 ## Claim/dependency audit: first batch
 
 Status codes: V = module checked at the verified checkpoint (only the named
