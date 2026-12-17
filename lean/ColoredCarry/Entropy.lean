@@ -1040,4 +1040,49 @@ theorem colorMass_ne_of_mem (a b : CarryColor) (w : List CarryColor)
 #print axioms colored_boundary_return_all_dvd_iff
 #print axioms colorMass_ne_of_mem
 
+/-! Relabeling transport for manuscript cor:count.
+An arbitrary permutation of the four letters fixing zero restricts
+to a permutation of the three nonzero labels. The binary positions
+and weights are unchanged. This is not yet the cardinality argument. -/
+
+theorem colorOddCount_map_equiv (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor) :
+    colorOddCount (w.map e) = colorOddCount w := by
+  induction w with
+  | nil => rfl
+  | cons d w ih =>
+    have hz : e d = .zero ↔ d = .zero := by
+      constructor
+      · intro h
+        exact e.injective (h.trans he.symm)
+      · intro h
+        exact (congrArg e h).trans he
+    simp only [List.map_cons, colorOddCount, ih, hz]
+
+theorem colorScale_map_equiv (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor) :
+    colorScale (w.map e) = colorScale w := by
+  simp only [colorScale_eq, colorOddCount_map_equiv e he]
+
+theorem colorDenom_map_equiv (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor) :
+    colorDenom (w.map e) = colorDenom w := by
+  simp only [colorDenom, List.length_map, colorScale_map_equiv e he]
+
+/-- Relabeling transports the mass of each color, including the zero
+letter. The zero-fixing premise preserves the suffix multiplier. -/
+theorem colorMass_map_equiv (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (c : CarryColor) (w : List CarryColor) :
+    colorMass (e c) (w.map e) = colorMass c w := by
+  induction w with
+  | nil => rfl
+  | cons d w ih =>
+    have hc : e d = e c ↔ d = c := ⟨e.injective, congrArg e⟩
+    simp only [List.map_cons, colorMass, colorScale_map_equiv e he, ih, hc]
+
+#print axioms colorOddCount_map_equiv
+#print axioms colorScale_map_equiv
+#print axioms colorDenom_map_equiv
+#print axioms colorMass_map_equiv
+
 end ColoredCarry
