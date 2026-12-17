@@ -1,6 +1,7 @@
 import ColoredCarry.Entropy
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 
 /-! Keep a common odd denominator q, storing only the numerator pair. -/
 
@@ -186,5 +187,55 @@ theorem coloredRationalCandidate_barycentric (w : List CarryColor)
 #print axioms colorBarycentric_zero_iff
 #print axioms colorBarycentric_total
 #print axioms coloredRationalCandidate_barycentric
+
+
+/-! Affine independence and support of the rational barycentric representation.
+These are coordinate statements, not yet a real-topological face theorem. -/
+
+theorem colorBarycentric_pos_iff (c : CarryColor) (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    0 < colorBarycentric c w ↔ c ∈ w := by
+  constructor
+  · intro hp
+    by_contra hn
+    exact (ne_of_gt hp) ((colorBarycentric_zero_iff c w hs).mpr hn)
+  · intro hm
+    have hn := colorBarycentric_nonneg c w hs
+    have hz : colorBarycentric c w ≠ 0 := by
+      intro he
+      exact ((colorBarycentric_zero_iff c w hs).mp he) hm
+    exact lt_of_le_of_ne hn (Ne.symm hz)
+
+/-- The three noncollinear vertices have unique normalized affine
+coordinates, even without requiring the proposed coefficients nonnegative. -/
+theorem coloredRationalCandidate_barycentric_unique (w : List CarryColor)
+    (hs : 0 < colorOddCount w) (a b g : ℚ)
+    (ht : a + b + g = 1)
+    (hx : (coloredRationalCandidate w).1 =
+      (a-g) * ((colorWeightSum w : ℚ) / (colorDenom w : ℚ)))
+    (hy : (coloredRationalCandidate w).2 =
+      (b-g) * ((colorWeightSum w : ℚ) / (colorDenom w : ℚ))) :
+    a = colorBarycentric .one w ∧ b = colorBarycentric .omega w ∧
+      g = colorBarycentric .omegaSq w := by
+  have hw : w ≠ [] := by
+    intro he
+    subst w
+    simp [colorOddCount] at hs
+  have hH : (0 : ℚ) < (colorWeightSum w : ℚ) := by
+    exact_mod_cast colorWeightSum_pos w hs
+  have hD : (colorDenom w : ℚ) ≠ 0 := by
+    exact_mod_cast colorDenom_ne_zero w hw
+  have hr : (colorWeightSum w : ℚ) / (colorDenom w : ℚ) ≠ 0 :=
+    div_ne_zero hH.ne' hD
+  obtain ⟨ha,hb⟩ := coloredRationalCandidate_barycentric w hs
+  have h₁ : a-g = colorBarycentric .one w - colorBarycentric .omegaSq w :=
+    mul_right_cancel₀ hr (hx.symm.trans ha)
+  have h₂ : b-g = colorBarycentric .omega w - colorBarycentric .omegaSq w :=
+    mul_right_cancel₀ hr (hy.symm.trans hb)
+  have htotal := colorBarycentric_total w hs
+  refine ⟨?_,?_,?_⟩ <;> linarith only [h₁,h₂,ht,htotal]
+
+#print axioms colorBarycentric_pos_iff
+#print axioms coloredRationalCandidate_barycentric_unique
 
 end ColoredCarry
