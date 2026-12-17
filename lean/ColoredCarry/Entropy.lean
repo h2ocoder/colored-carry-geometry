@@ -1274,4 +1274,79 @@ theorem colorMap_orbit_card (w : List CarryColor)
 #print axioms colorPerms_card
 #print axioms colorMap_orbit_card
 
+
+/-! The equivalence classes used in the manuscript's interior count.
+These are finite orbits of marked words, not least-period cycles. -/
+
+def colorOrbit (w : List CarryColor) : Finset (List CarryColor) :=
+  colorPerms.image (fun e : Equiv.Perm CarryColor => w.map e)
+
+theorem colorOrbit_self_mem (w : List CarryColor) : w ∈ colorOrbit w := by
+  unfold colorOrbit
+  apply Finset.mem_image.mpr
+  refine ⟨Equiv.refl CarryColor, (mem_colorPerms_iff _).mpr rfl, ?_⟩
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    change c :: w.map (Equiv.refl CarryColor) = c :: w
+    rw [ih]
+
+theorem colorOrbit_map_subset (e : Equiv.Perm CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor) :
+    colorOrbit (w.map e) ⊆ colorOrbit w := by
+  intro v hv
+  unfold colorOrbit at hv ⊢
+  obtain ⟨f,hf,hv⟩ := Finset.mem_image.mp hv
+  have hf0 := (mem_colorPerms_iff f).mp hf
+  have hg0 : (e.trans f) CarryColor.zero = CarryColor.zero := by
+    change f (e CarryColor.zero) = CarryColor.zero
+    rw [he,hf0]
+  apply Finset.mem_image.mpr
+  refine ⟨e.trans f, (mem_colorPerms_iff _).mpr hg0, ?_⟩
+  rw [← hv, List.map_map]
+  rfl
+
+theorem colorOrbit_map_eq (e : Equiv.Perm CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor) :
+    colorOrbit (w.map e) = colorOrbit w := by
+  have he' : e.symm CarryColor.zero = CarryColor.zero := by
+    apply e.injective
+    rw [e.apply_symm_apply, he]
+  have hcancel : (w.map e).map e.symm = w := by
+    induction w with
+    | nil => rfl
+    | cons c w ih =>
+      change e.symm (e c) :: (w.map e).map e.symm = c :: w
+      rw [e.symm_apply_apply, ih]
+  have h := colorOrbit_map_subset e.symm he' (w.map e)
+  rw [hcancel] at h
+  exact Finset.Subset.antisymm (colorOrbit_map_subset e he w) h
+
+theorem colorOrbit_eq_of_mem (w v : List CarryColor) (hv : v ∈ colorOrbit w) :
+    colorOrbit v = colorOrbit w := by
+  unfold colorOrbit at hv
+  obtain ⟨e,he,hv⟩ := Finset.mem_image.mp hv
+  rw [← hv]
+  exact colorOrbit_map_eq e ((mem_colorPerms_iff e).mp he) w
+
+theorem colorOrbit_mem_invariants (w v : List CarryColor)
+    (hv : v ∈ colorOrbit w)
+    (hs : ∀ c : CarryColor, c ≠ .zero → c ∈ w) :
+    colorBinaryMask v = colorBinaryMask w ∧
+      (∀ c : CarryColor, c ≠ .zero → c ∈ v) ∧
+      ((∃ x : Point, coloredFollows v x x) ↔
+        (∃ x : Point, coloredFollows w x x)) := by
+  unfold colorOrbit at hv
+  obtain ⟨e,he,hv⟩ := Finset.mem_image.mp hv
+  have h0 := (mem_colorPerms_iff e).mp he
+  rw [← hv]
+  exact ⟨colorBinaryMask_map_equiv e h0 w,
+    colorMap_full_support e h0 w hs, colored_partition_return_map_equiv e h0 w⟩
+
+#print axioms colorOrbit_self_mem
+#print axioms colorOrbit_map_subset
+#print axioms colorOrbit_map_eq
+#print axioms colorOrbit_eq_of_mem
+#print axioms colorOrbit_mem_invariants
+
 end ColoredCarry
