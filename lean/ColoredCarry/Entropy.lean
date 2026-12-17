@@ -1401,4 +1401,78 @@ theorem colorOrbit_family_six_dvd (S : Finset (List CarryColor))
 #print axioms colorOrbit_family_card
 #print axioms colorOrbit_family_six_dvd
 
+
+/-! The complete finite family of integral marked words with a prescribed
+binary itinerary and all three nonzero colors present (cor:count). -/
+
+/-- All length-n words, without a mask or return constraint. -/
+def colorWordsOfLength : ℕ → Finset (List CarryColor)
+  | 0 => {[]}
+  | n+1 => (Finset.univ : Finset CarryColor).biUnion
+      (fun c => (colorWordsOfLength n).image (List.cons c))
+
+theorem mem_colorWordsOfLength_iff (n : ℕ) (w : List CarryColor) :
+    w ∈ colorWordsOfLength n ↔ w.length = n := by
+  induction n generalizing w with
+  | zero =>
+    cases w <;> simp [colorWordsOfLength]
+  | succ n ih =>
+    rw [colorWordsOfLength, Finset.mem_biUnion]
+    constructor
+    · rintro ⟨c, _, hc⟩
+      obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hc
+      simpa using congrArg Nat.succ ((ih v).mp hv)
+    · intro h
+      cases w with
+      | nil => simp at h
+      | cons c v =>
+        exact ⟨c, Finset.mem_univ _, Finset.mem_image.mpr
+          ⟨v, (ih v).mpr (by simpa using h), rfl⟩⟩
+
+/-- Filter the complete finite enumeration by the exact itinerary, full
+support and existence of an integral return. No numerical bound on points
+or least-period assumption enters the definition. -/
+noncomputable def integralInteriorWords (b : List Bool) :
+    Finset (List CarryColor) := by
+  classical
+  exact (colorWordsOfLength b.length).filter (fun w =>
+    colorBinaryMask w = b ∧ (∀ c : CarryColor, c ≠ .zero → c ∈ w) ∧
+      (∃ x : Point, coloredFollows w x x))
+
+theorem mem_integralInteriorWords_iff (b : List Bool) (w : List CarryColor) :
+    w ∈ integralInteriorWords b ↔
+      colorBinaryMask w = b ∧ (∀ c : CarryColor, c ≠ .zero → c ∈ w) ∧
+        (∃ x : Point, coloredFollows w x x) := by
+  classical
+  rw [integralInteriorWords, Finset.mem_filter]
+  constructor
+  · exact fun h => h.2
+  · intro h
+    refine ⟨(mem_colorWordsOfLength_iff _ _).mpr ?_, h⟩
+    have hl := congrArg List.length h.1
+    simpa [colorBinaryMask] using hl
+
+theorem integralInteriorWords_closed (b : List Bool) (w : List CarryColor)
+    (hw : w ∈ integralInteriorWords b) :
+    colorOrbit w ⊆ integralInteriorWords b := by
+  obtain ⟨hm, hs, hr⟩ := (mem_integralInteriorWords_iff b w).mp hw
+  intro v hv
+  obtain ⟨hm', hs', hr'⟩ := colorOrbit_mem_invariants w v hv hs
+  exact (mem_integralInteriorWords_iff b v).mpr
+    ⟨hm'.trans hm, hs', hr'.mpr hr⟩
+
+/-- The marked-word version of the interior divisibility assertion.
+The identification with real open-interior geometry is separate. -/
+theorem integralInteriorWords_six_dvd (b : List Bool) :
+    6 ∣ (integralInteriorWords b).card := by
+  apply colorOrbit_family_six_dvd
+  · exact integralInteriorWords_closed b
+  · intro w hw
+    exact ((mem_integralInteriorWords_iff b w).mp hw).2.1
+
+#print axioms mem_colorWordsOfLength_iff
+#print axioms mem_integralInteriorWords_iff
+#print axioms integralInteriorWords_closed
+#print axioms integralInteriorWords_six_dvd
+
 end ColoredCarry
