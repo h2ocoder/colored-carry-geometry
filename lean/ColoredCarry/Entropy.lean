@@ -1077,7 +1077,12 @@ theorem colorMass_map_equiv (e : CarryColor ≃ CarryColor)
   induction w with
   | nil => rfl
   | cons d w ih =>
-    have hc : e d = e c ↔ d = c := ⟨e.injective, congrArg e⟩
+    have hc : e d = e c ↔ d = c := by
+      constructor
+      · intro h
+        exact e.injective h
+      · intro h
+        exact congrArg e h
     simp only [List.map_cons, colorMass, colorScale_map_equiv e he, ih, hc]
 
 #print axioms colorOddCount_map_equiv
