@@ -1090,4 +1090,71 @@ theorem colorMass_map_equiv (e : CarryColor ≃ CarryColor)
 #print axioms colorDenom_map_equiv
 #print axioms colorMass_map_equiv
 
+
+/-! Pairwise congruences and trivial stabilizers for manuscript cor:count.
+These establish invariance and freeness, not the orbit cardinality formula. -/
+
+theorem colored_partition_return_pairwise_iff (w : List CarryColor) :
+    (∃ x : Point, coloredFollows w x x) ↔
+      ∀ a b : CarryColor, a ≠ .zero → b ≠ .zero →
+        colorDenom w ∣ colorMass a w - colorMass b w := by
+  rw [colored_partition_return_iff]
+  constructor
+  · rintro ⟨h₁,h₂⟩
+    have hbase (c : CarryColor) (hc : c ≠ .zero) :
+        colorDenom w ∣ colorMass c w - colorMass .omegaSq w := by
+      cases c with
+      | zero => exact False.elim (hc rfl)
+      | one => exact h₁
+      | omega => exact h₂
+      | omegaSq => simp
+    intro a b ha hb
+    have h := dvd_sub (hbase a ha) (hbase b hb)
+    rw [show (colorMass a w - colorMass .omegaSq w) -
+        (colorMass b w - colorMass .omegaSq w) =
+        colorMass a w - colorMass b w by ring] at h
+    exact h
+  · intro h
+    exact ⟨h .one .omegaSq (by decide) (by decide),
+      h .omega .omegaSq (by decide) (by decide)⟩
+
+/-- Return existence is invariant under every permutation fixing zero. -/
+theorem colored_partition_return_map_equiv (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor) :
+    (∃ x : Point, coloredFollows (w.map e) x x) ↔
+      (∃ x : Point, coloredFollows w x x) := by
+  rw [colored_partition_return_pairwise_iff, colored_partition_return_pairwise_iff]
+  constructor
+  · intro h a b ha hb
+    have hne (c : CarryColor) (hc : c ≠ .zero) : e c ≠ .zero := by
+      intro hz
+      exact hc (e.injective (hz.trans he.symm))
+    have hd := h (e a) (e b) (hne a ha) (hne b hb)
+    rw [colorDenom_map_equiv e he, colorMass_map_equiv e he a w,
+      colorMass_map_equiv e he b w] at hd
+    exact hd
+  · intro h a b ha hb
+    obtain ⟨a',ha'⟩ := e.surjective a
+    obtain ⟨b',hb'⟩ := e.surjective b
+    have hna : a' ≠ .zero := fun hz => ha (by rw [← ha',hz,he])
+    have hnb : b' ≠ .zero := fun hz => hb (by rw [← hb',hz,he])
+    rw [← ha', ← hb', colorDenom_map_equiv e he,
+      colorMass_map_equiv e he a' w, colorMass_map_equiv e he b' w]
+    exact h a' b' hna hnb
+
+/-- An occurring color is fixed by any zero-fixing stabilizer of a word.
+This uses the existing mass-separation theorem, without a cardinality claim. -/
+theorem colorMap_stabilizer_fixes_mem (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor)
+    (hw : w.map e = w) (c : CarryColor) (hc : c ∈ w) :
+    e c = c := by
+  have hm := colorMass_map_equiv e he c w
+  rw [hw] at hm
+  by_contra hn
+  exact (colorMass_ne_of_mem c (e c) w (Ne.symm hn) hc) hm.symm
+
+#print axioms colored_partition_return_pairwise_iff
+#print axioms colored_partition_return_map_equiv
+#print axioms colorMap_stabilizer_fixes_mem
+
 end ColoredCarry
