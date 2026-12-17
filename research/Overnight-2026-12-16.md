@@ -526,3 +526,37 @@ or a long single-line example with prescribed convergent counts.
   and its residues at three. The decoder currently pays for both
   exponents at each exception. Dense unpredictable changes, large
   excursions and very small drift still prevent a universal exclusion.
+
+## December 16 · Decoding mixed discrepancies and the size of excursions
+
+* **Start with the [finite excursion theorem](Decode-excursions.md).**
+  For any shift and target sum let $p$ be the fraction of windows
+  missing that sum. In any primitive positive integer cycle,
+  $p\le1/8192$ forces more than $s/8$ odd states above
+  $2^{1/(64p)}m$. No drift, peak or exponent assumption is needed.
+  The [checker](../experiments/decode_excursions.py) reuses both
+  separation certificates and tests 53,474 signed reconstructions.
+  [Global variation](Decode-density.md) gives a complementary limit.
+  At bounded $s\delta$ and the first inverse shift, $p\to0$
+  forces almost all numerators above every fixed power of $s$.
+* [Ternary observations, §5](Decode-ternary.md) resolves the sign
+  ambiguity by the true shift. At $\delta\le1/(\ell+2s)$ the
+  truncated observations recover the full word without exception.
+  An exact initial signed state alone still admits exponentially
+  many open continuations, and separately closed rational rows
+  can have integral signed differences everywhere. A
+  [third row](Decode-neighbors.md) can kill every pairwise option.
+* [Entropy, §§3–6](Decode-entropy.md) and [collisions](Decode-collisions.md)
+  charge ambiguity by the multiplicities of ternary histories.
+  For $0<\delta\le1$ and $h(1+1/(s\delta))=s^{o(1)}$, a positive
+  fraction of heights exceed $3.83m$ for general words and $233m$
+  for the alphabet $\{1,3\}$, asymptotically. The 40-step paired
+  count also forces matches or excursions above $6m$ under its
+  stated hypotheses. All six linked checkers passed.
+* **Gap and next target.** The [many-gap theorem](Gaps-many.md)
+  and the new excursion inequality still permit a long high
+  region. In such a region use three actual shifted rows and
+  the signed identities across both adjacent comparisons.
+  Count simultaneous ternary histories subject to their common
+  exponent word. A contradiction still needs to exclude dense
+  mismatches or show that the required excursions cannot close.
