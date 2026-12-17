@@ -1,0 +1,9312 @@
+{
+ "source_commit": "e7616ee",
+ "predeclared": [
+  "PREDECLARED TESTS, Track H.  Written 17 December 2026 before any of these statistics was computed on any range.",
+  "(At the time of writing, the only things computed are: nothing.  Hand examples used while designing: the orbit of 83,",
+  "the cycles of DT_c listed in Index-derivative-tower.md.)",
+  "",
+  "Notation.  c = +1 or -1.  U = U_c odd-to-odd map.  For n >= 2, p = P(n).",
+  "  lam(n) = U-coupling length = largest k >= 0 with U^i(p) prime for all 0 <= i <= k.",
+  "  y(n) = U^{lam+1}(p)  (not prime: 1 or composite).   m(n) = R(y) = DT^{lam+1}(n).",
+  "  a^(d)_i = DT^i(m + d), i >= 1.   b_j = R(U^j(y)), j >= 1.   d = 0 is the true derivative orbit:",
+  "  DT^{lam+1+i}(n) = a^(0)_i and R(U^{lam+1+j}(p)) = b_j.",
+  "  Population Pi(N): 2 <= n <= N with y composite and m >= 33 (so that every m + d below is >= 3).",
+  "  Like-for-like translations D3 = {+-3, +-6, ..., +-30} (20 values).  Other translations Do = {+-1,+-2,+-4,+-5,+-7,+-8,+-10,+-11}.",
+  "",
+  "TEST A (agreement at the first step that is not forced).  N = 10^7.",
+  "  E_d = #{n in Pi : a^(d)_1 = b_1}.",
+  "TEST B' (the real orbit passes through the prime the derivative orbit jumps to).  N = 10^7.",
+  "  J_d = #{n in Pi : P(m+d) is one of U^j(y), 1 <= j <= 24}.",
+  "TEST B (meeting again).  N = 10^6.",
+  "  M_d = #{n in Pi : a^(d)_1 != b_1 and a^(d)_i = b_j >= 2 for some 1 <= i <= 6, 1 <= j <= 24}.",
+  "  Reported as well: the same by decade of n, and the variant in which U^j(y) is required to be prime.",
+  "READING for A, B', B, each sign separately: the true lookup d = 0 is \"not distinguished\" when its count lies between",
+  "  the least and the greatest of the 20 counts for d in D3 (inclusive); \"excess\" when it is above all 20; \"deficit\"",
+  "  when below all 20.  An excess or deficit is reported as a finding only if it occurs for both signs.  The counts for",
+  "  Do are reported but do not enter the reading.",
+  "",
+  "TEST C (fates).  Range 31 <= n <= 10^7 - 30.",
+  "  Real class kappa(n): for c = +1 the first value <= 23 on the T_+ orbit of P(n); for c = -1 the least element of the",
+  "  cycle of T_- that the orbit of P(n) enters.  Derivative class beta(n): the cycle of DT_c that n falls into.",
+  "  Any class (of either kind) with fewer than 10^4 members in the range is merged into one class \"other\" of its kind.",
+  "  X2_d = Pearson chi-square of the contingency table of (beta(n + d), kappa(n)).",
+  "  READING: as above, by the position of X2_0 among the 20 values X2_d, d in D3.",
+  "",
+  "TEST D (earlier structures and basins).  Lists S: (i) return indices <= 10^7 of sign c (33 and 23);",
+  "  (ii) nonterminal square sources n <= 10^7, j <= 40 of sign c, from index_ladders_results.json.",
+  "  Comparison set of s in S: C(s) = {s + 6j : 1 <= |j| <= 100} intersected with [2, 10^7], minus S.",
+  "  Primary statistic: K = #{s in S : s lies in the basin of the fixed point 1 of DT_c}.",
+  "  Null: independent Bernoulli(p_s), p_s = share of C(s) in that basin.  Exact Poisson-binomial distribution;",
+  "  two-sided p = sum of P(k) over k with P(k) <= P(K observed).",
+  "  Secondary (reported, uncorrected): the same exact p-value for every other basin, for \"lam >= 1\", and the mean",
+  "  transient against 10^5 seeded draws of one comparison index per s (numpy RandomState(20261217)).",
+  "  Power: for shifts of every p_s by -0.3, -0.2, -0.1, +0.1, +0.2, +0.3 (clipped to [0,1]) the exact probability that",
+  "  the primary two-sided test rejects at 5%.",
+  "  READING: \"no difference shown\" when p >= 0.05; the note states the power next to it.",
+  "",
+  "TEST E1 (exact densities along orbits of primes).  7 <= n <= 10^7 (P(n) >= 17), i = 1..12, q in {5,7,11,13}:",
+  "  F_{q,i} = #{n : q | U^i(P(n))} against (number of n) * delta_{q,i}, delta the density from the Markov chain",
+  "  x -> (3x+c) 2^{-v} on Z/q started uniform on the units.  Reported: z = (F - N delta)/sqrt(N delta (1-delta)),",
+  "  the largest |z| of the 48 per sign.  No decision rule; the density statement is a theorem and the z-scores measure",
+  "  the finite-range error.",
+  "TEST E2 (index deficit g = ln(x/R(x)) along orbits against residue-matched translates).",
+  "  Sample: n = 100k, 1 <= k <= 10^5.  Steps i = 0..16, x_i = U^i(P(n)).  Translates x_i + 6t, t in {-2,-1,1,2}.",
+  "  A tuple (x_i and its four translates) is dropped, and counted, when x_i < 1000 or when any of the five numbers",
+  "  has a prime factor above 2^32 (no exact index).  D_i = mean over tuples of g(x_i) - (mean of the four g(x_i + 6t)),",
+  "  with standard error from the tuple differences.  Also: share of x_i prime against share of translates prime;",
+  "  mean number of prime factors with multiplicity.",
+  "  Prediction for D_i, i >= 1 (heuristic): Delta_i = sum over prime powers q^e <= 2000, q >= 5, of",
+  "  ln(q/pi(q)) * (delta_{q^e,i} - q^{-e}).",
+  "  READING: the orbit is \"like a residue-matched random integer\" in the bulk when the mean of D_i over 6 <= i <= 16",
+  "  is within 3 standard errors of 0 (standard error from per-orbit means of the differences over those steps)."
+ ],
+ "changes_after_first_run": [
+  "Nothing in the predeclared text was changed.  Tests A, B', B, C, D, E1 and E2 are computed and read as written.  The items below were added or decided after results had been seen; each is marked 'post hoc' wherever it is reported.",
+  "E2, added reference.  The first run showed that the translates x_i + 6t are not a sample of generic integers: at step 0 they are the neighbours p +- 6, p +- 12 of a prime, and at later steps they are shifts of an affine image of a prime, whose divisibility by a small prime q is not 1/q.  Added: for every x_i < 2^32 the exact mean of g over ALL integers prime to 6 in the same size bin [2^a (8+r)/8, 2^a (9+r)/8) (a divisor sum, no sampling) and the exact share of primes in that bin.  The predeclared translate statistic is reported unchanged beside it ('gen' fields).  The reading rule is applied to both.",
+  "E2, the prediction Delta_i.  It is reported as predeclared.  It turned out about twice too large in absolute value.  The note explains why (a sum over prime powers below 2000 ignores that an extra small factor leaves a smaller cofactor); the corrected sum Delta'_i = sum of (h(q) - kappa ln q)(delta - q^-e), h(q) = ln(q/pi(q)) (the note writes w(q)), with kappa the least-squares slope of the exact bin means of g against ln x over 2^20 <= x < 2^32, was written down after seeing that mismatch.",
+  "Second range N2 = 3*10^7 and prime table 2^33.  The first full run had tables to 10^7 only.  The tables of DT_c, basins, transients, real classes and return indices were extended to n <= 3*10^7 so that (i) the return indices and square sources above 10^7 of the earlier lists can be located, (ii) test C can be repeated on a disjoint range.  With primes tabulated below 2^32 three starts of DT_+ in that range (21585573, 25000737, 29687828) were unresolved: their orbits reach an index m with (3P(m)+1)/2 a prime above 2^32.  The table was extended to 2^33, which resolves them.  No count for n <= 10^7 changed.  Test E2 keeps the bound 2^32 of its text.",
+  "Test C, replication and diagnostics.  On the predeclared range X2_0 was inside the like-for-like range for c = +1 and above it for c = -1; by the predeclared reading that is not a finding.  Added after seeing this: (i) the same statistic, with the same merging rule, on 10^7 < n <= 3*10^7 - 30; (ii) the statistic summed over the classes of min(v, 6), v = v2(3P(n)+c), because n and its real orbit share the first step and a translate does not; (iii) X2_0 split by the transient length of n.",
+  "Test D, sensitivity.  For s <= 600 the comparison set {s + 6j} is one-sided and not matched in size.  Added: the primary test repeated on the s > 600 only, and the remark on the least of the four primary p-values.",
+  "E1, additions.  The largest |z| over steps 1 to 8 alone and the count of starts that already stand on a cycle at step i were added after the 48 scores had been seen, to explain the scores at the late steps.",
+  "Test B, variants.  Besides the predeclared variant (U^j(y) prime) the count with i = j (same step) is reported.",
+  "Statistics of the graph of DT_c 'to N2' are taken after the starts <= N2 exactly; the decades of n in the tables are (10^(k-1), 10^k].  Neither affects a test."
+ ],
+ "parameters": {
+  "N": 10000000,
+  "N2": 30000000,
+  "coupling_census_to": 100000000,
+  "test_B_to": 1000000,
+  "primes_tabulated_below": "2^33",
+  "primes_below_2^33": 393615806,
+  "small_range": {
+   "N": 20000,
+   "N2": 30000,
+   "NCH": 100000,
+   "NB": 3000,
+   "LIMLOG": 24,
+   "X0": 100000,
+   "XL": 3000
+  }
+ },
+ "small_range_python_check": {
+  "range": {
+   "N": 20000,
+   "N2": 30000,
+   "NCH": 100000,
+   "NB": 3000,
+   "LIMLOG": 24,
+   "X0": 100000,
+   "XL": 3000
+  },
+  "checked": [
+   "plus",
+   "minus"
+  ],
+  "bins_checked_against_additive_table": 120,
+  "quantities": "tables of DT_c and v; one-step sums; cycles, basins, transients, gates; coupling censuses and arrays; agreement lengths; counts E, J, M, M_prime, M_same_index and their decades; real classes, odd steps, return indices, five-step squares; E1 counts; E2 sums; window sums; exact size bins"
+ },
+ "full_range_numpy_check": {
+  "plus": {
+   "dt_values_recomputed": 2000,
+   "orbits_recomputed_to_their_cycle": 393,
+   "orbits_left_because_they_leave_the_python_table": 7
+  },
+  "minus": {
+   "dt_values_recomputed": 2000,
+   "orbits_recomputed_to_their_cycle": 391,
+   "orbits_left_because_they_leave_the_python_table": 9
+  },
+  "element_wise": "v2(3P(n)+c) for n <= N2 + 64; [lam >= 1], [lam >= 2], [ell >= 1], [ell >= 2] for n <= N; counts of (3P(n)+c)/2 prime and of U(P(n)) prime; sum of ln(P(n)/n)"
+ },
+ "regression": {
+  "plus": {
+   "DT_first_12": [
+    1,
+    3,
+    1,
+    5,
+    7,
+    3,
+    6,
+    10,
+    12,
+    5,
+    15,
+    4
+   ],
+   "half_prime": 722895,
+   "mean_ln_DT_over_n": -1.422909,
+   "basins": [
+    [
+     [
+      1
+     ],
+     7086213
+    ],
+    [
+     [
+      15,
+      20,
+      28,
+      36,
+      49,
+      55,
+      44,
+      30,
+      21
+     ],
+     2443819
+    ],
+    [
+     [
+      27,
+      33
+     ],
+     162465
+    ],
+    [
+     [
+      210
+     ],
+     307382
+    ],
+    [
+     [
+      4592,
+      6607
+     ],
+     121
+    ]
+   ],
+   "starts_not_reaching_a_cycle": 0,
+   "return_indices_to_2e7": 33,
+   "return_indices_to_3e7": 35,
+   "five_step_squares": [
+    3,
+    23,
+    97
+   ]
+  },
+  "minus": {
+   "DT_first_12": [
+    1,
+    1,
+    4,
+    3,
+    1,
+    8,
+    9,
+    4,
+    7,
+    14,
+    9,
+    15
+   ],
+   "half_prime": 722835,
+   "mean_ln_DT_over_n": -1.423264,
+   "basins": [
+    [
+     [
+      1
+     ],
+     6047496
+    ],
+    [
+     [
+      3,
+      4
+     ],
+     1017643
+    ],
+    [
+     [
+      7,
+      9
+     ],
+     584775
+    ],
+    [
+     [
+      12,
+      15
+     ],
+     286375
+    ],
+    [
+     [
+      30,
+      36
+     ],
+     166264
+    ],
+    [
+     [
+      57,
+      66,
+      72
+     ],
+     1821320
+    ],
+    [
+     [
+      270
+     ],
+     75746
+    ],
+    [
+     [
+      41643
+     ],
+     381
+    ]
+   ],
+   "starts_not_reaching_a_cycle": 0,
+   "return_indices_to_2e7": 23,
+   "return_indices_to_3e7": 25,
+   "five_step_squares": []
+  },
+  "return_indices_of_both_signs": [
+   2,
+   23
+  ],
+  "longest_T_plus_chain_to_60000": [
+   89599,
+   134399,
+   201599,
+   302399,
+   453599,
+   680399,
+   1020599
+  ],
+  "quoted_facts": "P(15)=47, P(20)=71, P(28)=107; T+(47)=71, T+(71)=107; T+^5(83)=71; DT+(15)=20, DT+(20)=28, DT+(23)=27, DT+(27)=33, DT+(33)=27"
+ },
+ "H1_coupling": {
+  "conjecture": "Bateman-Horn (the Hardy-Littlewood prime k-tuple conjecture for linear forms); every 'predicted' number below is HEURISTIC, the local factors are exact",
+  "euler_products_truncated_at": 100000000,
+  "T_chain_constants": {
+   "formula": "#{p <= x : T^i(p) prime, i <= k} ~ (3/2)^k S_k int_3^x dp / prod_{i<=k} ln((3/2)^i p); S_k = prod_{q>=5} (1 - w_k(q)/q)(1 - 1/q)^-(k+1), w_k(q) = min(k+1, ord_q(3/2)); w(2) = 0 and w(3) = 1 give the factor (3/2)^k after dp = 2^(k+1) dt",
+   "S_k": {
+    "1": 0.88021575,
+    "2": 0.95274953,
+    "3": 0.98398362,
+    "4": 0.96493286,
+    "5": 0.6791891,
+    "6": 0.89713721,
+    "7": 1.15237463
+   },
+   "primes_with_ord_at_most_8": {
+    "5": 2,
+    "7": 6,
+    "13": 4,
+    "19": 3,
+    "29": 7,
+    "71": 7,
+    "97": 8,
+    "211": 5
+   }
+  },
+  "U_step_constants": {
+   "one_step": "#{p <= x : v2(3p+c) = a, U(p) prime} ~ (3 S_1 / 2^a) int dp / (ln p ln(3p/2^a)), S_1 = prod_{q>=5} q(q-2)/(q-1)^2",
+   "two_steps": "#{p <= x : v's = (a1, a2), U(p), U^2(p) prime} ~ (9 S_2(a1) / 2^(a1+a2)) int dp / (ln p ln(3p/2^a1) ln(9p/2^(a1+a2))), S_2(a1) = prod_{q>=5} (1 - w/q)(1 - 1/q)^-3, w = 3 - [q | 3 + 2^a1]",
+   "S_1": 0.88021575,
+   "S_2_generic": 0.63516636,
+   "S_2_factor_by_a1": {
+    "1": 1.5,
+    "2": 1.25,
+    "3": 1.125,
+    "4": 1.0625,
+    "5": 1.875,
+    "6": 1.015625,
+    "7": 1.007812,
+    "8": 1.286765
+   }
+  },
+  "plus": {
+   "checkpoints": [
+    {
+     "n_max": 60000,
+     "p_max": 746773,
+     "ell_hist": [
+      53726,
+      5463,
+      715,
+      83,
+      9,
+      2,
+      1
+     ],
+     "ell_first_n": [
+      3,
+      2,
+      4,
+      11,
+      318,
+      10010,
+      8677
+     ],
+     "ell_first_p": [
+      5,
+      3,
+      7,
+      31,
+      2111,
+      104831,
+      89599
+     ],
+     "lam_hist": [
+      46658,
+      9831,
+      2516,
+      660,
+      206,
+      71,
+      28,
+      9,
+      10,
+      5,
+      4,
+      1
+     ],
+     "lam_first_n": [
+      3,
+      2,
+      7,
+      5,
+      4,
+      8,
+      26,
+      19,
+      24,
+      17,
+      37,
+      1588
+     ],
+     "lam_first_p": [
+      5,
+      3,
+      17,
+      11,
+      7,
+      19,
+      101,
+      67,
+      89,
+      59,
+      157,
+      13397
+     ],
+     "lam_infinite": 0,
+     "first_step_prime_by_v": [
+      0,
+      6273,
+      3253,
+      1759,
+      951,
+      497,
+      270,
+      156,
+      83,
+      46,
+      20,
+      15,
+      6,
+      6,
+      2,
+      2,
+      1,
+      1
+     ]
+    },
+    {
+     "n_max": 100000,
+     "p_max": 1299709,
+     "ell_hist": [
+      90027,
+      8750,
+      1090,
+      114,
+      15,
+      2,
+      1
+     ],
+     "ell_first_n": [
+      3,
+      2,
+      4,
+      11,
+      318,
+      10010,
+      8677
+     ],
+     "ell_first_p": [
+      5,
+      3,
+      7,
+      31,
+      2111,
+      104831,
+      89599
+     ],
+     "lam_hist": [
+      78806,
+      15915,
+      3886,
+      949,
+      277,
+      96,
+      36,
+      12,
+      11,
+      6,
+      4,
+      1
+     ],
+     "lam_first_n": [
+      3,
+      2,
+      7,
+      5,
+      4,
+      8,
+      26,
+      19,
+      24,
+      17,
+      37,
+      1588
+     ],
+     "lam_first_p": [
+      5,
+      3,
+      17,
+      11,
+      7,
+      19,
+      101,
+      67,
+      89,
+      59,
+      157,
+      13397
+     ],
+     "lam_infinite": 0,
+     "first_step_prime_by_v": [
+      0,
+      9972,
+      5212,
+      2793,
+      1481,
+      809,
+      421,
+      226,
+      120,
+      72,
+      37,
+      22,
+      12,
+      8,
+      3,
+      2,
+      2,
+      1
+     ]
+    },
+    {
+     "n_max": 1000000,
+     "p_max": 15485863,
+     "ell_hist": [
+      916409,
+      75134,
+      7658,
+      724,
+      66,
+      7,
+      1
+     ],
+     "ell_first_n": [
+      3,
+      2,
+      4,
+      11,
+      318,
+      10010,
+      8677
+     ],
+     "ell_first_p": [
+      5,
+      3,
+      7,
+      31,
+      2111,
+      104831,
+      89599
+     ],
+     "lam_hist": [
+      824100,
+      140131,
+      28180,
+      5849,
+      1253,
+      320,
+      93,
+      37,
+      17,
+      9,
+      6,
+      3,
+      1
+     ],
+     "lam_first_n": [
+      3,
+      2,
+      7,
+      5,
+      4,
+      8,
+      26,
+      19,
+      24,
+      17,
+      37,
+      1588,
+      170354
+     ],
+     "lam_first_p": [
+      5,
+      3,
+      17,
+      11,
+      7,
+      19,
+      101,
+      67,
+      89,
+      59,
+      157,
+      13397,
+      2312267
+     ],
+     "lam_infinite": 0,
+     "first_step_prime_by_v": [
+      0,
+      83590,
+      43654,
+      23017,
+      12001,
+      6401,
+      3385,
+      1832,
+      915,
+      507,
+      272,
+      152,
+      80,
+      36,
+      27,
+      12,
+      9,
+      4,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "n_max": 10000000,
+     "p_max": 179424673,
+     "ell_hist": [
+      9277104,
+      659498,
+      58054,
+      4907,
+      405,
+      28,
+      2,
+      1
+     ],
+     "ell_first_n": [
+      3,
+      2,
+      4,
+      11,
+      318,
+      10010,
+      8677,
+      2667203
+     ],
+     "ell_first_p": [
+      5,
+      3,
+      7,
+      31,
+      2111,
+      104831,
+      89599,
+      44102911
+     ],
+     "lam_hist": [
+      8491674,
+      1248393,
+      213551,
+      37768,
+      6853,
+      1335,
+      292,
+      77,
+      27,
+      12,
+      9,
+      4,
+      3,
+      1
+     ],
+     "lam_first_n": [
+      3,
+      2,
+      7,
+      5,
+      4,
+      8,
+      26,
+      19,
+      24,
+      17,
+      37,
+      1588,
+      170354,
+      5639938
+     ],
+     "lam_first_p": [
+      5,
+      3,
+      17,
+      11,
+      7,
+      19,
+      101,
+      67,
+      89,
+      59,
+      157,
+      13397,
+      2312267,
+      97760291
+     ],
+     "lam_infinite": 0,
+     "first_step_prime_by_v": [
+      0,
+      722895,
+      375307,
+      195739,
+      101943,
+      53350,
+      28007,
+      14712,
+      7721,
+      4039,
+      2133,
+      1139,
+      635,
+      308,
+      190,
+      94,
+      53,
+      27,
+      15,
+      6,
+      1,
+      5,
+      2,
+      2,
+      2
+     ],
+     "T_chains": [
+      {
+       "k": 1,
+       "observed_ell_at_least_k": 722895,
+       "predicted": 722524.5,
+       "ratio": 1.0005,
+       "z": 0.44
+      },
+      {
+       "k": 2,
+       "observed_ell_at_least_k": 63397,
+       "predicted": 63083.2,
+       "ratio": 1.005,
+       "z": 1.25
+      },
+      {
+       "k": 3,
+       "observed_ell_at_least_k": 5343,
+       "predicted": 5171.0,
+       "ratio": 1.0333,
+       "z": 2.39
+      },
+      {
+       "k": 4,
+       "observed_ell_at_least_k": 436,
+       "predicted": 396.9,
+       "ratio": 1.0984,
+       "z": 1.96
+      },
+      {
+       "k": 5,
+       "observed_ell_at_least_k": 31,
+       "predicted": 21.7,
+       "ratio": 1.4288,
+       "z": 2.0
+      },
+      {
+       "k": 6,
+       "observed_ell_at_least_k": 3,
+       "predicted": 2.3,
+       "ratio": 1.3317,
+       "z": 0.5
+      },
+      {
+       "k": 7,
+       "observed_ell_at_least_k": 1,
+       "predicted": 0.2,
+       "ratio": 4.062,
+       "z": 1.52
+      }
+     ],
+     "U_steps": {
+      "by_v": [
+       {
+        "v": 1,
+        "observed": 722895,
+        "predicted": 722524.5,
+        "ratio": 1.0005
+       },
+       {
+        "v": 2,
+        "observed": 375307,
+        "predicted": 375578.6,
+        "ratio": 0.9993
+       },
+       {
+        "v": 3,
+        "observed": 195739,
+        "predicted": 195542.0,
+        "ratio": 1.001
+       },
+       {
+        "v": 4,
+        "observed": 101943,
+        "predicted": 101983.9,
+        "ratio": 0.9996
+       },
+       {
+        "v": 5,
+        "observed": 53350,
+        "predicted": 53289.7,
+        "ratio": 1.0011
+       },
+       {
+        "v": 6,
+        "observed": 28007,
+        "predicted": 27903.3,
+        "ratio": 1.0037
+       },
+       {
+        "v": 7,
+        "observed": 14712,
+        "predicted": 14643.9,
+        "ratio": 1.0046
+       },
+       {
+        "v": 8,
+        "observed": 7721,
+        "predicted": 7704.7,
+        "ratio": 1.0021
+       }
+      ],
+      "lam_at_least_1": {
+       "observed": 1508325,
+       "predicted": 1507854.5,
+       "ratio": 1.0003,
+       "z": 0.38
+      },
+      "lam_at_least_2": {
+       "observed": 259932,
+       "predicted": 259778.8,
+       "ratio": 1.0006,
+       "z": 0.3
+      }
+     },
+     "share_lam_at_least_k": [
+      0.150833,
+      0.025993,
+      0.004638,
+      0.000861,
+      0.000176,
+      4.3e-05,
+      1.3e-05,
+      6e-06,
+      3e-06,
+      2e-06,
+      1e-06,
+      0.0,
+      0.0
+     ],
+     "share_ell_at_least_k": [
+      0.07229,
+      0.00634,
+      0.000534,
+      4.4e-05,
+      3e-06,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "n_max": 100000000,
+     "p_max": 2038074743,
+     "ell_hist": [
+      93629853,
+      5878295,
+      456443,
+      33025,
+      2265,
+      106,
+      11,
+      1
+     ],
+     "ell_first_n": [
+      3,
+      2,
+      4,
+      11,
+      318,
+      10010,
+      8677,
+      2667203
+     ],
+     "ell_first_p": [
+      5,
+      3,
+      7,
+      31,
+      2111,
+      104831,
+      89599,
+      44102911
+     ],
+     "lam_hist": [
+      86780897,
+      11233319,
+      1681677,
+      256438,
+      39812,
+      6389,
+      1155,
+      212,
+      55,
+      18,
+      13,
+      9,
+      3,
+      1,
+      1
+     ],
+     "lam_first_n": [
+      3,
+      2,
+      7,
+      5,
+      4,
+      8,
+      26,
+      19,
+      24,
+      17,
+      37,
+      1588,
+      170354,
+      5639938,
+      52910100
+     ],
+     "lam_first_p": [
+      5,
+      3,
+      17,
+      11,
+      7,
+      19,
+      101,
+      67,
+      89,
+      59,
+      157,
+      13397,
+      2312267,
+      97760291,
+      1042776437
+     ],
+     "lam_infinite": 0,
+     "first_step_prime_by_v": [
+      0,
+      6370146,
+      3295719,
+      1707461,
+      885770,
+      459184,
+      238926,
+      124865,
+      65215,
+      33973,
+      17848,
+      9450,
+      4976,
+      2562,
+      1400,
+      766,
+      376,
+      219,
+      112,
+      59,
+      27,
+      19,
+      14,
+      7,
+      3,
+      1,
+      1,
+      2,
+      1
+     ],
+     "T_chains": [
+      {
+       "k": 1,
+       "observed_ell_at_least_k": 6370146,
+       "predicted": 6370946.7,
+       "ratio": 0.9999,
+       "z": -0.32
+      },
+      {
+       "k": 2,
+       "observed_ell_at_least_k": 491851,
+       "predicted": 491131.8,
+       "ratio": 1.0015,
+       "z": 1.03
+      },
+      {
+       "k": 3,
+       "observed_ell_at_least_k": 35408,
+       "predicted": 35573.6,
+       "ratio": 0.9953,
+       "z": -0.88
+      },
+      {
+       "k": 4,
+       "observed_ell_at_least_k": 2383,
+       "predicted": 2411.6,
+       "ratio": 0.9882,
+       "z": -0.58
+      },
+      {
+       "k": 5,
+       "observed_ell_at_least_k": 118,
+       "predicted": 115.9,
+       "ratio": 1.0183,
+       "z": 0.2
+      },
+      {
+       "k": 6,
+       "observed_ell_at_least_k": 12,
+       "predicted": 10.4,
+       "ratio": 1.1565,
+       "z": 0.5
+      },
+      {
+       "k": 7,
+       "observed_ell_at_least_k": 1,
+       "predicted": 0.9,
+       "ratio": 1.0914,
+       "z": 0.09
+      }
+     ],
+     "U_steps": {
+      "by_v": [
+       {
+        "v": 1,
+        "observed": 6370146,
+        "predicted": 6370946.7,
+        "ratio": 0.9999
+       },
+       {
+        "v": 2,
+        "observed": 3295719,
+        "predicted": 3296104.0,
+        "ratio": 0.9999
+       },
+       {
+        "v": 3,
+        "observed": 1707461,
+        "predicted": 1707366.1,
+        "ratio": 1.0001
+       },
+       {
+        "v": 4,
+        "observed": 885770,
+        "predicted": 885566.0,
+        "ratio": 1.0002
+       },
+       {
+        "v": 5,
+        "observed": 459184,
+        "predicted": 459968.5,
+        "ratio": 0.9983
+       },
+       {
+        "v": 6,
+        "observed": 238926,
+        "predicted": 239275.4,
+        "ratio": 0.9985
+       },
+       {
+        "v": 7,
+        "observed": 124865,
+        "predicted": 124677.2,
+        "ratio": 1.0015
+       },
+       {
+        "v": 8,
+        "observed": 65215,
+        "predicted": 65081.7,
+        "ratio": 1.002
+       }
+      ],
+      "lam_at_least_1": {
+       "observed": 13219102,
+       "predicted": 13220768.8,
+       "ratio": 0.9999,
+       "z": -0.46
+      },
+      "lam_at_least_2": {
+       "observed": 1985783,
+       "predicted": 1986941.9,
+       "ratio": 0.9994,
+       "z": -0.82
+      }
+     },
+     "share_lam_at_least_k": [
+      0.132191,
+      0.019858,
+      0.003041,
+      0.000477,
+      7.9e-05,
+      1.5e-05,
+      3e-06,
+      1e-06,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share_ell_at_least_k": [
+      0.063701,
+      0.004919,
+      0.000354,
+      2.4e-05,
+      1e-06,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "longest_T_chain": {
+    "n": 2667203,
+    "length": 7,
+    "primes": [
+     44102911,
+     66154367,
+     99231551,
+     148847327,
+     223270991,
+     334906487,
+     502359731,
+     753539597
+    ]
+   },
+   "longest_finite_U_chain": {
+    "n": 52910100,
+    "length": 14,
+    "primes": [
+     1042776437,
+     97760291,
+     146640437,
+     13747541,
+     10069,
+     59,
+     89,
+     67,
+     101,
+     19,
+     29,
+     11,
+     17,
+     13,
+     5
+    ],
+    "v": [
+     5,
+     1,
+     5,
+     12,
+     9,
+     1,
+     2,
+     1,
+     4,
+     1,
+     3,
+     1,
+     2,
+     3
+    ],
+    "next_value (1 or composite)": 1
+   },
+   "coupled_for_ever_to_N [n, P(n), U-steps to the cycle {5,7}]": []
+  },
+  "minus": {
+   "checkpoints": [
+    {
+     "n_max": 60000,
+     "p_max": 746773,
+     "ell_hist": [
+      53832,
+      5427,
+      664,
+      68,
+      7,
+      1
+     ],
+     "ell_first_n": [
+      2,
+      3,
+      21,
+      1185,
+      2069,
+      1593
+     ],
+     "ell_first_p": [
+      3,
+      5,
+      73,
+      9601,
+      18049,
+      13441
+     ],
+     "lam_hist": [
+      46779,
+      9866,
+      2466,
+      630,
+      163,
+      45,
+      20,
+      4,
+      1
+     ],
+     "lam_first_n": [
+      2,
+      9,
+      11,
+      16,
+      20,
+      75,
+      304,
+      387,
+      10786
+     ],
+     "lam_first_p": [
+      3,
+      23,
+      31,
+      53,
+      71,
+      379,
+      2003,
+      2671,
+      113963
+     ],
+     "lam_infinite": 25,
+     "first_step_prime_by_v": [
+      0,
+      6167,
+      3323,
+      1735,
+      933,
+      494,
+      255,
+      143,
+      85,
+      41,
+      19,
+      10,
+      9,
+      4,
+      1,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "n_max": 100000,
+     "p_max": 1299709,
+     "ell_hist": [
+      90183,
+      8689,
+      1014,
+      103,
+      9,
+      1
+     ],
+     "ell_first_n": [
+      2,
+      3,
+      21,
+      1185,
+      2069,
+      1593
+     ],
+     "ell_first_p": [
+      3,
+      5,
+      73,
+      9601,
+      18049,
+      13441
+     ],
+     "lam_hist": [
+      78975,
+      15962,
+      3793,
+      929,
+      224,
+      62,
+      22,
+      5,
+      2
+     ],
+     "lam_first_n": [
+      2,
+      9,
+      11,
+      16,
+      20,
+      75,
+      304,
+      387,
+      10786
+     ],
+     "lam_first_p": [
+      3,
+      23,
+      31,
+      53,
+      71,
+      379,
+      2003,
+      2671,
+      113963
+     ],
+     "lam_infinite": 25,
+     "first_step_prime_by_v": [
+      0,
+      9816,
+      5276,
+      2776,
+      1493,
+      776,
+      416,
+      215,
+      121,
+      65,
+      34,
+      16,
+      14,
+      4,
+      1,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "n_max": 1000000,
+     "p_max": 15485863,
+     "ell_hist": [
+      916577,
+      75037,
+      7608,
+      707,
+      64,
+      6
+     ],
+     "ell_first_n": [
+      2,
+      3,
+      21,
+      1185,
+      2069,
+      1593
+     ],
+     "ell_first_p": [
+      3,
+      5,
+      73,
+      9601,
+      18049,
+      13441
+     ],
+     "lam_hist": [
+      824273,
+      140381,
+      27834,
+      5829,
+      1250,
+      285,
+      75,
+      27,
+      4,
+      4,
+      1,
+      2
+     ],
+     "lam_first_n": [
+      2,
+      9,
+      11,
+      16,
+      20,
+      75,
+      304,
+      387,
+      10786,
+      141348,
+      184432,
+      126759
+     ],
+     "lam_first_p": [
+      3,
+      23,
+      31,
+      53,
+      71,
+      379,
+      2003,
+      2671,
+      113963,
+      1890113,
+      2520151,
+      1680101
+     ],
+     "lam_infinite": 34,
+     "first_step_prime_by_v": [
+      0,
+      83422,
+      43716,
+      22953,
+      12288,
+      6293,
+      3339,
+      1723,
+      919,
+      512,
+      267,
+      132,
+      71,
+      47,
+      18,
+      10,
+      8,
+      5,
+      2,
+      1
+     ]
+    },
+    {
+     "n_max": 10000000,
+     "p_max": 179424673,
+     "ell_hist": [
+      9277164,
+      659853,
+      57833,
+      4732,
+      393,
+      19,
+      5
+     ],
+     "ell_first_n": [
+      2,
+      3,
+      21,
+      1185,
+      2069,
+      1593,
+      3849266
+     ],
+     "ell_first_p": [
+      3,
+      5,
+      73,
+      9601,
+      18049,
+      13441,
+      65157121
+     ],
+     "lam_hist": [
+      8492215,
+      1248218,
+      213695,
+      37498,
+      6714,
+      1249,
+      281,
+      62,
+      12,
+      8,
+      1,
+      3,
+      1
+     ],
+     "lam_first_n": [
+      2,
+      9,
+      11,
+      16,
+      20,
+      75,
+      304,
+      387,
+      10786,
+      141348,
+      184432,
+      126759,
+      5337464
+     ],
+     "lam_first_p": [
+      3,
+      23,
+      31,
+      53,
+      71,
+      379,
+      2003,
+      2671,
+      113963,
+      1890113,
+      2520151,
+      1680101,
+      92205929
+     ],
+     "lam_infinite": 42,
+     "first_step_prime_by_v": [
+      0,
+      722835,
+      375642,
+      195165,
+      102214,
+      53121,
+      27993,
+      14479,
+      7664,
+      4081,
+      2115,
+      1122,
+      635,
+      325,
+      183,
+      90,
+      58,
+      23,
+      17,
+      10,
+      7,
+      3,
+      1,
+      0,
+      1
+     ],
+     "T_chains": [
+      {
+       "k": 1,
+       "observed_ell_at_least_k": 722835,
+       "predicted": 722524.5,
+       "ratio": 1.0004,
+       "z": 0.37
+      },
+      {
+       "k": 2,
+       "observed_ell_at_least_k": 62982,
+       "predicted": 63083.2,
+       "ratio": 0.9984,
+       "z": -0.4
+      },
+      {
+       "k": 3,
+       "observed_ell_at_least_k": 5149,
+       "predicted": 5171.0,
+       "ratio": 0.9957,
+       "z": -0.31
+      },
+      {
+       "k": 4,
+       "observed_ell_at_least_k": 417,
+       "predicted": 396.9,
+       "ratio": 1.0506,
+       "z": 1.01
+      },
+      {
+       "k": 5,
+       "observed_ell_at_least_k": 24,
+       "predicted": 21.7,
+       "ratio": 1.1062,
+       "z": 0.49
+      },
+      {
+       "k": 6,
+       "observed_ell_at_least_k": 5,
+       "predicted": 2.3,
+       "ratio": 2.2195,
+       "z": 1.83
+      },
+      {
+       "k": 7,
+       "observed_ell_at_least_k": 0,
+       "predicted": 0.2,
+       "ratio": 0.0,
+       "z": -0.5
+      }
+     ],
+     "U_steps": {
+      "by_v": [
+       {
+        "v": 1,
+        "observed": 722835,
+        "predicted": 722524.5,
+        "ratio": 1.0004
+       },
+       {
+        "v": 2,
+        "observed": 375642,
+        "predicted": 375578.6,
+        "ratio": 1.0002
+       },
+       {
+        "v": 3,
+        "observed": 195165,
+        "predicted": 195542.0,
+        "ratio": 0.9981
+       },
+       {
+        "v": 4,
+        "observed": 102214,
+        "predicted": 101983.9,
+        "ratio": 1.0023
+       },
+       {
+        "v": 5,
+        "observed": 53121,
+        "predicted": 53289.7,
+        "ratio": 0.9968
+       },
+       {
+        "v": 6,
+        "observed": 27993,
+        "predicted": 27903.3,
+        "ratio": 1.0032
+       },
+       {
+        "v": 7,
+        "observed": 14479,
+        "predicted": 14643.9,
+        "ratio": 0.9887
+       },
+       {
+        "v": 8,
+        "observed": 7664,
+        "predicted": 7704.7,
+        "ratio": 0.9947
+       }
+      ],
+      "lam_at_least_1": {
+       "observed": 1507784,
+       "predicted": 1507854.5,
+       "ratio": 1.0,
+       "z": -0.06
+      },
+      "lam_at_least_2": {
+       "observed": 259566,
+       "predicted": 259778.8,
+       "ratio": 0.9992,
+       "z": -0.42
+      }
+     },
+     "share_lam_at_least_k": [
+      0.150778,
+      0.025957,
+      0.004587,
+      0.000837,
+      0.000166,
+      4.1e-05,
+      1.3e-05,
+      7e-06,
+      6e-06,
+      5e-06,
+      5e-06,
+      4e-06
+     ],
+     "share_ell_at_least_k": [
+      0.072284,
+      0.006298,
+      0.000515,
+      4.2e-05,
+      2e-06,
+      1e-06
+     ]
+    },
+    {
+     "n_max": 100000000,
+     "p_max": 2038074743,
+     "ell_hist": [
+      93630973,
+      5877637,
+      455911,
+      33095,
+      2260,
+      114,
+      9
+     ],
+     "ell_first_n": [
+      2,
+      3,
+      21,
+      1185,
+      2069,
+      1593,
+      3849266
+     ],
+     "ell_first_p": [
+      3,
+      5,
+      73,
+      9601,
+      18049,
+      13441,
+      65157121
+     ],
+     "lam_hist": [
+      86782134,
+      11231997,
+      1682182,
+      256231,
+      39554,
+      6423,
+      1125,
+      219,
+      55,
+      19,
+      3,
+      4,
+      1
+     ],
+     "lam_first_n": [
+      2,
+      9,
+      11,
+      16,
+      20,
+      75,
+      304,
+      387,
+      10786,
+      141348,
+      184432,
+      126759,
+      5337464
+     ],
+     "lam_first_p": [
+      3,
+      23,
+      31,
+      53,
+      71,
+      379,
+      2003,
+      2671,
+      113963,
+      1890113,
+      2520151,
+      1680101,
+      92205929
+     ],
+     "lam_infinite": 52,
+     "first_step_prime_by_v": [
+      0,
+      6369026,
+      3294906,
+      1707250,
+      885825,
+      460788,
+      239066,
+      124423,
+      64902,
+      33859,
+      17894,
+      9233,
+      5076,
+      2596,
+      1424,
+      717,
+      408,
+      211,
+      110,
+      71,
+      40,
+      15,
+      10,
+      3,
+      8,
+      2,
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     "T_chains": [
+      {
+       "k": 1,
+       "observed_ell_at_least_k": 6369026,
+       "predicted": 6370946.7,
+       "ratio": 0.9997,
+       "z": -0.76
+      },
+      {
+       "k": 2,
+       "observed_ell_at_least_k": 491389,
+       "predicted": 491131.8,
+       "ratio": 1.0005,
+       "z": 0.37
+      },
+      {
+       "k": 3,
+       "observed_ell_at_least_k": 35478,
+       "predicted": 35573.6,
+       "ratio": 0.9973,
+       "z": -0.51
+      },
+      {
+       "k": 4,
+       "observed_ell_at_least_k": 2383,
+       "predicted": 2411.6,
+       "ratio": 0.9882,
+       "z": -0.58
+      },
+      {
+       "k": 5,
+       "observed_ell_at_least_k": 123,
+       "predicted": 115.9,
+       "ratio": 1.0615,
+       "z": 0.66
+      },
+      {
+       "k": 6,
+       "observed_ell_at_least_k": 9,
+       "predicted": 10.4,
+       "ratio": 0.8674,
+       "z": -0.43
+      },
+      {
+       "k": 7,
+       "observed_ell_at_least_k": 0,
+       "predicted": 0.9,
+       "ratio": 0.0,
+       "z": -0.96
+      }
+     ],
+     "U_steps": {
+      "by_v": [
+       {
+        "v": 1,
+        "observed": 6369026,
+        "predicted": 6370946.7,
+        "ratio": 0.9997
+       },
+       {
+        "v": 2,
+        "observed": 3294906,
+        "predicted": 3296104.0,
+        "ratio": 0.9996
+       },
+       {
+        "v": 3,
+        "observed": 1707250,
+        "predicted": 1707366.1,
+        "ratio": 0.9999
+       },
+       {
+        "v": 4,
+        "observed": 885825,
+        "predicted": 885566.0,
+        "ratio": 1.0003
+       },
+       {
+        "v": 5,
+        "observed": 460788,
+        "predicted": 459968.5,
+        "ratio": 1.0018
+       },
+       {
+        "v": 6,
+        "observed": 239066,
+        "predicted": 239275.4,
+        "ratio": 0.9991
+       },
+       {
+        "v": 7,
+        "observed": 124423,
+        "predicted": 124677.2,
+        "ratio": 0.998
+       },
+       {
+        "v": 8,
+        "observed": 64902,
+        "predicted": 65081.7,
+        "ratio": 0.9972
+       }
+      ],
+      "lam_at_least_1": {
+       "observed": 13217865,
+       "predicted": 13220768.8,
+       "ratio": 0.9998,
+       "z": -0.8
+      },
+      "lam_at_least_2": {
+       "observed": 1985868,
+       "predicted": 1986941.9,
+       "ratio": 0.9995,
+       "z": -0.76
+      }
+     },
+     "share_lam_at_least_k": [
+      0.132179,
+      0.019859,
+      0.003037,
+      0.000475,
+      7.9e-05,
+      1.5e-05,
+      4e-06,
+      1e-06,
+      1e-06,
+      1e-06,
+      1e-06,
+      1e-06
+     ],
+     "share_ell_at_least_k": [
+      0.06369,
+      0.004914,
+      0.000355,
+      2.4e-05,
+      1e-06,
+      0.0
+     ]
+    }
+   ],
+   "longest_T_chain": {
+    "n": 3849266,
+    "length": 6,
+    "primes": [
+     65157121,
+     97735681,
+     146603521,
+     219905281,
+     329857921,
+     494786881,
+     742180321
+    ]
+   },
+   "longest_finite_U_chain": {
+    "n": 5337464,
+    "length": 12,
+    "primes": [
+     92205929,
+     138308893,
+     207463339,
+     2431211,
+     113963,
+     2671,
+     2003,
+     751,
+     563,
+     211,
+     79,
+     59,
+     11
+    ],
+    "v": [
+     1,
+     1,
+     8,
+     6,
+     7,
+     2,
+     3,
+     2,
+     3,
+     3,
+     2,
+     4
+    ],
+    "next_value (1 or composite)": 1
+   },
+   "coupled_for_ever_to_N [n, P(n), U-steps to the cycle {5,7}]": [
+    [
+     3,
+     5,
+     0
+    ],
+    [
+     4,
+     7,
+     0
+    ],
+    [
+     6,
+     13,
+     2
+    ],
+    [
+     8,
+     19,
+     1
+    ],
+    [
+     28,
+     107,
+     1
+    ],
+    [
+     34,
+     139,
+     3
+    ],
+    [
+     100,
+     541,
+     3
+    ],
+    [
+     105,
+     571,
+     2
+    ],
+    [
+     141,
+     811,
+     2
+    ],
+    [
+     235,
+     1483,
+     4
+    ],
+    [
+     241,
+     1523,
+     3
+    ],
+    [
+     795,
+     6091,
+     3
+    ],
+    [
+     878,
+     6827,
+     1
+    ],
+    [
+     1022,
+     8123,
+     4
+    ],
+    [
+     1129,
+     9103,
+     2
+    ],
+    [
+     1316,
+     10831,
+     5
+    ],
+    [
+     2432,
+     21661,
+     5
+    ],
+    [
+     3486,
+     32491,
+     4
+    ],
+    [
+     3696,
+     34603,
+     3
+    ],
+    [
+     3871,
+     36523,
+     2
+    ],
+    [
+     13477,
+     145643,
+     2
+    ],
+    [
+     15777,
+     173291,
+     5
+    ],
+    [
+     33032,
+     389579,
+     3
+    ],
+    [
+     45600,
+     553643,
+     3
+    ],
+    [
+     46666,
+     567979,
+     3
+    ],
+    [
+     106130,
+     1386283,
+     5
+    ],
+    [
+     112546,
+     1477291,
+     4
+    ],
+    [
+     154404,
+     2079403,
+     4
+    ],
+    [
+     163662,
+     2214571,
+     3
+    ],
+    [
+     279206,
+     3939443,
+     5
+    ],
+    [
+     286466,
+     4049579,
+     5
+    ],
+    [
+     364857,
+     5252591,
+     6
+    ],
+    [
+     417523,
+     6073003,
+     4
+    ],
+    [
+     814351,
+     12428203,
+     3
+    ],
+    [
+     1016493,
+     15757771,
+     5
+    ],
+    [
+     1520912,
+     24233771,
+     4
+    ],
+    [
+     1739231,
+     27962027,
+     1
+    ],
+    [
+     1742247,
+     28013819,
+     7
+    ],
+    [
+     2284586,
+     37399211,
+     2
+    ],
+    [
+     2681939,
+     44362411,
+     5
+    ],
+    [
+     5147307,
+     88722091,
+     5
+    ],
+    [
+     7515545,
+     132567499,
+     4
+    ]
+   ]
+  }
+ },
+ "H2_after_decoupling": {
+  "translations": [
+   -30,
+   -27,
+   -24,
+   -21,
+   -18,
+   -15,
+   -12,
+   -11,
+   -10,
+   -9,
+   -8,
+   -7,
+   -6,
+   -5,
+   -4,
+   -3,
+   -2,
+   -1,
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   15,
+   18,
+   21,
+   24,
+   27,
+   30
+  ],
+  "like_for_like": [
+   -30,
+   -27,
+   -24,
+   -21,
+   -18,
+   -15,
+   -12,
+   -9,
+   -6,
+   -3,
+   3,
+   6,
+   9,
+   12,
+   15,
+   18,
+   21,
+   24,
+   27,
+   30
+  ],
+  "other": [
+   -11,
+   -10,
+   -8,
+   -7,
+   -5,
+   -4,
+   -2,
+   -1,
+   1,
+   2,
+   4,
+   5,
+   7,
+   8,
+   10,
+   11
+  ],
+  "plus": {
+   "population": 9999716,
+   "population_B": 999769,
+   "coupled_for_ever": 0,
+   "y_is_1": 114,
+   "m_below_33": 169,
+   "m_unresolved": 0,
+   "soft_agreements_at_first_free_step": 103,
+   "largest_derivative_value_in_B": 7840277,
+   "unresolved_index_beyond_table": 0,
+   "d0_first_meeting_i": [
+    0,
+    1326,
+    2142,
+    3401,
+    4801,
+    6008,
+    7586
+   ],
+   "d0_first_meeting_j": [
+    0,
+    122,
+    340,
+    429,
+    501,
+    610,
+    609,
+    769,
+    853,
+    994,
+    979,
+    1092,
+    1124,
+    1201,
+    1154,
+    1317,
+    1342,
+    1520,
+    1539,
+    1376,
+    1495,
+    1559,
+    1459,
+    1471,
+    1409
+   ],
+   "test_A (E)": {
+    "d0": 103,
+    "like_for_like_min": 90,
+    "like_for_like_max": 151,
+    "like_for_like_mean": 124.6,
+    "other_min": 91,
+    "other_max": 180,
+    "reading": "not distinguished",
+    "rank_of_d0_among_all_37 (1 = largest)": 31,
+    "counts_by_d": [
+     145,
+     138,
+     139,
+     124,
+     131,
+     139,
+     111,
+     100,
+     130,
+     117,
+     136,
+     121,
+     122,
+     140,
+     135,
+     146,
+     180,
+     112,
+     103,
+     117,
+     112,
+     151,
+     92,
+     103,
+     108,
+     142,
+     116,
+     106,
+     91,
+     127,
+     143,
+     122,
+     94,
+     90,
+     112,
+     109,
+     145
+    ]
+   },
+   "test_B' (J)": {
+    "d0": 107,
+    "like_for_like_min": 63,
+    "like_for_like_max": 233,
+    "like_for_like_mean": 142.25,
+    "other_min": 63,
+    "other_max": 187,
+    "reading": "not distinguished",
+    "rank_of_d0_among_all_37 (1 = largest)": 22,
+    "counts_by_d": [
+     233,
+     133,
+     122,
+     96,
+     131,
+     136,
+     167,
+     83,
+     94,
+     193,
+     139,
+     83,
+     128,
+     63,
+     77,
+     230,
+     187,
+     131,
+     107,
+     175,
+     99,
+     162,
+     64,
+     100,
+     194,
+     80,
+     135,
+     154,
+     73,
+     138,
+     121,
+     131,
+     195,
+     88,
+     63,
+     79,
+     89
+    ]
+   },
+   "test_B (M)": {
+    "d0": 25264,
+    "like_for_like_min": 24873,
+    "like_for_like_max": 25864,
+    "like_for_like_mean": 25468.9,
+    "other_min": 25130,
+    "other_max": 25910,
+    "reading": "not distinguished",
+    "rank_of_d0_among_all_37 (1 = largest)": 29,
+    "counts_by_d": [
+     25762,
+     25656,
+     24899,
+     25621,
+     25134,
+     25653,
+     25464,
+     25569,
+     25337,
+     25712,
+     25619,
+     25143,
+     25595,
+     25570,
+     25519,
+     25411,
+     25910,
+     25373,
+     25264,
+     25382,
+     25338,
+     25690,
+     25859,
+     25130,
+     25548,
+     25296,
+     25173,
+     25864,
+     25712,
+     25311,
+     24873,
+     25336,
+     25606,
+     25166,
+     25553,
+     25832,
+     25003
+    ]
+   },
+   "test_B variant, U^j(y) prime (M_prime)": {
+    "d0": 8395,
+    "like_for_like_min": 8038,
+    "like_for_like_max": 8789,
+    "like_for_like_mean": 8377.7,
+    "other_min": 8062,
+    "other_max": 8655,
+    "reading": "not distinguished",
+    "rank_of_d0_among_all_37 (1 = largest)": 15,
+    "counts_by_d": [
+     8789,
+     8388,
+     8190,
+     8564,
+     8307,
+     8551,
+     8417,
+     8204,
+     8368,
+     8244,
+     8562,
+     8169,
+     8358,
+     8281,
+     8326,
+     8338,
+     8583,
+     8530,
+     8395,
+     8428,
+     8100,
+     8470,
+     8515,
+     8486,
+     8310,
+     8262,
+     8062,
+     8591,
+     8655,
+     8319,
+     8038,
+     8302,
+     8373,
+     8189,
+     8350,
+     8544,
+     8241
+    ]
+   },
+   "test_B variant, same step i = j (M_same_index), post hoc": {
+    "d0": 544,
+    "like_for_like_min": 408,
+    "like_for_like_max": 640,
+    "like_for_like_mean": 509.05,
+    "other_min": 450,
+    "other_max": 570,
+    "reading": "not distinguished",
+    "rank_of_d0_among_all_37 (1 = largest)": 10,
+    "counts_by_d": [
+     544,
+     408,
+     475,
+     547,
+     535,
+     640,
+     556,
+     544,
+     570,
+     531,
+     556,
+     495,
+     517,
+     472,
+     455,
+     464,
+     453,
+     541,
+     544,
+     504,
+     481,
+     442,
+     569,
+     505,
+     523,
+     547,
+     450,
+     556,
+     498,
+     523,
+     482,
+     497,
+     579,
+     515,
+     453,
+     443,
+     474
+    ]
+   },
+   "by_decade": [
+    {
+     "n_up_to": 1000,
+     "population": 905,
+     "E": {
+      "d0": 1,
+      "like_for_like_min": 0,
+      "like_for_like_max": 8,
+      "reading": "not distinguished"
+     },
+     "J": {
+      "d0": 8,
+      "like_for_like_min": 3,
+      "like_for_like_max": 36,
+      "reading": "not distinguished"
+     },
+     "M": {
+      "d0": 275,
+      "like_for_like_min": 247,
+      "like_for_like_max": 336,
+      "reading": "not distinguished"
+     }
+    },
+    {
+     "n_up_to": 10000,
+     "population": 8965,
+     "E": {
+      "d0": 3,
+      "like_for_like_min": 0,
+      "like_for_like_max": 16,
+      "reading": "not distinguished"
+     },
+     "J": {
+      "d0": 22,
+      "like_for_like_min": 7,
+      "like_for_like_max": 33,
+      "reading": "not distinguished"
+     },
+     "M": {
+      "d0": 1288,
+      "like_for_like_min": 1242,
+      "like_for_like_max": 1380,
+      "reading": "not distinguished"
+     }
+    },
+    {
+     "n_up_to": 100000,
+     "population": 89950,
+     "E": {
+      "d0": 12,
+      "like_for_like_min": 9,
+      "like_for_like_max": 28,
+      "reading": "not distinguished"
+     },
+     "J": {
+      "d0": 15,
+      "like_for_like_min": 6,
+      "like_for_like_max": 49,
+      "reading": "not distinguished"
+     },
+     "M": {
+      "d0": 5165,
+      "like_for_like_min": 4976,
+      "like_for_like_max": 5429,
+      "reading": "not distinguished"
+     }
+    },
+    {
+     "n_up_to": 1000000,
+     "population": 899949,
+     "E": {
+      "d0": 27,
+      "like_for_like_min": 19,
+      "like_for_like_max": 48,
+      "reading": "not distinguished"
+     },
+     "J": {
+      "d0": 27,
+      "like_for_like_min": 18,
+      "like_for_like_max": 63,
+      "reading": "not distinguished"
+     },
+     "M": {
+      "d0": 18536,
+      "like_for_like_min": 18245,
+      "like_for_like_max": 18941,
+      "reading": "not distinguished"
+     }
+    },
+    {
+     "n_up_to": 10000000,
+     "population": 8999947,
+     "E": {
+      "d0": 60,
+      "like_for_like_min": 55,
+      "like_for_like_max": 82,
+      "reading": "not distinguished"
+     },
+     "J": {
+      "d0": 35,
+      "like_for_like_min": 22,
+      "like_for_like_max": 82,
+      "reading": "not distinguished"
+     }
+    }
+   ],
+   "first_soft_agreements [n, lam, y, m = R(y), U(y), DT(m) = R(U(y)), agreement length]": [
+    [
+     274,
+     0,
+     2639,
+     240,
+     3959,
+     336,
+     2
+    ],
+    [
+     7675,
+     0,
+     117245,
+     3936,
+     43967,
+     2100,
+     2
+    ],
+    [
+     7808,
+     0,
+     29885,
+     1428,
+     11207,
+     1008,
+     2
+    ],
+    [
+     9718,
+     0,
+     152225,
+     7146,
+     114169,
+     3500,
+     2
+    ],
+    [
+     10893,
+     0,
+     86437,
+     3132,
+     16207,
+     1176,
+     2
+    ],
+    [
+     14559,
+     0,
+     237761,
+     9660,
+     178321,
+     4200,
+     2
+    ],
+    [
+     16490,
+     0,
+     272951,
+     16428,
+     409427,
+     13680,
+     2
+    ],
+    [
+     24087,
+     0,
+     103343,
+     5551,
+     155015,
+     4536,
+     2
+    ],
+    [
+     45932,
+     0,
+     837209,
+     24492,
+     627907,
+     15544,
+     2
+    ],
+    [
+     50663,
+     0,
+     465493,
+     26520,
+     5455,
+     546,
+     2
+    ],
+    [
+     64179,
+     0,
+     37645,
+     2862,
+     14117,
+     1056,
+     2
+    ],
+    [
+     68654,
+     1,
+     1944341,
+     53060,
+     91141,
+     8814,
+     4
+    ],
+    [
+     72494,
+     0,
+     343793,
+     13005,
+     257845,
+     6528,
+     2
+    ],
+    [
+     75517,
+     0,
+     11233,
+     780,
+     8425,
+     612,
+     2
+    ],
+    [
+     81943,
+     0,
+     392765,
+     23124,
+     147287,
+     4992,
+     2
+    ],
+    [
+     99758,
+     0,
+     1944341,
+     53060,
+     91141,
+     8814,
+     3
+    ],
+    [
+     122798,
+     0,
+     152225,
+     7146,
+     114169,
+     3500,
+     2
+    ],
+    [
+     130271,
+     0,
+     2596337,
+     64680,
+     1947253,
+     20000,
+     2
+    ],
+    [
+     138940,
+     0,
+     347923,
+     13192,
+     521885,
+     9504,
+     2
+    ],
+    [
+     144274,
+     0,
+     1449091,
+     74192,
+     2173637,
+     42000,
+     2
+    ]
+   ],
+   "agree_at_every_step_up_to_k": [
+    {
+     "k": 1,
+     "forced (k <= lam + 1, or for ever)": 9999999,
+     "all": 9999999,
+     "not_forced": 0
+    },
+    {
+     "k": 2,
+     "forced (k <= lam + 1, or for ever)": 1508326,
+     "all": 1508402,
+     "not_forced": 76
+    },
+    {
+     "k": 3,
+     "forced (k <= lam + 1, or for ever)": 259941,
+     "all": 259964,
+     "not_forced": 23
+    },
+    {
+     "k": 4,
+     "forced (k <= lam + 1, or for ever)": 46399,
+     "all": 46403,
+     "not_forced": 4
+    },
+    {
+     "k": 5,
+     "forced (k <= lam + 1, or for ever)": 8639,
+     "all": 8640,
+     "not_forced": 1
+    },
+    {
+     "k": 6,
+     "forced (k <= lam + 1, or for ever)": 1798,
+     "all": 1799,
+     "not_forced": 1
+    },
+    {
+     "k": 7,
+     "forced (k <= lam + 1, or for ever)": 478,
+     "all": 478,
+     "not_forced": 0
+    },
+    {
+     "k": 8,
+     "forced (k <= lam + 1, or for ever)": 195,
+     "all": 195,
+     "not_forced": 0
+    },
+    {
+     "k": 9,
+     "forced (k <= lam + 1, or for ever)": 131,
+     "all": 131,
+     "not_forced": 0
+    },
+    {
+     "k": 10,
+     "forced (k <= lam + 1, or for ever)": 116,
+     "all": 116,
+     "not_forced": 0
+    },
+    {
+     "k": 11,
+     "forced (k <= lam + 1, or for ever)": 114,
+     "all": 114,
+     "not_forced": 0
+    },
+    {
+     "k": 12,
+     "forced (k <= lam + 1, or for ever)": 114,
+     "all": 114,
+     "not_forced": 0
+    },
+    {
+     "k": 13,
+     "forced (k <= lam + 1, or for ever)": 114,
+     "all": 114,
+     "not_forced": 0
+    },
+    {
+     "k": 14,
+     "forced (k <= lam + 1, or for ever)": 114,
+     "all": 114,
+     "not_forced": 0
+    },
+    {
+     "k": 15,
+     "forced (k <= lam + 1, or for ever)": 114,
+     "all": 114,
+     "not_forced": 0
+    },
+    {
+     "k": 16,
+     "forced (k <= lam + 1, or for ever)": 114,
+     "all": 114,
+     "not_forced": 0
+    }
+   ],
+   "agree_for_ever": {
+    "forced": 114,
+    "not_forced": 0,
+    "not_forced_n": []
+   }
+  },
+  "minus": {
+   "population": 9999681,
+   "population_B": 999744,
+   "coupled_for_ever": 42,
+   "y_is_1": 75,
+   "m_below_33": 201,
+   "m_unresolved": 0,
+   "soft_agreements_at_first_free_step": 124,
+   "largest_derivative_value_in_B": 12058021,
+   "unresolved_index_beyond_table": 0,
+   "d0_first_meeting_i": [
+    0,
+    1162,
+    2089,
+    3055,
+    4091,
+    5449,
+    6502
+   ],
+   "d0_first_meeting_j": [
+    0,
+    127,
+    292,
+    386,
+    521,
+    580,
+    682,
+    756,
+    852,
+    818,
+    927,
+    898,
+    1091,
+    1085,
+    1106,
+    1211,
+    1297,
+    1240,
+    1199,
+    1257,
+    1128,
+    1271,
+    1165,
+    1222,
+    1237
+   ],
+   "test_A (E)": {
+    "d0": 124,
+    "like_for_like_min": 92,
+    "like_for_like_max": 161,
+    "like_for_like_mean": 123.65,
+    "other_min": 89,
+    "other_max": 154,
+    "reading": "not distinguished",
+    "rank_of_d0_among_all_37 (1 = largest)": 20,
+    "counts_by_d": [
+     113,
+     113,
+     143,
+     103,
+     114,
+     92,
+     161,
+     124,
+     101,
+     133,
+     138,
+     106,
+     130,
+     134,
+     141,
+     126,
+     130,
+     95,
+     124,
+     135,
+     117,
+     109,
+     89,
+     119,
+     132,
+     153,
+     108,
+     115,
+     154,
+     149,
+     130,
+     95,
+     146,
+     125,
+     120,
+     136,
+     137
+    ]
+   },
+   "test_B' (J)": {
+    "d0": 82,
+    "like_for_like_min": 59,
+    "like_for_like_max": 129,
+    "like_for_like_mean": 98.2,
+    "other_min": 58,
+    "other_max": 118,
+    "reading": "not distinguished",
+    "rank_of_d0_among_all_37 (1 = largest)": 25,
+    "counts_by_d": [
+     107,
+     89,
+     114,
+     129,
+     125,
+     126,
+     104,
+     71,
+     58,
+     112,
+     83,
+     101,
+     80,
+     88,
+     85,
+     111,
+     106,
+     82,
+     82,
+     97,
+     112,
+     94,
+     73,
+     99,
+     59,
+     118,
+     77,
+     120,
+     111,
+     68,
+     89,
+     118,
+     60,
+     75,
+     103,
+     70,
+     79
+    ]
+   },
+   "test_B (M)": {
+    "d0": 22348,
+    "like_for_like_min": 22228,
+    "like_for_like_max": 23153,
+    "like_for_like_mean": 22637.9,
+    "other_min": 22431,
+    "other_max": 23156,
+    "reading": "not distinguished",
+    "rank_of_d0_among_all_37 (1 = largest)": 33,
+    "counts_by_d": [
+     22341,
+     22840,
+     22430,
+     23153,
+     22754,
+     22383,
+     22626,
+     23118,
+     22494,
+     22569,
+     22484,
+     22938,
+     22989,
+     22755,
+     22832,
+     22730,
+     22933,
+     22999,
+     22348,
+     22435,
+     22801,
+     22940,
+     23105,
+     22622,
+     22430,
+     23156,
+     22431,
+     22586,
+     22726,
+     22900,
+     22248,
+     22228,
+     22635,
+     22775,
+     22806,
+     22997,
+     22298
+    ]
+   },
+   "test_B variant, U^j(y) prime (M_prime)": {
+    "d0": 5691,
+    "like_for_like_min": 5708,
+    "like_for_like_max": 6117,
+    "like_for_like_mean": 5884.3,
+    "other_min": 5652,
+    "other_max": 6162,
+    "reading": "deficit",
+    "rank_of_d0_among_all_37 (1 = largest)": 36,
+    "counts_by_d": [
+     5716,
+     6039,
+     5946,
+     5928,
+     6083,
+     5883,
+     5708,
+     6045,
+     5977,
+     5776,
+     5746,
+     6011,
+     5833,
+     5918,
+     5875,
+     5987,
+     6083,
+     6062,
+     5691,
+     5808,
+     5988,
+     5873,
+     6051,
+     5938,
+     5882,
+     6162,
+     5652,
+     6007,
+     5867,
+     5914,
+     5751,
+     5737,
+     5813,
+     5876,
+     5876,
+     6117,
+     5855
+    ]
+   },
+   "test_B variant, same step i = j (M_same_index), post hoc": {
+    "d0": 464,
+    "like_for_like_min": 458,
+    "like_for_like_max": 580,
+    "like_for_like_mean": 517.35,
+    "other_min": 427,
+    "other_max": 593,
+    "reading": "not distinguished",
+    "rank_of_d0_among_all_37 (1 = largest)": 34,
+    "counts_by_d": [
+     519,
+     510,
+     458,
+     494,
+     556,
+     560,
+     519,
+     540,
+     593,
+     526,
+     427,
+     554,
+     526,
+     519,
+     560,
+     580,
+     504,
+     544,
+     464,
+     561,
+     528,
+     492,
+     528,
+     530,
+     463,
+     502,
+     488,
+     546,
+     473,
+     467,
+     498,
+     515,
+     489,
+     514,
+     511,
+     528,
+     543
+    ]
+   },
+   "by_decade": [
+    {
+     "n_up_to": 1000,
+     "population": 897,
+     "E": {
+      "d0": 2,
+      "like_for_like_min": 0,
+      "like_for_like_max": 7,
+      "reading": "not distinguished"
+     },
+     "J": {
+      "d0": 2,
+      "like_for_like_min": 0,
+      "like_for_like_max": 16,
+      "reading": "not distinguished"
+     },
+     "M": {
+      "d0": 184,
+      "like_for_like_min": 168,
+      "like_for_like_max": 217,
+      "reading": "not distinguished"
+     }
+    },
+    {
+     "n_up_to": 10000,
+     "population": 8948,
+     "E": {
+      "d0": 7,
+      "like_for_like_min": 3,
+      "like_for_like_max": 15,
+      "reading": "not distinguished"
+     },
+     "J": {
+      "d0": 10,
+      "like_for_like_min": 5,
+      "like_for_like_max": 19,
+      "reading": "not distinguished"
+     },
+     "M": {
+      "d0": 1032,
+      "like_for_like_min": 938,
+      "like_for_like_max": 1087,
+      "reading": "not distinguished"
+     }
+    },
+    {
+     "n_up_to": 100000,
+     "population": 89957,
+     "E": {
+      "d0": 19,
+      "like_for_like_min": 8,
+      "like_for_like_max": 24,
+      "reading": "not distinguished"
+     },
+     "J": {
+      "d0": 17,
+      "like_for_like_min": 10,
+      "like_for_like_max": 25,
+      "reading": "not distinguished"
+     },
+     "M": {
+      "d0": 4343,
+      "like_for_like_min": 4357,
+      "like_for_like_max": 4625,
+      "reading": "deficit"
+     }
+    },
+    {
+     "n_up_to": 1000000,
+     "population": 899942,
+     "E": {
+      "d0": 39,
+      "like_for_like_min": 19,
+      "like_for_like_max": 49,
+      "reading": "not distinguished"
+     },
+     "J": {
+      "d0": 24,
+      "like_for_like_min": 12,
+      "like_for_like_max": 36,
+      "reading": "not distinguished"
+     },
+     "M": {
+      "d0": 16789,
+      "like_for_like_min": 16611,
+      "like_for_like_max": 17263,
+      "reading": "not distinguished"
+     }
+    },
+    {
+     "n_up_to": 10000000,
+     "population": 8999937,
+     "E": {
+      "d0": 57,
+      "like_for_like_min": 46,
+      "like_for_like_max": 79,
+      "reading": "not distinguished"
+     },
+     "J": {
+      "d0": 29,
+      "like_for_like_min": 20,
+      "like_for_like_max": 48,
+      "reading": "not distinguished"
+     }
+    }
+   ],
+   "first_soft_agreements [n, lam, y, m = R(y), U(y), DT(m) = R(U(y)), agreement length]": [
+    [
+     247,
+     0,
+     1175,
+     135,
+     881,
+     152,
+     4
+    ],
+    [
+     721,
+     0,
+     8173,
+     660,
+     12259,
+     702,
+     2
+    ],
+    [
+     1156,
+     1,
+     2627,
+     240,
+     985,
+     135,
+     3
+    ],
+    [
+     1654,
+     0,
+     2627,
+     240,
+     985,
+     135,
+     2
+    ],
+    [
+     3957,
+     1,
+     2627,
+     240,
+     985,
+     135,
+     3
+    ],
+    [
+     6827,
+     0,
+     51515,
+     3792,
+     9659,
+     792,
+     2
+    ],
+    [
+     8465,
+     0,
+     8173,
+     660,
+     12259,
+     702,
+     2
+    ],
+    [
+     8855,
+     1,
+     51515,
+     3792,
+     9659,
+     792,
+     3
+    ],
+    [
+     9611,
+     0,
+     1175,
+     135,
+     881,
+     152,
+     4
+    ],
+    [
+     10565,
+     0,
+     41755,
+     2352,
+     7829,
+     990,
+     5
+    ],
+    [
+     10982,
+     1,
+     8173,
+     660,
+     12259,
+     702,
+     3
+    ],
+    [
+     12487,
+     0,
+     200809,
+     12500,
+     301213,
+     7650,
+     2
+    ],
+    [
+     13913,
+     0,
+     28271,
+     1827,
+     21203,
+     1224,
+     2
+    ],
+    [
+     18746,
+     0,
+     156995,
+     5943,
+     58873,
+     2940,
+     2
+    ],
+    [
+     19952,
+     0,
+     2627,
+     240,
+     985,
+     135,
+     2
+    ],
+    [
+     20046,
+     0,
+     84487,
+     2850,
+     63365,
+     2160,
+     2
+    ],
+    [
+     22126,
+     0,
+     376675,
+     7776,
+     141253,
+     5460,
+     2
+    ],
+    [
+     33745,
+     2,
+     2627,
+     240,
+     985,
+     135,
+     4
+    ],
+    [
+     37811,
+     0,
+     338387,
+     19896,
+     126895,
+     4446,
+     2
+    ],
+    [
+     38359,
+     0,
+     687943,
+     22218,
+     515957,
+     10080,
+     2
+    ]
+   ],
+   "agree_at_every_step_up_to_k": [
+    {
+     "k": 1,
+     "forced (k <= lam + 1, or for ever)": 9999999,
+     "all": 9999999,
+     "not_forced": 0
+    },
+    {
+     "k": 2,
+     "forced (k <= lam + 1, or for ever)": 1507792,
+     "all": 1507881,
+     "not_forced": 89
+    },
+    {
+     "k": 3,
+     "forced (k <= lam + 1, or for ever)": 259584,
+     "all": 259619,
+     "not_forced": 35
+    },
+    {
+     "k": 4,
+     "forced (k <= lam + 1, or for ever)": 45900,
+     "all": 45913,
+     "not_forced": 13
+    },
+    {
+     "k": 5,
+     "forced (k <= lam + 1, or for ever)": 8410,
+     "all": 8414,
+     "not_forced": 4
+    },
+    {
+     "k": 6,
+     "forced (k <= lam + 1, or for ever)": 1704,
+     "all": 1706,
+     "not_forced": 2
+    },
+    {
+     "k": 7,
+     "forced (k <= lam + 1, or for ever)": 464,
+     "all": 465,
+     "not_forced": 1
+    },
+    {
+     "k": 8,
+     "forced (k <= lam + 1, or for ever)": 192,
+     "all": 192,
+     "not_forced": 0
+    },
+    {
+     "k": 9,
+     "forced (k <= lam + 1, or for ever)": 133,
+     "all": 133,
+     "not_forced": 0
+    },
+    {
+     "k": 10,
+     "forced (k <= lam + 1, or for ever)": 125,
+     "all": 125,
+     "not_forced": 0
+    },
+    {
+     "k": 11,
+     "forced (k <= lam + 1, or for ever)": 120,
+     "all": 120,
+     "not_forced": 0
+    },
+    {
+     "k": 12,
+     "forced (k <= lam + 1, or for ever)": 119,
+     "all": 119,
+     "not_forced": 0
+    },
+    {
+     "k": 13,
+     "forced (k <= lam + 1, or for ever)": 117,
+     "all": 117,
+     "not_forced": 0
+    },
+    {
+     "k": 14,
+     "forced (k <= lam + 1, or for ever)": 117,
+     "all": 117,
+     "not_forced": 0
+    },
+    {
+     "k": 15,
+     "forced (k <= lam + 1, or for ever)": 117,
+     "all": 117,
+     "not_forced": 0
+    },
+    {
+     "k": 16,
+     "forced (k <= lam + 1, or for ever)": 117,
+     "all": 117,
+     "not_forced": 0
+    }
+   ],
+   "agree_for_ever": {
+    "forced": 117,
+    "not_forced": 0,
+    "not_forced_n": []
+   }
+  },
+  "readings": {
+   "test_A (E)": {
+    "plus": "not distinguished",
+    "minus": "not distinguished",
+    "finding": false
+   },
+   "test_B' (J)": {
+    "plus": "not distinguished",
+    "minus": "not distinguished",
+    "finding": false
+   },
+   "test_B (M)": {
+    "plus": "not distinguished",
+    "minus": "not distinguished",
+    "finding": false
+   },
+   "test_B variant, U^j(y) prime (M_prime)": {
+    "plus": "not distinguished",
+    "minus": "deficit",
+    "finding": false
+   },
+   "test_B variant, same step i = j (M_same_index), post hoc": {
+    "plus": "not distinguished",
+    "minus": "not distinguished",
+    "finding": false
+   }
+  }
+ },
+ "H3_shadow": {
+  "ln(3/8)": -0.980829,
+  "generic_integers": {
+   "exact_mean_g_in_bins_from": {
+    "2^10": 1.963891,
+    "2^15": 2.698241,
+    "2^20": 3.331468,
+    "2^25": 3.885698,
+    "2^30": 4.379888
+   },
+   "kappa (least-squares slope of the exact bin means of g against ln x, 2^20 <= x < 2^32)": 0.147838,
+   "heuristic_generic_mean_ln_rho = ln(3/8) + kappa ln(4/3)": -0.938299
+  },
+  "plus": {
+   "at_primes P(n), 2 <= n <= N": {
+    "mean_v": 1.999895,
+    "mean_g(p) = mean ln(P(n)/n)": 2.823629,
+    "mean_g(U(p))": 3.958929,
+    "mean_ln_rho = mean ln(DT(n)/n) - ln 2": -2.116056,
+    "mean_ln(DT(n)/n)": -1.422909,
+    "identity_checked": "sum ln(DT/n) = sum [ln 3 - v ln 2 + ln(1 + c/(3p)) + g(p) - g(U(p))]",
+    "U(p) prime": 1508325,
+    "U(p) composite": 8491673,
+    "U(p) = 1": 1,
+    "mean ln(P(R(y))/y) over composite y = U(p)": -1.452174,
+    "composite y with P(R(y)) >= y": 4,
+    "DT(n) > n": 724626
+   },
+   "window, all x prime to 6 in [10^8, 10^8 + 3*10^6)": {
+    "count": 1000000,
+    "mean_ln_rho": -0.936558,
+    "mean_g(x)": 4.040513,
+    "mean_g(U(x))": 3.996241,
+    "mean_v": 2.000002,
+    "by_Omega(x)": [
+     {
+      "Omega": 1,
+      "count": 162828,
+      "share": 0.162828,
+      "mean_ln_rho": -2.162702,
+      "mean_g(x)": 2.854835,
+      "mean_g(U(x))": 4.037789,
+      "mean_v": 1.99844
+     },
+     {
+      "Omega": 2,
+      "count": 361021,
+      "share": 0.361021,
+      "mean_ln_rho": -1.196709,
+      "mean_g(x)": 3.799486,
+      "mean_g(U(x))": 4.014802,
+      "mean_v": 2.000814
+     },
+     {
+      "Omega": 3,
+      "count": 299693,
+      "share": 0.299693,
+      "mean_ln_rho": -0.527476,
+      "mean_g(x)": 4.438527,
+      "mean_g(U(x))": 3.984689,
+      "mean_v": 2.000701
+     },
+     {
+      "Omega": 4,
+      "count": 131078,
+      "share": 0.131078,
+      "mean_ln_rho": -0.062466,
+      "mean_g(x)": 4.866848,
+      "mean_g(U(x))": 3.950631,
+      "mean_v": 1.996903
+     },
+     {
+      "Omega": 5,
+      "count": 36519,
+      "share": 0.036519,
+      "mean_ln_rho": 0.255594,
+      "mean_g(x)": 5.154081,
+      "mean_g(U(x))": 3.913938,
+      "mean_v": 2.005367
+     },
+     {
+      "Omega": "6+",
+      "count": 8861,
+      "share": 0.008861,
+      "mean_ln_rho": 0.514902,
+      "mean_g(x)": 5.373866,
+      "mean_g(U(x))": 3.881107,
+      "mean_v": 1.995712
+     }
+    ]
+   },
+   "complete_orbits of P(n), 2 <= n <= N, to the first cycle member": {
+    "odd_steps": 637368936,
+    "mean_odd_steps": 63.7369,
+    "mean_ln_rho_per_odd_step = -ln 2 - (sum ln n - sum ln R(end)) / steps": -0.930343,
+    "of which -ln 2 - (sum ln P(n) - sum ln end) / steps (the real orbit alone)": -0.974644,
+    "of which (sum g(P(n)) - sum g(end)) / steps (the index deficit given up)": 0.044301,
+    "by_decade [n from, n to, starts, mean odd steps, mean ln rho]": [
+     [
+      1,
+      9,
+      8,
+      3.375,
+      -1.167289
+     ],
+     [
+      10,
+      99,
+      90,
+      20.922,
+      -0.877073
+     ],
+     [
+      100,
+      999,
+      900,
+      29.848,
+      -0.899605
+     ],
+     [
+      1000,
+      9999,
+      9000,
+      38.342,
+      -0.913953
+     ],
+     [
+      10000,
+      99999,
+      90000,
+      47.513,
+      -0.919798
+     ],
+     [
+      100000,
+      999999,
+      900000,
+      56.162,
+      -0.925889
+     ],
+     [
+      1000000,
+      9999999,
+      9000000,
+      64.686,
+      -0.930818
+     ],
+     [
+      10000000,
+      99999999,
+      1,
+      81.0,
+      -0.892136
+     ]
+    ],
+    "first_cycle_member_reached": {
+     "1": 9999999
+    },
+    "largest_value_on_an_orbit (n <= N2)": 36335053288992293
+   },
+   "E1": {
+    "starts": 9999994,
+    "5": {
+     "exact_density_steps_1_to_4": [
+      "1/4",
+      "7/60",
+      "211/900",
+      "1109/6750"
+     ],
+     "exact_density": [
+      0.25,
+      0.11666667,
+      0.23444444,
+      0.1642963,
+      0.21979753,
+      0.18387391,
+      0.21041253,
+      0.19239133,
+      0.205248,
+      0.19631738,
+      0.20259578,
+      0.19819708
+     ],
+     "observed_share": [
+      0.25002085,
+      0.11671227,
+      0.23445134,
+      0.1643682,
+      0.21967813,
+      0.18385781,
+      0.21036313,
+      0.19241262,
+      0.20523902,
+      0.19620692,
+      0.20253222,
+      0.19807902
+     ],
+     "z": [
+      0.15,
+      0.45,
+      0.05,
+      0.61,
+      -0.91,
+      -0.13,
+      -0.38,
+      0.17,
+      -0.07,
+      -0.88,
+      -0.5,
+      -0.94
+     ]
+    },
+    "7": {
+     "exact_density_steps_1_to_4": [
+      "1/6",
+      "5/42",
+      "15/98",
+      "299/2058"
+     ],
+     "exact_density": [
+      0.16666667,
+      0.11904762,
+      0.15306122,
+      0.14528669,
+      0.14403721,
+      0.14131017,
+      0.14311922,
+      0.1420195,
+      0.14306001,
+      0.14283311,
+      0.14290365,
+      0.14285584
+     ],
+     "observed_share": [
+      0.1666692,
+      0.11901257,
+      0.15308449,
+      0.14529279,
+      0.14402509,
+      0.14121818,
+      0.14319079,
+      0.14195709,
+      0.14298689,
+      0.14268579,
+      0.14293799,
+      0.14236739
+     ],
+     "z": [
+      0.02,
+      -0.34,
+      0.2,
+      0.05,
+      -0.11,
+      -0.84,
+      0.65,
+      -0.57,
+      -0.66,
+      -1.33,
+      0.31,
+      -4.41
+     ]
+    },
+    "11": {
+     "exact_density_steps_1_to_4": [
+      "1/10",
+      "179/2046",
+      "1016351/10465290",
+      "984898363/10705991670"
+     ],
+     "exact_density": [
+      0.1,
+      0.08748778,
+      0.09711637,
+      0.09199506,
+      0.09061035,
+      0.09221689,
+      0.09068203,
+      0.09106456,
+      0.09072994,
+      0.09082486,
+      0.0909074,
+      0.09089211
+     ],
+     "observed_share": [
+      0.10001696,
+      0.08747455,
+      0.09710376,
+      0.09200876,
+      0.09055535,
+      0.09226726,
+      0.09074375,
+      0.09111505,
+      0.09074115,
+      0.09081795,
+      0.09093985,
+      0.09093065
+     ],
+     "z": [
+      0.18,
+      -0.15,
+      -0.13,
+      0.15,
+      -0.61,
+      0.55,
+      0.68,
+      0.55,
+      0.12,
+      -0.08,
+      0.36,
+      0.42
+     ]
+    },
+    "13": {
+     "exact_density_steps_1_to_4": [
+      "1/12",
+      "4091/49140",
+      "3947836/50307075",
+      "56243109131/824029888500"
+     ],
+     "exact_density": [
+      0.08333333,
+      0.08325193,
+      0.07847477,
+      0.06825372,
+      0.07971209,
+      0.07752792,
+      0.07688599,
+      0.07602448,
+      0.07747219,
+      0.07689354,
+      0.0768927,
+      0.07684326
+     ],
+     "observed_share": [
+      0.08332855,
+      0.08327655,
+      0.07842525,
+      0.06827414,
+      0.07964905,
+      0.07762945,
+      0.07686125,
+      0.07599425,
+      0.07747585,
+      0.07701705,
+      0.07690325,
+      0.07687415
+     ],
+     "z": [
+      -0.05,
+      0.28,
+      -0.58,
+      0.26,
+      -0.74,
+      1.2,
+      -0.29,
+      -0.36,
+      0.04,
+      1.47,
+      0.13,
+      0.37
+     ]
+    },
+    "largest_abs_z_of_48": 4.41,
+    "largest_abs_z_steps_1_to_8": 1.2,
+    "starts_already_on_a_cycle_at_step_i (i = 1..12)": [
+     0,
+     16,
+     45,
+     134,
+     301,
+     667,
+     1291,
+     2468,
+     4135,
+     6970,
+     10753,
+     16314
+    ]
+   },
+   "E2": {
+    "orbits": 100000,
+    "prime_powers_in_Delta": 317,
+    "steps": [
+     {
+      "step": 0,
+      "tuples": 99999,
+      "dropped_x_below_1000": 1,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 17.9419,
+      "mean_g_orbit": 2.823648,
+      "mean_g_translates": 4.005577,
+      "D": -1.181929,
+      "D_se": 0.001097,
+      "D_z": -1077.28,
+      "prime_share_orbit": 1.0,
+      "prime_share_translates": 0.147679,
+      "mean_Omega_orbit": 1.0,
+      "mean_Omega_translates": 2.6318,
+      "gen_count": 99999,
+      "gen_dropped_no_bin": 0,
+      "D_gen": -1.14181,
+      "D_gen_se": 0.000302,
+      "D_gen_z": -3779.57,
+      "gen_prime_share_orbit": 1.0,
+      "gen_prime_share_exact_bins": 0.167875,
+      "gen_mean_g_exact_bins": 3.965458,
+      "mean_ln_rho_of_this_step": -2.115506,
+      "mean_v_of_this_step": 1.9991
+     },
+     {
+      "step": 1,
+      "tuples": 99991,
+      "dropped_x_below_1000": 9,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 17.6558,
+      "mean_g_orbit": 3.959161,
+      "mean_g_translates": 3.915434,
+      "D": 0.043727,
+      "D_se": 0.002504,
+      "D_z": 17.46,
+      "prime_share_orbit": 0.151094,
+      "prime_share_translates": 0.173501,
+      "mean_Omega_orbit": 2.6135,
+      "mean_Omega_translates": 2.4885,
+      "gen_count": 99991,
+      "gen_dropped_no_bin": 0,
+      "D_gen": 0.038765,
+      "D_gen_se": 0.0022,
+      "D_gen_z": 17.62,
+      "gen_prime_share_orbit": 0.151094,
+      "gen_prime_share_exact_bins": 0.171223,
+      "gen_mean_g_exact_bins": 3.920397,
+      "Delta_predeclared": 0.079151,
+      "Delta_corrected_post_hoc": 0.041021,
+      "mean_ln_rho_of_this_step": -0.86434,
+      "mean_v_of_this_step": 1.9952
+     },
+     {
+      "step": 2,
+      "tuples": 99986,
+      "dropped_x_below_1000": 14,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 17.3721,
+      "mean_g_orbit": 3.846133,
+      "mean_g_translates": 3.883946,
+      "D": -0.037812,
+      "D_se": 0.002455,
+      "D_z": -15.4,
+      "prime_share_orbit": 0.192987,
+      "prime_share_translates": 0.169114,
+      "mean_Omega_orbit": 2.3771,
+      "mean_Omega_translates": 2.5192,
+      "gen_count": 99986,
+      "gen_dropped_no_bin": 0,
+      "D_gen": -0.029146,
+      "D_gen_se": 0.00217,
+      "D_gen_z": -13.43,
+      "gen_prime_share_orbit": 0.192987,
+      "gen_prime_share_exact_bins": 0.174713,
+      "gen_mean_g_exact_bins": 3.875279,
+      "Delta_predeclared": -0.051476,
+      "Delta_corrected_post_hoc": -0.027305,
+      "mean_ln_rho_of_this_step": -0.973239,
+      "mean_v_of_this_step": 1.9996
+     },
+     {
+      "step": 3,
+      "tuples": 99957,
+      "dropped_x_below_1000": 43,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 17.0879,
+      "mean_g_orbit": 3.839472,
+      "mean_g_translates": 3.821743,
+      "D": 0.017729,
+      "D_se": 0.002416,
+      "D_z": 7.34,
+      "prime_share_orbit": 0.170693,
+      "prime_share_translates": 0.181881,
+      "mean_Omega_orbit": 2.5138,
+      "mean_Omega_translates": 2.4518,
+      "gen_count": 99957,
+      "gen_dropped_no_bin": 0,
+      "D_gen": 0.009836,
+      "D_gen_se": 0.002126,
+      "D_gen_z": 4.63,
+      "gen_prime_share_orbit": 0.170693,
+      "gen_prime_share_exact_bins": 0.178377,
+      "gen_mean_g_exact_bins": 3.829636,
+      "Delta_predeclared": 0.020864,
+      "Delta_corrected_post_hoc": 0.011228,
+      "mean_ln_rho_of_this_step": -0.909165,
+      "mean_v_of_this_step": 1.9985
+     },
+     {
+      "step": 4,
+      "tuples": 99913,
+      "dropped_x_below_1000": 87,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 16.8062,
+      "mean_g_orbit": 3.769778,
+      "mean_g_translates": 3.787377,
+      "D": -0.017599,
+      "D_se": 0.002369,
+      "D_z": -7.43,
+      "prime_share_orbit": 0.190065,
+      "prime_share_translates": 0.181125,
+      "mean_Omega_orbit": 2.4088,
+      "mean_Omega_translates": 2.466,
+      "gen_count": 99913,
+      "gen_dropped_no_bin": 0,
+      "D_gen": -0.014201,
+      "D_gen_se": 0.002092,
+      "D_gen_z": -6.79,
+      "gen_prime_share_orbit": 0.190065,
+      "gen_prime_share_exact_bins": 0.182164,
+      "gen_mean_g_exact_bins": 3.783979,
+      "Delta_predeclared": -0.026248,
+      "Delta_corrected_post_hoc": -0.013998,
+      "mean_ln_rho_of_this_step": -0.954772,
+      "mean_v_of_this_step": 1.999
+     },
+     {
+      "step": 5,
+      "tuples": 99807,
+      "dropped_x_below_1000": 193,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 16.5307,
+      "mean_g_orbit": 3.746726,
+      "mean_g_translates": 3.737129,
+      "D": 0.009597,
+      "D_se": 0.002334,
+      "D_z": 4.11,
+      "prime_share_orbit": 0.18123,
+      "prime_share_translates": 0.187099,
+      "mean_Omega_orbit": 2.4656,
+      "mean_Omega_translates": 2.4317,
+      "gen_count": 99807,
+      "gen_dropped_no_bin": 0,
+      "D_gen": 0.007858,
+      "D_gen_se": 0.002054,
+      "D_gen_z": 3.83,
+      "gen_prime_share_orbit": 0.18123,
+      "gen_prime_share_exact_bins": 0.186027,
+      "gen_mean_g_exact_bins": 3.738868,
+      "Delta_predeclared": 0.015221,
+      "Delta_corrected_post_hoc": 0.008042,
+      "mean_ln_rho_of_this_step": -0.914228,
+      "mean_v_of_this_step": 1.9963
+     },
+     {
+      "step": 6,
+      "tuples": 99678,
+      "dropped_x_below_1000": 322,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 16.2595,
+      "mean_g_orbit": 3.685421,
+      "mean_g_translates": 3.696258,
+      "D": -0.010837,
+      "D_se": 0.002287,
+      "D_z": -4.74,
+      "prime_share_orbit": 0.195279,
+      "prime_share_translates": 0.188334,
+      "mean_Omega_orbit": 2.3956,
+      "mean_Omega_translates": 2.4292,
+      "gen_count": 99678,
+      "gen_dropped_no_bin": 0,
+      "D_gen": -0.008632,
+      "D_gen_se": 0.002023,
+      "D_gen_z": -4.27,
+      "gen_prime_share_orbit": 0.195279,
+      "gen_prime_share_exact_bins": 0.189952,
+      "gen_mean_g_exact_bins": 3.694053,
+      "Delta_predeclared": -0.012611,
+      "Delta_corrected_post_hoc": -0.006604,
+      "mean_ln_rho_of_this_step": -0.948795,
+      "mean_v_of_this_step": 2.0046
+     },
+     {
+      "step": 7,
+      "tuples": 99457,
+      "dropped_x_below_1000": 543,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 15.9914,
+      "mean_g_orbit": 3.654852,
+      "mean_g_translates": 3.648711,
+      "D": 0.006141,
+      "D_se": 0.002254,
+      "D_z": 2.72,
+      "prime_share_orbit": 0.191088,
+      "prime_share_translates": 0.193752,
+      "mean_Omega_orbit": 2.4216,
+      "mean_Omega_translates": 2.4023,
+      "gen_count": 99457,
+      "gen_dropped_no_bin": 0,
+      "D_gen": 0.005312,
+      "D_gen_se": 0.001987,
+      "D_gen_z": 2.67,
+      "gen_prime_share_orbit": 0.191088,
+      "gen_prime_share_exact_bins": 0.193958,
+      "gen_mean_g_exact_bins": 3.64954,
+      "Delta_predeclared": 0.006966,
+      "Delta_corrected_post_hoc": 0.003688,
+      "mean_ln_rho_of_this_step": -0.920813,
+      "mean_v_of_this_step": 1.9974
+     },
+     {
+      "step": 8,
+      "tuples": 99189,
+      "dropped_x_below_1000": 798,
+      "dropped_factor_above_2^32": 13,
+      "mean_ln_x": 15.7306,
+      "mean_g_orbit": 3.601718,
+      "mean_g_translates": 3.605433,
+      "D": -0.003715,
+      "D_se": 0.002221,
+      "D_z": -1.67,
+      "prime_share_orbit": 0.201676,
+      "prime_share_translates": 0.198394,
+      "mean_Omega_orbit": 2.376,
+      "mean_Omega_translates": 2.391,
+      "gen_count": 99176,
+      "gen_dropped_no_bin": 26,
+      "D_gen": -0.004279,
+      "D_gen_se": 0.001959,
+      "D_gen_z": -2.18,
+      "gen_prime_share_orbit": 0.201702,
+      "gen_prime_share_exact_bins": 0.198012,
+      "gen_mean_g_exact_bins": 3.605807,
+      "Delta_predeclared": -0.006422,
+      "Delta_corrected_post_hoc": -0.003367,
+      "mean_ln_rho_of_this_step": -0.935218,
+      "mean_v_of_this_step": 2.0006
+     },
+     {
+      "step": 9,
+      "tuples": 98774,
+      "dropped_x_below_1000": 1199,
+      "dropped_factor_above_2^32": 27,
+      "mean_ln_x": 15.4816,
+      "mean_g_orbit": 3.563739,
+      "mean_g_translates": 3.562394,
+      "D": 0.001345,
+      "D_se": 0.002174,
+      "D_z": 0.62,
+      "prime_share_orbit": 0.200782,
+      "prime_share_translates": 0.202541,
+      "mean_Omega_orbit": 2.3788,
+      "mean_Omega_translates": 2.3709,
+      "gen_count": 98736,
+      "gen_dropped_no_bin": 65,
+      "D_gen": -0.000147,
+      "D_gen_se": 0.001917,
+      "D_gen_z": -0.08,
+      "gen_prime_share_orbit": 0.200859,
+      "gen_prime_share_exact_bins": 0.202,
+      "gen_mean_g_exact_bins": 3.563364,
+      "Delta_predeclared": 0.003583,
+      "Delta_corrected_post_hoc": 0.001904,
+      "mean_ln_rho_of_this_step": -0.932395,
+      "mean_v_of_this_step": 2.0039
+     },
+     {
+      "step": 10,
+      "tuples": 98287,
+      "dropped_x_below_1000": 1648,
+      "dropped_factor_above_2^32": 65,
+      "mean_ln_x": 15.2323,
+      "mean_g_orbit": 3.521318,
+      "mean_g_translates": 3.521204,
+      "D": 0.000114,
+      "D_se": 0.002152,
+      "D_z": 0.05,
+      "prime_share_orbit": 0.208207,
+      "prime_share_translates": 0.20678,
+      "mean_Omega_orbit": 2.3538,
+      "mean_Omega_translates": 2.3584,
+      "gen_count": 98219,
+      "gen_dropped_no_bin": 133,
+      "D_gen": -0.00039,
+      "D_gen_se": 0.0019,
+      "D_gen_z": -0.21,
+      "gen_prime_share_orbit": 0.208351,
+      "gen_prime_share_exact_bins": 0.206103,
+      "gen_mean_g_exact_bins": 3.520789,
+      "Delta_predeclared": -0.002562,
+      "Delta_corrected_post_hoc": -0.001369,
+      "mean_ln_rho_of_this_step": -0.933453,
+      "mean_v_of_this_step": 2.0048
+     },
+     {
+      "step": 11,
+      "tuples": 97717,
+      "dropped_x_below_1000": 2218,
+      "dropped_factor_above_2^32": 65,
+      "mean_ln_x": 14.9951,
+      "mean_g_orbit": 3.481826,
+      "mean_g_translates": 3.479663,
+      "D": 0.002163,
+      "D_se": 0.002118,
+      "D_z": 1.02,
+      "prime_share_orbit": 0.210444,
+      "prime_share_translates": 0.211634,
+      "mean_Omega_orbit": 2.3452,
+      "mean_Omega_translates": 2.3421,
+      "gen_count": 97655,
+      "gen_dropped_no_bin": 127,
+      "D_gen": 0.00062,
+      "D_gen_se": 0.001866,
+      "D_gen_z": 0.33,
+      "gen_prime_share_orbit": 0.210578,
+      "gen_prime_share_exact_bins": 0.210116,
+      "gen_mean_g_exact_bins": 3.480226,
+      "Delta_predeclared": 0.001596,
+      "Delta_corrected_post_hoc": 0.000853,
+      "mean_ln_rho_of_this_step": -0.928957,
+      "mean_v_of_this_step": 2.0
+     },
+     {
+      "step": 12,
+      "tuples": 97034,
+      "dropped_x_below_1000": 2861,
+      "dropped_factor_above_2^32": 105,
+      "mean_ln_x": 14.765,
+      "mean_g_orbit": 3.442568,
+      "mean_g_translates": 3.440974,
+      "D": 0.001594,
+      "D_se": 0.002092,
+      "D_z": 0.76,
+      "prime_share_orbit": 0.214203,
+      "prime_share_translates": 0.214144,
+      "mean_Omega_orbit": 2.3292,
+      "mean_Omega_translates": 2.3277,
+      "gen_count": 96907,
+      "gen_dropped_no_bin": 232,
+      "D_gen": 0.000885,
+      "D_gen_se": 0.001842,
+      "D_gen_z": 0.48,
+      "gen_prime_share_orbit": 0.214484,
+      "gen_prime_share_exact_bins": 0.21407,
+      "gen_mean_g_exact_bins": 3.439951,
+      "Delta_predeclared": -0.001292,
+      "Delta_corrected_post_hoc": -0.000686,
+      "mean_ln_rho_of_this_step": -0.927473,
+      "mean_v_of_this_step": 1.9975
+     },
+     {
+      "step": 13,
+      "tuples": 96188,
+      "dropped_x_below_1000": 3696,
+      "dropped_factor_above_2^32": 116,
+      "mean_ln_x": 14.5551,
+      "mean_g_orbit": 3.407399,
+      "mean_g_translates": 3.405278,
+      "D": 0.002121,
+      "D_se": 0.002064,
+      "D_z": 1.03,
+      "prime_share_orbit": 0.216337,
+      "prime_share_translates": 0.21846,
+      "mean_Omega_orbit": 2.3166,
+      "mean_Omega_translates": 2.3132,
+      "gen_count": 96081,
+      "gen_dropped_no_bin": 223,
+      "D_gen": 0.001768,
+      "D_gen_se": 0.001816,
+      "D_gen_z": 0.97,
+      "gen_prime_share_orbit": 0.216578,
+      "gen_prime_share_exact_bins": 0.217732,
+      "gen_mean_g_exact_bins": 3.404035,
+      "Delta_predeclared": 0.0009,
+      "Delta_corrected_post_hoc": 0.000479,
+      "mean_ln_rho_of_this_step": -0.931384,
+      "mean_v_of_this_step": 2.0095
+     },
+     {
+      "step": 14,
+      "tuples": 95248,
+      "dropped_x_below_1000": 4583,
+      "dropped_factor_above_2^32": 169,
+      "mean_ln_x": 14.3396,
+      "mean_g_orbit": 3.369373,
+      "mean_g_translates": 3.367855,
+      "D": 0.001517,
+      "D_se": 0.002033,
+      "D_z": 0.75,
+      "prime_share_orbit": 0.219396,
+      "prime_share_translates": 0.22123,
+      "mean_Omega_orbit": 2.3009,
+      "mean_Omega_translates": 2.3001,
+      "gen_count": 95104,
+      "gen_dropped_no_bin": 313,
+      "D_gen": 0.001167,
+      "D_gen_se": 0.001791,
+      "D_gen_z": 0.65,
+      "gen_prime_share_orbit": 0.219728,
+      "gen_prime_share_exact_bins": 0.22166,
+      "gen_mean_g_exact_bins": 3.366037,
+      "Delta_predeclared": -0.000607,
+      "Delta_corrected_post_hoc": -0.000323,
+      "mean_ln_rho_of_this_step": -0.921535,
+      "mean_v_of_this_step": 1.9943
+     },
+     {
+      "step": 15,
+      "tuples": 94231,
+      "dropped_x_below_1000": 5586,
+      "dropped_factor_above_2^32": 183,
+      "mean_ln_x": 14.1453,
+      "mean_g_orbit": 3.334191,
+      "mean_g_translates": 3.336923,
+      "D": -0.002732,
+      "D_se": 0.002019,
+      "D_z": -1.35,
+      "prime_share_orbit": 0.22569,
+      "prime_share_translates": 0.224289,
+      "mean_Omega_orbit": 2.287,
+      "mean_Omega_translates": 2.2918,
+      "gen_count": 94086,
+      "gen_dropped_no_bin": 328,
+      "D_gen": -0.000233,
+      "D_gen_se": 0.001778,
+      "D_gen_z": -0.13,
+      "gen_prime_share_orbit": 0.226038,
+      "gen_prime_share_exact_bins": 0.22524,
+      "gen_mean_g_exact_bins": 3.332137,
+      "Delta_predeclared": 0.000393,
+      "Delta_corrected_post_hoc": 0.00021,
+      "mean_ln_rho_of_this_step": -0.926407,
+      "mean_v_of_this_step": 2.0027
+     },
+     {
+      "step": 16,
+      "tuples": 93138,
+      "dropped_x_below_1000": 6695,
+      "dropped_factor_above_2^32": 167,
+      "mean_ln_x": 13.9556,
+      "mean_g_orbit": 3.300963,
+      "mean_g_translates": 3.302077,
+      "D": -0.001114,
+      "D_se": 0.001996,
+      "D_z": -0.56,
+      "prime_share_orbit": 0.22705,
+      "prime_share_translates": 0.228057,
+      "mean_Omega_orbit": 2.2746,
+      "mean_Omega_translates": 2.2764,
+      "gen_count": 92970,
+      "gen_dropped_no_bin": 335,
+      "D_gen": -0.000177,
+      "D_gen_se": 0.001754,
+      "D_gen_z": -0.1,
+      "gen_prime_share_orbit": 0.22746,
+      "gen_prime_share_exact_bins": 0.228825,
+      "gen_mean_g_exact_bins": 3.298361,
+      "Delta_predeclared": -0.000281,
+      "Delta_corrected_post_hoc": -0.00015
+     }
+    ],
+    "bulk_steps_6_to_16_translates (predeclared)": {
+     "orbits": 99760,
+     "mean": -0.000265,
+     "se": 0.000628,
+     "z": -0.42,
+     "reading": "like a residue-matched random integer"
+    },
+    "bulk_steps_6_to_16_exact_bins (post hoc reference)": {
+     "orbits": 99760,
+     "mean": -0.000382,
+     "se": 0.000555,
+     "z": -0.69,
+     "reading": "like a residue-matched random integer"
+    },
+    "hist_g_orbit_steps_6_to_16 (bins of 0.25)": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     10642,
+     30910,
+     66161,
+     116154,
+     115455,
+     95214,
+     112644,
+     118118,
+     114194,
+     97929,
+     72125,
+     51548,
+     33865,
+     19109,
+     9231,
+     3961,
+     1269,
+     342,
+     57,
+     12,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hist_g_translates_steps_6_to_16 (bins of 0.25)": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     43301,
+     123411,
+     264014,
+     463093,
+     461057,
+     384881,
+     450577,
+     471317,
+     458033,
+     389198,
+     287771,
+     205237,
+     135881,
+     77196,
+     37702,
+     15915,
+     5384,
+     1442,
+     309,
+     42,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "minus": {
+   "at_primes P(n), 2 <= n <= N": {
+    "mean_v": 2.000125,
+    "mean_g(p) = mean ln(P(n)/n)": 2.823629,
+    "mean_g(U(p))": 3.959124,
+    "mean_ln_rho = mean ln(DT(n)/n) - ln 2": -2.116411,
+    "mean_ln(DT(n)/n)": -1.423264,
+    "identity_checked": "sum ln(DT/n) = sum [ln 3 - v ln 2 + ln(1 + c/(3p)) + g(p) - g(U(p))]",
+    "U(p) prime": 1507784,
+    "U(p) composite": 8492207,
+    "U(p) = 1": 8,
+    "mean ln(P(R(y))/y) over composite y = U(p)": -1.452343,
+    "composite y with P(R(y)) >= y": 6,
+    "DT(n) > n": 724572
+   },
+   "window, all x prime to 6 in [10^8, 10^8 + 3*10^6)": {
+    "count": 1000000,
+    "mean_ln_rho": -0.936429,
+    "mean_g(x)": 4.040513,
+    "mean_g(U(x))": 3.996114,
+    "mean_v": 1.999999,
+    "by_Omega(x)": [
+     {
+      "Omega": 1,
+      "count": 162828,
+      "share": 0.162828,
+      "mean_ln_rho": -2.162974,
+      "mean_g(x)": 2.854835,
+      "mean_g(U(x))": 4.03646,
+      "mean_v": 2.000749
+     },
+     {
+      "Omega": 2,
+      "count": 361021,
+      "share": 0.361021,
+      "mean_ln_rho": -1.196593,
+      "mean_g(x)": 3.799486,
+      "mean_g(U(x))": 4.015407,
+      "mean_v": 1.999773
+     },
+     {
+      "Omega": 3,
+      "count": 299693,
+      "share": 0.299693,
+      "mean_ln_rho": -0.5262,
+      "mean_g(x)": 4.438527,
+      "mean_g(U(x))": 3.984642,
+      "mean_v": 1.998926
+     },
+     {
+      "Omega": 4,
+      "count": 131078,
+      "share": 0.131078,
+      "mean_ln_rho": -0.06559,
+      "mean_g(x)": 4.866848,
+      "mean_g(U(x))": 3.948927,
+      "mean_v": 2.003868
+     },
+     {
+      "Omega": 5,
+      "count": 36519,
+      "share": 0.036519,
+      "mean_ln_rho": 0.262751,
+      "mean_g(x)": 5.154081,
+      "mean_g(U(x))": 3.915531,
+      "mean_v": 1.992744
+     },
+     {
+      "Omega": "6+",
+      "count": 8861,
+      "share": 0.008861,
+      "mean_ln_rho": 0.503187,
+      "mean_g(x)": 5.373866,
+      "mean_g(U(x))": 3.886798,
+      "mean_v": 2.004401
+     }
+    ]
+   },
+   "complete_orbits of P(n), 2 <= n <= N, to the first cycle member": {
+    "odd_steps": 519880698,
+    "mean_odd_steps": 51.9881,
+    "mean_ln_rho_per_odd_step = -ln 2 - (sum ln n - sum ln R(end)) / steps": -0.958105,
+    "of which -ln 2 - (sum ln P(n) - sum ln end) / steps (the real orbit alone)": -1.001357,
+    "of which (sum g(P(n)) - sum g(end)) / steps (the index deficit given up)": 0.043252,
+    "by_decade [n from, n to, starts, mean odd steps, mean ln rho]": [
+     [
+      1,
+      9,
+      8,
+      0.75,
+      -1.301899
+     ],
+     [
+      10,
+      99,
+      90,
+      7.656,
+      -1.028398
+     ],
+     [
+      100,
+      999,
+      900,
+      17.528,
+      -0.969451
+     ],
+     [
+      1000,
+      9999,
+      9000,
+      26.906,
+      -0.958463
+     ],
+     [
+      10000,
+      99999,
+      90000,
+      35.704,
+      -0.957041
+     ],
+     [
+      100000,
+      999999,
+      900000,
+      44.394,
+      -0.957363
+     ],
+     [
+      1000000,
+      9999999,
+      9000000,
+      52.939,
+      -0.958173
+     ],
+     [
+      10000000,
+      99999999,
+      1,
+      27.0,
+      -1.19808
+     ]
+    ],
+    "first_cycle_member_reached": {
+     "1": 3265686,
+     "5": 559515,
+     "7": 2688559,
+     "17": 480963,
+     "25": 554097,
+     "37": 349187,
+     "41": 30605,
+     "55": 54718,
+     "61": 1960159,
+     "91": 56510
+    },
+    "largest_value_on_an_orbit (n <= N2)": 5646645105437647
+   },
+   "E1": {
+    "starts": 9999994,
+    "5": {
+     "exact_density_steps_1_to_4": [
+      "1/4",
+      "7/60",
+      "211/900",
+      "1109/6750"
+     ],
+     "exact_density": [
+      0.25,
+      0.11666667,
+      0.23444444,
+      0.1642963,
+      0.21979753,
+      0.18387391,
+      0.21041253,
+      0.19239133,
+      0.205248,
+      0.19631738,
+      0.20259578,
+      0.19819708
+     ],
+     "observed_share": [
+      0.25002835,
+      0.11668397,
+      0.23459834,
+      0.1643144,
+      0.21981473,
+      0.18382811,
+      0.21039883,
+      0.19231702,
+      0.20513922,
+      0.19640482,
+      0.20279812,
+      0.19837222
+     ],
+     "z": [
+      0.21,
+      0.17,
+      1.15,
+      0.15,
+      0.13,
+      -0.37,
+      -0.11,
+      -0.6,
+      -0.85,
+      0.7,
+      1.59,
+      1.39
+     ]
+    },
+    "7": {
+     "exact_density_steps_1_to_4": [
+      "1/6",
+      "5/42",
+      "15/98",
+      "299/2058"
+     ],
+     "exact_density": [
+      0.16666667,
+      0.11904762,
+      0.15306122,
+      0.14528669,
+      0.14403721,
+      0.14131017,
+      0.14311922,
+      0.1420195,
+      0.14306001,
+      0.14283311,
+      0.14290365,
+      0.14285584
+     ],
+     "observed_share": [
+      0.1666844,
+      0.11906487,
+      0.15303429,
+      0.14531509,
+      0.14403339,
+      0.14135318,
+      0.14311059,
+      0.14198239,
+      0.14298419,
+      0.14293209,
+      0.14297729,
+      0.14310609
+     ],
+     "z": [
+      0.15,
+      0.17,
+      -0.24,
+      0.25,
+      -0.03,
+      0.39,
+      -0.08,
+      -0.34,
+      -0.68,
+      0.89,
+      0.67,
+      2.26
+     ]
+    },
+    "11": {
+     "exact_density_steps_1_to_4": [
+      "1/10",
+      "179/2046",
+      "1016351/10465290",
+      "984898363/10705991670"
+     ],
+     "exact_density": [
+      0.1,
+      0.08748778,
+      0.09711637,
+      0.09199506,
+      0.09061035,
+      0.09221689,
+      0.09068203,
+      0.09106456,
+      0.09072994,
+      0.09082486,
+      0.0909074,
+      0.09089211
+     ],
+     "observed_share": [
+      0.09998366,
+      0.08744655,
+      0.09713176,
+      0.09194036,
+      0.09055785,
+      0.09213996,
+      0.09061845,
+      0.09109245,
+      0.09067545,
+      0.09087885,
+      0.09081655,
+      0.09074005
+     ],
+     "z": [
+      -0.17,
+      -0.46,
+      0.16,
+      -0.6,
+      -0.58,
+      -0.84,
+      -0.7,
+      0.31,
+      -0.6,
+      0.59,
+      -1.0,
+      -1.67
+     ]
+    },
+    "13": {
+     "exact_density_steps_1_to_4": [
+      "1/12",
+      "4091/49140",
+      "3947836/50307075",
+      "56243109131/824029888500"
+     ],
+     "exact_density": [
+      0.08333333,
+      0.08325193,
+      0.07847477,
+      0.06825372,
+      0.07971209,
+      0.07752792,
+      0.07688599,
+      0.07602448,
+      0.07747219,
+      0.07689354,
+      0.0768927,
+      0.07684326
+     ],
+     "observed_share": [
+      0.08333125,
+      0.08323875,
+      0.07857805,
+      0.06822504,
+      0.07975235,
+      0.07756025,
+      0.07687315,
+      0.07602595,
+      0.07754525,
+      0.07676305,
+      0.07696175,
+      0.07669355
+     ],
+     "z": [
+      -0.02,
+      -0.15,
+      1.21,
+      -0.36,
+      0.47,
+      0.38,
+      -0.15,
+      0.02,
+      0.86,
+      -1.55,
+      0.82,
+      -1.78
+     ]
+    },
+    "largest_abs_z_of_48": 2.26,
+    "largest_abs_z_steps_1_to_8": 1.21,
+    "starts_already_on_a_cycle_at_step_i (i = 1..12)": [
+     27,
+     86,
+     288,
+     737,
+     1600,
+     3126,
+     5728,
+     10014,
+     16329,
+     25585,
+     37807,
+     54570
+    ]
+   },
+   "E2": {
+    "orbits": 100000,
+    "prime_powers_in_Delta": 317,
+    "steps": [
+     {
+      "step": 0,
+      "tuples": 99999,
+      "dropped_x_below_1000": 1,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 17.9419,
+      "mean_g_orbit": 2.823648,
+      "mean_g_translates": 4.005577,
+      "D": -1.181929,
+      "D_se": 0.001097,
+      "D_z": -1077.28,
+      "prime_share_orbit": 1.0,
+      "prime_share_translates": 0.147679,
+      "mean_Omega_orbit": 1.0,
+      "mean_Omega_translates": 2.6318,
+      "gen_count": 99999,
+      "gen_dropped_no_bin": 0,
+      "D_gen": -1.14181,
+      "D_gen_se": 0.000302,
+      "D_gen_z": -3779.57,
+      "gen_prime_share_orbit": 1.0,
+      "gen_prime_share_exact_bins": 0.167875,
+      "gen_mean_g_exact_bins": 3.965458,
+      "mean_ln_rho_of_this_step": -2.117435,
+      "mean_v_of_this_step": 1.9971
+     },
+     {
+      "step": 1,
+      "tuples": 99994,
+      "dropped_x_below_1000": 6,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 17.6568,
+      "mean_g_orbit": 3.962407,
+      "mean_g_translates": 3.916062,
+      "D": 0.046345,
+      "D_se": 0.002496,
+      "D_z": 18.57,
+      "prime_share_orbit": 0.149559,
+      "prime_share_translates": 0.173148,
+      "mean_Omega_orbit": 2.6175,
+      "mean_Omega_translates": 2.4891,
+      "gen_count": 99994,
+      "gen_dropped_no_bin": 0,
+      "D_gen": 0.041886,
+      "D_gen_se": 0.002194,
+      "D_gen_z": 19.09,
+      "gen_prime_share_orbit": 0.149559,
+      "gen_prime_share_exact_bins": 0.17122,
+      "gen_mean_g_exact_bins": 3.920521,
+      "Delta_predeclared": 0.079151,
+      "Delta_corrected_post_hoc": 0.041021,
+      "mean_ln_rho_of_this_step": -0.866046,
+      "mean_v_of_this_step": 1.9982
+     },
+     {
+      "step": 2,
+      "tuples": 99981,
+      "dropped_x_below_1000": 19,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 17.372,
+      "mean_g_orbit": 3.8492,
+      "mean_g_translates": 3.8843,
+      "D": -0.0351,
+      "D_se": 0.002445,
+      "D_z": -14.36,
+      "prime_share_orbit": 0.192197,
+      "prime_share_translates": 0.168932,
+      "mean_Omega_orbit": 2.3828,
+      "mean_Omega_translates": 2.5202,
+      "gen_count": 99981,
+      "gen_dropped_no_bin": 0,
+      "D_gen": -0.026049,
+      "D_gen_se": 0.002173,
+      "D_gen_z": -11.99,
+      "gen_prime_share_orbit": 0.192197,
+      "gen_prime_share_exact_bins": 0.174726,
+      "gen_mean_g_exact_bins": 3.875249,
+      "Delta_predeclared": -0.051476,
+      "Delta_corrected_post_hoc": -0.027305,
+      "mean_ln_rho_of_this_step": -0.974133,
+      "mean_v_of_this_step": 2.0074
+     },
+     {
+      "step": 3,
+      "tuples": 99953,
+      "dropped_x_below_1000": 47,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 17.0824,
+      "mean_g_orbit": 3.838013,
+      "mean_g_translates": 3.821732,
+      "D": 0.016282,
+      "D_se": 0.002413,
+      "D_z": 6.75,
+      "prime_share_orbit": 0.1704,
+      "prime_share_translates": 0.18145,
+      "mean_Omega_orbit": 2.5153,
+      "mean_Omega_translates": 2.4518,
+      "gen_count": 99953,
+      "gen_dropped_no_bin": 0,
+      "D_gen": 0.009295,
+      "D_gen_se": 0.002124,
+      "D_gen_z": 4.38,
+      "gen_prime_share_orbit": 0.1704,
+      "gen_prime_share_exact_bins": 0.178454,
+      "gen_mean_g_exact_bins": 3.828719,
+      "Delta_predeclared": 0.020864,
+      "Delta_corrected_post_hoc": 0.011228,
+      "mean_ln_rho_of_this_step": -0.909962,
+      "mean_v_of_this_step": 1.999
+     },
+     {
+      "step": 4,
+      "tuples": 99908,
+      "dropped_x_below_1000": 92,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 16.8006,
+      "mean_g_orbit": 3.768868,
+      "mean_g_translates": 3.786794,
+      "D": -0.017926,
+      "D_se": 0.002378,
+      "D_z": -7.54,
+      "prime_share_orbit": 0.190405,
+      "prime_share_translates": 0.179425,
+      "mean_Omega_orbit": 2.4075,
+      "mean_Omega_translates": 2.4668,
+      "gen_count": 99908,
+      "gen_dropped_no_bin": 0,
+      "D_gen": -0.014198,
+      "D_gen_se": 0.002097,
+      "D_gen_z": -6.77,
+      "gen_prime_share_orbit": 0.190405,
+      "gen_prime_share_exact_bins": 0.182235,
+      "gen_mean_g_exact_bins": 3.783066,
+      "Delta_predeclared": -0.026248,
+      "Delta_corrected_post_hoc": -0.013998,
+      "mean_ln_rho_of_this_step": -0.949063,
+      "mean_v_of_this_step": 1.9989
+     },
+     {
+      "step": 5,
+      "tuples": 99820,
+      "dropped_x_below_1000": 180,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 16.5229,
+      "mean_g_orbit": 3.73967,
+      "mean_g_translates": 3.734089,
+      "D": 0.005581,
+      "D_se": 0.002338,
+      "D_z": 2.39,
+      "prime_share_orbit": 0.185033,
+      "prime_share_translates": 0.188076,
+      "mean_Omega_orbit": 2.4565,
+      "mean_Omega_translates": 2.4288,
+      "gen_count": 99820,
+      "gen_dropped_no_bin": 0,
+      "D_gen": 0.002078,
+      "D_gen_se": 0.002059,
+      "D_gen_z": 1.01,
+      "gen_prime_share_orbit": 0.185033,
+      "gen_prime_share_exact_bins": 0.18613,
+      "gen_mean_g_exact_bins": 3.737592,
+      "Delta_predeclared": 0.015221,
+      "Delta_corrected_post_hoc": 0.008042,
+      "mean_ln_rho_of_this_step": -0.925542,
+      "mean_v_of_this_step": 2.0017
+     },
+     {
+      "step": 6,
+      "tuples": 99668,
+      "dropped_x_below_1000": 332,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 16.2497,
+      "mean_g_orbit": 3.686247,
+      "mean_g_translates": 3.695279,
+      "D": -0.009032,
+      "D_se": 0.002285,
+      "D_z": -3.95,
+      "prime_share_orbit": 0.194446,
+      "prime_share_translates": 0.188461,
+      "mean_Omega_orbit": 2.3999,
+      "mean_Omega_translates": 2.4279,
+      "gen_count": 99668,
+      "gen_dropped_no_bin": 0,
+      "D_gen": -0.006215,
+      "D_gen_se": 0.00202,
+      "D_gen_z": -3.08,
+      "gen_prime_share_orbit": 0.194446,
+      "gen_prime_share_exact_bins": 0.190076,
+      "gen_mean_g_exact_bins": 3.692462,
+      "Delta_predeclared": -0.012611,
+      "Delta_corrected_post_hoc": -0.006604,
+      "mean_ln_rho_of_this_step": -0.936466,
+      "mean_v_of_this_step": 1.9943
+     },
+     {
+      "step": 7,
+      "tuples": 99476,
+      "dropped_x_below_1000": 524,
+      "dropped_factor_above_2^32": 0,
+      "mean_ln_x": 15.9858,
+      "mean_g_orbit": 3.649799,
+      "mean_g_translates": 3.647216,
+      "D": 0.002583,
+      "D_se": 0.002253,
+      "D_z": 1.15,
+      "prime_share_orbit": 0.191584,
+      "prime_share_translates": 0.194544,
+      "mean_Omega_orbit": 2.4145,
+      "mean_Omega_translates": 2.4018,
+      "gen_count": 99476,
+      "gen_dropped_no_bin": 0,
+      "D_gen": 0.00122,
+      "D_gen_se": 0.001982,
+      "D_gen_z": 0.62,
+      "gen_prime_share_orbit": 0.191584,
+      "gen_prime_share_exact_bins": 0.194058,
+      "gen_mean_g_exact_bins": 3.648579,
+      "Delta_predeclared": 0.006966,
+      "Delta_corrected_post_hoc": 0.003688,
+      "mean_ln_rho_of_this_step": -0.929283,
+      "mean_v_of_this_step": 2.0011
+     },
+     {
+      "step": 8,
+      "tuples": 99147,
+      "dropped_x_below_1000": 837,
+      "dropped_factor_above_2^32": 16,
+      "mean_ln_x": 15.728,
+      "mean_g_orbit": 3.603602,
+      "mean_g_translates": 3.607929,
+      "D": -0.004327,
+      "D_se": 0.002217,
+      "D_z": -1.95,
+      "prime_share_orbit": 0.198312,
+      "prime_share_translates": 0.196834,
+      "mean_Omega_orbit": 2.3811,
+      "mean_Omega_translates": 2.3937,
+      "gen_count": 99129,
+      "gen_dropped_no_bin": 34,
+      "D_gen": -0.001885,
+      "D_gen_se": 0.001956,
+      "D_gen_z": -0.96,
+      "gen_prime_share_orbit": 0.198348,
+      "gen_prime_share_exact_bins": 0.19806,
+      "gen_mean_g_exact_bins": 3.605283,
+      "Delta_predeclared": -0.006422,
+      "Delta_corrected_post_hoc": -0.003367,
+      "mean_ln_rho_of_this_step": -0.935109,
+      "mean_v_of_this_step": 1.9943
+     },
+     {
+      "step": 9,
+      "tuples": 98815,
+      "dropped_x_below_1000": 1151,
+      "dropped_factor_above_2^32": 34,
+      "mean_ln_x": 15.4741,
+      "mean_g_orbit": 3.567908,
+      "mean_g_translates": 3.56185,
+      "D": 0.006059,
+      "D_se": 0.002184,
+      "D_z": 2.77,
+      "prime_share_orbit": 0.199717,
+      "prime_share_translates": 0.201738,
+      "mean_Omega_orbit": 2.3844,
+      "mean_Omega_translates": 2.3722,
+      "gen_count": 98783,
+      "gen_dropped_no_bin": 66,
+      "D_gen": 0.005456,
+      "D_gen_se": 0.001924,
+      "D_gen_z": 2.84,
+      "gen_prime_share_orbit": 0.199781,
+      "gen_prime_share_exact_bins": 0.202164,
+      "gen_mean_g_exact_bins": 3.561979,
+      "Delta_predeclared": 0.003583,
+      "Delta_corrected_post_hoc": 0.001904,
+      "mean_ln_rho_of_this_step": -0.918733,
+      "mean_v_of_this_step": 1.9936
+     },
+     {
+      "step": 10,
+      "tuples": 98261,
+      "dropped_x_below_1000": 1672,
+      "dropped_factor_above_2^32": 67,
+      "mean_ln_x": 15.2385,
+      "mean_g_orbit": 3.519767,
+      "mean_g_translates": 3.523028,
+      "D": -0.003262,
+      "D_se": 0.002157,
+      "D_z": -1.51,
+      "prime_share_orbit": 0.207773,
+      "prime_share_translates": 0.206084,
+      "mean_Omega_orbit": 2.3538,
+      "mean_Omega_translates": 2.3591,
+      "gen_count": 98197,
+      "gen_dropped_no_bin": 131,
+      "D_gen": -0.002749,
+      "D_gen_se": 0.0019,
+      "D_gen_z": -1.45,
+      "gen_prime_share_orbit": 0.207909,
+      "gen_prime_share_exact_bins": 0.206053,
+      "gen_mean_g_exact_bins": 3.521755,
+      "Delta_predeclared": -0.002562,
+      "Delta_corrected_post_hoc": -0.001369,
+      "mean_ln_rho_of_this_step": -0.935738,
+      "mean_v_of_this_step": 2.0054
+     },
+     {
+      "step": 11,
+      "tuples": 97652,
+      "dropped_x_below_1000": 2265,
+      "dropped_factor_above_2^32": 83,
+      "mean_ln_x": 15.0014,
+      "mean_g_orbit": 3.482098,
+      "mean_g_translates": 3.481015,
+      "D": 0.001083,
+      "D_se": 0.002124,
+      "D_z": 0.51,
+      "prime_share_orbit": 0.210718,
+      "prime_share_translates": 0.211504,
+      "mean_Omega_orbit": 2.3443,
+      "mean_Omega_translates": 2.3419,
+      "gen_count": 97597,
+      "gen_dropped_no_bin": 138,
+      "D_gen": 0.000177,
+      "D_gen_se": 0.00187,
+      "D_gen_z": 0.09,
+      "gen_prime_share_orbit": 0.210836,
+      "gen_prime_share_exact_bins": 0.210004,
+      "gen_mean_g_exact_bins": 3.481226,
+      "Delta_predeclared": 0.001596,
+      "Delta_corrected_post_hoc": 0.000853,
+      "mean_ln_rho_of_this_step": -0.931103,
+      "mean_v_of_this_step": 2.001
+     },
+     {
+      "step": 12,
+      "tuples": 96977,
+      "dropped_x_below_1000": 2891,
+      "dropped_factor_above_2^32": 132,
+      "mean_ln_x": 14.7673,
+      "mean_g_orbit": 3.442724,
+      "mean_g_translates": 3.44132,
+      "D": 0.001404,
+      "D_se": 0.00209,
+      "D_z": 0.67,
+      "prime_share_orbit": 0.21402,
+      "prime_share_translates": 0.214669,
+      "mean_Omega_orbit": 2.3294,
+      "mean_Omega_translates": 2.3279,
+      "gen_count": 96882,
+      "gen_dropped_no_bin": 227,
+      "D_gen": 0.00086,
+      "D_gen_se": 0.001846,
+      "D_gen_z": 0.47,
+      "gen_prime_share_orbit": 0.21423,
+      "gen_prime_share_exact_bins": 0.214061,
+      "gen_mean_g_exact_bins": 3.440545,
+      "Delta_predeclared": -0.001292,
+      "Delta_corrected_post_hoc": -0.000686,
+      "mean_ln_rho_of_this_step": -0.924792,
+      "mean_v_of_this_step": 1.9999
+     },
+     {
+      "step": 13,
+      "tuples": 96165,
+      "dropped_x_below_1000": 3713,
+      "dropped_factor_above_2^32": 122,
+      "mean_ln_x": 14.5557,
+      "mean_g_orbit": 3.402203,
+      "mean_g_translates": 3.404474,
+      "D": -0.002271,
+      "D_se": 0.002063,
+      "D_z": -1.1,
+      "prime_share_orbit": 0.219352,
+      "prime_share_translates": 0.217782,
+      "mean_Omega_orbit": 2.3119,
+      "mean_Omega_translates": 2.3127,
+      "gen_count": 96077,
+      "gen_dropped_no_bin": 210,
+      "D_gen": -0.003336,
+      "D_gen_se": 0.001821,
+      "D_gen_z": -1.83,
+      "gen_prime_share_orbit": 0.219553,
+      "gen_prime_share_exact_bins": 0.217765,
+      "gen_mean_g_exact_bins": 3.40411,
+      "Delta_predeclared": 0.0009,
+      "Delta_corrected_post_hoc": 0.000479,
+      "mean_ln_rho_of_this_step": -0.927874,
+      "mean_v_of_this_step": 1.9937
+     },
+     {
+      "step": 14,
+      "tuples": 95284,
+      "dropped_x_below_1000": 4570,
+      "dropped_factor_above_2^32": 146,
+      "mean_ln_x": 14.3471,
+      "mean_g_orbit": 3.368933,
+      "mean_g_translates": 3.367953,
+      "D": 0.00098,
+      "D_se": 0.002038,
+      "D_z": 0.48,
+      "prime_share_orbit": 0.221811,
+      "prime_share_translates": 0.222031,
+      "mean_Omega_orbit": 2.2986,
+      "mean_Omega_translates": 2.3004,
+      "gen_count": 95132,
+      "gen_dropped_no_bin": 298,
+      "D_gen": -0.000504,
+      "D_gen_se": 0.001798,
+      "D_gen_z": -0.28,
+      "gen_prime_share_orbit": 0.222165,
+      "gen_prime_share_exact_bins": 0.221599,
+      "gen_mean_g_exact_bins": 3.36698,
+      "Delta_predeclared": -0.000607,
+      "Delta_corrected_post_hoc": -0.000323,
+      "mean_ln_rho_of_this_step": -0.927634,
+      "mean_v_of_this_step": 1.9948
+     },
+     {
+      "step": 15,
+      "tuples": 94252,
+      "dropped_x_below_1000": 5598,
+      "dropped_factor_above_2^32": 150,
+      "mean_ln_x": 14.1554,
+      "mean_g_orbit": 3.338052,
+      "mean_g_translates": 3.337394,
+      "D": 0.000658,
+      "D_se": 0.00202,
+      "D_z": 0.33,
+      "prime_share_orbit": 0.223284,
+      "prime_share_translates": 0.223385,
+      "mean_Omega_orbit": 2.2944,
+      "mean_Omega_translates": 2.29,
+      "gen_count": 94093,
+      "gen_dropped_no_bin": 309,
+      "D_gen": 0.001887,
+      "D_gen_se": 0.001776,
+      "D_gen_z": 1.06,
+      "gen_prime_share_orbit": 0.223662,
+      "gen_prime_share_exact_bins": 0.225103,
+      "gen_mean_g_exact_bins": 3.333524,
+      "Delta_predeclared": 0.000393,
+      "Delta_corrected_post_hoc": 0.00021,
+      "mean_ln_rho_of_this_step": -0.922199,
+      "mean_v_of_this_step": 1.9967
+     },
+     {
+      "step": 16,
+      "tuples": 93070,
+      "dropped_x_below_1000": 6748,
+      "dropped_factor_above_2^32": 182,
+      "mean_ln_x": 13.9663,
+      "mean_g_orbit": 3.300928,
+      "mean_g_translates": 3.303458,
+      "D": -0.00253,
+      "D_se": 0.002006,
+      "D_z": -1.26,
+      "prime_share_orbit": 0.229354,
+      "prime_share_translates": 0.227947,
+      "mean_Omega_orbit": 2.2722,
+      "mean_Omega_translates": 2.2767,
+      "gen_count": 92938,
+      "gen_dropped_no_bin": 314,
+      "D_gen": -0.002036,
+      "D_gen_se": 0.001763,
+      "D_gen_z": -1.15,
+      "gen_prime_share_orbit": 0.22968,
+      "gen_prime_share_exact_bins": 0.228587,
+      "gen_mean_g_exact_bins": 3.300755,
+      "Delta_predeclared": -0.000281,
+      "Delta_corrected_post_hoc": -0.00015
+     }
+    ],
+    "bulk_steps_6_to_16_translates (predeclared)": {
+     "orbits": 99758,
+     "mean": -0.00088,
+     "se": 0.000628,
+     "z": -1.4,
+     "reading": "like a residue-matched random integer"
+    },
+    "bulk_steps_6_to_16_exact_bins (post hoc reference)": {
+     "orbits": 99758,
+     "mean": -0.000736,
+     "se": 0.000555,
+     "z": -1.33,
+     "reading": "like a residue-matched random integer"
+    },
+    "hist_g_orbit_steps_6_to_16 (bins of 0.25)": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     10575,
+     31265,
+     66361,
+     114776,
+     115822,
+     96086,
+     112550,
+     117964,
+     114665,
+     97395,
+     71873,
+     50976,
+     34150,
+     19364,
+     9356,
+     3869,
+     1282,
+     365,
+     65,
+     6,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hist_g_translates_steps_6_to_16 (bins of 0.25)": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     42675,
+     123650,
+     264911,
+     460896,
+     463416,
+     384555,
+     450340,
+     472031,
+     455871,
+     389193,
+     287480,
+     204784,
+     136184,
+     77843,
+     37893,
+     16080,
+     5494,
+     1446,
+     293,
+     33,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "H4_structures": {
+  "plus": {
+   "columns": "[n, P(n), least element of the cycle of DT_c reached, transient, ell, lam (255 = for ever), agreement length (255 = for ever; null above 10^7), gate]",
+   "cycles": [
+    {
+     "cycle": [
+      1
+     ],
+     "basin_to_N": 7086213,
+     "share_to_N": 0.708621,
+     "basin_to_N2": 21267915,
+     "share_to_N2": 0.708931,
+     "longest_transient_to_N": 52,
+     "least_start_attaining_it": 9805380,
+     "coupled_steps": 0,
+     "steps [z, P(z), v, U(P(z)), its factorisation, DT(z)]": [
+      [
+       1,
+       2,
+       null,
+       1,
+       "1",
+       1
+      ]
+     ]
+    },
+    {
+     "cycle": [
+      15,
+      20,
+      28,
+      36,
+      49,
+      55,
+      44,
+      30,
+      21
+     ],
+     "basin_to_N": 2443819,
+     "share_to_N": 0.244382,
+     "basin_to_N2": 7321560,
+     "share_to_N2": 0.244052,
+     "longest_transient_to_N": 39,
+     "least_start_attaining_it": 7007287,
+     "coupled_steps": 4,
+     "steps [z, P(z), v, U(P(z)), its factorisation, DT(z)]": [
+      [
+       15,
+       47,
+       1,
+       71,
+       "prime",
+       20
+      ],
+      [
+       20,
+       71,
+       1,
+       107,
+       "prime",
+       28
+      ],
+      [
+       28,
+       107,
+       1,
+       161,
+       "7*23",
+       36
+      ],
+      [
+       36,
+       151,
+       1,
+       227,
+       "prime",
+       49
+      ],
+      [
+       49,
+       227,
+       1,
+       341,
+       "11*31",
+       55
+      ],
+      [
+       55,
+       257,
+       2,
+       193,
+       "prime",
+       44
+      ],
+      [
+       44,
+       193,
+       2,
+       145,
+       "5*29",
+       30
+      ],
+      [
+       30,
+       113,
+       2,
+       85,
+       "5*17",
+       21
+      ],
+      [
+       21,
+       73,
+       2,
+       55,
+       "5*11",
+       15
+      ]
+     ]
+    },
+    {
+     "cycle": [
+      27,
+      33
+     ],
+     "basin_to_N": 162465,
+     "share_to_N": 0.016247,
+     "basin_to_N2": 489142,
+     "share_to_N2": 0.016305,
+     "longest_transient_to_N": 28,
+     "least_start_attaining_it": 3484138,
+     "coupled_steps": 1,
+     "steps [z, P(z), v, U(P(z)), its factorisation, DT(z)]": [
+      [
+       27,
+       103,
+       1,
+       155,
+       "5*31",
+       33
+      ],
+      [
+       33,
+       137,
+       2,
+       103,
+       "prime",
+       27
+      ]
+     ]
+    },
+    {
+     "cycle": [
+      210
+     ],
+     "basin_to_N": 307382,
+     "share_to_N": 0.030738,
+     "basin_to_N2": 921087,
+     "share_to_N2": 0.030703,
+     "longest_transient_to_N": 31,
+     "least_start_attaining_it": 6557225,
+     "coupled_steps": 0,
+     "steps [z, P(z), v, U(P(z)), its factorisation, DT(z)]": [
+      [
+       210,
+       1291,
+       1,
+       1937,
+       "13*149",
+       210
+      ]
+     ]
+    },
+    {
+     "cycle": [
+      4592,
+      6607
+     ],
+     "basin_to_N": 121,
+     "share_to_N": 1.2e-05,
+     "basin_to_N2": 296,
+     "share_to_N2": 1e-05,
+     "longest_transient_to_N": 7,
+     "least_start_attaining_it": 5595531,
+     "coupled_steps": 1,
+     "steps [z, P(z), v, U(P(z)), its factorisation, DT(z)]": [
+      [
+       4592,
+       44119,
+       1,
+       66179,
+       "prime",
+       6607
+      ],
+      [
+       6607,
+       66179,
+       1,
+       99269,
+       "53*1873",
+       4592
+      ]
+     ]
+    }
+   ],
+   "cycles_with_every_step_coupled": [],
+   "starts_not_reaching_a_cycle": {
+    "to_N": 0,
+    "to_N2": 0
+   },
+   "largest_value_visited": {
+    "to_N": 62054841,
+    "to_N2": 252236143
+   },
+   "gates (the index with transient 1 on the orbit of a start), starts 2 <= n <= N": {
+    "cycle through 1": {
+     "starts_with_transient_at_least_1": 7086212,
+     "distinct_gates": 1,
+     "largest [gate, P(gate), cycle member entered, starts, share]": [
+      [
+       3,
+       5,
+       1,
+       7086212,
+       1.0
+      ]
+     ]
+    },
+    "cycle through 15": {
+     "starts_with_transient_at_least_1": 2443810,
+     "distinct_gates": 42,
+     "largest [gate, P(gate), cycle member entered, starts, share]": [
+      [
+       66,
+       317,
+       28,
+       1994583,
+       0.81618
+      ],
+      [
+       400,
+       2741,
+       55,
+       134661,
+       0.0551
+      ],
+      [
+       11,
+       31,
+       15,
+       126089,
+       0.0516
+      ],
+      [
+       678,
+       5077,
+       28,
+       70876,
+       0.029
+      ],
+      [
+       1476,
+       12373,
+       30,
+       43819,
+       0.01793
+      ],
+      [
+       456,
+       3221,
+       36,
+       18325,
+       0.0075
+      ]
+     ]
+    },
+    "cycle through 27": {
+     "starts_with_transient_at_least_1": 162463,
+     "distinct_gates": 11,
+     "largest [gate, P(gate), cycle member entered, starts, share]": [
+      [
+       112,
+       613,
+       27,
+       130260,
+       0.80178
+      ],
+      [
+       23,
+       83,
+       27,
+       31464,
+       0.19367
+      ],
+      [
+       706,
+       5333,
+       27,
+       589,
+       0.00363
+      ],
+      [
+       8308,
+       85333,
+       27,
+       118,
+       0.00073
+      ],
+      [
+       13064,
+       140629,
+       27,
+       13,
+       8e-05
+      ],
+      [
+       29293,
+       341333,
+       27,
+       10,
+       6e-05
+      ]
+     ]
+    },
+    "cycle through 210": {
+     "starts_with_transient_at_least_1": 307381,
+     "distinct_gates": 14,
+     "largest [gate, P(gate), cycle member entered, starts, share]": [
+      [
+       192,
+       1163,
+       210,
+       224298,
+       0.72971
+      ],
+      [
+       704,
+       5309,
+       210,
+       55052,
+       0.1791
+      ],
+      [
+       268,
+       1721,
+       210,
+       13692,
+       0.04454
+      ],
+      [
+       217,
+       1327,
+       210,
+       4525,
+       0.01472
+      ],
+      [
+       2418,
+       21557,
+       210,
+       4371,
+       0.01422
+      ],
+      [
+       1507,
+       12613,
+       210,
+       4286,
+       0.01394
+      ]
+     ]
+    },
+    "cycle through 4592": {
+     "starts_with_transient_at_least_1": 119,
+     "distinct_gates": 15,
+     "largest [gate, P(gate), cycle member entered, starts, share]": [
+      [
+       45635,
+       554117,
+       4592,
+       30,
+       0.2521
+      ],
+      [
+       33065,
+       389981,
+       4592,
+       22,
+       0.18487
+      ],
+      [
+       594082,
+       8865877,
+       4592,
+       16,
+       0.13445
+      ],
+      [
+       462130,
+       6772309,
+       4592,
+       12,
+       0.10084
+      ],
+      [
+       146047,
+       1957909,
+       4592,
+       7,
+       0.05882
+      ],
+      [
+       205004,
+       2823637,
+       6607,
+       7,
+       0.05882
+      ]
+     ]
+    }
+   },
+   "return_indices_to_N2": [
+    [
+     2,
+     3,
+     1,
+     2,
+     1,
+     1,
+     255,
+     3
+    ],
+    [
+     4,
+     7,
+     1,
+     5,
+     2,
+     4,
+     255,
+     3
+    ],
+    [
+     5,
+     11,
+     1,
+     4,
+     1,
+     3,
+     255,
+     3
+    ],
+    [
+     10,
+     29,
+     1,
+     5,
+     0,
+     4,
+     255,
+     3
+    ],
+    [
+     14,
+     43,
+     1,
+     9,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     19,
+     67,
+     1,
+     8,
+     1,
+     7,
+     255,
+     3
+    ],
+    [
+     20,
+     71,
+     15,
+     0,
+     1,
+     1,
+     2,
+     0
+    ],
+    [
+     23,
+     83,
+     27,
+     1,
+     0,
+     0,
+     1,
+     23
+    ],
+    [
+     46,
+     199,
+     15,
+     5,
+     0,
+     0,
+     1,
+     66
+    ],
+    [
+     61,
+     283,
+     1,
+     12,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     94,
+     491,
+     27,
+     3,
+     0,
+     0,
+     1,
+     112
+    ],
+    [
+     227,
+     1433,
+     15,
+     4,
+     0,
+     0,
+     1,
+     66
+    ],
+    [
+     235,
+     1483,
+     1,
+     13,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     466,
+     3313,
+     15,
+     18,
+     0,
+     0,
+     1,
+     66
+    ],
+    [
+     788,
+     6043,
+     15,
+     9,
+     0,
+     0,
+     1,
+     66
+    ],
+    [
+     940,
+     7411,
+     1,
+     7,
+     1,
+     1,
+     2,
+     3
+    ],
+    [
+     974,
+     7681,
+     1,
+     17,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     5630,
+     55457,
+     15,
+     4,
+     0,
+     1,
+     2,
+     884
+    ],
+    [
+     6436,
+     64279,
+     1,
+     21,
+     2,
+     2,
+     3,
+     3
+    ],
+    [
+     17452,
+     193451,
+     1,
+     16,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     19996,
+     224699,
+     1,
+     16,
+     1,
+     1,
+     2,
+     3
+    ],
+    [
+     19997,
+     224711,
+     1,
+     29,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     308951,
+     4393969,
+     1,
+     17,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     308975,
+     4394309,
+     15,
+     14,
+     0,
+     0,
+     1,
+     66
+    ],
+    [
+     308978,
+     4394353,
+     1,
+     16,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     627625,
+     9403753,
+     15,
+     13,
+     0,
+     0,
+     1,
+     400
+    ],
+    [
+     627626,
+     9403763,
+     1,
+     25,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     1323577,
+     20892163,
+     1,
+     20,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     3602674,
+     60726541,
+     1,
+     26,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     3602675,
+     60726563,
+     1,
+     33,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     3602887,
+     60730141,
+     1,
+     27,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     6710168,
+     117553489,
+     1,
+     12,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     8401010,
+     149182829,
+     1,
+     20,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     20555120,
+     384539587,
+     1,
+     38,
+     1,
+     1,
+     null,
+     3
+    ],
+    [
+     26155994,
+     495995141,
+     1,
+     17,
+     0,
+     0,
+     null,
+     3
+    ]
+   ],
+   "return_indices_on_a_cycle": [
+    20
+   ],
+   "nonterminal_squares": {
+    "records": 2432,
+    "verified_here (T^j(n) = m and T^j(P(n)) = P(m))": 2173,
+    "not_verified (index above N2 + 64)": 259,
+    "sources": 2373,
+    "sources_to_N": 1798,
+    "sources_to_N2": 2114
+   },
+   "square_sources_to_N by basin [least cycle element, sources, share, share of all n <= N]": [
+    [
+     1,
+     1287,
+     0.7158,
+     0.70862
+    ],
+    [
+     15,
+     438,
+     0.2436,
+     0.24438
+    ],
+    [
+     27,
+     31,
+     0.01724,
+     0.01625
+    ],
+    [
+     210,
+     42,
+     0.02336,
+     0.03074
+    ],
+    [
+     4592,
+     0,
+     0.0,
+     1e-05
+    ]
+   ],
+   "square_sources_to_N on a cycle": [
+    210
+   ],
+   "records [j, n, m, P(n), P(m), ., .] with n on a cycle": [
+    [
+     25,
+     210,
+     4,
+     1291,
+     7,
+     12,
+     11
+    ]
+   ],
+   "records with j = 1 (then DT_c(n) = T_c(n) = m is a coupled step)": [],
+   "square_sources_to_N: share with lam >= 1": 0.21135,
+   "all n <= N: share with lam >= 1": 0.15083,
+   "square_sources_to_N: mean v2(3P(n)+c)": 2.7453,
+   "balanced_squares [j, n, m] and the location of n and of m": [
+    [
+     5,
+     23,
+     20,
+     [
+      23,
+      83,
+      27,
+      1,
+      0,
+      0,
+      1,
+      23
+     ],
+     [
+      20,
+      71,
+      15,
+      0,
+      1,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     10,
+     25,
+     20,
+     [
+      25,
+      97,
+      15,
+      1,
+      0,
+      1,
+      2,
+      25
+     ],
+     [
+      20,
+      71,
+      15,
+      0,
+      1,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     7,
+     29,
+     20,
+     [
+      29,
+      109,
+      15,
+      3,
+      0,
+      5,
+      6,
+      11
+     ],
+     [
+      20,
+      71,
+      15,
+      0,
+      1,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     7,
+     37,
+     26,
+     [
+      37,
+      157,
+      1,
+      11,
+      0,
+      10,
+      255,
+      3
+     ],
+     [
+      26,
+      101,
+      1,
+      7,
+      0,
+      6,
+      255,
+      3
+     ]
+    ],
+    [
+     5,
+     97,
+     83,
+     [
+      97,
+      509,
+      1,
+      16,
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      83,
+      431,
+      1,
+      12,
+      2,
+      2,
+      3,
+      3
+     ]
+    ],
+    [
+     3,
+     107,
+     121,
+     [
+      107,
+      587,
+      15,
+      4,
+      1,
+      6,
+      7,
+      11
+     ],
+     [
+      121,
+      661,
+      15,
+      2,
+      0,
+      4,
+      5,
+      11
+     ]
+    ],
+    [
+     8,
+     123,
+     118,
+     [
+      123,
+      677,
+      1,
+      17,
+      0,
+      2,
+      3,
+      3
+     ],
+     [
+      118,
+      647,
+      1,
+      11,
+      1,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     29,
+     501,
+     377,
+     [
+      501,
+      3581,
+      15,
+      6,
+      0,
+      0,
+      1,
+      66
+     ],
+     [
+      377,
+      2591,
+      1,
+      15,
+      0,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     34,
+     581,
+     377,
+     [
+      581,
+      4241,
+      1,
+      20,
+      0,
+      2,
+      3,
+      3
+     ],
+     [
+      377,
+      2591,
+      1,
+      15,
+      0,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     34,
+     582,
+     377,
+     [
+      582,
+      4243,
+      15,
+      2,
+      0,
+      0,
+      1,
+      456
+     ],
+     [
+      377,
+      2591,
+      1,
+      15,
+      0,
+      0,
+      1,
+      3
+     ]
+    ]
+   ],
+   "five_step_square_sources": [
+    [
+     3,
+     5,
+     1,
+     1,
+     0,
+     0,
+     255,
+     3
+    ],
+    [
+     23,
+     83,
+     27,
+     1,
+     0,
+     0,
+     1,
+     23
+    ],
+    [
+     97,
+     509,
+     1,
+     16,
+     0,
+     1,
+     2,
+     3
+    ]
+   ],
+   "test_D": {
+    "return_indices": {
+     "size": 33,
+     "least_comparison_set": 96,
+     "primary: basin of the fixed point 1": {
+      "observed": 23,
+      "expected": 22.025,
+      "sd": 2.676,
+      "p_two_sided": 0.85229,
+      "power_at_shift": {
+       "-0.3": 0.943,
+       "-0.2": 0.648,
+       "-0.1": 0.215,
+       "+0.1": 0.184,
+       "+0.2": 0.735,
+       "+0.3": 0.999
+      },
+      "reading": "no difference shown"
+     },
+     "primary restricted to s > 600 (post hoc)": {
+      "size": 19,
+      "observed": 15,
+      "expected": 13.392,
+      "sd": 1.985,
+      "p_two_sided": 0.61473
+     },
+     "secondary (uncorrected)": {
+      "basin of the cycle through 15": {
+       "observed": 8,
+       "expected": 8.795,
+       "sd": 2.529,
+       "p_two_sided": 0.84548
+      },
+      "basin of the cycle through 27": {
+       "observed": 2,
+       "expected": 1.182,
+       "sd": 1.06,
+       "p_two_sided": 0.33252
+      },
+      "basin of the cycle through 210": {
+       "observed": 0,
+       "expected": 0.998,
+       "sd": 0.977,
+       "p_two_sided": 0.62395
+      },
+      "basin of the cycle through 4592": {
+       "observed": 0,
+       "expected": 0.0,
+       "sd": 0.0,
+       "p_two_sided": 1.0
+      },
+      "lam >= 1": {
+       "observed": 10,
+       "expected": 9.091,
+       "sd": 2.487,
+       "p_two_sided": 0.69126
+      },
+      "mean transient": {
+       "observed": 13.0606,
+       "mean_of_draws": 14.7153,
+       "sd_of_draws": 1.0858,
+       "p_two_sided": 0.12906
+      }
+     }
+    },
+    "nonterminal_square_sources": {
+     "size": 1798,
+     "least_comparison_set": 95,
+     "primary: basin of the fixed point 1": {
+      "observed": 1287,
+      "expected": 1273.021,
+      "sd": 19.228,
+      "p_two_sided": 0.48262,
+      "power_at_shift": {
+       "-0.3": 1.0,
+       "-0.2": 1.0,
+       "-0.1": 1.0,
+       "+0.1": 1.0,
+       "+0.2": 1.0,
+       "+0.3": 1.0
+      },
+      "reading": "no difference shown"
+     },
+     "primary restricted to s > 600 (post hoc)": {
+      "size": 1769,
+      "observed": 1269,
+      "expected": 1253.262,
+      "sd": 19.064,
+      "p_two_sided": 0.4163
+     },
+     "secondary (uncorrected)": {
+      "basin of the cycle through 15": {
+       "observed": 438,
+       "expected": 440.882,
+       "sd": 18.197,
+       "p_two_sided": 0.89075
+      },
+      "basin of the cycle through 27": {
+       "observed": 31,
+       "expected": 30.09,
+       "sd": 5.425,
+       "p_two_sided": 0.85341
+      },
+      "basin of the cycle through 210": {
+       "observed": 42,
+       "expected": 53.946,
+       "sd": 7.216,
+       "p_two_sided": 0.11033
+      },
+      "basin of the cycle through 4592": {
+       "observed": 0,
+       "expected": 0.061,
+       "sd": 0.246,
+       "p_two_sided": 1.0
+      },
+      "lam >= 1": {
+       "observed": 380,
+       "expected": 329.791,
+       "sd": 16.278,
+       "p_two_sided": 0.00235
+      },
+      "mean transient": {
+       "observed": 18.6607,
+       "mean_of_draws": 19.2638,
+       "sd_of_draws": 0.1533,
+       "p_two_sided": 8e-05
+      }
+     }
+    }
+   }
+  },
+  "minus": {
+   "columns": "[n, P(n), least element of the cycle of DT_c reached, transient, ell, lam (255 = for ever), agreement length (255 = for ever; null above 10^7), gate]",
+   "cycles": [
+    {
+     "cycle": [
+      1
+     ],
+     "basin_to_N": 6047496,
+     "share_to_N": 0.60475,
+     "basin_to_N2": 18154699,
+     "share_to_N2": 0.605157,
+     "longest_transient_to_N": 47,
+     "least_start_attaining_it": 8728144,
+     "coupled_steps": 0,
+     "steps [z, P(z), v, U(P(z)), its factorisation, DT(z)]": [
+      [
+       1,
+       2,
+       null,
+       1,
+       "1",
+       1
+      ]
+     ]
+    },
+    {
+     "cycle": [
+      3,
+      4
+     ],
+     "basin_to_N": 1017643,
+     "share_to_N": 0.101764,
+     "basin_to_N2": 3053010,
+     "share_to_N2": 0.101767,
+     "longest_transient_to_N": 32,
+     "least_start_attaining_it": 7080046,
+     "coupled_steps": 2,
+     "steps [z, P(z), v, U(P(z)), its factorisation, DT(z)]": [
+      [
+       3,
+       5,
+       1,
+       7,
+       "prime",
+       4
+      ],
+      [
+       4,
+       7,
+       2,
+       5,
+       "prime",
+       3
+      ]
+     ]
+    },
+    {
+     "cycle": [
+      7,
+      9
+     ],
+     "basin_to_N": 584775,
+     "share_to_N": 0.058478,
+     "basin_to_N2": 1759289,
+     "share_to_N2": 0.058643,
+     "longest_transient_to_N": 33,
+     "least_start_attaining_it": 4267413,
+     "coupled_steps": 1,
+     "steps [z, P(z), v, U(P(z)), its factorisation, DT(z)]": [
+      [
+       7,
+       17,
+       1,
+       25,
+       "5*5",
+       9
+      ],
+      [
+       9,
+       23,
+       2,
+       17,
+       "prime",
+       7
+      ]
+     ]
+    },
+    {
+     "cycle": [
+      12,
+      15
+     ],
+     "basin_to_N": 286375,
+     "share_to_N": 0.028637,
+     "basin_to_N2": 857135,
+     "share_to_N2": 0.028571,
+     "longest_transient_to_N": 25,
+     "least_start_attaining_it": 8607049,
+     "coupled_steps": 0,
+     "steps [z, P(z), v, U(P(z)), its factorisation, DT(z)]": [
+      [
+       12,
+       37,
+       1,
+       55,
+       "5*11",
+       15
+      ],
+      [
+       15,
+       47,
+       2,
+       35,
+       "5*7",
+       12
+      ]
+     ]
+    },
+    {
+     "cycle": [
+      30,
+      36
+     ],
+     "basin_to_N": 166264,
+     "share_to_N": 0.016626,
+     "basin_to_N2": 495195,
+     "share_to_N2": 0.016507,
+     "longest_transient_to_N": 24,
+     "least_start_attaining_it": 4678213,
+     "coupled_steps": 1,
+     "steps [z, P(z), v, U(P(z)), its factorisation, DT(z)]": [
+      [
+       30,
+       113,
+       1,
+       169,
+       "13*13",
+       36
+      ],
+      [
+       36,
+       151,
+       2,
+       113,
+       "prime",
+       30
+      ]
+     ]
+    },
+    {
+     "cycle": [
+      57,
+      66,
+      72
+     ],
+     "basin_to_N": 1821320,
+     "share_to_N": 0.182132,
+     "basin_to_N2": 5453529,
+     "share_to_N2": 0.181784,
+     "longest_transient_to_N": 38,
+     "least_start_attaining_it": 5827122,
+     "coupled_steps": 1,
+     "steps [z, P(z), v, U(P(z)), its factorisation, DT(z)]": [
+      [
+       57,
+       269,
+       1,
+       403,
+       "13*31",
+       66
+      ],
+      [
+       66,
+       317,
+       1,
+       475,
+       "5*5*19",
+       72
+      ],
+      [
+       72,
+       359,
+       2,
+       269,
+       "prime",
+       57
+      ]
+     ]
+    },
+    {
+     "cycle": [
+      270
+     ],
+     "basin_to_N": 75746,
+     "share_to_N": 0.007575,
+     "basin_to_N2": 226023,
+     "share_to_N2": 0.007534,
+     "longest_transient_to_N": 21,
+     "least_start_attaining_it": 6042518,
+     "coupled_steps": 0,
+     "steps [z, P(z), v, U(P(z)), its factorisation, DT(z)]": [
+      [
+       270,
+       1733,
+       1,
+       2599,
+       "23*113",
+       270
+      ]
+     ]
+    },
+    {
+     "cycle": [
+      41643
+     ],
+     "basin_to_N": 381,
+     "share_to_N": 3.8e-05,
+     "basin_to_N2": 1120,
+     "share_to_N2": 3.7e-05,
+     "longest_transient_to_N": 8,
+     "least_start_attaining_it": 8088233,
+     "coupled_steps": 0,
+     "steps [z, P(z), v, U(P(z)), its factorisation, DT(z)]": [
+      [
+       41643,
+       501257,
+       1,
+       751885,
+       "5*150377",
+       41643
+      ]
+     ]
+    }
+   ],
+   "cycles_with_every_step_coupled": [
+    [
+     3,
+     4
+    ]
+   ],
+   "starts_not_reaching_a_cycle": {
+    "to_N": 0,
+    "to_N2": 0
+   },
+   "largest_value_visited": {
+    "to_N": 96321075,
+    "to_N2": 201137864
+   },
+   "gates (the index with transient 1 on the orbit of a start), starts 2 <= n <= N": {
+    "cycle through 1": {
+     "starts_with_transient_at_least_1": 6047495,
+     "distinct_gates": 8,
+     "largest [gate, P(gate), cycle member entered, starts, share]": [
+      [
+       5,
+       11,
+       1,
+       5875250,
+       0.97152
+      ],
+      [
+       124,
+       683,
+       1,
+       109059,
+       0.01803
+      ],
+      [
+       399,
+       2731,
+       1,
+       63026,
+       0.01042
+      ],
+      [
+       4552,
+       43691,
+       1,
+       143,
+       2e-05
+      ],
+      [
+       14,
+       43,
+       1,
+       10,
+       0.0
+      ],
+      [
+       203095,
+       2796203,
+       1,
+       5,
+       0.0
+      ]
+     ],
+     "all gates [n, P(n), a with 3P(n) - 1 = 2^a]": [
+      [
+       2,
+       3,
+       3
+      ],
+      [
+       5,
+       11,
+       5
+      ],
+      [
+       14,
+       43,
+       7
+      ],
+      [
+       124,
+       683,
+       11
+      ],
+      [
+       399,
+       2731,
+       13
+      ],
+      [
+       4552,
+       43691,
+       17
+      ],
+      [
+       15898,
+       174763,
+       19
+      ],
+      [
+       203095,
+       2796203,
+       23
+      ]
+     ]
+    },
+    "cycle through 3": {
+     "starts_with_transient_at_least_1": 1017641,
+     "distinct_gates": 4,
+     "largest [gate, P(gate), cycle member entered, starts, share]": [
+      [
+       28,
+       107,
+       3,
+       907877,
+       0.89214
+      ],
+      [
+       8,
+       19,
+       4,
+       109757,
+       0.10785
+      ],
+      [
+       878,
+       6827,
+       3,
+       5,
+       0.0
+      ],
+      [
+       1739231,
+       27962027,
+       3,
+       2,
+       0.0
+      ]
+     ]
+    },
+    "cycle through 7": {
+     "starts_with_transient_at_least_1": 584773,
+     "distinct_gates": 6,
+     "largest [gate, P(gate), cycle member entered, starts, share]": [
+      [
+       19,
+       67,
+       9,
+       582661,
+       0.99639
+      ],
+      [
+       11,
+       31,
+       9,
+       1325,
+       0.00227
+      ],
+      [
+       94,
+       491,
+       9,
+       610,
+       0.00104
+      ],
+      [
+       149616,
+       2009771,
+       9,
+       169,
+       0.00029
+      ],
+      [
+       230,
+       1451,
+       7,
+       7,
+       1e-05
+      ],
+      [
+       23894,
+       273067,
+       9,
+       1,
+       0.0
+      ]
+     ]
+    },
+    "cycle through 12": {
+     "starts_with_transient_at_least_1": 286373,
+     "distinct_gates": 8,
+     "largest [gate, P(gate), cycle member entered, starts, share]": [
+      [
+       249,
+       1579,
+       12,
+       250191,
+       0.87365
+      ],
+      [
+       54,
+       251,
+       15,
+       25486,
+       0.089
+      ],
+      [
+       348,
+       2347,
+       15,
+       9020,
+       0.0315
+      ],
+      [
+       3975,
+       37547,
+       15,
+       1649,
+       0.00576
+      ],
+      [
+       107,
+       587,
+       15,
+       16,
+       6e-05
+      ],
+      [
+       442616,
+       6466219,
+       12,
+       5,
+       2e-05
+      ]
+     ]
+    },
+    "cycle through 30": {
+     "starts_with_transient_at_least_1": 166262,
+     "distinct_gates": 26,
+     "largest [gate, P(gate), cycle member entered, starts, share]": [
+      [
+       25,
+       97,
+       30,
+       143294,
+       0.86186
+      ],
+      [
+       43,
+       191,
+       30,
+       21325,
+       0.12826
+      ],
+      [
+       921,
+       7211,
+       36,
+       896,
+       0.00539
+      ],
+      [
+       142825,
+       1911467,
+       36,
+       205,
+       0.00123
+      ],
+      [
+       50403,
+       617131,
+       30,
+       194,
+       0.00117
+      ],
+      [
+       2838,
+       25771,
+       36,
+       137,
+       0.00082
+      ]
+     ]
+    },
+    "cycle through 57": {
+     "starts_with_transient_at_least_1": 1821317,
+     "distinct_gates": 13,
+     "largest [gate, P(gate), cycle member entered, starts, share]": [
+      [
+       111,
+       607,
+       72,
+       1653110,
+       0.90765
+      ],
+      [
+       195,
+       1187,
+       72,
+       103029,
+       0.05657
+      ],
+      [
+       277,
+       1787,
+       57,
+       53232,
+       0.02923
+      ],
+      [
+       208,
+       1283,
+       72,
+       11878,
+       0.00652
+      ],
+      [
+       10294,
+       108203,
+       66,
+       27,
+       1e-05
+      ],
+      [
+       871,
+       6763,
+       66,
+       25,
+       1e-05
+      ]
+     ]
+    },
+    "cycle through 270": {
+     "starts_with_transient_at_least_1": 75745,
+     "distinct_gates": 24,
+     "largest [gate, P(gate), cycle member entered, starts, share]": [
+      [
+       604,
+       4447,
+       270,
+       45653,
+       0.60272
+      ],
+      [
+       1023,
+       8147,
+       270,
+       10639,
+       0.14046
+      ],
+      [
+       3740,
+       35083,
+       270,
+       8271,
+       0.1092
+      ],
+      [
+       1475,
+       12347,
+       270,
+       7097,
+       0.0937
+      ],
+      [
+       531,
+       3823,
+       270,
+       1350,
+       0.01782
+      ],
+      [
+       344,
+       2311,
+       270,
+       493,
+       0.00651
+      ]
+     ]
+    },
+    "cycle through 41643": {
+     "starts_with_transient_at_least_1": 380,
+     "distinct_gates": 9,
+     "largest [gate, P(gate), cycle member entered, starts, share]": [
+      [
+       149280,
+       2005027,
+       41643,
+       242,
+       0.63684
+      ],
+      [
+       113032,
+       1483967,
+       41643,
+       115,
+       0.30263
+      ],
+      [
+       276650,
+       3900707,
+       41643,
+       9,
+       0.02368
+      ],
+      [
+       1225576,
+       19244747,
+       41643,
+       8,
+       0.02105
+      ],
+      [
+       370099,
+       5334011,
+       41643,
+       2,
+       0.00526
+      ],
+      [
+       3203725,
+       53600299,
+       41643,
+       1,
+       0.00263
+      ]
+     ]
+    }
+   },
+   "return_indices_to_N2": [
+    [
+     2,
+     3,
+     1,
+     1,
+     0,
+     0,
+     255,
+     2
+    ],
+    [
+     22,
+     79,
+     1,
+     3,
+     0,
+     2,
+     255,
+     5
+    ],
+    [
+     23,
+     83,
+     7,
+     2,
+     0,
+     3,
+     4,
+     11
+    ],
+    [
+     35,
+     149,
+     1,
+     9,
+     1,
+     2,
+     3,
+     5
+    ],
+    [
+     76,
+     383,
+     7,
+     4,
+     0,
+     0,
+     1,
+     19
+    ],
+    [
+     98,
+     521,
+     3,
+     4,
+     0,
+     0,
+     1,
+     8
+    ],
+    [
+     134,
+     757,
+     1,
+     15,
+     0,
+     0,
+     1,
+     5
+    ],
+    [
+     248,
+     1571,
+     1,
+     7,
+     0,
+     0,
+     1,
+     5
+    ],
+    [
+     250,
+     1583,
+     57,
+     2,
+     0,
+     1,
+     2,
+     195
+    ],
+    [
+     479,
+     3407,
+     57,
+     4,
+     0,
+     0,
+     1,
+     111
+    ],
+    [
+     1592,
+     13421,
+     1,
+     18,
+     0,
+     0,
+     1,
+     5
+    ],
+    [
+     2636,
+     23687,
+     1,
+     21,
+     0,
+     0,
+     1,
+     5
+    ],
+    [
+     10454,
+     110017,
+     57,
+     7,
+     0,
+     0,
+     1,
+     195
+    ],
+    [
+     11890,
+     126827,
+     1,
+     16,
+     0,
+     0,
+     1,
+     5
+    ],
+    [
+     17063,
+     188791,
+     30,
+     7,
+     0,
+     0,
+     1,
+     43
+    ],
+    [
+     52769,
+     649283,
+     3,
+     12,
+     0,
+     0,
+     1,
+     28
+    ],
+    [
+     520595,
+     7695137,
+     1,
+     14,
+     0,
+     0,
+     1,
+     5
+    ],
+    [
+     627623,
+     9403733,
+     57,
+     14,
+     0,
+     0,
+     1,
+     111
+    ],
+    [
+     627793,
+     9406279,
+     57,
+     22,
+     0,
+     0,
+     1,
+     111
+    ],
+    [
+     627847,
+     9407089,
+     3,
+     11,
+     1,
+     1,
+     2,
+     28
+    ],
+    [
+     1323755,
+     20895013,
+     3,
+     16,
+     0,
+     0,
+     1,
+     28
+    ],
+    [
+     1323778,
+     20895379,
+     7,
+     21,
+     0,
+     1,
+     2,
+     19
+    ],
+    [
+     3602885,
+     60730123,
+     57,
+     14,
+     0,
+     0,
+     1,
+     111
+    ],
+    [
+     20555126,
+     384539731,
+     1,
+     30,
+     0,
+     0,
+     null,
+     5
+    ],
+    [
+     20555159,
+     384540367,
+     1,
+     15,
+     0,
+     0,
+     null,
+     5
+    ]
+   ],
+   "return_indices_on_a_cycle": [],
+   "nonterminal_squares": {
+    "records": 1636,
+    "verified_here (T^j(n) = m and T^j(P(n)) = P(m))": 1329,
+    "not_verified (index above N2 + 64)": 307,
+    "sources": 1623,
+    "sources_to_N": 1101,
+    "sources_to_N2": 1316
+   },
+   "square_sources_to_N by basin [least cycle element, sources, share, share of all n <= N]": [
+    [
+     1,
+     699,
+     0.63488,
+     0.60475
+    ],
+    [
+     3,
+     98,
+     0.08901,
+     0.10176
+    ],
+    [
+     7,
+     56,
+     0.05086,
+     0.05848
+    ],
+    [
+     12,
+     34,
+     0.03088,
+     0.02864
+    ],
+    [
+     30,
+     15,
+     0.01362,
+     0.01663
+    ],
+    [
+     57,
+     189,
+     0.17166,
+     0.18213
+    ],
+    [
+     270,
+     10,
+     0.00908,
+     0.00757
+    ],
+    [
+     41643,
+     0,
+     0.0,
+     4e-05
+    ]
+   ],
+   "square_sources_to_N on a cycle": [
+    3
+   ],
+   "records [j, n, m, P(n), P(m), ., .] with n on a cycle": [
+    [
+     1,
+     3,
+     4,
+     5,
+     7,
+     1,
+     1
+    ]
+   ],
+   "records with j = 1 (then DT_c(n) = T_c(n) = m is a coupled step)": [
+    [
+     1,
+     3,
+     4,
+     5,
+     7,
+     1,
+     1
+    ]
+   ],
+   "square_sources_to_N: share with lam >= 1": 0.1762,
+   "all n <= N: share with lam >= 1": 0.15078,
+   "square_sources_to_N: mean v2(3P(n)+c)": 2.7593,
+   "balanced_squares [j, n, m] and the location of n and of m": [
+    [
+     1,
+     3,
+     4,
+     [
+      3,
+      5,
+      3,
+      0,
+      1,
+      255,
+      255,
+      0
+     ],
+     [
+      4,
+      7,
+      3,
+      0,
+      0,
+      255,
+      255,
+      0
+     ]
+    ],
+    [
+     3,
+     50,
+     55,
+     [
+      50,
+      229,
+      1,
+      9,
+      0,
+      0,
+      1,
+      5
+     ],
+     [
+      55,
+      257,
+      1,
+      10,
+      0,
+      0,
+      1,
+      5
+     ]
+    ],
+    [
+     3,
+     109,
+     122,
+     [
+      109,
+      599,
+      1,
+      26,
+      0,
+      3,
+      4,
+      5
+     ],
+     [
+      122,
+      673,
+      1,
+      24,
+      1,
+      1,
+      2,
+      5
+     ]
+    ],
+    [
+     3,
+     226,
+     253,
+     [
+      226,
+      1429,
+      1,
+      20,
+      1,
+      2,
+      3,
+      5
+     ],
+     [
+      253,
+      1607,
+      1,
+      18,
+      0,
+      0,
+      1,
+      5
+     ]
+    ],
+    [
+     19,
+     4885,
+     4948,
+     [
+      4885,
+      47381,
+      1,
+      23,
+      0,
+      0,
+      1,
+      5
+     ],
+     [
+      4948,
+      48023,
+      1,
+      15,
+      0,
+      1,
+      2,
+      5
+     ]
+    ],
+    [
+     19,
+     5013,
+     5077,
+     [
+      5013,
+      48761,
+      57,
+      19,
+      1,
+      1,
+      2,
+      111
+     ],
+     [
+      5077,
+      49411,
+      1,
+      24,
+      0,
+      0,
+      1,
+      5
+     ]
+    ],
+    [
+     19,
+     11378,
+     11527,
+     [
+      11378,
+      120889,
+      1,
+      23,
+      0,
+      0,
+      1,
+      5
+     ],
+     [
+      11527,
+      122533,
+      1,
+      16,
+      0,
+      0,
+      1,
+      5
+     ]
+    ]
+   ],
+   "five_step_square_sources": [],
+   "test_D": {
+    "return_indices": {
+     "size": 23,
+     "least_comparison_set": 97,
+     "primary: basin of the fixed point 1": {
+      "observed": 9,
+      "expected": 14.487,
+      "sd": 2.308,
+      "p_two_sided": 0.02781,
+      "power_at_shift": {
+       "-0.3": 0.805,
+       "-0.2": 0.439,
+       "-0.1": 0.131,
+       "+0.1": 0.096,
+       "+0.2": 0.433,
+       "+0.3": 0.924
+      },
+      "reading": "difference at the 5% level"
+     },
+     "primary restricted to s > 600 (post hoc)": {
+      "size": 13,
+      "observed": 4,
+      "expected": 7.931,
+      "sd": 1.756,
+      "p_two_sided": 0.04168
+     },
+     "secondary (uncorrected)": {
+      "basin of the cycle through 3": {
+       "observed": 4,
+       "expected": 2.344,
+       "sd": 1.446,
+       "p_two_sided": 0.28511
+      },
+      "basin of the cycle through 7": {
+       "observed": 3,
+       "expected": 1.194,
+       "sd": 1.061,
+       "p_two_sided": 0.1138
+      },
+      "basin of the cycle through 12": {
+       "observed": 0,
+       "expected": 0.476,
+       "sd": 0.679,
+       "p_two_sided": 1.0
+      },
+      "basin of the cycle through 30": {
+       "observed": 1,
+       "expected": 0.378,
+       "sd": 0.608,
+       "p_two_sided": 0.31714
+      },
+      "basin of the cycle through 57": {
+       "observed": 6,
+       "expected": 3.776,
+       "sd": 1.772,
+       "p_two_sided": 0.25181
+      },
+      "basin of the cycle through 270": {
+       "observed": 0,
+       "expected": 0.346,
+       "sd": 0.578,
+       "p_two_sided": 1.0
+      },
+      "basin of the cycle through 41643": {
+       "observed": 0,
+       "expected": 0.0,
+       "sd": 0.0,
+       "p_two_sided": 1.0
+      },
+      "lam >= 1": {
+       "observed": 6,
+       "expected": 6.304,
+       "sd": 2.103,
+       "p_two_sided": 1.0
+      },
+      "mean transient": {
+       "observed": 10.6087,
+       "mean_of_draws": 14.1905,
+       "sd_of_draws": 1.2179,
+       "p_two_sided": 0.00291
+      }
+     }
+    },
+    "nonterminal_square_sources": {
+     "size": 1101,
+     "least_comparison_set": 98,
+     "primary: basin of the fixed point 1": {
+      "observed": 699,
+      "expected": 668.136,
+      "sd": 16.164,
+      "p_two_sided": 0.05913,
+      "power_at_shift": {
+       "-0.3": 1.0,
+       "-0.2": 1.0,
+       "-0.1": 1.0,
+       "+0.1": 1.0,
+       "+0.2": 1.0,
+       "+0.3": 1.0
+      },
+      "reading": "no difference shown"
+     },
+     "primary restricted to s > 600 (post hoc)": {
+      "size": 1090,
+      "observed": 691,
+      "expected": 660.65,
+      "sd": 16.091,
+      "p_two_sided": 0.06221
+     },
+     "secondary (uncorrected)": {
+      "basin of the cycle through 3": {
+       "observed": 98,
+       "expected": 111.985,
+       "sd": 10.003,
+       "p_two_sided": 0.17691
+      },
+      "basin of the cycle through 7": {
+       "observed": 56,
+       "expected": 63.064,
+       "sd": 7.691,
+       "p_two_sided": 0.39773
+      },
+      "basin of the cycle through 12": {
+       "observed": 34,
+       "expected": 32.229,
+       "sd": 5.578,
+       "p_two_sided": 0.71968
+      },
+      "basin of the cycle through 30": {
+       "observed": 15,
+       "expected": 18.512,
+       "sd": 4.256,
+       "p_two_sided": 0.48075
+      },
+      "basin of the cycle through 57": {
+       "observed": 189,
+       "expected": 198.94,
+       "sd": 12.734,
+       "p_two_sided": 0.4557
+      },
+      "basin of the cycle through 270": {
+       "observed": 10,
+       "expected": 8.053,
+       "sd": 2.82,
+       "p_two_sided": 0.47393
+      },
+      "basin of the cycle through 41643": {
+       "observed": 0,
+       "expected": 0.08,
+       "sd": 0.283,
+       "p_two_sided": 1.0
+      },
+      "lam >= 1": {
+       "observed": 194,
+       "expected": 192.026,
+       "sd": 12.513,
+       "p_two_sided": 0.87301
+      },
+      "mean transient": {
+       "observed": 18.4114,
+       "mean_of_draws": 18.7362,
+       "sd_of_draws": 0.1868,
+       "p_two_sided": 0.08231
+      }
+     }
+    }
+   }
+  },
+  "real_orbit_of_83 [U_+^k(83), R of it, kind]": [
+   [
+    83,
+    23,
+    "prime"
+   ],
+   [
+    125,
+    27,
+    "composite"
+   ],
+   [
+    47,
+    15,
+    "prime"
+   ],
+   [
+    71,
+    20,
+    "prime"
+   ],
+   [
+    107,
+    28,
+    "prime"
+   ],
+   [
+    161,
+    36,
+    "composite"
+   ],
+   [
+    121,
+    25,
+    "composite"
+   ],
+   [
+    91,
+    24,
+    "composite"
+   ],
+   [
+    137,
+    33,
+    "prime"
+   ],
+   [
+    103,
+    27,
+    "prime"
+   ],
+   [
+    155,
+    33,
+    "composite"
+   ],
+   [
+    233,
+    51,
+    "prime"
+   ],
+   [
+    175,
+    36,
+    "composite"
+   ],
+   [
+    263,
+    56,
+    "prime"
+   ],
+   [
+    395,
+    66,
+    "composite"
+   ],
+   [
+    593,
+    108,
+    "prime"
+   ],
+   [
+    445,
+    72,
+    "composite"
+   ],
+   [
+    167,
+    39,
+    "prime"
+   ],
+   [
+    251,
+    54,
+    "prime"
+   ],
+   [
+    377,
+    60,
+    "composite"
+   ],
+   [
+    283,
+    61,
+    "prime"
+   ],
+   [
+    425,
+    63,
+    "composite"
+   ],
+   [
+    319,
+    50,
+    "composite"
+   ],
+   [
+    479,
+    92,
+    "prime"
+   ],
+   [
+    719,
+    128,
+    "prime"
+   ],
+   [
+    1079,
+    138,
+    "composite"
+   ],
+   [
+    1619,
+    256,
+    "prime"
+   ],
+   [
+    2429,
+    276,
+    "composite"
+   ],
+   [
+    911,
+    156,
+    "prime"
+   ],
+   [
+    1367,
+    219,
+    "prime"
+   ],
+   [
+    2051,
+    248,
+    "composite"
+   ],
+   [
+    3077,
+    294,
+    "composite"
+   ],
+   [
+    577,
+    106,
+    "prime"
+   ],
+   [
+    433,
+    84,
+    "prime"
+   ],
+   [
+    325,
+    54,
+    "composite"
+   ],
+   [
+    61,
+    18,
+    "prime"
+   ],
+   [
+    23,
+    9,
+    "prime"
+   ],
+   [
+    35,
+    12,
+    "composite"
+   ],
+   [
+    53,
+    16,
+    "prime"
+   ],
+   [
+    5,
+    3,
+    "prime"
+   ],
+   [
+    1,
+    1,
+    "1"
+   ]
+  ],
+  "derivative_orbit_of_23": [
+   23,
+   27,
+   33,
+   27
+  ],
+  "test_D_summary": {
+   "primary_p_values [plus returns, plus sources, minus returns, minus sources]": [
+    0.85229,
+    0.48262,
+    0.02781,
+    0.05913
+   ],
+   "least": 0.02781,
+   "probability that the least of 4 independent uniform p-values is this small (post hoc remark)": 0.1067
+  }
+ },
+ "H4_test_C": {
+  "statistic": "X2_d = Pearson chi-square of the table (beta(n + d), kappa(n))",
+  "ranges": {
+   "predeclared": [
+    31,
+    9999970
+   ],
+   "replication (post hoc)": [
+    10000001,
+    29999970
+   ]
+  },
+  "plus": {
+   "predeclared": {
+    "n_from": 31,
+    "n_to": 9999970,
+    "derivative_classes (least element of the cycle, or 'other')": [
+     1,
+     15,
+     27,
+     210,
+     "other"
+    ],
+    "real_classes": [
+     13,
+     14,
+     16,
+     17,
+     19,
+     20,
+     22,
+     23
+    ],
+    "table_d0 (rows derivative classes, columns real classes)": [
+     [
+      106702,
+      1353141,
+      440169,
+      111228,
+      1274059,
+      205070,
+      530304,
+      3065499
+     ],
+     [
+      36692,
+      466960,
+      151744,
+      38372,
+      439488,
+      70790,
+      182565,
+      1057193
+     ],
+     [
+      2386,
+      30659,
+      10288,
+      2530,
+      29712,
+      4537,
+      12232,
+      70118
+     ],
+     [
+      4654,
+      58680,
+      19074,
+      4847,
+      55488,
+      8955,
+      22992,
+      132691
+     ],
+     [
+      2,
+      14,
+      9,
+      0,
+      25,
+      4,
+      8,
+      59
+     ]
+    ],
+    "degrees_of_freedom": 28,
+    "X2": {
+     "d0": 34.943,
+     "like_for_like_min": 15.803,
+     "like_for_like_max": 45.686,
+     "like_for_like_mean": 31.25,
+     "other_min": 24.361,
+     "other_max": 44.133,
+     "reading": "not distinguished",
+     "rank_of_d0_among_all_37 (1 = largest)": 15,
+     "counts_by_d": [
+      35.466,
+      21.169,
+      41.701,
+      24.978,
+      28.735,
+      29.408,
+      32.242,
+      25.463,
+      34.481,
+      44.727,
+      24.361,
+      33.698,
+      15.803,
+      28.516,
+      37.875,
+      24.346,
+      31.45,
+      37.513,
+      34.943,
+      27.562,
+      44.133,
+      45.686,
+      36.705,
+      37.315,
+      23.39,
+      24.525,
+      37.964,
+      40.077,
+      25.19,
+      37.585,
+      34.194,
+      21.985,
+      27.718,
+      40.608,
+      40.633,
+      18.069,
+      34.154
+     ]
+    },
+    "X2 summed over the classes of min(v, 6) (post hoc)": {
+     "degrees_of_freedom": 168,
+     "d0": 191.221,
+     "like_for_like_min": 128.008,
+     "like_for_like_max": 221.626,
+     "like_for_like_mean": 165.26,
+     "other_min": 146.154,
+     "other_max": 197.354,
+     "reading": "not distinguished",
+     "rank_of_d0_among_all_37 (1 = largest)": 5,
+     "counts_by_d": [
+      199.901,
+      179.18,
+      180.737,
+      150.226,
+      170.201,
+      138.979,
+      221.626,
+      155.65,
+      174.504,
+      154.336,
+      153.555,
+      155.024,
+      147.661,
+      167.198,
+      175.816,
+      153.454,
+      170.804,
+      164.058,
+      191.221,
+      191.602,
+      165.622,
+      186.664,
+      151.662,
+      188.538,
+      153.572,
+      146.154,
+      197.354,
+      164.038,
+      178.651,
+      178.9,
+      168.538,
+      128.008,
+      187.99,
+      185.171,
+      162.394,
+      140.331,
+      132.107
+     ]
+    },
+    "X2_0 by transient length of n (post hoc) [transient from, to, n, X2, degrees of freedom]": [
+     [
+      0,
+      0,
+      8,
+      10.4,
+      6
+     ],
+     [
+      1,
+      1,
+      78,
+      44.97,
+      15
+     ],
+     [
+      2,
+      2,
+      416,
+      149.08,
+      28
+     ],
+     [
+      3,
+      3,
+      1530,
+      66.11,
+      28
+     ],
+     [
+      4,
+      5,
+      18644,
+      33.07,
+      28
+     ],
+     [
+      6,
+      9,
+      288381,
+      34.83,
+      28
+     ],
+     [
+      10,
+      255,
+      9690883,
+      23.24,
+      21
+     ]
+    ]
+   },
+   "replication (post hoc)": {
+    "n_from": 10000001,
+    "n_to": 29999970,
+    "derivative_classes (least element of the cycle, or 'other')": [
+     1,
+     15,
+     27,
+     210,
+     "other"
+    ],
+    "real_classes": [
+     13,
+     14,
+     16,
+     17,
+     19,
+     20,
+     22,
+     23
+    ],
+    "table_d0 (rows derivative classes, columns real classes)": [
+     [
+      212590,
+      2714235,
+      881550,
+      221100,
+      2551929,
+      412359,
+      1058700,
+      6129215
+     ],
+     [
+      72960,
+      932337,
+      303951,
+      76323,
+      876449,
+      141501,
+      364779,
+      2109435
+     ],
+     [
+      4975,
+      62195,
+      20428,
+      5223,
+      58829,
+      9473,
+      24170,
+      141384
+     ],
+     [
+      9125,
+      118055,
+      38189,
+      9657,
+      110420,
+      17584,
+      45697,
+      264978
+     ],
+     [
+      5,
+      33,
+      11,
+      3,
+      26,
+      4,
+      11,
+      82
+     ]
+    ],
+    "degrees_of_freedom": 28,
+    "X2": {
+     "d0": 28.686,
+     "like_for_like_min": 19.389,
+     "like_for_like_max": 44.989,
+     "like_for_like_mean": 32.63,
+     "other_min": 18.886,
+     "other_max": 43.144,
+     "reading": "not distinguished",
+     "rank_of_d0_among_all_37 (1 = largest)": 25,
+     "counts_by_d": [
+      24.585,
+      34.461,
+      30.355,
+      33.907,
+      28.238,
+      19.389,
+      29.219,
+      27.493,
+      35.45,
+      24.808,
+      36.123,
+      19.23,
+      30.903,
+      38.117,
+      41.13,
+      38.675,
+      18.886,
+      33.241,
+      28.686,
+      29.628,
+      24.77,
+      32.017,
+      21.975,
+      27.8,
+      43.123,
+      34.344,
+      22.055,
+      44.989,
+      43.144,
+      20.428,
+      34.596,
+      37.81,
+      32.83,
+      34.418,
+      35.125,
+      30.442,
+      32.621
+     ]
+    },
+    "X2 summed over the classes of min(v, 6) (post hoc)": {
+     "degrees_of_freedom": 168,
+     "d0": 185.088,
+     "like_for_like_min": 145.699,
+     "like_for_like_max": 198.647,
+     "like_for_like_mean": 175.86,
+     "other_min": 127.47,
+     "other_max": 208.794,
+     "reading": "not distinguished",
+     "rank_of_d0_among_all_37 (1 = largest)": 10,
+     "counts_by_d": [
+      145.699,
+      170.382,
+      187.291,
+      176.265,
+      191.13,
+      161.144,
+      185.165,
+      173.091,
+      164.351,
+      183.334,
+      206.83,
+      136.986,
+      160.196,
+      173.725,
+      191.906,
+      181.825,
+      127.47,
+      184.204,
+      185.088,
+      206.085,
+      163.242,
+      198.647,
+      162.729,
+      164.902,
+      184.968,
+      208.794,
+      161.287,
+      181.21,
+      162.109,
+      146.264,
+      175.027,
+      170.164,
+      193.956,
+      182.768,
+      150.579,
+      160.531,
+      176.982
+     ]
+    }
+   }
+  },
+  "minus": {
+   "predeclared": {
+    "n_from": 31,
+    "n_to": 9999970,
+    "derivative_classes (least element of the cycle, or 'other')": [
+     1,
+     3,
+     7,
+     12,
+     30,
+     57,
+     270,
+     "other"
+    ],
+    "real_classes": [
+     1,
+     5,
+     17
+    ],
+    "table_d0 (rows derivative classes, columns real classes)": [
+     [
+      1975490,
+      1962623,
+      2109349
+     ],
+     [
+      332104,
+      332149,
+      353382
+     ],
+     [
+      190942,
+      190676,
+      203151
+     ],
+     [
+      92957,
+      92935,
+      100480
+     ],
+     [
+      54632,
+      53847,
+      57782
+     ],
+     [
+      594925,
+      591272,
+      635117
+     ],
+     [
+      24489,
+      24440,
+      26817
+     ],
+     [
+      129,
+      108,
+      144
+     ]
+    ],
+    "degrees_of_freedom": 14,
+    "X2": {
+     "d0": 44.887,
+     "like_for_like_min": 4.453,
+     "like_for_like_max": 27.801,
+     "like_for_like_mean": 13.48,
+     "other_min": 7.378,
+     "other_max": 35.456,
+     "reading": "excess",
+     "rank_of_d0_among_all_37 (1 = largest)": 1,
+     "counts_by_d": [
+      14.34,
+      13.358,
+      13.102,
+      13.914,
+      12.441,
+      10.584,
+      16.144,
+      17.368,
+      18.487,
+      23.762,
+      12.01,
+      11.473,
+      9.088,
+      18.668,
+      22.424,
+      8.23,
+      34.596,
+      9.443,
+      44.887,
+      17.27,
+      7.378,
+      14.556,
+      15.3,
+      7.996,
+      4.453,
+      23.339,
+      19.549,
+      13.062,
+      9.781,
+      35.456,
+      13.269,
+      27.801,
+      18.141,
+      11.281,
+      21.246,
+      5.413,
+      5.323
+     ]
+    },
+    "X2 summed over the classes of min(v, 6) (post hoc)": {
+     "degrees_of_freedom": 84,
+     "d0": 84.725,
+     "like_for_like_min": 62.934,
+     "like_for_like_max": 109.982,
+     "like_for_like_mean": 84.15,
+     "other_min": 69.871,
+     "other_max": 112.981,
+     "reading": "not distinguished",
+     "rank_of_d0_among_all_37 (1 = largest)": 18,
+     "counts_by_d": [
+      101.241,
+      62.934,
+      79.809,
+      87.453,
+      68.749,
+      66.435,
+      91.404,
+      84.717,
+      112.981,
+      92.526,
+      88.312,
+      69.871,
+      90.126,
+      86.503,
+      90.728,
+      83.686,
+      80.212,
+      78.76,
+      84.725,
+      69.871,
+      84.483,
+      109.982,
+      81.531,
+      78.079,
+      76.116,
+      95.041,
+      79.226,
+      78.319,
+      85.515,
+      103.865,
+      73.976,
+      98.013,
+      98.084,
+      85.695,
+      71.702,
+      87.927,
+      78.869
+     ]
+    },
+    "X2_0 by transient length of n (post hoc) [transient from, to, n, X2, degrees of freedom]": [
+     [
+      0,
+      0,
+      6,
+      1.2,
+      3
+     ],
+     [
+      1,
+      1,
+      89,
+      43.23,
+      14
+     ],
+     [
+      2,
+      2,
+      396,
+      39.17,
+      14
+     ],
+     [
+      3,
+      3,
+      1183,
+      38.88,
+      14
+     ],
+     [
+      4,
+      5,
+      16752,
+      23.0,
+      14
+     ],
+     [
+      6,
+      9,
+      392897,
+      35.42,
+      14
+     ],
+     [
+      10,
+      255,
+      9588617,
+      35.54,
+      12
+     ]
+    ]
+   },
+   "replication (post hoc)": {
+    "n_from": 10000001,
+    "n_to": 29999970,
+    "derivative_classes (least element of the cycle, or 'other')": [
+     1,
+     3,
+     7,
+     12,
+     30,
+     57,
+     270,
+     "other"
+    ],
+    "real_classes": [
+     1,
+     5,
+     17
+    ],
+    "table_d0 (rows derivative classes, columns real classes)": [
+     [
+      3953841,
+      3940609,
+      4212740
+     ],
+     [
+      663543,
+      662170,
+      709650
+     ],
+     [
+      383885,
+      382491,
+      408135
+     ],
+     [
+      186507,
+      185592,
+      198660
+     ],
+     [
+      107182,
+      107204,
+      114543
+     ],
+     [
+      1186406,
+      1181585,
+      1264212
+     ],
+     [
+      49280,
+      48746,
+      52250
+     ],
+     [
+      242,
+      228,
+      269
+     ]
+    ],
+    "degrees_of_freedom": 14,
+    "X2": {
+     "d0": 9.854,
+     "like_for_like_min": 6.047,
+     "like_for_like_max": 31.295,
+     "like_for_like_mean": 15.72,
+     "other_min": 4.46,
+     "other_max": 22.992,
+     "reading": "not distinguished",
+     "rank_of_d0_among_all_37 (1 = largest)": 30,
+     "counts_by_d": [
+      29.863,
+      9.845,
+      10.748,
+      12.042,
+      10.812,
+      13.955,
+      17.992,
+      15.945,
+      18.433,
+      10.004,
+      20.307,
+      15.159,
+      16.579,
+      14.278,
+      15.069,
+      20.56,
+      6.688,
+      13.033,
+      9.854,
+      9.43,
+      4.46,
+      9.953,
+      11.476,
+      7.753,
+      12.219,
+      22.992,
+      9.354,
+      20.186,
+      17.705,
+      20.259,
+      23.756,
+      13.356,
+      31.295,
+      17.434,
+      14.993,
+      6.047,
+      12.792
+     ]
+    },
+    "X2 summed over the classes of min(v, 6) (post hoc)": {
+     "degrees_of_freedom": 84,
+     "d0": 67.291,
+     "like_for_like_min": 57.221,
+     "like_for_like_max": 102.546,
+     "like_for_like_mean": 83.74,
+     "other_min": 61.361,
+     "other_max": 98.832,
+     "reading": "not distinguished",
+     "rank_of_d0_among_all_37 (1 = largest)": 33,
+     "counts_by_d": [
+      101.293,
+      62.78,
+      89.188,
+      96.372,
+      57.221,
+      72.206,
+      85.082,
+      85.42,
+      76.077,
+      83.331,
+      71.403,
+      98.832,
+      93.489,
+      90.226,
+      64.416,
+      82.088,
+      61.361,
+      80.351,
+      67.291,
+      85.259,
+      73.751,
+      97.498,
+      90.674,
+      90.698,
+      79.874,
+      97.267,
+      85.054,
+      68.747,
+      76.566,
+      97.506,
+      102.546,
+      91.323,
+      99.225,
+      79.684,
+      74.384,
+      89.821,
+      68.586
+     ]
+    }
+   }
+  },
+  "reading": {
+   "plus": "not distinguished",
+   "minus": "excess",
+   "finding": false,
+   "replication": {
+    "plus": "not distinguished",
+    "minus": "not distinguished"
+   }
+  }
+ },
+ "H5_signs": {
+  "exactly_one_of_v2(3p+1), v2(3p-1)_is_1, checked for 2 <= n <= N2 + 64": true,
+  "n <= N with ell_+ >= 1 and ell_- >= 1": 0,
+  "n <= N with lam_+ >= 1": 1508325,
+  "n <= N with lam_- >= 1": 1507784,
+  "n <= N with both": 186607,
+  "both, if independent (a b / (N - 1))": 227422.9,
+  "both, predicted (Bateman-Horn, HEURISTIC): 2 sum_{b>=2} (9 S / 2^b) int dp / (ln p ln(3p/2) ln(3p/2^b)), S = prod_{q>=5} (1-3/q)(1-1/q)^-3": 187049.0,
+  "both, observed / predicted": 0.9976,
+  "DT_+(n) DT_-(n) = R(9 P(n)^2 - 1) and R(3 P(n)) = 2n, checked for 2 <= n <= 2000": true,
+  "n <= N with DT_+(n) = DT_-(n)": 33,
+  "n <= N with DT_+(n) > DT_-(n)": 5001270,
+  "first n with DT_+(n) = DT_-(n)": [
+   483,
+   506,
+   695,
+   13633,
+   67150,
+   116523,
+   128704,
+   135912,
+   285480,
+   634120,
+   916929,
+   922719
+  ],
+  "plus": {
+   "cycles": 5,
+   "cycle_lengths": [
+    1,
+    9,
+    2,
+    1,
+    2
+   ],
+   "share_of_the_basin_of_1_to_N": 0.708621,
+   "half_prime": 722895,
+   "U(p) prime": 1508325,
+   "mean_ln(DT(n)/n)": -1.422909,
+   "mean_v": 1.999895,
+   "DT(n) > n": 724626
+  },
+  "minus": {
+   "cycles": 8,
+   "cycle_lengths": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    1,
+    1
+   ],
+   "share_of_the_basin_of_1_to_N": 0.60475,
+   "half_prime": 722835,
+   "U(p) prime": 1507784,
+   "mean_ln(DT(n)/n)": -1.423264,
+   "mean_v": 2.000125,
+   "DT(n) > n": 724572
+  }
+ },
+ "unresolved": {
+  "DT values without an exact index": 0,
+  "starts <= N2 not reaching a cycle": {
+   "plus": 0,
+   "minus": 0
+  },
+  "real orbits cut": {
+   "plus": 0,
+   "minus": 0
+  },
+  "tests A, B', B: m without an exact index": {
+   "plus": 0,
+   "minus": 0
+  },
+  "test B: derivative values beyond the table": {
+   "plus": 0,
+   "minus": 0
+  },
+  "E2 tuples dropped (x < 1000; prime factor above 2^32), all 17 steps": {
+   "plus": [
+    30496,
+    910
+   ],
+   "minus": [
+    30646,
+    932
+   ]
+  },
+  "window values dropped": {
+   "plus": 0,
+   "minus": 0
+  }
+ }
+}
