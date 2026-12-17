@@ -933,4 +933,58 @@ theorem colorIndexedTerms_get_ordinal (c : CarryColor) (j : ℕ)
 #print axioms colorOddCount_at_nonzero
 #print axioms colorIndexedTerms_get_ordinal
 
+
+/-! Exact per-word boundary integrality, manuscript cor:count.
+These are arithmetic criteria, not yet cardinality statements. -/
+
+/-- On the edge with the third mass zero, a return exists precisely when
+the total mass and the first mass are divisible by the signed denominator.
+The endpoints are included; strict support is a separate condition. -/
+theorem colored_edge_return_iff (w : List CarryColor)
+    (hg : colorMass .omegaSq w = 0) :
+    (∃ x : Point, coloredFollows w x x) ↔
+      colorDenom w ∣ colorMass .one w ∧ colorDenom w ∣ colorWeightSum w := by
+  simp only [colored_partition_return_iff, hg, sub_zero]
+  have ht := colorMass_total w
+  constructor
+  · rintro ⟨ha,hb⟩
+    refine ⟨ha, ?_⟩
+    obtain ⟨a,ha⟩ := ha
+    obtain ⟨b,hb⟩ := hb
+    refine ⟨a+b, ?_⟩
+    rw [← ht,hg,ha,hb]
+    ring
+  · rintro ⟨ha,hH⟩
+    refine ⟨ha, ?_⟩
+    obtain ⟨a,ha⟩ := ha
+    obtain ⟨t,hh⟩ := hH
+    refine ⟨t-a, ?_⟩
+    calc
+      colorMass .omega w = colorWeightSum w - colorMass .one w := by omega
+      _ = _ := by rw [hh,ha]; ring
+
+/-- The monochromatic vertex criterion, including all three possible
+nonzero colors. Nondegeneracy of the triangle is supplied separately
+by a positive odd count. -/
+theorem colored_vertex_return_iff (w : List CarryColor)
+    (hz : (colorMass .one w = 0 ∧ colorMass .omega w = 0) ∨
+      (colorMass .one w = 0 ∧ colorMass .omegaSq w = 0) ∨
+      (colorMass .omega w = 0 ∧ colorMass .omegaSq w = 0)) :
+    (∃ x : Point, coloredFollows w x x) ↔ colorDenom w ∣ colorWeightSum w := by
+  have ht := colorMass_total w
+  rw [colored_partition_return_iff]
+  rcases hz with ⟨ha,hb⟩ | ⟨ha,hg⟩ | ⟨hb,hg⟩
+  · have he : colorWeightSum w = colorMass .omegaSq w := by omega
+    rw [he]
+    simp [ha,hb]
+  · have he : colorWeightSum w = colorMass .omega w := by omega
+    rw [he]
+    simp [ha,hg]
+  · have he : colorWeightSum w = colorMass .one w := by omega
+    rw [he]
+    simp [hb,hg]
+
+#print axioms colored_edge_return_iff
+#print axioms colored_vertex_return_iff
+
 end ColoredCarry
