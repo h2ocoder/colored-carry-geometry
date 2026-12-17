@@ -1223,8 +1223,14 @@ theorem colorBinaryMask_map_equiv (e : CarryColor ≃ CarryColor)
         exact e.injective (h.trans he.symm)
       · intro h
         exact (congrArg e h).trans he
-    simpa only [colorBinaryMask, List.map_cons, hz] using
-      (congrArg (List.cons (decide (c ≠ CarryColor.zero))) ih)
+    change decide (e c ≠ CarryColor.zero) :: colorBinaryMask (w.map e) =
+      decide (c ≠ CarryColor.zero) :: colorBinaryMask w
+    rw [ih]
+    by_cases hc : c = CarryColor.zero
+    · have hec := hz.mpr hc
+      simp [hc, hec]
+    · have hec : e c ≠ CarryColor.zero := fun h => hc (hz.mp h)
+      simp [hc, hec]
 
 /-- Precisely the permutations supported on the three nonzero letters. -/
 def colorPerms : Finset (Equiv.Perm CarryColor) :=
@@ -1255,8 +1261,8 @@ theorem colorPerms_card : colorPerms.card = 6 := by
 distinct marked words. This is not yet the partition of the entire fiber. -/
 theorem colorMap_orbit_card (w : List CarryColor)
     (hs : ∀ c : CarryColor, c ≠ .zero → c ∈ w) :
-    (colorPerms.image (fun e => w.map e)).card = 6 := by
-  have hcard : (colorPerms.image (fun e => w.map e)).card =
+    (colorPerms.image (fun e : Equiv.Perm CarryColor => w.map e)).card = 6 := by
+  have hcard : (colorPerms.image (fun e : Equiv.Perm CarryColor => w.map e)).card =
       colorPerms.card := by
     apply Finset.card_image_iff.mpr
     intro e he f hf h
