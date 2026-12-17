@@ -1,5 +1,11 @@
 # Formalization and proof-audit sprint
 
+### 17 December — fixed-mask enumeration CI failure; explicit alphabet repair
+
+Actual [job 154412596772](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50084175245/job/154412596772) for d9b25054c17bf3feb837c6cbdf75bf64804402f3 failed at Entropy.lean:1411:12: failed to synthesize Fintype CarryColor. All four new printed theorems depend on sorryAx from compiler error recovery; the root axiom audit was skipped. They are failed-build candidates, not verified. Last verified exact source c7e9a1540b22d92dfc0fcea495af51a027ee7527: [actual job 154371973271](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50072655961/job/154371973271), re-read this run, 1,222 successful build jobs, 1,918 declarations within propext, Classical.choice, Quot.sound.
+
+[Repair 8a0ae709e133d6f3c98ffe148b246ffc40d58e83](https://github.com/h2ocoder/colored-carry-geometry/commit/8a0ae709e133d6f3c98ffe148b246ffc40d58e83) replaces Finset.univ with the explicit four-constructor alphabet {zero, one, omega, omegaSq} and proves membership by constructor cases and decide. This preserves the exact enumeration and all four statements/hypotheses; no new axioms, admissions or instances. Exact push workflow lookup initially returned no runs; [branch Actions](https://github.com/h2ocoder/colored-carry-geometry/actions?query=branch%3Aresearch%2Fsu3-weight-lattice). Do not promote any of the four candidates until actual build and root audit pass for the repair. See preceding fixed-mask table for exact statements/dependencies. The complete point-count correspondence still requires a nonempty itinerary (empty word returns at every point), whereas the fully supported marked-word family is empty for an empty mask. Edge counts, real geometry and analytic bridges remain open. Re-read status, backlog, inventory, root imports, Entropy, Symbolic, manuscript cor:count (blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; dimension/product labels present). Full module rescan and corpus proof audit not completed. No discovery work; main and manuscript untouched.
+
 Started 16 December 2026, at the user's explicit request. **Discovery mode is paused.**
 The task is to audit and formalize the existing mathematical work before continuing
 Collatz research. Do not introduce new conjecture attacks. Work on
