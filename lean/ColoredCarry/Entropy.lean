@@ -1664,4 +1664,133 @@ theorem mem_integralInteriorPoints_iff_strict (v : List CarryColor) (x : Point) 
 #print axioms colored_return_full_support_iff_strict
 #print axioms mem_integralInteriorPoints_iff_strict
 
+
+/-! A fixed edge (colors one and omega) is encoded by one Boolean per
+nonzero position, in order. This is the word/subset bridge for cor:count,
+not yet the finite residue cardinality formula. -/
+
+def colorMaskCount : List Bool → ℕ
+  | [] => 0
+  | p :: b => colorMaskCount b + (if p then 1 else 0)
+
+def colorEdgeChoices : List CarryColor → List Bool
+  | [] => []
+  | .zero :: w => colorEdgeChoices w
+  | .one :: w => true :: colorEdgeChoices w
+  | .omega :: w => false :: colorEdgeChoices w
+  | .omegaSq :: w => false :: colorEdgeChoices w
+
+/-- Decode a choice at each nonzero position. Missing choices default to
+omega; the inverse theorem requires exactly the prescribed length. -/
+def colorEdgeWord : List Bool → List Bool → List CarryColor
+  | [], _ => []
+  | false :: b, t => .zero :: colorEdgeWord b t
+  | true :: b, [] => .omega :: colorEdgeWord b []
+  | true :: b, q :: t => (if q then .one else .omega) :: colorEdgeWord b t
+
+theorem colorMaskCount_binary (w : List CarryColor) :
+    colorMaskCount (colorBinaryMask w) = colorOddCount w := by
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    change colorMaskCount (decide (c ≠ CarryColor.zero) :: colorBinaryMask w) =
+      colorOddCount (c :: w)
+    cases c <;> simp [colorMaskCount, colorOddCount, ih]
+
+theorem colorEdgeChoices_length (w : List CarryColor) :
+    (colorEdgeChoices w).length = colorOddCount w := by
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    cases c <;> simp [colorEdgeChoices, colorOddCount, ih]
+
+theorem colorEdgeWord_mask (b t : List Bool) :
+    colorBinaryMask (colorEdgeWord b t) = b := by
+  induction b generalizing t with
+  | nil => rfl
+  | cons p b ih =>
+    cases p with
+    | false =>
+      change false :: colorBinaryMask (colorEdgeWord b t) = false :: b
+      rw [ih t]
+    | true =>
+      cases t with
+      | nil =>
+        change true :: colorBinaryMask (colorEdgeWord b []) = true :: b
+        rw [ih []]
+      | cons q t =>
+        cases q <;>
+          change true :: colorBinaryMask (colorEdgeWord b t) = true :: b <;>
+          rw [ih t]
+
+theorem colorEdgeWord_no_omegaSq (b t : List Bool) :
+    CarryColor.omegaSq ∉ colorEdgeWord b t := by
+  induction b generalizing t with
+  | nil => simp [colorEdgeWord]
+  | cons p b ih =>
+    cases p with
+    | false => simp [colorEdgeWord, ih t]
+    | true =>
+      cases t with
+      | nil => simp [colorEdgeWord, ih []]
+      | cons q t => cases q <;> simp [colorEdgeWord, ih t]
+
+theorem colorEdgeWord_roundtrip (w : List CarryColor)
+    (h : CarryColor.omegaSq ∉ w) :
+    colorEdgeWord (colorBinaryMask w) (colorEdgeChoices w) = w := by
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    have ht : CarryColor.omegaSq ∉ w := fun hm =>
+      h (List.mem_cons_of_mem c hm)
+    have hi := ih ht
+    cases c with
+    | zero =>
+      change CarryColor.zero :: colorEdgeWord (colorBinaryMask w)
+        (colorEdgeChoices w) = CarryColor.zero :: w
+      rw [hi]
+    | one =>
+      change CarryColor.one :: colorEdgeWord (colorBinaryMask w)
+        (colorEdgeChoices w) = CarryColor.one :: w
+      rw [hi]
+    | omega =>
+      change CarryColor.omega :: colorEdgeWord (colorBinaryMask w)
+        (colorEdgeChoices w) = CarryColor.omega :: w
+      rw [hi]
+    | omegaSq => exact (h (by simp)).elim
+
+theorem colorEdgeChoices_roundtrip (b t : List Bool)
+    (h : t.length = colorMaskCount b) :
+    colorEdgeChoices (colorEdgeWord b t) = t := by
+  induction b generalizing t with
+  | nil =>
+    cases t with
+    | nil => rfl
+    | cons q t => simp [colorMaskCount] at h
+  | cons p b ih =>
+    cases p with
+    | false =>
+      have ht : t.length = colorMaskCount b := by simpa [colorMaskCount] using h
+      change colorEdgeChoices (colorEdgeWord b t) = t
+      exact ih t ht
+    | true =>
+      cases t with
+      | nil => simp [colorMaskCount] at h
+      | cons q t =>
+        have ht : t.length = colorMaskCount b := by simpa [colorMaskCount] using h
+        cases q with
+        | false =>
+          change false :: colorEdgeChoices (colorEdgeWord b t) = false :: t
+          rw [ih t ht]
+        | true =>
+          change true :: colorEdgeChoices (colorEdgeWord b t) = true :: t
+          rw [ih t ht]
+
+#print axioms colorMaskCount_binary
+#print axioms colorEdgeChoices_length
+#print axioms colorEdgeWord_mask
+#print axioms colorEdgeWord_no_omegaSq
+#print axioms colorEdgeWord_roundtrip
+#print axioms colorEdgeChoices_roundtrip
+
 end ColoredCarry
