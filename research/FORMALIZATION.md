@@ -517,6 +517,20 @@ New [candidate c808be619941f6a9952a5415dc009bad049b8544](https://github.com/h2oc
 
 These statements concern marked words, not primitive cycles; full support is required for the existing six-element cardinality theorem, not orbit equality (e.g. all-zero word has singleton orbit). Global finite orbit partition/count and edge subset bijection remain unproved. Re-read STATUS, Backlog, inventory, root imports, Entropy and Symbolic, and manuscript cor:count; full module rescan and mathematical corpus audit not completed this run. No analytic bridge, critical-dimension or complementary-product manuscript edit, main edit or discovery work. Next verify exact candidate build and audit before further theorem work.
 
+### 17 December — orbit equivalence verified; finite family cardinality candidates
+
+Actual [job 154330950083](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50060848099/job/154330950083) passed for exact checkout `c808be619941f6a9952a5415dc009bad049b8544`: 1,222 successful build jobs, 1,915 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Each of colorOrbit_self_mem, colorOrbit_map_subset, colorOrbit_map_eq, colorOrbit_eq_of_mem and colorOrbit_mem_invariants printed only those axioms; all five preceding entries are V at that exact source commit. The preceding candidate record is historical. Comparison to starting head `8ebec5d54e2cc2f59cede5c93ca249d0ca131f1c` reports only FORMALIZATION and STATUS documentation changes. The count is of declarations, not independent paper claims.
+
+New candidate [c7e9a1540b22d92dfc0fcea495af51a027ee7527](https://github.com/h2ocoder/colored-carry-geometry/commit/c7e9a1540b22d92dfc0fcea495af51a027ee7527), [push CI 50072655961](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50072655961) queued at first check; no new verification claimed.
+
+| Exact statement | Proof source / dependencies | Status / declaration |
+|---|---|---|
+| For any finite family S closed under O(v) for all v∈S, and w∈S, {v∈S : O(v)=O(w)}=O(w) | manuscript cor:count free-action proof; colorOrbit_self_mem, colorOrbit_eq_of_mem, Finset.mem_filter | C: ColoredCarry.colorOrbit_filter_eq |
+| Under the same closure hypothesis and full nonzero support for every member of S, card S = 6 card (image O S) | previous fiber equality, colorMap_orbit_card, Finset.card_eq_sum_card_fiberwise and sum_congr | C: ColoredCarry.colorOrbit_family_card |
+| Under the same two hypotheses, 6 divides card S | previous exact cardinality identity | C: ColoredCarry.colorOrbit_family_six_dvd |
+
+This is a generic finite family theorem, not yet the complete fixed-mask integral interior count: construct the finite family of all matching marked words, prove its exact membership characterization and closure by colorOrbit_mem_invariants, and identify it with the manuscript's interior candidates (including geometric/real bridge). Full support is indispensable: the singleton all-zero family is closed but its cardinality is one. Arbitrarily deleting relabelings from a fully supported family would violate closure. Edge subset count and analytic bridges remain unformalized. Read STATUS/Backlog/inventory, root imports, Entropy, Symbolic, and manuscript cor:count (unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9). Full module rescan and corpus audit not completed; no independent local replay or manuscript compilation claimed. Main and manuscript untouched; no discovery work. Verify exact CI before any further mathematics.
+
 ## Claim/dependency audit: first batch
 
 Status codes: V = module checked at the verified checkpoint (only the named
