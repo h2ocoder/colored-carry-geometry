@@ -1957,4 +1957,136 @@ theorem integralFixedEdgeWords_card (v : List CarryColor) :
 #print axioms mem_integralFixedEdgeWords_iff
 #print axioms integralFixedEdgeWords_card
 
+
+/-! The two monochromatic endpoint choices in cor:count.  This counts
+Boolean residue choices, not yet the indexed subsets or all three edges. -/
+
+theorem mem_edgeZeroResidueChoices_iff (v : List CarryColor) (t : List Bool) :
+    t ∈ edgeZeroResidueChoices v ↔
+      t.length = colorMaskCount (colorBinaryMask v) ∧
+      colorDenom v ∣ colorMass .one (colorEdgeWord (colorBinaryMask v) t) := by
+  classical
+  simp only [edgeZeroResidueChoices, Finset.mem_filter,
+    mem_edgeBoolWordsOfLength_iff]
+
+theorem edgeBool_eq_replicate_of_absent (t : List Bool) (q : Bool)
+    (h : (!q) ∉ t) : t = List.replicate t.length q := by
+  induction t with
+  | nil => rfl
+  | cons c t ih =>
+    have hc : c = q := by
+      cases c <;> cases q <;> simp_all
+    have ht : (!q) ∉ t := fun hm => h (List.mem_cons_of_mem c hm)
+    change c :: t = List.replicate (t.length + 1) q
+    rw [List.replicate_succ, hc]
+    exact congrArg (List.cons q) (ih ht)
+
+theorem edgeZeroResidueChoices_endpoints (v : List CarryColor)
+    (hd : colorDenom v ∣ colorWeightSum v) :
+    List.replicate (colorMaskCount (colorBinaryMask v)) true ∈ edgeZeroResidueChoices v ∧
+    List.replicate (colorMaskCount (colorBinaryMask v)) false ∈ edgeZeroResidueChoices v := by
+  let n := colorMaskCount (colorBinaryMask v)
+  let t := List.replicate n true
+  let u := List.replicate n false
+  let w := colorEdgeWord (colorBinaryMask v) t
+  let z := colorEdgeWord (colorBinaryMask v) u
+  have ht : t.length = n := by simp [t]
+  have hu : u.length = n := by simp [u]
+  have hw : colorEdgeChoices w = t := colorEdgeChoices_roundtrip _ _ ht
+  have hz : colorEdgeChoices z = u := colorEdgeChoices_roundtrip _ _ hu
+  have hω : CarryColor.omega ∉ w := by
+    intro hm
+    have hf := (colorEdgeChoices_false_mem w (colorEdgeWord_no_omegaSq _ _)).mpr hm
+    rw [hw] at hf
+    simpa [t] using hf
+  have hg : CarryColor.omegaSq ∉ w := colorEdgeWord_no_omegaSq _ _
+  have hm : colorMass .one w = colorWeightSum v := by
+    have he := colorMass_total w
+    rw [(colorMass_zero_iff .omega w).mpr hω,
+      (colorMass_zero_iff .omegaSq w).mpr hg,
+      colorWeightSum_eq_of_mask_eq w v (colorEdgeWord_mask _ _)] at he
+    omega
+  have h1 : CarryColor.one ∉ z := by
+    intro hm
+    have hf := (colorEdgeChoices_true_mem z).mpr hm
+    rw [hz] at hf
+    simpa [u] using hf
+  have hzero := (colorMass_zero_iff .one z).mpr h1
+  constructor
+  · apply (mem_edgeZeroResidueChoices_iff v t).mpr
+    exact ⟨ht, by change colorDenom v ∣ colorMass .one w; rw [hm]; exact hd⟩
+  · apply (mem_edgeZeroResidueChoices_iff v u).mpr
+    exact ⟨hu, by change colorDenom v ∣ colorMass .one z; rw [hzero]; exact dvd_zero _⟩
+
+theorem edgeZeroResidueChoices_eq_insert (v : List CarryColor)
+    (hd : colorDenom v ∣ colorWeightSum v) :
+    edgeZeroResidueChoices v =
+      insert (List.replicate (colorMaskCount (colorBinaryMask v)) true)
+        (insert (List.replicate (colorMaskCount (colorBinaryMask v)) false)
+          (edgeProperResidueChoices v)) := by
+  classical
+  obtain ⟨ha, hb⟩ := edgeZeroResidueChoices_endpoints v hd
+  ext t
+  simp only [Finset.mem_insert]
+  constructor
+  · intro ht
+    have hl := ((mem_edgeZeroResidueChoices_iff v t).mp ht).1
+    by_cases hf : false ∈ t
+    · by_cases htr : true ∈ t
+      · exact Or.inr (Or.inr (Finset.mem_filter.mpr ⟨ht, htr, hf⟩))
+      · right; left
+        simpa [hl] using edgeBool_eq_replicate_of_absent t false htr
+    · left
+      simpa [hl] using edgeBool_eq_replicate_of_absent t true hf
+  · rintro (rfl | rfl | ht)
+    · exact ha
+    · exact hb
+    · exact (Finset.mem_filter.mp ht).1
+
+theorem edgeProperResidueChoices_card (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v))
+    (hd : colorDenom v ∣ colorWeightSum v) :
+    (edgeProperResidueChoices v).card + 2 = (edgeZeroResidueChoices v).card := by
+  classical
+  let n := colorMaskCount (colorBinaryMask v)
+  let a := List.replicate n true
+  let b := List.replicate n false
+  have hna : a ∉ edgeProperResidueChoices v := by
+    intro h
+    have hf := ((mem_edgeProperResidueChoices_iff v a).mp h).2.2.2
+    simpa [a] using hf
+  have hnb : b ∉ edgeProperResidueChoices v := by
+    intro h
+    have hf := ((mem_edgeProperResidueChoices_iff v b).mp h).2.2.1
+    simpa [b] using hf
+  have hab : a ≠ b := by
+    intro h
+    have hn : n ≠ 0 := Nat.ne_of_gt hs
+    have hf : true ∈ a := by simp [a, hn]
+    rw [h] at hf
+    simpa [b] using hf
+  have hnab : a ∉ insert b (edgeProperResidueChoices v) := by
+    simp [hab, hna]
+  rw [edgeZeroResidueChoices_eq_insert v hd]
+  change _ + 2 = (insert a (insert b (edgeProperResidueChoices v))).card
+  rw [Finset.card_insert_of_notMem hnab, Finset.card_insert_of_notMem hnb]
+
+theorem integralFixedEdgeWords_card_zeroResidue (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralFixedEdgeWords v).card =
+      if colorDenom v ∣ colorWeightSum v then
+        (edgeZeroResidueChoices v).card - 2 else 0 := by
+  by_cases hd : colorDenom v ∣ colorWeightSum v
+  · rw [integralFixedEdgeWords_card, if_pos hd, if_pos hd]
+    have h := edgeProperResidueChoices_card v hs hd
+    omega
+  · rw [integralFixedEdgeWords_card, if_neg hd, if_neg hd]
+
+#print axioms mem_edgeZeroResidueChoices_iff
+#print axioms edgeBool_eq_replicate_of_absent
+#print axioms edgeZeroResidueChoices_endpoints
+#print axioms edgeZeroResidueChoices_eq_insert
+#print axioms edgeProperResidueChoices_card
+#print axioms integralFixedEdgeWords_card_zeroResidue
+
 end ColoredCarry
