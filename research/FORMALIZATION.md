@@ -468,6 +468,23 @@ Time:2026-12-17T09:04:48.
 
 These are the support and orbit injection prerequisites only. With w=[one], swapping omega and omegaSq fixes w; full support is sufficient, and not claimed necessary. The previous congruence invariance ensures integral return membership is preserved. Still needed: preservation of a fixed binary itinerary (not just length and count), the six-element permutation set, actual finite orbit partition and cardinal divisibility, subset/word bijections, edge count, real convex geometry and analytic/p-adic bridges. Full proof-level corpus audit incomplete. No manuscript, main, or discovery changes.
 
+
+### 17 December — orbit injection verified; exact local orbit size candidate
+
+Actual [job 154178713554](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50016455279/job/154178713554) checked: checkout 4dd12ee7ce734c063591d7842bf2ac2c0409942c, 1,219 successful build jobs, 1,902 declarations under ColoredCarry within [propext, Classical.choice, Quot.sound]. Both `ColoredCarry.colorMap_full_support` and `ColoredCarry.colorMap_injective_of_support` print only propext and Quot.sound; **V at 4dd12ee7ce734c063591d7842bf2ac2c0409942c**. Tests/lint/nanoda skipped. Comparison from that commit to the starting research head showed only FORMALIZATION.md and STATUS.md changed. Re-read STATUS, Backlog, inventory, root imports, Entropy and Symbolic, manuscript cor:count (unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9). Full module rescan and corpus proof audit not completed this run. Local Lean/lake absent; direct GitHub DNS failed.
+
+New [source candidate 28fe4c5](https://github.com/h2ocoder/colored-carry-geometry/commit/28fe4c5815eae276f320d9b3ce6799f491558bf3) adds the binary mask and the finite set of zero-fixing permutations, with the following four statements. **C, not verified.** [Exact job 154217122697](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50027707203/job/154217122697) in progress; raw logs returned 404 BlobNotFound. New import Mathlib.Data.Fintype.Perm (public API documentation checked; pinned version still needs CI).
+
+| Exact statement | Source / dependencies | Status / declaration |
+|---|---|---|
+| For e fixing zero and every finite w, map (c ↦ decide(c ≠ zero)) (map e w) equals map (c ↦ decide(c ≠ zero)) w | cor:count fixed itinerary; list induction, injectivity, zero fixation | C: ColoredCarry.colorBinaryMask_map_equiv |
+| e belongs to colorPerms = permsOfFinset {one, omega, omegaSq} iff e(zero)=zero | cor:count six label permutations; mathlib mem_perms_of_finset_iff, cases on CarryColor | C: ColoredCarry.mem_colorPerms_iff |
+| colorPerms.card = 6 | cor:count; mathlib card_perms_of_finset, finite 3! computation | C: ColoredCarry.colorPerms_card |
+| For w containing every nonzero color, (colorPerms.image (e ↦ map e w)).card = 6 | cor:count; colorMap_injective_of_support, mem_colorPerms_iff, Finset.card_image_iff, colorPerms_card | C: ColoredCarry.colorMap_orbit_card |
+
+The binary mask is positionwise, not a mere count (e.g. [one,zero] and [zero,one] have equal length and odd count but different masks). The orbit cardinality is for one word, not for all integral interior words. Full support suffices; an all-zero word has orbit size one, and a one-color word has size three. To finish cor:count, construct the finite fixed-mask/full-support/integral-return set, show it is partitioned by these six-element orbits, transfer to distinct integral candidates, and prove the exact edge subset formula. Real convex geometry and analytic/p-adic bridges remain unverified or partial. Main and manuscript untouched; discovery paused.
+
+
 ## Claim/dependency audit: first batch
 
 Status codes: V = module checked at the verified checkpoint (only the named
