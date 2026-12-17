@@ -499,3 +499,30 @@ or a long single-line example with prescribed convergent counts.
   the neighboring mismatch gaps, keeping their signs and offsets.
   Test whether simultaneous agreement forces a repeated integer
   boundary even when neither gap alone determines its endpoints.
+
+## December 16 · Joining the signed gaps
+
+* [Many-gap theorem](Gaps-many.md). For any sequence of primitive
+  integer cycles with $s\to\infty$, the mean inverse-shift mismatch
+  count satisfies $\bar k/\sqrt s\to\infty$, without an exponent
+  cap. At $\bar k=O(\sqrt s)$ a rational return instead needs
+  $\liminf\bar k\log_2 h/N\ge1/2$ for its reduced denominator $h$.
+  The Subspace Theorem proof is ineffective. The nonzero binary
+  cuts in §2 are essential.
+* [Dense mismatches](Gaps-dense.md). For coprime counts each
+  rescaled difference retains the exact denominator. Unit
+  discrepancies and odd exponents give a deterministic signed
+  map. The counting proof tolerates a small positive fraction
+  of errors at controlled drift and peak ratio. On the 15,601-step
+  rational example, [joining residues](Gaps-signed.md) five steps
+  each way excludes 975 positions where separate tests pass.
+* [Pairwise obstruction](Gaps-combinatorial.md). Even all ordinary
+  spacing tests with integer-compatible exteriors permit the
+  square-root scale on rational cycles. [Dense examples](Gaps-obstruction.md)
+  pass both signed and ordinary spacing over polynomially many
+  neighboring phases. The examples are nonintegral.
+* **Next target.** At mixed discrepancies, estimate how many
+  exceptional transitions can be inferred from the signed state
+  and its residues at three. The decoder currently pays for both
+  exponents at each exception. Dense unpredictable changes, large
+  excursions and very small drift still prevent a universal exclusion.
