@@ -1793,4 +1793,57 @@ theorem colorEdgeChoices_roundtrip (b t : List Bool)
 #print axioms colorEdgeWord_roundtrip
 #print axioms colorEdgeChoices_roundtrip
 
+
+
+/-! Translate the fixed-edge integrality and proper-subset predicates to
+the verified Boolean encoding (manuscript cor:count). -/
+
+theorem colorEdgeChoices_true_mem (w : List CarryColor) :
+    true ∈ colorEdgeChoices w ↔ CarryColor.one ∈ w := by
+  induction w with
+  | nil => simp [colorEdgeChoices]
+  | cons c w ih =>
+    cases c <;> simp [colorEdgeChoices, ih]
+
+theorem colorEdgeChoices_false_mem (w : List CarryColor)
+    (h : CarryColor.omegaSq ∉ w) :
+    false ∈ colorEdgeChoices w ↔ CarryColor.omega ∈ w := by
+  induction w with
+  | nil => simp [colorEdgeChoices]
+  | cons c w ih =>
+    have ht : CarryColor.omegaSq ∉ w := fun hm =>
+      h (List.mem_cons_of_mem c hm)
+    have hi := ih ht
+    cases c with
+    | zero => simp [colorEdgeChoices, hi]
+    | one => simp [colorEdgeChoices, hi]
+    | omega => simp [colorEdgeChoices, hi]
+    | omegaSq => exact (h (by simp)).elim
+
+theorem colorEdgeWord_proper_iff (b t : List Bool)
+    (h : t.length = colorMaskCount b) :
+    (CarryColor.one ∈ colorEdgeWord b t ∧
+      CarryColor.omega ∈ colorEdgeWord b t) ↔
+      true ∈ t ∧ false ∈ t := by
+  have h₁ := colorEdgeChoices_true_mem (colorEdgeWord b t)
+  have h₂ := colorEdgeChoices_false_mem (colorEdgeWord b t)
+    (colorEdgeWord_no_omegaSq b t)
+  rw [colorEdgeChoices_roundtrip b t h] at h₁ h₂
+  exact and_congr h₁.symm h₂.symm
+
+theorem colorEdgeWord_return_iff (v : List CarryColor) (t : List Bool) :
+    (∃ x : Point, coloredFollows (colorEdgeWord (colorBinaryMask v) t) x x) ↔
+      colorDenom v ∣ colorMass .one (colorEdgeWord (colorBinaryMask v) t) ∧
+      colorDenom v ∣ colorWeightSum v := by
+  have hm := colorEdgeWord_mask (colorBinaryMask v) t
+  have hg := (colorMass_zero_iff .omegaSq _).mpr
+    (colorEdgeWord_no_omegaSq (colorBinaryMask v) t)
+  rw [colored_edge_return_iff _ hg, colorDenom_eq_of_mask_eq _ v hm,
+    colorWeightSum_eq_of_mask_eq _ v hm]
+
+#print axioms colorEdgeChoices_true_mem
+#print axioms colorEdgeChoices_false_mem
+#print axioms colorEdgeWord_proper_iff
+#print axioms colorEdgeWord_return_iff
+
 end ColoredCarry
