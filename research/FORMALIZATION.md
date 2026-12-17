@@ -380,7 +380,9 @@ These statements cover all finite words, including the empty word, and all color
 
 Verified source checkpoint [9591b1016240c2fed8aa78149a597633237e73ec](https://github.com/h2ocoder/colored-carry-geometry/commit/9591b1016240c2fed8aa78149a597633237e73ec), [actual job 153983017048](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49957131269/job/153983017048): 1219 build jobs, 1877 audited declarations within the existing allowlist, all three indexed-weight declarations passed. Comparison to starting head 0e3164f5a416e1c84239d17a10a9d8ab11d4e329 shows only two documentation files changed. This declaration count includes generated declarations and is not a research theorem count.
 
-New [candidate dc78528c47d2c2280fd1fc349490ec14afde8294](https://github.com/h2ocoder/colored-carry-geometry/commit/dc78528c47d2c2280fd1fc349490ec14afde8294) adds two theorems in Entropy.lean. Initial workflow lookup returned no run yet; check exact commit's push workflow before another Lean edit. No new verification claimed.
+New [candidate dc78528c47d2c2280fd1fc349490ec14afde8294](https://github.com/h2ocoder/colored-carry-geometry/commit/dc78528c47d2c2280fd1fc349490ec14afde8294) adds two theorems in Entropy.lean. [Actual CI job 154011604587](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49965738517/job/154011604587) is in progress. Raw log fetch during execution failed: NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version="1.0" encoding="utf-8"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.
+RequestId:f39625f4-001e-00e2-0fd4-8d3f2b000000
+Time:2026-12-17T03:13:53.2115052Z</Message></Error> Check exact commit's push workflow before another Lean edit. No new verification claimed.
 
 | Exact statement | Source, dependencies, status |
 |---|---|
