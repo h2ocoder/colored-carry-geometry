@@ -891,4 +891,46 @@ theorem colorMass_indexed (c : CarryColor) (w : List CarryColor) :
 #print axioms colorIndexedTerms_get
 #print axioms colorMass_indexed
 
+
+/-! Convert manuscript positional weights to the ordinal among nonzero
+symbols. The prefix count is zero-based; no assumption on D is needed. -/
+
+theorem colorOddCount_at_nonzero (w : List CarryColor) (i : ℕ)
+    (d : CarryColor) (hi : w[i]? = some d) (hd : d ≠ .zero) :
+    colorOddCount w = colorOddCount (w.take i) + 1 +
+      colorOddCount (w.drop (i+1)) := by
+  induction w generalizing i with
+  | nil => simp at hi
+  | cons a w ih =>
+    cases i with
+    | zero =>
+      have ha : a = d := by simpa using hi
+      subst a
+      simp [colorOddCount,hd] <;> omega
+    | succ i =>
+      have hh : w[i]? = some d := by simpa using hi
+      have h := ih i hh
+      change colorOddCount (a::w) =
+        colorOddCount (a :: w.take i) + 1 + colorOddCount (w.drop (i+1))
+      simp only [colorOddCount]
+      omega
+
+/-- At an occurrence of a nonzero color c, the suffix exponent is
+s-1-r, where r counts the nonzero symbols strictly before this occurrence.
+The binary position is i (or j+i when an offset is supplied). -/
+theorem colorIndexedTerms_get_ordinal (c : CarryColor) (j : ℕ)
+    (w : List CarryColor) (i : ℕ) (hi : w[i]? = some c)
+    (hc : c ≠ .zero) :
+    (colorIndexedTerms c j w)[i]? =
+      some ((2 : ℤ)^(j+i) *
+        (3 : ℤ)^(colorOddCount w - 1 - colorOddCount (w.take i))) := by
+  have h := colorOddCount_at_nonzero w i c hi hc
+  have he : colorOddCount (w.drop (i+1)) =
+      colorOddCount w - 1 - colorOddCount (w.take i) := by omega
+  rw [colorIndexedTerms_get, hi]
+  simp [he]
+
+#print axioms colorOddCount_at_nonzero
+#print axioms colorIndexedTerms_get_ordinal
+
 end ColoredCarry
