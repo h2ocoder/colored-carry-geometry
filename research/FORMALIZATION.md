@@ -446,11 +446,27 @@ New source [candidate 0256919ded417db5959da8a9508c16741318563b](https://github.c
 
 | Exact statement | Source / dependencies | Status / declaration |
 |---|---|---|
-| For any finite w, existence of x:Point with coloredFollows w x x iff for every a,b:CarryColor distinct from zero individually, D(w) divides M_a(w)-M_b(w) | cor:count, eq:congruence; colored_partition_return_iff, pairwise subtraction of divisibilities, cases on four labels | C: ColoredCarry.colored_partition_return_pairwise_iff |
-| For every equivalence e of CarryColor fixing zero and finite word w, existence of an integral return for map e w iff existence for w | cor:count; preceding pairwise criterion, colorDenom_map_equiv, colorMass_map_equiv, injectivity/surjectivity | C: ColoredCarry.colored_partition_return_map_equiv |
-| For every zero-fixing equivalence e, finite word w with map e w=w, and c∈w, e(c)=c | cor:count; colorMass_map_equiv, colorMass_ne_of_mem | C: ColoredCarry.colorMap_stabilizer_fixes_mem |
+| For any finite w, existence of x:Point with coloredFollows w x x iff for every a,b:CarryColor distinct from zero individually, D(w) divides M_a(w)-M_b(w) | cor:count, eq:congruence; colored_partition_return_iff, pairwise subtraction of divisibilities, cases on four labels | V (0256919): ColoredCarry.colored_partition_return_pairwise_iff |
+| For every equivalence e of CarryColor fixing zero and finite word w, existence of an integral return for map e w iff existence for w | cor:count; preceding pairwise criterion, colorDenom_map_equiv, colorMass_map_equiv, injectivity/surjectivity | V (0256919): ColoredCarry.colored_partition_return_map_equiv |
+| For every zero-fixing equivalence e, finite word w with map e w=w, and c∈w, e(c)=c | cor:count; colorMass_map_equiv, colorMass_ne_of_mem | V (0256919): ColoredCarry.colorMap_stabilizer_fixes_mem |
 
 The last statement implies trivial stabilizers when all three nonzero labels occur, with zero fixed by hypothesis. Without full support an unused pair of labels can be swapped: w=[one] is fixed by swapping omega and omegaSq. The pairwise criterion excludes the zero letter, whose mass is not part of eq:congruence; the empty word is allowed by these arithmetic statements, not by the nondegenerate triangle theorem. These candidates do not count six permutations, construct the orbit partition, prove cardinal divisibility, or establish the subset/word bijection and exact edge count. The real convex geometry and analytic/p-adic bridges remain paper-only or partially mapped; full corpus audit remains incomplete. No discovery, main or manuscript changes.
+
+
+### 17 December — pairwise congruence and stabilizer verified; full-support orbit candidates
+
+Actual [job 154147993898](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50007341261/job/154147993898) checked: exact checkout `0256919ded417db5959da8a9508c16741318563b`, 1,219 successful build jobs, 1,900 declarations under ColoredCarry within [propext, Classical.choice, Quot.sound]. The three preceding declarations each print exactly those permitted axioms; tests, lint and independent nanoda replay skipped. Compared source checkpoint to starting head c0ca9949995363297f777b163634fd5a99ac7831: only FORMALIZATION.md and STATUS.md changed. Manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 unchanged; re-read cor:count. Root imports, Backlog and Entropy.lean read. Full imported-module rescan attempted but connector call limit interrupted it; previous complete scan remains the prior checkpoint, not a new complete scan. Local lean/lake absent; direct GitHub DNS failed.
+
+New [source candidate 4dd12ee](https://github.com/h2ocoder/colored-carry-geometry/commit/4dd12ee7ce734c063591d7842bf2ac2c0409942c) adds the following two declarations. **C, not verified.** [Exact job 154178713554](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50016455279/job/154178713554) in_progress/pending. Raw logs unavailable: NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version="1.0" encoding="utf-8"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.
+RequestId:7e96552a-301e-002b-3405-8e672d000000
+Time:2026-12-17T09:04:48.
+
+| Exact statement | Source / dependencies | Status / declaration |
+|---|---|---|
+| For each zero-fixing equivalence e and finite w containing every nonzero CarryColor, every nonzero color occurs in map e w | cor:count, free label action; surjectivity, e(0)=0, List.mem_map | C: ColoredCarry.colorMap_full_support |
+| For finite w containing every nonzero color, zero-fixing equivalences e,f, if map e w = map f w then e=f | cor:count; structural induction on list map equality, Equiv.ext, zero fixed by both | C: ColoredCarry.colorMap_injective_of_support |
+
+These are the support and orbit injection prerequisites only. With w=[one], swapping omega and omegaSq fixes w; full support is sufficient, and not claimed necessary. The previous congruence invariance ensures integral return membership is preserved. Still needed: preservation of a fixed binary itinerary (not just length and count), the six-element permutation set, actual finite orbit partition and cardinal divisibility, subset/word bijections, edge count, real convex geometry and analytic/p-adic bridges. Full proof-level corpus audit incomplete. No manuscript, main, or discovery changes.
 
 ## Claim/dependency audit: first batch
 
