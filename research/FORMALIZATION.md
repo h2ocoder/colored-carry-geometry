@@ -2,6 +2,8 @@
 
 ### 17 December — endpoint subtraction verified; fixed-edge point correspondence candidate
 
+Candidate source [`0c4e00ea96fc179b363a45ed5a8f77167aa5be98`](https://github.com/h2ocoder/colored-carry-geometry/commit/0c4e00ea96fc179b363a45ed5a8f77167aa5be98), exact push [CI job 154748338343](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50179498876/job/154748338343): queued at lookup; raw logs returned 404 BlobNotFound. All three remain C. Compare to prior head confirms 55 appended Entropy lines and audit-document additions only; no deletions. Check exact job before further Lean edits.
+
 Actual [job 154717387908](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50170623317/job/154717387908) raw logs confirm checkout `a568de1fe428d880566cae00be7889b262a26205`, 1,222 successful build jobs and 2,041 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. **V at this exact commit**: mem_edgeZeroResidueChoices_iff, edgeZeroResidueChoices_endpoints, edgeZeroResidueChoices_eq_insert, edgeProperResidueChoices_card, integralFixedEdgeWords_card_zeroResidue (all three allowed axioms), and edgeBool_eq_replicate_of_absent (propext). The +11 includes auxiliaries. The subsequent head `032151491d640287215f5f8773522854e0ea32ed` differs only in the two audit documents and has no separate push workflow. No CI status inferred for new source.
 
 New source in this commit appends three candidate theorems to Entropy.lean; C until exact push build and audit logs pass. Proof source is cor:count, using the established interior point correspondence pattern.
