@@ -391,6 +391,20 @@ Time:2026-12-17T03:13:53.2115052Z</Message></Error> Check exact commit's push wo
 
 The nonzero-occurrence hypothesis is essential for the extra unit in the count decomposition; e.g. w=[zero] has total odd count zero, not one. Out-of-range positions do not satisfy the occurrence premise. No condition on the closing denominator is introduced. This is the ordinal exponent identity, not a proof of the full subset-count bijection. Real convex face equivalences, finite subset enumeration, residue coding, and analytic/p-adic bridges remain outstanding. Re-read the relevant manuscript section, root imports and relevant modules; full corpus re-audit incomplete. Local lean/lake absent; direct git DNS failed. Main and manuscript unchanged; no discovery work.
 
+
+### 16 December 2026 — verified ordinal weights; per-word boundary count criteria
+
+Re-read [actual job 154011604587](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49965738517/job/154011604587) for exact source checkout `dc78528c47d2c2280fd1fc349490ec14afde8294`: completed successfully, 1,219 build jobs, 1,882 declarations audited under ColoredCarry, all within propext, Classical.choice, Quot.sound. Both named ordinal theorems printed only these axioms. Lint, tests and standalone nanoda replay skipped. Comparison to starting head ea5e7570e67fb15ba287370569e72c0b63d7f425 shows only FORMALIZATION and STATUS changes, no Lean/workflow/manuscript changes. Declaration count includes auxiliary/generated declarations, not the number of research claims. Manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9, cor:count and thm:lifts reread, root imports and relevant modules reviewed. Local lean/lake unavailable; direct git failed DNS. Full corpus audit incomplete.
+
+| Exact statement | Source, dependencies, status |
+|---|---|
+| w[i]? = some d, d nonzero imply s = oddCount(w.take i) + 1 + oddCount(w.drop(i+1)) | V (dc78528): ColoredCarry.colorOddCount_at_nonzero; eq:weights; list induction, Nat arithmetic. |
+| w[i]? = some c, c nonzero imply L(c,j,w)[i]? = some(2^(j+i) 3^(s-1-oddCount(w.take i))) | V (dc78528): ColoredCarry.colorIndexedTerms_get_ordinal; previous identity and colorIndexedTerms_get. |
+| For any word w with G=0, an integral return following w exists iff D divides A and D divides H | C: ColoredCarry.colored_edge_return_iff; cor:count; colored_partition_return_iff, colorMass_total, explicit divisibility witnesses. Includes endpoints; actual open edge needs A,B>0. |
+| If at least two of A,B,G are zero, an integral return following w exists iff D divides H | C: ColoredCarry.colored_vertex_return_iff; cor:count; colored_partition_return_iff, colorMass_total, signed divisibility. Positive odd count required for three distinct vertices, not for this per-word equivalence. |
+
+New [candidate b59e27a4a8b452698aba9c7968faff4185312e4d](https://github.com/h2ocoder/colored-carry-geometry/commit/b59e27a4a8b452698aba9c7968faff4185312e4d), [CI run 49973884466](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49973884466) (in_progress). No verification claimed for either new declaration. No hypotheses in the manuscript or earlier statements weakened. The per-word edge lemma is for G=0; other edges via color permutations, finite subset/word bijections and exact cardinality 3(Z_w-2), free six-label action on interior partitions, real convex geometry, p-adic coding and analytic bridges remain outstanding. For s=0, H=0, all vertices coincide, so the count three cannot be claimed; manuscript's s>0 context essential. Next run must retrieve actual build and audit for the new exact commit before further Lean edits. Main, manuscript, critical dimension and complementary product unchanged; discovery paused.
+
 ## Claim/dependency audit: first batch
 
 Status codes: V = module checked at the verified checkpoint (only the named
