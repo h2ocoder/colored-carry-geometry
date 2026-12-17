@@ -521,7 +521,7 @@ These statements concern marked words, not primitive cycles; full support is req
 
 Actual [job 154330950083](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50060848099/job/154330950083) passed for exact checkout `c808be619941f6a9952a5415dc009bad049b8544`: 1,222 successful build jobs, 1,915 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Each of colorOrbit_self_mem, colorOrbit_map_subset, colorOrbit_map_eq, colorOrbit_eq_of_mem and colorOrbit_mem_invariants printed only those axioms; all five preceding entries are V at that exact source commit. The preceding candidate record is historical. Comparison to starting head `8ebec5d54e2cc2f59cede5c93ca249d0ca131f1c` reports only FORMALIZATION and STATUS documentation changes. The count is of declarations, not independent paper claims.
 
-New candidate [c7e9a1540b22d92dfc0fcea495af51a027ee7527](https://github.com/h2ocoder/colored-carry-geometry/commit/c7e9a1540b22d92dfc0fcea495af51a027ee7527), [push CI 50072655961](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50072655961) queued at first check; no new verification claimed.
+New candidate [c7e9a1540b22d92dfc0fcea495af51a027ee7527](https://github.com/h2ocoder/colored-carry-geometry/commit/c7e9a1540b22d92dfc0fcea495af51a027ee7527), [push CI 50072655961](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50072655961) queued at first check; [job 154371973271](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50072655961/job/154371973271) subsequently in progress, raw logs returned 404 BlobNotFound; no new verification claimed.
 
 | Exact statement | Proof source / dependencies | Status / declaration |
 |---|---|---|
