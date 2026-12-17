@@ -1227,8 +1227,7 @@ theorem colorBinaryMask_map_equiv (e : CarryColor ≃ CarryColor)
       decide (c ≠ CarryColor.zero) :: colorBinaryMask w
     rw [ih]
     by_cases hc : c = CarryColor.zero
-    · have hec := hz.mpr hc
-      simp [hc, hec]
+    · simp [hc, he]
     · have hec : e c ≠ CarryColor.zero := fun h => hc (hz.mp h)
       simp [hc, hec]
 
