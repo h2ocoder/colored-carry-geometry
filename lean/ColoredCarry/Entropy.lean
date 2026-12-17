@@ -1559,4 +1559,109 @@ theorem integralInteriorPoints_six_dvd (b : List Bool) :
 #print axioms integralInteriorPoints_card
 #print axioms integralInteriorPoints_six_dvd
 
+
+/-! Fixed-itinerary arithmetic and the three strict affine inequalities
+for the existing carry triangle. These do not invoke real convex topology. -/
+
+theorem colorDenom_eq_of_mask_eq (w v : List CarryColor)
+    (h : colorBinaryMask w = colorBinaryMask v) :
+    colorDenom w = colorDenom v := by
+  have hl : w.length = v.length := by
+    simpa [colorBinaryMask] using congrArg List.length h
+  simp only [colorDenom, hl, colorScale_eq_of_mask_eq w v h]
+
+theorem colorWeightSum_eq_of_mask_eq (w v : List CarryColor)
+    (h : colorBinaryMask w = colorBinaryMask v) :
+    colorWeightSum w = colorWeightSum v := by
+  induction w generalizing v with
+  | nil =>
+    cases v with
+    | nil => rfl
+    | cons d v => simp [colorBinaryMask] at h
+  | cons c w ih =>
+    cases v with
+    | nil => simp [colorBinaryMask] at h
+    | cons d v =>
+      change decide (c ≠ CarryColor.zero) :: colorBinaryMask w =
+        decide (d ≠ CarryColor.zero) :: colorBinaryMask v at h
+      have hh := List.cons.inj h
+      have ht := ih v hh.2
+      have hs := colorScale_eq_of_mask_eq w v hh.2
+      cases c <;> cases d <;>
+        simp [colorWeightSum, ht, hs] at hh ⊢
+
+/-- Three times each mass is the corresponding affine numerator.
+The signed denominator is used, so both signs of D are covered. -/
+theorem colored_return_mass_coordinates (w : List CarryColor) (x : Point)
+    (hx : coloredFollows w x x) :
+    3 * colorMass .one w =
+      colorWeightSum w + 2 * (colorDenom w * x.1) - colorDenom w * x.2 ∧
+    3 * colorMass .omega w =
+      colorWeightSum w + 2 * (colorDenom w * x.2) - colorDenom w * x.1 ∧
+    3 * colorMass .omegaSq w =
+      colorWeightSum w - colorDenom w * x.1 - colorDenom w * x.2 := by
+  obtain ⟨ha, hb⟩ := (colored_return_iff w x).mp hx
+  rw [(colorCarry_partition w).1] at ha
+  rw [(colorCarry_partition w).2] at hb
+  have ht := colorMass_total w
+  refine ⟨?_, ?_, ?_⟩ <;> omega
+
+theorem colored_return_full_support_iff_strict (w : List CarryColor)
+    (x : Point) (hx : coloredFollows w x x) :
+    (∀ c : CarryColor, c ≠ .zero → c ∈ w) ↔
+      0 < colorWeightSum w + 2 * (colorDenom w * x.1) - colorDenom w * x.2 ∧
+      0 < colorWeightSum w + 2 * (colorDenom w * x.2) - colorDenom w * x.1 ∧
+      0 < colorWeightSum w - colorDenom w * x.1 - colorDenom w * x.2 := by
+  obtain ⟨ha, hb, hg⟩ := colored_return_mass_coordinates w x hx
+  have hp (c : CarryColor) : 0 < colorMass c w ↔ c ∈ w := by
+    have hn := colorMass_nonneg c w
+    constructor
+    · intro h
+      by_contra hnot
+      have hz := (colorMass_zero_iff c w).mpr hnot
+      omega
+    · intro hm
+      by_contra hnot
+      have hz : colorMass c w = 0 := by omega
+      exact (colorMass_zero_iff c w).mp hz hm
+  constructor
+  · intro h
+    have hA := (hp .one).mpr (h .one (by decide))
+    have hB := (hp .omega).mpr (h .omega (by decide))
+    have hG := (hp .omegaSq).mpr (h .omegaSq (by decide))
+    refine ⟨?_, ?_, ?_⟩ <;> omega
+  · rintro ⟨hA, hB, hG⟩ c hc
+    cases c with
+    | zero => exact (hc rfl).elim
+    | one => exact (hp .one).mp (by omega)
+    | omega => exact (hp .omega).mp (by omega)
+    | omegaSq => exact (hp .omegaSq).mp (by omega)
+
+/-- A fixed reference word supplies the same H and D for every
+word with its binary mask. This is the arithmetic point criterion. -/
+theorem mem_integralInteriorPoints_iff_strict (v : List CarryColor) (x : Point) :
+    x ∈ integralInteriorPoints (colorBinaryMask v) ↔
+      (∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        coloredFollows w x x) ∧
+      0 < colorWeightSum v + 2 * (colorDenom v * x.1) - colorDenom v * x.2 ∧
+      0 < colorWeightSum v + 2 * (colorDenom v * x.2) - colorDenom v * x.1 ∧
+      0 < colorWeightSum v - colorDenom v * x.1 - colorDenom v * x.2 := by
+  rw [mem_integralInteriorPoints_iff]
+  constructor
+  · rintro ⟨w, hm, hs, hr⟩
+    have h := (colored_return_full_support_iff_strict w x hr).mp hs
+    rw [colorWeightSum_eq_of_mask_eq w v hm, colorDenom_eq_of_mask_eq w v hm] at h
+    exact ⟨⟨w, hm, hr⟩, h⟩
+  · rintro ⟨⟨w, hm, hr⟩, h⟩
+    refine ⟨w, hm, ?_, hr⟩
+    apply (colored_return_full_support_iff_strict w x hr).mpr
+    rw [colorWeightSum_eq_of_mask_eq w v hm, colorDenom_eq_of_mask_eq w v hm]
+    exact h
+
+#print axioms colorDenom_eq_of_mask_eq
+#print axioms colorWeightSum_eq_of_mask_eq
+#print axioms colored_return_mass_coordinates
+#print axioms colored_return_full_support_iff_strict
+#print axioms mem_integralInteriorPoints_iff_strict
+
 end ColoredCarry
