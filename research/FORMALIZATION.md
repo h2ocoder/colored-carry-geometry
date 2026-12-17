@@ -1,5 +1,21 @@
 # Formalization and proof-audit sprint
 
+### 17 December — support and return criteria verified; finite fixed-edge residue families candidate
+
+Actual [job 154634805080](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50147167564/job/154634805080) raw logs confirm checkout `a18b073286b584a5f007077f3a0a56c1e74386f6`, 1,222 successful build jobs, root axiom audit 2,010 declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. **V at this exact commit**: colorEdgeChoices_true_mem and colorEdgeChoices_false_mem (propext), colorEdgeWord_proper_iff and colorEdgeWord_return_iff (all three allowed axioms). This supersedes C in the historical entry below. Independent nanoda replay, lint and standalone tests skipped. Comparison to starting branch showed only the two research audit documents changed since the built source.
+
+New [candidate source 04402550d1ec3e63452d2c92ec399d7a9417b54f](https://github.com/h2ocoder/colored-carry-geometry/commit/04402550d1ec3e63452d2c92ec399d7a9417b54f) appends finite Boolean choice enumeration, zero-residue and proper-residue filters, and the fixed-reference-edge word family, with four candidate lemmas. Exact push run lookup initially returned no runs; [branch Actions](https://github.com/h2ocoder/colored-carry-geometry/actions?query=branch%3Aresearch%2Fsu3-weight-lattice). No candidate verification claimed. No changes to prior statements, admissions or new axioms.
+
+The finite family counts marked words, not primitive cycles or arbitrary real triangle points. The mass divisibility predicate has not yet been connected to the explicit indexed subset sum in the manuscript; exclusion of exactly two distinct endpoints needs positive odd count and D dividing H. The other two edges and transfer to distinct points remain separate. Re-read status, backlog, inventory, 48 root imports, Entropy, Symbolic, Rational and manuscript thm:triangle and cor:count (blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; critical dimension and complementary product labels present). Full module rescan and corpus proof audit, local Lean build, independent replay and manuscript compilation remain incomplete. Discovery paused; main and manuscript untouched. Check exact candidate CI before any further Lean edits.
+
+| Exact statement (namespace ColoredCarry) | Proof source / dependencies | Status |
+|---|---|---|
+| `t ∈ edgeBoolWordsOfLength n ↔ t.length = n` | induction, explicit Boolean alphabet, finite image and union membership | C: mem_edgeBoolWordsOfLength_iff |
+| `t ∈ edgeProperResidueChoices v ↔ t.length = colorMaskCount (colorBinaryMask v) ∧ colorDenom v ∣ colorMass .one (colorEdgeWord (colorBinaryMask v) t) ∧ true ∈ t ∧ false ∈ t` | two nested filters, membership in length enumeration | C: mem_edgeProperResidueChoices_iff |
+| `w ∈ integralFixedEdgeWords v ↔ colorBinaryMask w = colorBinaryMask v ∧ CarryColor.omegaSq ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ (∃ x : Point, coloredFollows w x x)` | exact mask, two inverse laws, verified proper/return equivalences; manuscript cor:count | C: mem_integralFixedEdgeWords_iff |
+| `(integralFixedEdgeWords v).card = if colorDenom v ∣ colorWeightSum v then (edgeProperResidueChoices v).card else 0` | image injectivity on correct-length Boolean choices via roundtrip; empty case | C: integralFixedEdgeWords_card |
+
+
 ### 17 December — fixed-edge encoding verified; support and return criteria candidate
 
 Actual [job 154587835997](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50133800200/job/154587835997) raw logs show checkout `dd86063abe352ec45bc99146899db8612813bbf1`, 1,222 successful build jobs and root axiom audit of 2,006 declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. **V at this exact commit** for colorMaskCount_binary, colorEdgeChoices_length, colorEdgeWord_no_omegaSq and colorEdgeWord_roundtrip (propext), colorEdgeWord_mask (no axioms), colorEdgeChoices_roundtrip (all three allowed axioms). This supersedes the pending labels in the preceding chronological entry; +49 includes generated definitions/auxiliaries, not 49 research claims. Independent nanoda replay, lint and standalone tests not performed. Comparison to starting head 6da0ab40cd779eaa9262c3354af7ee3b23c2e4cc showed only FORMALIZATION and STATUS changes.
