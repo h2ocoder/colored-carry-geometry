@@ -2089,4 +2089,59 @@ theorem integralFixedEdgeWords_card_zeroResidue (v : List CarryColor)
 #print axioms edgeProperResidueChoices_card
 #print axioms integralFixedEdgeWords_card_zeroResidue
 
+
+/-! Transfer the fixed-reference edge word count to distinct integral
+returning points, as required by manuscript cor:count. This is not yet
+the real relative-interior identification or transport to other edges. -/
+
+noncomputable def integralFixedEdgePoints (v : List CarryColor) : Finset Point :=
+  (integralFixedEdgeWords v).image colorReturnPoint
+
+theorem mem_integralFixedEdgePoints_iff (v : List CarryColor) (x : Point) :
+    x ∈ integralFixedEdgePoints v ↔
+      ∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        CarryColor.omegaSq ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧
+        coloredFollows w x x := by
+  classical
+  rw [integralFixedEdgePoints, Finset.mem_image]
+  constructor
+  · rintro ⟨w, hw, rfl⟩
+    obtain ⟨hm, hg, h1, h2, hr⟩ := (mem_integralFixedEdgeWords_iff v w).mp hw
+    exact ⟨w, hm, hg, h1, h2, colorReturnPoint_follows w hr⟩
+  · rintro ⟨w, hm, hg, h1, h2, hr⟩
+    have he : ∃ y : Point, coloredFollows w y y := ⟨x, hr⟩
+    have hn : w ≠ [] := by
+      intro h
+      simp [h] at h1
+    exact ⟨w, (mem_integralFixedEdgeWords_iff v w).mpr ⟨hm, hg, h1, h2, he⟩,
+      colored_return_unique w _ x hn (colorReturnPoint_follows w he) hr⟩
+
+theorem integralFixedEdgePoints_card (v : List CarryColor) :
+    (integralFixedEdgePoints v).card = (integralFixedEdgeWords v).card := by
+  classical
+  unfold integralFixedEdgePoints
+  apply Finset.card_image_iff.mpr
+  intro w hw z hz h
+  obtain ⟨hmw, _, _, _, hrw⟩ := (mem_integralFixedEdgeWords_iff v w).mp hw
+  obtain ⟨hmz, _, _, _, hrz⟩ := (mem_integralFixedEdgeWords_iff v z).mp hz
+  have hm := hmw.trans hmz.symm
+  have hl : w.length = z.length := by
+    simpa [colorBinaryMask] using congrArg List.length hm
+  have hf := colorReturnPoint_follows z hrz
+  rw [← h] at hf
+  exact colored_return_word_unique w z _ hl (colorScale_eq_of_mask_eq w z hm)
+    (colorReturnPoint_follows w hrw) hf
+
+theorem integralFixedEdgePoints_card_zeroResidue (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralFixedEdgePoints v).card =
+      if colorDenom v ∣ colorWeightSum v then
+        (edgeZeroResidueChoices v).card - 2 else 0 := by
+  rw [integralFixedEdgePoints_card]
+  exact integralFixedEdgeWords_card_zeroResidue v hs
+
+#print axioms mem_integralFixedEdgePoints_iff
+#print axioms integralFixedEdgePoints_card
+#print axioms integralFixedEdgePoints_card_zeroResidue
+
 end ColoredCarry

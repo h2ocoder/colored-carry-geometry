@@ -1,5 +1,19 @@
 # Formalization and proof-audit sprint
 
+### 17 December — endpoint subtraction verified; fixed-edge point correspondence candidate
+
+Actual [job 154717387908](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50170623317/job/154717387908) raw logs confirm checkout `a568de1fe428d880566cae00be7889b262a26205`, 1,222 successful build jobs and 2,041 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. **V at this exact commit**: mem_edgeZeroResidueChoices_iff, edgeZeroResidueChoices_endpoints, edgeZeroResidueChoices_eq_insert, edgeProperResidueChoices_card, integralFixedEdgeWords_card_zeroResidue (all three allowed axioms), and edgeBool_eq_replicate_of_absent (propext). The +11 includes auxiliaries. The subsequent head `032151491d640287215f5f8773522854e0ea32ed` differs only in the two audit documents and has no separate push workflow. No CI status inferred for new source.
+
+New source in this commit appends three candidate theorems to Entropy.lean; C until exact push build and audit logs pass. Proof source is cor:count, using the established interior point correspondence pattern.
+
+| Exact statement (namespace ColoredCarry) | Proof source / dependencies | Status |
+|---|---|---|
+| `x ∈ integralFixedEdgePoints v ↔ ∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧ CarryColor.omegaSq ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ coloredFollows w x x` | finite image, mem_integralFixedEdgeWords_iff, colorReturnPoint_follows, colored_return_unique | C: mem_integralFixedEdgePoints_iff |
+| `(integralFixedEdgePoints v).card = (integralFixedEdgeWords v).card` | finite image injectivity, equal mask implies equal length/scale, colored_return_word_unique | C: integralFixedEdgePoints_card |
+| `0 < colorMaskCount (colorBinaryMask v) → (integralFixedEdgePoints v).card = if colorDenom v ∣ colorWeightSum v then (edgeZeroResidueChoices v).card - 2 else 0` | preceding cardinality equality and verified integralFixedEdgeWords_card_zeroResidue | C: integralFixedEdgePoints_card_zeroResidue |
+
+Full two-color support guarantees nonempty words, required for unique returning point (empty word returns at every point). Fixed mask is essential to the stated injectivity argument. The positive odd count ensures distinct endpoints; s=0 invalidates the two-endpoint additive identity. This remains a fixed-edge count in terms of Boolean residue choices, not yet the indexed subset sum, all three edges, real relative interior or primitive cycles. No changes to earlier premises or statements. Re-read root (48 imports), Entropy, status, backlog, inventory and manuscript cor:count/thm:triangle (blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; thm:product and critical-dimension labels intact). Retrieved and screened 15 modules (HeightOperator, Overlap, Shear, PrimeCuts, CarryFrequency, WindowDivisors, MixedDigits, ShellCrossing, TraceRecovery, Transition, ResonantClosure, PrefixGap, RotationGap, OrbitFingerprint, RuleQueries); no obvious source admission tokens detected outside excluded comment/print lines, not a semantic audit or assertion of new coverage. Local Lean/lake absent and direct GitHub DNS failed in this run. No independent replay, full corpus audit or manuscript compilation performed. Discovery paused; main and manuscript untouched.
+
 ### 17 December — residue-family count verified; endpoint subtraction candidate
 
 Candidate source commit [`a568de1fe428d880566cae00be7889b262a26205`](https://github.com/h2ocoder/colored-carry-geometry/commit/a568de1fe428d880566cae00be7889b262a26205), exact push [CI job 154717387908](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50170623317/job/154717387908): in progress at lookup; raw logs 404 BlobNotFound. All six candidates remain C. The source comparison shows 132 appended Entropy lines and audit-document additions only; no deletions.
