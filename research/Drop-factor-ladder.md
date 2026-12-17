@@ -28,7 +28,7 @@ products of exactly two distinct primes.
   Even allowing different clocks cannot lower the minimum 55.
 * Restrict the initial cofactor to a prime power $a=\ell^e$ with $e\ge1$.
   Every nonempty such list is attainable for some odd prime $\ell$
-  **if and only if** $8\nmid e$. One can prescribe the prime's
+  **if and only if** $4\nmid e$. One can prescribe the prime's
   index modulo any fixed integer. Alternatively one may hold
   the prime fixed and vary the exponent as in §2.
 * For arbitrarily many consecutive 55-operation drops the
@@ -101,14 +101,23 @@ $$
 $$
 Indeed odd squares are 1 modulo 8, and
 $v_2(5^{2^i}-1)=i+2$ by successive squaring. Powers of $5^e$
-therefore already exhaust that subgroup. So if $8\nmid e$
-there is an odd root of the required initial residue. Choose
+therefore already exhaust that subgroup. The required initial
+residue is 9 modulo 16. It is 1 modulo 8 and not 1 modulo 16.
+So if $4\nmid e$, meaning $e$ odd or $v=1$, there is an odd
+root of the required initial residue. Choose
 $\ell$ prime in that class. One may even prescribe the residue
 of its index, by the [joint occurrence theorem](Drop-prime-boxes.md).
-For $8\mid e$, **every** odd $\ell$ gives $a\equiv1\bmod16$.
+For $4\mid e$, **every** odd $\ell$ gives $a\equiv1\bmod16$.
 Then $83a\equiv3\bmod16$ drops by the word 1100 to
 $(9\cdot83a+5)/16$, which is never divisible by 83. This
 obstruction is independent of the count or the other path.
+
+*Corrected 17 December 2026.* An earlier version stated the
+criterion as $8\nmid e$. The image of the $e$th power map for
+$v=2$ is already $1\bmod16$, which misses the required class.
+With one matched drop of 55 operations, explicit primes $\ell$
+exist for $e=1,2,3,6,10$ and no odd root exists for $e=4,8,12$.
+See [the sign mirror](Sign-mirror.md) §5.
 
 **Hold the bases fixed instead.** If $g\equiv17\bmod32$,
 its powers run through all residues $1\bmod16$ modulo $2^N$,

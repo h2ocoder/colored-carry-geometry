@@ -390,7 +390,8 @@ or a long single-line example with prescribed convergent counts.
 * [All counts for 23 and 83](Drop-factor-ladder.md). Any finite
   list of odd counts at least 21 occurs, even starting with a
   variable prime power cofactor of fixed positive exponent $e$
-  iff $8\nmid e$. [Minima](Drop-factor-pairs.md) and
+  iff $4\nmid e$ (corrected 17 December 2026 from $8\nmid e$).
+  [Minima](Drop-factor-pairs.md) and
   [bounds](Drop-factor-bound.md) include the earlier $29\to109$
   at 52 operations and $49\to17$ at 42. Run all six Python
   checkers matching `experiments/drop_factor_*.py`.

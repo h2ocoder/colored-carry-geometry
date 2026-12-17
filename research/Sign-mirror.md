@@ -375,11 +375,11 @@ an odd prime:
 * $3x-1$: attainable for some $\ell$ **iff $e$ is odd** (proved). Even
   $e$ gives $23a\equiv3\bmod4$. Odd powers permute odd residues.
 * $3x+1$: the same argument gives **iff $4\nmid e$**. The ladder note
-  and the inventory say $8\nmid e$. But $\ell^4\equiv1\bmod16$ for
-  every odd $\ell$, and then $83a\equiv3\bmod16$ drops by 1100 to
-  $(9\cdot83a+5)/16$. The checker confirms this for $e=4,8,12$ and all
-  odd primes $\ell<2000$. The stated criterion appears to be wrong at
-  $e\equiv4\bmod8$.
+  and the inventory originally said $8\nmid e$. But
+  $\ell^4\equiv1\bmod16$ for every odd $\ell$, and then
+  $83a\equiv3\bmod16$ drops by 1100 to $(9\cdot83a+5)/16$. The checker
+  confirms this for $e=4,8,12$ and all odd primes $\ell<2000$. Both
+  notes were corrected to $4\nmid e$ on 17 December 2026.
 * A pure power $a=23^e$ never works for $3x+1$. For $3x-1$ it
   **does** (proved): the three templates at $s=21$ need
   $e\equiv7308679$, $1862763503$ or $1726448623\pmod{2^{31}}$.
@@ -423,7 +423,7 @@ an odd prime:
 | Independent clocks | 55 optimal | 55 optimal | mirrors exactly | same two-logarithm gap |
 | $(29,109)$ at 52 | holds | holds, $a=1221083701$ | mirrors exactly | same |
 | Every finite list, $s\ge21$ | holds | holds | mirrors exactly | same |
-| Prime-power exponent | stated as $8\nmid e$; argument gives $4\nmid e$ | $e$ odd | changes | residues of $a$ negated |
+| Prime-power exponent | $4\nmid e$ (repo corrected from $8\nmid e$) | $e$ odd | changes | residues of $a$ negated |
 | Pure cofactor $23^e$ | never | exponent classes modulo $2^{31}$ | breaks | $23^e\equiv7\bmod16$ is the mirrored class |
 | Gap-preserving line | $3+20t$, $5+32t$, gap $11+75t$ | $17+20t$, $27+32t$, gap $64+75t$ | changes | classes negated |
 | Congruence modulo 4 | necessary | necessary | mirrors exactly | classes of $a$ exchanged |
