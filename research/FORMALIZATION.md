@@ -335,18 +335,31 @@ Empty word excluded: D=0, C=0, so every rational coordinate pair solves the clos
 
 Prior rational candidate checkpoint 16830e9b55c25bc06f8aae8526a783a70895e64a: actual checkout and build/axiom log checked (1219 jobs, 1851 declarations, +12 declarations rather than 12 research theorems). Comparison to starting head 7ea8a749cfd61be4fc68a96f64852cef3ef3f33f shows only STATUS and FORMALIZATION Markdown changes. Manuscript thm:triangle, root imports, Entropy and Rational sources re-read; manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 unchanged. Local lean/lake absent and git ls-remote failed DNS in this run; no local compilation.
 
-New [candidate c81d047170383a0dc5e11462f055686e34feea7f](https://github.com/h2ocoder/colored-carry-geometry/commit/c81d047170383a0dc5e11462f055686e34feea7f) in root-imported Rational.lean; [actual CI](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49937826186/job/153917805128) in_progress; not verified, retrieve actual logs before further Lean edits.
+New [candidate c81d047170383a0dc5e11462f055686e34feea7f](https://github.com/h2ocoder/colored-carry-geometry/commit/c81d047170383a0dc5e11462f055686e34feea7f) in root-imported Rational.lean; [actual CI](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49937826186/job/153917805128) **VERIFIED** at this exact source commit: actual checkout and logs retrieved; 1,219 build jobs and 1,864 declarations audited under ColoredCarry within propext, Classical.choice, Quot.sound. All four named declarations print only these axioms. Lint and independent rechecker skipped.
 
 Let H=colorWeightSum w, D=colorDenom w, A/B/G the three recursive masses, and define lambda(c)=colorMass c w / H in ℚ. All four statements below assume s=colorOddCount w>0, exactly as manuscript thm:triangle, with H>0 and D≠0; no D>0 restriction.
 
 | Exact claim | Source, dependencies and status |
 |---|---|
-| For each c, 0≤lambda(c) | C: ColoredCarry.colorBarycentric_nonneg; thm:triangle proof, colorMass_nonneg, colorWeightSum_pos, div_nonneg. |
-| For each c, lambda(c)=0 iff c does not occur in w | C: ColoredCarry.colorBarycentric_zero_iff; colorMass_zero_iff, H>0 and rational cancellation. In particular this applies to each of the three nonzero colors. |
-| lambda(one)+lambda(omega)+lambda(omegaSq)=1 | C: ColoredCarry.colorBarycentric_total; colorMass_total, H>0, division distributivity. |
-| q(w)=((lambda(one)−lambda(omegaSq))H/D,(lambda(omega)−lambda(omegaSq))H/D) | C: ColoredCarry.coloredRationalCandidate_barycentric; colorCarry_partition, colorDenom_ne_zero, positive H, field algebra. Exact coordinate convex combination of (H/D,0),(0,H/D),(−H/D,−H/D). |
+| For each c, 0≤lambda(c) | V (c81d047): ColoredCarry.colorBarycentric_nonneg; thm:triangle proof, colorMass_nonneg, colorWeightSum_pos, div_nonneg. |
+| For each c, lambda(c)=0 iff c does not occur in w | V (c81d047): ColoredCarry.colorBarycentric_zero_iff; colorMass_zero_iff, H>0 and rational cancellation. In particular this applies to each of the three nonzero colors. |
+| lambda(one)+lambda(omega)+lambda(omegaSq)=1 | V (c81d047): ColoredCarry.colorBarycentric_total; colorMass_total, H>0, division distributivity. |
+| q(w)=((lambda(one)−lambda(omegaSq))H/D,(lambda(omega)−lambda(omegaSq))H/D) | V (c81d047): ColoredCarry.coloredRationalCandidate_barycentric; colorCarry_partition, colorDenom_ne_zero, positive H, field algebra. Exact coordinate convex combination of (H/D,0),(0,H/D),(−H/D,−H/D). |
 
-Scope: excludes s=0 because H=0 and the triangle degenerates, even for nonempty all-even words. The affine coefficients are not restricted by the sign of D. Remaining P: identify recursive masses with indexed weights h_i, explicit affine independence and real convex hull/relative interior/vertex equivalences, exact enumeration (including free S3 action), full p-adic and analytic bridges. These candidates are algebraic components of the face theorem, not its full topological formalization. No manuscript or main edits; discovery paused.
+Scope: excludes s=0 because H=0 and the triangle degenerates, even for nonempty all-even words. The affine coefficients are not restricted by the sign of D. Remaining P: identify recursive masses with indexed weights h_i, explicit affine independence and real convex hull/relative interior/vertex equivalences, exact enumeration (including free S3 action), full p-adic and analytic bridges. These verified declarations are algebraic components of the face theorem, not its full topological formalization. No manuscript or main edits; discovery paused.
+
+### 16 December 2026 — uniqueness and strict support of rational affine coordinates
+
+Re-read actual [job 153917805128](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49937826186/job/153917805128) at c81d047170383a0dc5e11462f055686e34feea7f: exact checkout, 1,219 successful build jobs, 1,864 audited declarations (+13, not 13 separate research claims); all four barycentric names passed within the standard allowlist. The compare to starting head 2dd2cdb0f7a53fbec9d15b4c73f5d4fe9c856213 lists only FORMALIZATION.md and STATUS.md changes. Manuscript thm:triangle and cor:count, root imports, Rational, Entropy, Symbolic and ParityCoding sources re-read, as well as the backlog/status. Manuscript blob remains 6a5dda3983e111a7a380df35ef5b1765ce3db3e9. Local lean/lake absent; direct git ls-remote failed DNS.
+
+New [candidate f3444f348fba9e6bfe2304df4627712d6410b9e9](https://github.com/h2ocoder/colored-carry-geometry/commit/f3444f348fba9e6bfe2304df4627712d6410b9e9) in Rational.lean with a Linarith import. [Actual job 153950791195](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49947506044/job/153950791195) in_progress at check; raw log download returned 404 BlobNotFound while running. Neither new theorem is verified. Let H=colorWeightSum w, D=colorDenom w, s=colorOddCount w>0, R=H/D in Q, q=coloredRationalCandidate w, and lambda(c)=colorBarycentric c w.
+
+| Exact statement | Source, dependencies, status |
+|---|---|
+| For each color c, lambda(c)>0 iff c occurs in w | C: ColoredCarry.colorBarycentric_pos_iff; thm:triangle face proof, colorBarycentric_zero_iff, colorBarycentric_nonneg, order trichotomy. Face interpretation only for the three nonzero colors. |
+| For arbitrary rational a,b,g with a+b+g=1 and q=((a-g)R,(b-g)R), necessarily (a,b,g)=(lambda(one),lambda(omega),lambda(omegaSq)) | C: ColoredCarry.coloredRationalCandidate_barycentric_unique; thm:triangle, colorWeightSum_pos, colorDenom_ne_zero, coloredRationalCandidate_barycentric, colorBarycentric_total, nonzero scale cancellation and linear arithmetic. No positivity hypothesis on proposed coefficients, no D>0 restriction. |
+
+These formalize the algebraic uniqueness and support step of the existing face classification, not yet real convex hull, relative interior or vertex equivalences. For s=0, H=0, so the three vertices coincide and affine coordinates are not unique. Explicit indexed weights, real convex/face bridges, exact enumeration and analytic/p-adic consequences remain P or E as appropriate. No new discovery, no manuscript or main edit. Check actual candidate CI before any further Lean edits.
 
 ## Claim/dependency audit: first batch
 
