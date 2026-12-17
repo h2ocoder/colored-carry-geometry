@@ -1349,4 +1349,56 @@ theorem colorOrbit_mem_invariants (w v : List CarryColor)
 #print axioms colorOrbit_eq_of_mem
 #print axioms colorOrbit_mem_invariants
 
+
+/-! Counting the disjoint orbit classes of a finite relabeling-closed
+family. The complete fixed-mask family still needs an enumeration bridge. -/
+
+/-- The fiber of the orbit map over a member's orbit is exactly that orbit,
+provided the finite family contains every relabeling of each member. -/
+theorem colorOrbit_filter_eq (S : Finset (List CarryColor))
+    (hclosed : ∀ w ∈ S, colorOrbit w ⊆ S)
+    (w : List CarryColor) (hw : w ∈ S) :
+    S.filter (fun v => colorOrbit v = colorOrbit w) = colorOrbit w := by
+  classical
+  ext v
+  rw [Finset.mem_filter]
+  constructor
+  · rintro ⟨_, hv⟩
+    rw [← hv]
+    exact colorOrbit_self_mem v
+  · intro hv
+    exact ⟨hclosed w hw hv, colorOrbit_eq_of_mem w v hv⟩
+
+/-- Each class has six elements, so the family cardinality is six times
+the number of distinct orbits. Full nonzero support is essential. -/
+theorem colorOrbit_family_card (S : Finset (List CarryColor))
+    (hclosed : ∀ w ∈ S, colorOrbit w ⊆ S)
+    (hs : ∀ w ∈ S, ∀ c : CarryColor, c ≠ .zero → c ∈ w) :
+    S.card = 6 * (S.image colorOrbit).card := by
+  classical
+  have hf : ∀ O ∈ S.image colorOrbit,
+      (S.filter (fun v => colorOrbit v = O)).card = 6 := by
+    intro O hO
+    obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hO
+    rw [colorOrbit_filter_eq S hclosed w hw]
+    exact colorMap_orbit_card w (hs w hw)
+  calc
+    S.card = (S.image colorOrbit).sum
+        (fun O => (S.filter (fun v => colorOrbit v = O)).card) :=
+      Finset.card_eq_sum_card_fiberwise
+        (fun w hw => Finset.mem_image.mpr ⟨w, hw, rfl⟩)
+    _ = (S.image colorOrbit).sum (fun _ => (6 : ℕ)) :=
+      Finset.sum_congr rfl hf
+    _ = 6 * (S.image colorOrbit).card := by simp [Nat.mul_comm]
+
+theorem colorOrbit_family_six_dvd (S : Finset (List CarryColor))
+    (hclosed : ∀ w ∈ S, colorOrbit w ⊆ S)
+    (hs : ∀ w ∈ S, ∀ c : CarryColor, c ≠ .zero → c ∈ w) :
+    6 ∣ S.card :=
+  ⟨(S.image colorOrbit).card, colorOrbit_family_card S hclosed hs⟩
+
+#print axioms colorOrbit_filter_eq
+#print axioms colorOrbit_family_card
+#print axioms colorOrbit_family_six_dvd
+
 end ColoredCarry
