@@ -531,6 +531,22 @@ New candidate [c7e9a1540b22d92dfc0fcea495af51a027ee7527](https://github.com/h2oc
 
 This is a generic finite family theorem, not yet the complete fixed-mask integral interior count: construct the finite family of all matching marked words, prove its exact membership characterization and closure by colorOrbit_mem_invariants, and identify it with the manuscript's interior candidates (including geometric/real bridge). Full support is indispensable: the singleton all-zero family is closed but its cardinality is one. Arbitrarily deleting relabelings from a fully supported family would violate closure. Edge subset count and analytic bridges remain unformalized. Read STATUS/Backlog/inventory, root imports, Entropy, Symbolic, and manuscript cor:count (unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9). Full module rescan and corpus audit not completed; no independent local replay or manuscript compilation claimed. Main and manuscript untouched; no discovery work. Verify exact CI before any further mathematics.
 
+
+### 17 December — finite family cardinality verified; complete fixed-mask family candidates
+
+Actual [job 154371973271](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50072655961/job/154371973271) for exact checkout `c7e9a1540b22d92dfc0fcea495af51a027ee7527` passed: 1,222 successful build jobs, 1,918 declarations under ColoredCarry audited within [propext, Classical.choice, Quot.sound]. All three printed declarations colorOrbit_filter_eq, colorOrbit_family_card, colorOrbit_family_six_dvd depend only on these axioms; the preceding three entries are V at this exact commit. Test and lint steps skipped; no independent local kernel replay claimed. Comparison to starting head 0466e043d6108632e8cb9a627f96dd103f714093 shows only research/FORMALIZATION.md and research/STATUS.md changed.
+
+New candidate [d9b25054c17bf3feb837c6cbdf75bf64804402f3](https://github.com/h2ocoder/colored-carry-geometry/commit/d9b25054c17bf3feb837c6cbdf75bf64804402f3), [exact push job 154412596772](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50084175245/job/154412596772) queued, raw log retrieval 404 BlobNotFound. No new verification claimed. Define W(n) recursively by prepending all four colors to every length-(n−1) word, with W(0)={[]}. Define I(b) by filtering W(length b) for binary mask b, full nonzero support and an integral return. The filter is noncomputable (classical decidability); it is an exact finite set, not an executable enumerator.
+
+| Exact statement | Proof source / dependencies | Status / declaration |
+|---|---|---|
+| For n∈ℕ and colored list w, w∈W(n) iff length w=n | cor:count finite marked-word universe; induction on n, Finset.mem_biUnion, Finset.mem_image | C: ColoredCarry.mem_colorWordsOfLength_iff |
+| For any binary list b and colored list w, w∈I(b) iff colorBinaryMask w=b, every nonzero color occurs in w, and ∃x:Point, coloredFollows w x x | cor:count; previous enumeration lemma, mask length preservation, Finset.mem_filter | C: ColoredCarry.mem_integralInteriorWords_iff |
+| For w∈I(b), O(w)⊆I(b) | previous characterization and colorOrbit_mem_invariants | C: ColoredCarry.integralInteriorWords_closed |
+| For every binary list b, 6 divides card I(b) | previous two lemmas, verified colorOrbit_family_six_dvd | C: ColoredCarry.integralInteriorWords_six_dvd |
+
+No extra hypotheses on b (empty or short masks give no fully supported words). The family counts marked words, not primitive cycles; no quotient by cyclic rotations. Full support is not dispensable (all-zero singleton). Real geometric interior correspondence and point-count bijection still require explicit audit/formalization; exact edge subset cardinality and analytic bridges remain outstanding. Re-read STATUS, Backlog, inventory, 48 root imports, Entropy, Symbolic, and manuscript cor:count from blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; full module rescan and corpus audit incomplete. Local lean/lake unavailable. Main and manuscript untouched; no discovery research. Check exact candidate CI first next run.
+
 ## Claim/dependency audit: first batch
 
 Status codes: V = module checked at the verified checkpoint (only the named
