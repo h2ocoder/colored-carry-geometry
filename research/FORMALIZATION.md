@@ -1,5 +1,23 @@
 # Formalization and proof-audit sprint
 
+### 17 December — fixed-edge encoding verified; support and return criteria candidate
+
+Actual [job 154587835997](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50133800200/job/154587835997) raw logs show checkout `dd86063abe352ec45bc99146899db8612813bbf1`, 1,222 successful build jobs and root axiom audit of 2,006 declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. **V at this exact commit** for colorMaskCount_binary, colorEdgeChoices_length, colorEdgeWord_no_omegaSq and colorEdgeWord_roundtrip (propext), colorEdgeWord_mask (no axioms), colorEdgeChoices_roundtrip (all three allowed axioms). This supersedes the pending labels in the preceding chronological entry; +49 includes generated definitions/auxiliaries, not 49 research claims. Independent nanoda replay, lint and standalone tests not performed. Comparison to starting head 6da0ab40cd779eaa9262c3354af7ee3b23c2e4cc showed only FORMALIZATION and STATUS changes.
+
+New [source a18b073286b584a5f007077f3a0a56c1e74386f6](https://github.com/h2ocoder/colored-carry-geometry/commit/a18b073286b584a5f007077f3a0a56c1e74386f6) appends four candidates to Entropy.lean, preserving all prior statements. [Exact source job 154634805080](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50147167564/job/154634805080) queued at lookup; no build/audit verification yet. All four remain C. Comparison to starting head reports only 53 appended lines in Entropy.lean. Main and manuscript not modified; discovery remains paused.
+
+| Exact statement (Lean names in ColoredCarry) | Proof source / dependencies | Status |
+|---|---|---|
+| `true ∈ colorEdgeChoices w ↔ CarryColor.one ∈ w` | encoder recursion and constructor induction | C: colorEdgeChoices_true_mem |
+| `CarryColor.omegaSq ∉ w → (false ∈ colorEdgeChoices w ↔ CarryColor.omega ∈ w)` | encoder recursion and constructor induction; absent-color premise excludes loss of omegaSq | C: colorEdgeChoices_false_mem |
+| `t.length = colorMaskCount b → ((CarryColor.one ∈ colorEdgeWord b t ∧ CarryColor.omega ∈ colorEdgeWord b t) ↔ true ∈ t ∧ false ∈ t)` | verified inverse, decoder absence, preceding membership lemmas; manuscript cor:count | C: colorEdgeWord_proper_iff |
+| `(∃ x : Point, coloredFollows (colorEdgeWord (colorBinaryMask v) t) x x) ↔ (colorDenom v ∣ colorMass .one (colorEdgeWord (colorBinaryMask v) t) ∧ colorDenom v ∣ colorWeightSum v)` | colored_edge_return_iff, colorMass_zero_iff, decoder mask and absence, fixed-mask H/D invariance | C: colorEdgeWord_return_iff |
+
+The return criterion holds even for a total decoder with malformed choice length; the proper-subset equivalence needs exact length (e.g. b=[] and t=[true,false] is a counterexample without it). False-choice membership needs absent omegaSq (w=[omegaSq] is a counterexample). Positive odd count is still necessary for excluding two distinct monochromatic endpoints in the finite count. Residue-filter cardinality, selected indexed weight sum, transport to other edges, geometric point correspondence and analytic bridges remain open. No claim that arbitrary affine triangle points return, or that marked words count primitive cycles.
+
+Re-read STATUS, Backlog, FORMALIZATION, 48 root imports, Entropy source and relevant Rational and Symbolic declarations, manuscript cor:count from blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9. Attempted whole-root module retrieval exceeded the tool call limit; no completed source rescan or corpus claim audit, local Lean build, independent replay or manuscript compilation claimed. Critical dimension and complementary product untouched. Check exact candidate CI before any further Lean changes; repair failures first.
+
+
 ### 17 December — affine face criteria verified; fixed-edge subset encoding candidate
 
 Actual [job 154548776879](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50122695072/job/154548776879) raw logs confirm checkout `9880030f62cdefbb297e7191beb44bb70af6d14b`, 1,222 successful build jobs, successful root axiom audit of 1,957 declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. **V at this exact commit** for colorDenom_eq_of_mask_eq and colorWeightSum_eq_of_mask_eq (propext, Quot.sound), colored_return_mass_coordinates, colored_return_full_support_iff_strict and mem_integralInteriorPoints_iff_strict (all three permitted axioms). This supersedes the pending labels in the preceding entry; +16 includes definitions/auxiliaries, not 16 independent claims. Independent nanoda replay, lint and standalone tests skipped. Comparison to starting head 82bfb28a7ef4f5c79570c76c893c93fe478c6033 showed only FORMALIZATION and STATUS changes.
