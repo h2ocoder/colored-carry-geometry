@@ -425,3 +425,144 @@ or a long single-line example with prescribed convergent counts.
   nonzero edge directions constrain the scaled offset discrepancy.
   The free-size arguments do not address the shrinking cycle
   return interval. No cycle exclusion is claimed.
+
+## December 16 · Successor steps after the main merge
+
+* [Full polynomial](Successor-steps.md). The displacements at
+  22, 166 and 15766 coincide. This is a complete list for
+  twice a prime with prime index, using an explicit prime bound
+  and an exact sieve. Unrestricted completeness is verified
+  only through successor 2,000,000,000.
+* [First drops](Successor-phase.md). For the edge from $2x$
+  to $2x+1$, alignment before a drop makes the two paths from
+  $x$ and $2x+1$ identical one step apart. An exact parity
+  test gives $12.522\%<d<12.534\%$ for proportional landings
+  among odd $x$. Late alignments matter. No prime conditioning.
+* [Widths](Successor-width.md) and [rank loss](Successor-rank-loss.md).
+  The fixed-window valuation estimate allows unbounded halving
+  counts. At most three states in any fixed sufficiently large-valued
+  odd window coprime to six can have $R(z)\le z^{0.9}$, sharply.
+  There is no effective threshold or uniformity in window length.
+* [Contractions](Successor-ranks.md), [ties](Successor-equality.md),
+  [leaf edits](Successor-edits.md) and [Eisenstein patterns](Successor-lattice.md)
+  distinguish different kinds of agreement.
+* **Next target.** In (3) of the polynomial note, classify composite
+  indices $r$ compatible with both the tree identity and the numerical
+  gap. For the cycle problem, test whether a return forces a fourth
+  large rank loss at bounded separation. No such forcing is known.
+
+## December 16 · Testing the fourth rank loss
+
+* [Arbitrary gaps](Rank-loss-spacing.md). The fixed-window proof
+  checks out. A new valuation bound at any fixed number of widely
+  separated positions charges only the initial log size plus
+  $d\log(3/2)$ and a lower-order error for $d$ odd steps.
+  From a sufficiently large minimum the fourth $R(z)\le z^{0.9}$
+  takes more than $0.767\log m$ forward odd steps even uncapped.
+  Four consecutive marks occur at 141 digits in a finite open path.
+* [Exteriors](Rank-loss-exteriors.md). The five-prime polynomial
+  construction can retain high ranks at every exposed odd integer.
+  A third CRT modulus tests a slot before choosing the representative.
+  [Bounded rational excursions](Rank-rational-balanced.md) can avoid
+  the required prime powers at any fixed set of primes.
+  [Linear-period rational returns](Successor-balanced.md) can be
+  exponentially close with full denominator and high ranks in every
+  numerator. None is an integer cycle.
+* **Gap and next target.** No lower bound on marks follows here.
+  For a return word with raw offset $C$ and denominator
+  $2^N-3^s$, study simultaneous cancellation at primes dividing
+  that specific denominator, particularly when their orders vary
+  with the counts. Any fixed set of local tests leaves this free.
+
+## December 16 · Cancellation at the actual return denominator
+
+* [Two-sided phase bound](Denominator-phase.md). A primitive integer
+  return needs at least $1.52\sqrt s-O(\log s)$ mismatched windows
+  on average over the inverse shifts, or $1.78\sqrt s-O_A(\log s)$
+  at fixed exponent cap. [Changing blocks](Successor-cancellation.md)
+  gives a separate range test even with unequal counts.
+  [Block boundaries](Rank-cyclotomic-converse.md#5-each-block-determines-both-integer-boundaries)
+  are uniquely decoded in an equal-count tiling. Section 6 allows
+  overlapping incoming arcs of positive drift.
+* [23 and 83](Denominator-83.md). Exactly 83 rational cycles at
+  mean $12/7$ have denominator dividing 1909, counting all least
+  periods. Every one retains 83. The equality is unique even for
+  arbitrary divisors through $D^{2/3}$. This post hoc statistic
+  gives no prime-index mechanism.
+* [One swap](Denominator-switch.md) changes 2,596,328 denominator
+  bits to 47,203,839 with the same integer exterior and real error
+  below $2^{-116}$. [Intermediate levels](Rank-cyclotomic-mask.md)
+  can all cancel. [Prescribed divisors](Rank-packet.md) can coexist
+  with high ranks and marked residues. All are rational examples.
+* **Gap and next target.** Dense mismatches remain uncontrolled.
+  At a high phase level, combine the two actual odd residues from
+  the neighboring mismatch gaps, keeping their signs and offsets.
+  Test whether simultaneous agreement forces a repeated integer
+  boundary even when neither gap alone determines its endpoints.
+
+## December 16 · Joining the signed gaps
+
+* [Many-gap theorem](Gaps-many.md). For any sequence of primitive
+  integer cycles with $s\to\infty$, the mean inverse-shift mismatch
+  count satisfies $\bar k/\sqrt s\to\infty$, without an exponent
+  cap. At $\bar k=O(\sqrt s)$ a rational return instead needs
+  $\liminf\bar k\log_2 h/N\ge1/2$ for its reduced denominator $h$.
+  The Subspace Theorem proof is ineffective. The nonzero binary
+  cuts in §2 are essential.
+* [Dense mismatches](Gaps-dense.md). For coprime counts each
+  rescaled difference retains the exact denominator. Unit
+  discrepancies and odd exponents give a deterministic signed
+  map. The counting proof tolerates a small positive fraction
+  of errors at controlled drift and peak ratio. On the 15,601-step
+  rational example, [joining residues](Gaps-signed.md) five steps
+  each way excludes 975 positions where separate tests pass.
+* [Pairwise obstruction](Gaps-combinatorial.md). Even all ordinary
+  spacing tests with integer-compatible exteriors permit the
+  square-root scale on rational cycles. [Dense examples](Gaps-obstruction.md)
+  pass both signed and ordinary spacing over polynomially many
+  neighboring phases. The examples are nonintegral.
+* **Next target.** At mixed discrepancies, estimate how many
+  exceptional transitions can be inferred from the signed state
+  and its residues at three. The decoder currently pays for both
+  exponents at each exception. Dense unpredictable changes, large
+  excursions and very small drift still prevent a universal exclusion.
+
+## December 16 · Decoding mixed discrepancies and the size of excursions
+
+* **Start with the [finite excursion theorem](Decode-excursions.md).**
+  For any shift and target sum let $p$ be the fraction of windows
+  missing that sum. In any primitive positive integer cycle,
+  $p\le1/8192$ forces more than $s/8$ odd states above
+  $2^{1/(64p)}m$. No drift, peak or exponent assumption is needed.
+  The [checker](../experiments/decode_excursions.py) reuses both
+  separation certificates and tests 53,474 signed reconstructions.
+  [Global variation](Decode-density.md) gives a complementary limit.
+  At bounded $s\delta$ and the first inverse shift, $p\to0$
+  forces almost all numerators above every fixed power of $s$.
+* [Ternary observations, §5](Decode-ternary.md) resolves the sign
+  ambiguity by the true shift. At $\delta\le1/(\ell+2s)$ the
+  truncated observations recover the full word without exception.
+  An exact initial signed state alone still admits exponentially
+  many open continuations, and separately closed rational rows
+  can have integral signed differences everywhere. A
+  [third row](Decode-neighbors.md) can kill every pairwise option.
+* [Entropy, §§3–6](Decode-entropy.md) and [collisions](Decode-collisions.md)
+  charge ambiguity by the multiplicities of ternary histories.
+  For $0<\delta\le1$ and $h(1+1/(s\delta))=s^{o(1)}$, a positive
+  fraction of heights exceed $3.83m$ for general words and $233m$
+  for the alphabet $\{1,3\}$, asymptotically. The 40-step paired
+  count also forces matches or excursions above $6m$ under its
+  stated hypotheses. All six linked checkers passed.
+* **Gap and next target.** The [many-gap theorem](Gaps-many.md)
+  and the new excursion inequality still permit a long high
+  region. In such a region use three actual shifted rows and
+  the signed identities across both adjacent comparisons.
+  Count simultaneous ternary histories subject to their common
+  exponent word. A contradiction still needs to exclude dense
+  mismatches or show that the required excursions cannot close.
+
+## December 16 · Research inventory and handoff
+
+[Theorem inventory](Research-inventory-2026-12-16.md) · [Verification record](Verification-2026-12-16.md) · [Nine research questions](Research-questions-2026-12-16.md)
+
+The replay at 55292a6f passed 79 Python programs and four C++ programs. The prime-index tree move and the matched drops at 23 and 83 have exact formulas. A general excess of prime-index matches remains unproved. Start with Q1 and Q2 for that question, Q4 for the three-term polynomial or Q8 and Q9 for integer cycles.
