@@ -365,15 +365,29 @@ These formalize the algebraic uniqueness and support step of the existing face c
 
 Read the actual successful [job 153950791195](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49947506044/job/153950791195) at f3444f348fba9e6bfe2304df4627712d6410b9e9 before editing; comparison to starting head b3e4a6afe9f966a10df467d58674e04a55825c35 reports only STATUS and FORMALIZATION changes. Re-read manuscript eq:weights, thm:triangle, cor:count, root imports, Rational, Entropy, Symbolic, Parity, ParityCoding, workflow and audit sources, backlog and status. Local lean/lake absent; direct git ls-remote failed DNS. The full manuscript and research corpus are not independently re-audited in this pass.
 
-New [source candidate 9591b1016240c2fed8aa78149a597633237e73ec](https://github.com/h2ocoder/colored-carry-geometry/commit/9591b1016240c2fed8aa78149a597633237e73ec) adds a list of positional weighted terms to Entropy.lean. [CI job 153983017048](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49957131269/job/153983017048) in progress at check; no new verification claimed. Let L(c,j,w)=colorIndexedTerms c j w, c a color, j a natural offset, w a finite colored word, and i a zero-based position.
+New [source candidate 9591b1016240c2fed8aa78149a597633237e73ec](https://github.com/h2ocoder/colored-carry-geometry/commit/9591b1016240c2fed8aa78149a597633237e73ec) adds a list of positional weighted terms to Entropy.lean. [CI job 153983017048](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49957131269/job/153983017048) completed successfully. Actual raw logs retrieved 16 December 2026 (17 December UTC): checkout exactly 9591b1016240c2fed8aa78149a597633237e73ec; 1219 successful build jobs; 1877 declarations audited under ColoredCarry within propext, Classical.choice, Quot.sound. All three named statements below print only allowed axioms. Lint and independent replay skipped. Let L(c,j,w)=colorIndexedTerms c j w, c a color, j a natural offset, w a finite colored word, and i a zero-based position.
 
 | Exact statement | Source, dependencies, status |
 |---|---|
-| sum L(c,j,w)=2^j colorMass c w | C: ColoredCarry.colorIndexedTerms_sum; manuscript eq:weights, recursive colorMass and colorScale, list sum induction, pow_succ, ring arithmetic. |
-| L(c,j,w)[i]? = w[i]?.map(d ↦ if d=c then 2^(j+i) 3^colorOddCount(w.drop(i+1)) else 0) | C: ColoredCarry.colorIndexedTerms_get; eq:weights, colorScale_eq, list induction and index/drop arithmetic. Out of range gives none. At each odd position j_i the suffix odd count is s-1-i in the manuscript's odd-position numbering. |
-| sum L(c,0,w)=colorMass c w | C: ColoredCarry.colorMass_indexed; preceding sum identity at offset zero. |
+| sum L(c,j,w)=2^j colorMass c w | V (9591b10): ColoredCarry.colorIndexedTerms_sum; manuscript eq:weights, recursive colorMass and colorScale, list sum induction, pow_succ, ring arithmetic. |
+| L(c,j,w)[i]? = w[i]?.map(d ↦ if d=c then 2^(j+i) 3^colorOddCount(w.drop(i+1)) else 0) | V (9591b10): ColoredCarry.colorIndexedTerms_get; eq:weights, colorScale_eq, list induction and index/drop arithmetic. Out of range gives none. At each odd position j_i the suffix odd count is s-1-i in the manuscript's odd-position numbering. |
+| sum L(c,0,w)=colorMass c w | V (9591b10): ColoredCarry.colorMass_indexed; preceding sum identity at offset zero. |
 
 These statements cover all finite words, including the empty word, and all colors; for manuscript partition sums use the three nonzero colors, not the zero symbol. They link the recursive masses to the explicit weights at each word position. The separate conversion from suffix odd count to ordinal among nonzero positions, finite subset enumeration, geometric convex hull and relative interior, and analytic/p-adic bridges are not counted as verified by this batch. Critical dimension and complementary product manuscript statements unchanged. Check actual candidate CI before further Lean edits; repair any failure first.
+
+
+### 16 December 2026 — odd-position ordinal conversion
+
+Verified source checkpoint [9591b1016240c2fed8aa78149a597633237e73ec](https://github.com/h2ocoder/colored-carry-geometry/commit/9591b1016240c2fed8aa78149a597633237e73ec), [actual job 153983017048](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/49957131269/job/153983017048): 1219 build jobs, 1877 audited declarations within the existing allowlist, all three indexed-weight declarations passed. Comparison to starting head 0e3164f5a416e1c84239d17a10a9d8ab11d4e329 shows only two documentation files changed. This declaration count includes generated declarations and is not a research theorem count.
+
+New [candidate dc78528c47d2c2280fd1fc349490ec14afde8294](https://github.com/h2ocoder/colored-carry-geometry/commit/dc78528c47d2c2280fd1fc349490ec14afde8294) adds two theorems in Entropy.lean. Initial workflow lookup returned no run yet; check exact commit's push workflow before another Lean edit. No new verification claimed.
+
+| Exact statement | Source, dependencies, status |
+|---|---|
+| If w[i]? = some d and d ≠ zero, then colorOddCount(w) = colorOddCount(w.take i) + 1 + colorOddCount(w.drop(i+1)) | C: ColoredCarry.colorOddCount_at_nonzero; manuscript eq:weights, induction on word and position, recursive odd count, natural arithmetic. |
+| If w[i]? = some c and c ≠ zero, then L(c,j,w)[i]? = some(2^(j+i) * 3^(colorOddCount(w)-1-colorOddCount(w.take i))) | C: ColoredCarry.colorIndexedTerms_get_ordinal; preceding identity, colorIndexedTerms_get, natural arithmetic. At j=0 this is the manuscript h_r with r the number of preceding nonzero symbols. |
+
+The nonzero-occurrence hypothesis is essential for the extra unit in the count decomposition; e.g. w=[zero] has total odd count zero, not one. Out-of-range positions do not satisfy the occurrence premise. No condition on the closing denominator is introduced. This is the ordinal exponent identity, not a proof of the full subset-count bijection. Real convex face equivalences, finite subset enumeration, residue coding, and analytic/p-adic bridges remain outstanding. Re-read the relevant manuscript section, root imports and relevant modules; full corpus re-audit incomplete. Local lean/lake absent; direct git DNS failed. Main and manuscript unchanged; no discovery work.
 
 ## Claim/dependency audit: first batch
 
