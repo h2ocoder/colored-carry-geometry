@@ -493,6 +493,14 @@ Actual [job 154217122697](https://github.com/h2ocoder/colored-carry-geometry/act
 
 Re-read root imports (48), Entropy, fetched Symbolic, STATUS/Backlog/inventory and manuscript cor:count (unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9). Full source rescan and corpus audit not completed; local Lean/lake absent and GitHub DNS did not resolve. No new theorem work until repair passes. Remaining exact global orbit partition, edge subset count, real geometry and analytic bridges as above. Main, manuscript and discovery untouched.
 
+### 17 December — second binary-mask CI repair, exact audit pending
+
+[Actual repair job 154254455183](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50038563352/job/154254455183) for `1a76b53b4ebebd39deb4c079d17ff992fe52ba76` failed at Entropy.lean:1230:4. In the positive case c=zero, simp [hc, hec] rewrote c before using hec and left precisely e CarryColor.zero = CarryColor.zero, already the hypothesis he. Compiler recovery printed sorryAx for colorBinaryMask_map_equiv, not an explicit admission. The three other candidate declarations (mem_colorPerms_iff, colorPerms_card, colorMap_orbit_card) printed only allowed axioms, but build failed and root axiom audit was skipped; all four remain candidates.
+
+[Proof-only repair 2875565](https://github.com/h2ocoder/colored-carry-geometry/commit/2875565d9f239f074fb2d57314f56bbebc11414e) replaces the positive case by simp [hc, he]. No changes to statements, premises, imports or the other three proofs. [Exact source job 154293897298](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50050056986/job/154293897298) in progress at check; raw logs returned 404 BlobNotFound. Last verified exact source 4dd12ee7ce734c063591d7842bf2ac2c0409942c: [actual logs re-read](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50016455279/job/154178713554), 1219 build jobs and 1902 declarations within propext, Classical.choice, Quot.sound. Independent kernel replay, lint and tests not established.
+
+Re-read STATUS, Backlog, inventory, 48 root imports, Entropy and Symbolic, and manuscript cor:count (unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9). Full module rescan and corpus proof audit incomplete. Next check exact source CI first; no new theorem work before successful build and root audit. Global orbit partition/divisibility, edge subset bijection, real geometry and analytic bridges remain open. Main and manuscript unchanged; discovery paused.
+
 ## Claim/dependency audit: first batch
 
 Status codes: V = module checked at the verified checkpoint (only the named
