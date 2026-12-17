@@ -4,6 +4,11 @@ Updated December 2026. Work on `research/su3-weight-lattice` only. The main bran
 
 ## Formalization and audit mode (16 December 2026)
 
+### 17 December — six-element orbits verified; orbit-class candidates
+
+[2875565d9f239f074fb2d57314f56bbebc11414e](https://github.com/h2ocoder/colored-carry-geometry/commit/2875565d9f239f074fb2d57314f56bbebc11414e) passed [actual job 154293897298](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50050056986/job/154293897298): exact checkout, 1222 build jobs and 1909 audited declarations within propext, Classical.choice, Quot.sound. All four mask/permutation/orbit cardinality declarations passed. [Candidate c808be6](https://github.com/h2ocoder/colored-carry-geometry/commit/c808be619941f6a9952a5415dc009bad049b8544) adds five finite orbit-class lemmas (identity, composition subset, inverse equality, membership equality, invariance of binary itinerary/support/integral return). [Exact candidate job 154330950083](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50060848099/job/154330950083) in progress, raw logs 404 BlobNotFound. No verification claimed. Global counting, edge bijection, real geometry, analytic bridges, full module rescan and corpus audit remain incomplete. Independent replay skipped; no local build asserted. Main and manuscript unchanged, discovery paused. Exact statements and dependencies in FORMALIZATION.md. Check candidate CI before further edits.
+
+
 ### 17 December — second binary-mask CI repair, exact audit pending
 
 [Actual repair job 154254455183](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50038563352/job/154254455183) for `1a76b53b4ebebd39deb4c079d17ff992fe52ba76` failed at Entropy.lean:1230:4. In the positive case c=zero, simp [hc, hec] rewrote c before using hec and left precisely e CarryColor.zero = CarryColor.zero, already the hypothesis he. Compiler recovery printed sorryAx for colorBinaryMask_map_equiv, not an explicit admission. The three other candidate declarations (mem_colorPerms_iff, colorPerms_card, colorMap_orbit_card) printed only allowed axioms, but build failed and root axiom audit was skipped; all four remain candidates.
