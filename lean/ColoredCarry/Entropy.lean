@@ -1157,4 +1157,50 @@ theorem colorMap_stabilizer_fixes_mem (e : CarryColor ≃ CarryColor)
 #print axioms colored_partition_return_map_equiv
 #print axioms colorMap_stabilizer_fixes_mem
 
+/-! Full-support relabeling orbits for manuscript cor:count.
+Freeness and support preservation are separated from cardinality. -/
+
+/-- Relabeling by a zero-fixing equivalence preserves full nonzero support. -/
+theorem colorMap_full_support (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor)
+    (hw : ∀ c : CarryColor, c ≠ .zero → c ∈ w) :
+    ∀ c : CarryColor, c ≠ .zero → c ∈ w.map e := by
+  intro c hc
+  obtain ⟨a, ha⟩ := e.surjective c
+  have hna : a ≠ .zero := by
+    intro hz
+    exact hc (ha.symm.trans ((congrArg e hz).trans he))
+  exact List.mem_map.mpr ⟨a, hw a hna, ha⟩
+
+/-- For a fully supported word, two zero-fixing relabelings give the
+same word only if they are the same equivalence. -/
+theorem colorMap_injective_of_support (w : List CarryColor)
+    (hs : ∀ c : CarryColor, c ≠ .zero → c ∈ w)
+    (e f : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (hf : f .zero = .zero)
+    (h : w.map e = w.map f) : e = f := by
+  have hpoint : ∀ (v : List CarryColor), v.map e = v.map f →
+      ∀ c : CarryColor, c ∈ v → e c = f c := by
+    intro v
+    induction v with
+    | nil =>
+      intro _ c hc
+      simp at hc
+    | cons a v ih =>
+      intro hh c hc
+      simp only [List.map_cons, List.cons.injEq] at hh
+      rcases List.mem_cons.mp hc with hca | hcv
+      · subst c
+        exact hh.1
+      · exact ih hh.2 c hcv
+  apply Equiv.ext
+  intro c
+  by_cases hc : c = .zero
+  · subst c
+    exact he.trans hf.symm
+  · exact hpoint w h c (hs c hc)
+
+#print axioms colorMap_full_support
+#print axioms colorMap_injective_of_support
+
 end ColoredCarry
