@@ -1,0 +1,653 @@
+Index square and (59,36) returns verified at 20 and 23
+Length 19: gap divisible by 23 in slot 8 only, by 83 in no slot
+Factor swaps, four polynomial increments and equal gap 86 verified
+Three 55-operation offsets and 16 odd cofactor obstructions verified
+Same polynomial displacement, doubled landing True / False / True
+Dense rational control verified, minimum 73292447316178614371/420491770248316829
+Running decode_collisions
+nonzero 53 20 length 40 clocks 82 max 3463032663475653064 versus 12157665459056928801
+odd 16 5 length 40 clocks 82 max 5217860516251301664 versus 12157665459056928801
+unit 13 4 length 40 clocks 82 max 7018389423902396400 versus 12157665459056928801
+all collision and entropy margins verified
+Running decode_density
+phase comparisons, windows, blank windows 3900 99312 9272
+inverse 41 65 0 (123, 77)
+inverse 41 65 15 (123, 27)
+inverse 306 485 0 (918, 607)
+inverse 306 485 15 (918, 551)
+Running decode_entropy
+four entropy thresholds certified
+primitive words, shifts, odd trit shifts 1029 16746 182
+height ratio 383/100 k 20000 integer log saving 25
+height ratio 127/20 k 20000 integer log saving 17
+height ratio 225/4 k 20000 integer log saving 9
+height ratio 233 k 40000 integer log saving 5
+Running decode_excursions
+Continued-fraction terms: 4748, maximum coefficient: 8228.
+all 240000 intervals and the 219/20 height exponent verified
+all interval, separation and counting margins certified
+primitive words, matches, signed packets, negative matches 532 33104 53474 16552
+Running decode_neighbors
+successive triple lists [[(0, 8, 19), (0, 4, 10)], [(0, 5, 13)], []]
+depth, feasible triple residues, all 1 7 9
+depth, feasible triple residues, all 2 51 81
+depth, feasible triple residues, all 3 375 729
+depth, feasible triple residues, all 4 2807 6561
+depth, feasible triple residues, all 5 21219 59049
+signed row tests 3159
+strict transfer inequalities passed
+Running decode_ternary
+eight-step switch [1, 3, 1, 1, 2, 1, 3, 2] offset 3449
+eight-step switch [1, 1, 2, 3, 2, 1, 2, 2] offset 3449
+first pair, common signed states (1, 1) 2023 3119 1997
+first pair, common signed states (1, 3) 2023 3119 1997
+closed loop (78, 124, 0, 3085, 1)
+closed loop (366, 580, 0, 6563, 3)
+closed loop (129, 205, 1, 8725, 2)
+two rational rows, common denominator bits 5545
+all primitive words through 19 bits with K>1 9 good, failures, sign ambiguities, small drift 36 5 0 7
+perturbed 41 65 2 (41, 0, 0, 0)
+perturbed 41 65 8 (41, 0, 0, 0)
+perturbed 41 65 15 (41, 0, 12, 0)
+perturbed 41 65 25 (41, 0, 0, 0)
+perturbed 306 485 2 (306, 0, 0, 1)
+perturbed 306 485 8 (306, 0, 0, 1)
+perturbed 306 485 15 (306, 0, 12, 1)
+perturbed 306 485 25 (306, 0, 0, 1)
+Running denominator_83
+all divisors left by necklace bound [(12, 7, 83)]
+small count pairs left by size bound 20 edge hits [(12, 7, 23, 83)]
+all starts Counter({'drop': 2299, 'repeat above': 159, 'hit': 83, 'different mean': 4}) longest trace 101
+reduced denominator, multiplier, count
+83 1 2
+83 2 1
+1909 1 64
+1909 2 7
+1909 3 5
+1909 4 2
+1909 6 1
+1909 12 1
+all periods 83 cap four 67
+Running denominator_phase
+primitive words through 18 halvings 9339 shifts 13158
+three perturbed words passed
+Running denominator_switch
+integer arc [67078649, 50308987, 75463481, 56597611, 84896417, 63672313, 47754235, 71631353, 53723515, 80585273, 60438955, 90658433, 67993825]
+a,b,h,m,K,free start,precision 24727 15601 6 47754235 3588 5148 116
+periods 5 7 s,N 546035 865445
+D >= 2^ 865429 first denominator < 2^ 271988 flipped denominator > 2^ 593441
+flip 0 cancelled bits 593448 denominator bits 271987
+flip 1 cancelled bits 1 denominator bits 865435
+integer arc [67078649, 50308987, 75463481, 56597611, 84896417, 63672313, 47754235, 71631353, 53723515, 80585273, 60438955, 90658433, 67993825]
+a,b,h,m,K,free start,precision 24727 15601 6 47754235 3588 5148 116
+periods 23 83 s,N 29782309 47203843
+D >= 2^ 47203827 first denominator < 2^ 2596331 flipped denominator > 2^ 44607496
+Running drop_branch_budget
+cap False factor constant 604 drift constant 2735
+cap True factor constant 624 drift constant 958
+120 s >= 205632218873398596256 bits floor 67
+178 s >= 48733824387971944103122435213618 bits floor 105
+380 s >= 331294111076869932749124298536070892775690974744793121668681482886302 bits floor 227
+Running drop_branch_weight
+Prefix, continuation and depth bounds passed.
+Complex starts < 25 Y^0.433, W < 170 v^0.433.
+Running drop_convergent_branch
+bits n q m M 4745 4747 4751 4793 switches 97 chosen 33
+cut 0 floor modulus/m 12 C endpoints and target x1000 1752 2092 2092 2290
+cut 1 floor modulus/m 2641896 C endpoints and target x1000 1818 2141 2141 2368
+cut 2 floor modulus/m 554671439295 C endpoints and target x1000 1883 2144 2144 2438
+extra bit and backward residue both zero
+bits n q m M 4745 4747 4751 4793 switches 97 chosen 36
+cut 0 floor modulus/m 12 C endpoints and target x1000 1752 1970 1970 2290
+cut 1 floor modulus/m 2683120 C endpoints and target x1000 1818 1831 1831 2368
+next placement by CRT [1] by hull [4]
+cut 2 floor modulus/m 563326560126 C endpoints and target x1000 1883 1361 1361 2438
+Running drop_factor_ladder
+cofactor and exponents 10690226329 [540922985, 2053571534, 3529626089]
+cofactor and exponents 2208772057 [248894161, 3413279390, 594366649]
+cofactor and exponents 13197848537 [112579281, 2469560990, 3945615545]
+21 base certificates + 43 extensions passed
+18 alternating drops, exact adjacent gcds
+all 1909 residues and mixed chain in bits 11429
+Running drop_factor_mergers
+start, first drop, first meeting with 345, two times, first shared record
+575 410 20 74 24 10
+759 641 20 74 34 5
+1245 934 263 29 7 46
+1265 949 20 74 22 10
+2075 1663 20 74 56 10
+2739 1541 92 67 16 46
+4565 3424 107 16 7 46
+all 28 pairs checked
+2 to 3 affine exception checked
+Running drop_factor_pairs
+small independent-clock tests 428
+s, factors, normalized offset [(16, 17, 49, 2544689), (20, 29, 109, 122492677), (21, 23, 83, 501439237), (21, 23, 83, 548014405), (21, 23, 83, 598346053), (21, 29, 109, 377963791), (21, 29, 109, 401769743)]
+witness 17 49 11111111111111010010000000 11111001111001010101101100
+witness 29 109 11111111111111101000111100000000 11110110011011100101110110101010
+witness 23 83 1111111010111011111101011001000000 1101110101011101010111011011010100
+mod 23 forced choices [(3, 0, 21), (15, 2, 0)]
+Running drop_factor_prefix
+initial 7 5 17
+initial 9 18 8
+initial 12 88 14
+initial 15 485 12
+initial 17 1691 0
+continuation 9 80 19
+continuation 11 279 3
+continuation 12 440 0
+Running drop_factor_swaps
+345 (3, 259, 86, 1)
+575 (16, 410, 165, 665)
+759 (8, 641, 118, 19)
+1245 (3, 934, 311, 1)
+555 (8, 469, 86, 23)
+195 (6, 110, 85, 5)
+3243 (8, 2737, 506, 23)
+6465 (3, 4849, 1616, 1)
+45015 (8, 37982, 7033, 19)
+first 32nd-power primes for two/three copies 587 243787
+Running drop_factor_triangle
+(23, 83) small cutoff 22 s k h 21 34 55 a b 2208772057 1344860989
+(83, 431) small cutoff 9 s k h 32 51 83 a b 2165466678383989 1781976110373881
+(23, 431) small cutoff 688 s k h 99 157 256 a b 173552493556631815667796191941520967416963408105 163202104942650856538840173415194873472849174024
+all 17 compatible index links through p=113 passed
+all 16 odd cofactor classes obstruct the triple
+three successive edges passed
+Running drop_first_appearances
+6 first 3 first prime index 2 prime 3
+8 first 11 first prime index 5 prime 11
+19 first 231 first prime index 76 prime 383
+91 first 31 first prime index 11 prime 31
+96 first 27 first prime index 2785 prime 25243
+44 first 251 first prime index 54 prime 251
+39 first 283 first prime index 61 prime 283
+114 first 4255 first prime index 2680 prime 24091
+109 first 13439 first prime index 2972 prime 27103
+104 first 6887 first prime index 3291 prime 30491
+99 first 1819 first prime index 3666 prime 34303
+length 96 first three starts and landings [(27, 23), (19903, 15548), (25243, 19720)]
+two pairs and common tail verified
+s, families, prime first, four composite, min/max cell mod 5 8 85 16 30 1 6
+s, families, prime first, four composite, min/max cell mod 5 9 173 38 74 4 13
+s, families, prime first, four composite, min/max cell mod 5 10 476 100 191 14 27
+s, families, prime first, four composite, min/max cell mod 5 11 961 165 467 28 47
+s, families, prime first, four composite, min/max cell mod 5 12 2652 431 1373 86 125
+s, families, prime first, four composite, min/max cell mod 5 13 8045 1175 4349 276 349
+CRT increments and recurrences verified
+Running drop_first_gap
+upper bounds on losses times 10^30 through k=1700: 6936164791299267229185502611 147795791170666104
+first faster strides sharing the indicated factors: {83: (460, 730), 23: (518, 822), 529: (2790, 4423)}
+through 15000000 primes 970704 eligible 15663 won 15578
+first losses (prime distance, earliest start, length) [(124753, 252959, 32), (144887, 302319, 94), (148457, 301023, 32), (288733, 585455, 32), (431869, 875687, 32)]
+linked at prime indices 25 [(8209, 84211), (29989, 350179), (146291, 1961489), (150107, 2016671)]
+Running drop_index_square
+P(n)<=4n, up and down [(3, 1), (7, 2), (27, 14)] [2, 4, 5, 10, 14, 19, 20, 23]
+length records on the first descent of 27 [(0, 27), (3, 31), (4, 47), (5, 71), (11, 91), (14, 103), (15, 155), (26, 167), (27, 251), (30, 283)]
+synchronized merge and lifted landings verified
+Running drop_joint_rank
+bits in reduced denominator 23660
+threshold windows 601 det unit at 2 and 3; mixed rank 26
+26 independent columns modulo 1000003 on a nonintegral return
+Running drop_local_survival
+The next complex opening fails on bit three: 110
+Depth 9 spacing between 30771 and 30772
+Depth 10 spacing between 16353472708 and 16353472709
+Depth 11 spacing between 8690905889446364 and 8690905889446365
+Both CRT conventions retain the same 152-bit representative for depths 9-11.
+Open interval for z has width between 2^-172 and 2^-171
+Running drop_middle_interval
+All 15 bare offsets and six placement counts verified.
+Exact lattice identity at twelve cuts of the 23,673-bit example.
+1 levels, 8 paths, proposed minima [27883, 30799, 31471, 31471, 33391]
+2 levels, 80 paths, proposed minima []
+Three counting exponent upper bounds verified.
+Running drop_offset_support
+Decoded all 128 words using placements [1, 2]
+Decoded all 1458 words using placements [2, 3, 4]
+All five shifted targets below 1.531, standard lower bound above 1.576.
+Running drop_phase_lock
+all three orders checked; standard long-line d in (2.01,2.994)
+reset gaps 4 or 5 pairs, both middle signs proved
+opposite timing after three common pairs on 3141 nodes
+shifted phase windows in increasing slope order [26, 148, 122] [26, 174, 148]
+2000 integer fragments, both terminal orders, all floor and phase checks
+same counts, signs of d-5/2 at successive pair cuts
+-+++-+++-++++-+++-+++-++++-+++-+++-++++-+++-+++-++++-+
+-++--+++-+++--++--+++-+++--++--+++-+++--++--+++-+++--+
+Running drop_phase_moduli
+148225 reduced endpoint classes mod 385 after 21 switches
+mask 0x1eee73 rational minimum residue 5 mod 1925
+reduced denominator bits 23660
+Running drop_polynomial_line
+minimum bits 11471 q bits 12439 n bits 12436
+prescribed next real placement 0 actual next bits 100
+cut 666 floor M/m 8
+cut 667 floor M/m 1834014
+cut 668 floor M/m 342271204836
+cut 669 floor M/m 71860523997761583
+cut 670 floor M/m 1490099825617584192371
+attainable counts, hull strip, modular disagreement certified
+Running drop_polynomial_primes
+cut 999 floor modulus/m 65
+cut 1000 floor modulus/m 1362052
+cut 1001 floor modulus/m 200842839758
+individual matches at exposed shared landings {2: 0, 3: 1001, 5: 990, 7: 417, 11: 444}
+bits m q n 17158 18651 18649
+actual count congruences and five-prime exterior checked
+Running drop_prime_common_landing
+primes on one path [71707, 80671, 82891, 93253] common first landing 69940
+primes on one path [9347903, 10659871] common first landing 8537527
+counts 5981 9480 mask 317 tail repeats 573 1591
+terminal integer lift and final landing checked
+counts 601825224 953870412 mask 347 tail repeats 249778128 352043278
+four primitive suffix count pairs, no billion-bit words expanded
+Running drop_prime_phase
+four-prime table, squarefreeness, slope exclusions checked
+nodes, label, gcd away from 6, schedules, residues at 23 and 83 18 2 115 16 1 16
+nodes, label, gcd away from 6, schedules, residues at 23 and 83 19 2 5 32 2 16
+nodes, label, gcd away from 6, schedules, residues at 23 and 83 113 13 115 16 1 11
+nodes, label, gcd away from 6, schedules, residues at 23 and 83 114 13 5 16 2 16
+P iteration 0 total 100000 low 23010 invariant mod 23 1046 also switchable in timing window 320
+P iteration 1 total 100000 low 22843 invariant mod 23 1037 also switchable in timing window 315
+P iteration 2 total 100000 low 22854 invariant mod 23 1023 also switchable in timing window 304
+P iteration 3 total 10000 low 2252 invariant mod 23 104 also switchable in timing window 35
+labels all 100000 invariant mod 23 4544 23 hits 9091 83 hits 1220
+labels prime 100000 invariant mod 23 5095 23 hits 1 83 hits 2452
+labels units mod 22 100000 invariant mod 23 5002 23 hits 0 83 hits 2438
+linked cuts j, P(j), reset labels 312949 4454293 36005 512470
+Running drop_prime_returns
+order 11 first returns (resets,pairs) [(11, 47), (11, 48)]
+order 82 first returns (resets,pairs) [(70, 304), (192, 835), (122, 531)]
+order 902 first returns (resets,pairs) [(682, 2963), (1276, 5545), (594, 2582)]
+8 words, 656 cases; first full coverage {13: 29, 14: 495, 15: 132}
+8 words, 88 cases; first full coverage {13: 3, 14: 72, 15: 11, 16: 2}
+35 words, 31570 cases; first full coverage {13: 1140, 14: 24507, 15: 5709, 16: 211, 17: 3}
+outer prime 23 full two-mark coverage at 14 pairs {0: 8, 4: 7, 5: 3, 8: 4, 9: 8, 13: 13}
+outer prime 83 full two-mark coverage at 14 pairs {0: 8, 4: 7, 5: 3, 8: 4, 9: 8, 13: 13}
+joint low hit at 2201 : 1887 of 1909 residues after 13 pairs
+Running drop_prime_switches
+cut 999 floor(M_j/m) 65
+cut 1000 floor(M_j/m) 1362052
+cut 1001 floor(M_j/m) 200842839758
+neighbor pairs with unequal flank counts 69
+strict interval, gains and slopes through 1001
+individual matches at exposed shared landings {2: 0, 3: 1001, 5: 990, 7: 417, 11: 444}
+Running drop_prime_tree
+32 full landing tables verified
+shift, alternate copies, shared landings, start bits 0 1 290 5388
+shift, alternate copies, shared landings, start bits 1 3 292 5388
+shift, alternate copies, shared landings, start bits 2 0 289 5388
+shift, alternate copies, shared landings, start bits 3 2 291 5388
+shift, alternate copies, shared landings, start bits 4 4 293 5388
+Running drop_pruned_lifts
+all 9 120 640000000 [1, 8, 80, 800, 8000, 80000, 800000, 1595655, 88, 0]
+period floors 105136250566347761356 1691243928857263544302061877068485258
+binary exponents 66 120
+standard 12 178 156250000 [1, 4, 20, 100, 500, 2500, 12500, 62500, 312500, 1250000, 6250000, 8644, 0]
+period floors 756311218519247451406207392086 190160426714588647536978803575581455240491221917640098
+binary exponents 99 176
+binary 24 380 16777216 [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576, 2097152, 1950380, 8, 0]
+period floors 92691468446778284379515451600560662578604463396395765647503512102154 867929770269037224122594702653349060769922265285191788805635557648327846875614329345831955478276784351024571910160
+binary exponents 225 378
+Running drop_rank_sieve
+slot 1 joint local maximum 11
+slot 7 joint local maximum 20
+slot 11 joint local maximum 19
+slot 13 joint local maximum 14
+slot 17 joint local maximum 22
+slot 19 joint local maximum 11
+slot 23 joint local maximum 5
+slot 29 joint local maximum 12
+six primes certified, final landing 14990685051574699
+Running drop_reset_height
+all 240000 intervals and the 219/20 height exponent verified
+slope, two-prime and combined count bounds verified
+variable stopping and period exponents verified
+2592 local order reconstructions verified
+Running drop_reset_transfer
+35 to 27 nodes: 16 schedules, 48 endpoint checks, factor 2^-145 with relative error < 150/2^504
+45 to 35 nodes: 32 schedules, 96 endpoint checks, factor 2^-182 with relative error < 150/2^653
+Running drop_reset_witness
+upper convergent 181434 181436
+pair-cut signs of d - 5/2 -+++-
+m bits 181439 M bits 167724
+reset cuts 9726 9734 final 2.27660 < d < 2.27661
+next valuations 7 5 binary and paired hull require p=1, ternary p=2
+Running drop_stride_chains
+sample 5131 allow primitive hits 1884 linked debuts [(7, 17, 2, 38, 38), (19, 67, 19, 30, 30), (23, 83, 7, 7, 7), (37, 157, 31, 87, 87), (15641, 171697, 6724, 71742, 71742)]
+grouped control mean and variance 44395/24 13103911/20160 twin cells [(23, 23, 83, 6), (149, 167, 991, 8)]
+[5, 11] basis (2, 6, 20) first 142 226 gaps 142 14 156 forced gcd factor 2
+[7, 17] basis (2, 7, 24) first 38 61 gaps 38 50 88 forced gcd factor 1
+[19, 67] basis (3, 183, 198) first 30 48 gaps 30 1263 1293 forced gcd factor 3
+[23, 83] basis (1, 646, 902) first 7 12 gaps 7 991 998 forced gcd factor 1
+[37, 157] basis (3, 150, 468) first 87 138 gaps 87 12228 12315 forced gcd factor 3
+[11, 31] basis (30, 0, 10) first 990 1570 gaps 990 120 1110 forced gcd factor 10
+[83, 431] basis (1, 400, 3526) first 6257 9918 gaps 6257 177 6434 forced gcd factor 1
+[23, 83, 431] basis (1, 28608, 38786) first 25913 41072 gaps 25913 32878 58791 forced gcd factor 1
+[23, 83, 431, 3001] basis (2, 18092706, 29089500) first 51524642 81664626 gaps 51524642 52789060 104313702 forced gcd factor 2
+[59, 277, 1787, 15299] basis (3, 7359620440, 18223926076) first 80850110433 128144393216 gaps 80850110433 5538581982 86388692415 forced gcd factor 1
+Running drop_switch_lifts
+exhaustive small choices 64
+levels 670 switches 257 bits m,M 11471 11545
+strict interval, gains and slopes through 670
+cut 666 m < modulus True ratio floor 8
+cut 667 m < modulus True ratio floor 1834014
+cut 668 m < modulus True ratio floor 342271204836
+cut 669 m < modulus True ratio floor 71860523997761583
+cut 670 m < modulus True ratio floor 1490099825617584192371
+Running drop_uncapped_lifts
+J 1 L 233331154609954337 e 136489975696793620
+J 4 L 4667105493497284598356107852543187746520215018523115 e 2730081700605617317998154352426415001026614596902322
+J 12 L 2021662384140377727787501326220711075014002471951380117080144959634233300029687905301944967552387901840701608492689293584476963425644939773495 e 1182596683840650031726232969806954674821659770043159656531543297172840743539665437982914009224827409841210027396118745353242140612779023871360
+Running drop_weighted_rank
+rank at least 59 at 384 pairs
+full rank at 448 pairs
+example rank 57, 896 levels without a repeated 64-level window
+Running drop_weighted_windows
+30 layers, 900 compositions, growth and cut constants verified
+four distinct blocks, no 64-level placement repeat, exact weighted cancellation
+excluded through m = 2^900 for this schedule
+Running four_witness
+Four consecutive low rank exponents, bit lengths [467, 467, 467, 468]
+Running gaps_combinatorial
+seed, left blocks, right blocks, height, markers 1 1700 657 161 178
+integer, error below 2^-j, reduced bits 7869511 63 125725
+bad positions, inverse shift, mismatches, longest repeat 15161 31867 29730 782
+finite binary separation failure 0 21
+Running gaps_dense
+decoder words and exception steps 1511 9402
+steps, halvings, denominator bits 15601 24727 24712
+integer exterior 322358483 129088991 206775605
+peak/minimum smaller than 6
+all signed starts reach -1 11785 states certified 19729
+radius 1 positions excluded 0
+radius 2 positions excluded 0
+radius 3 positions excluded 0
+radius 4 positions excluded 0
+at position 3 143 203 joint 113867 upper 106068
+radius 5 positions excluded 975
+radius 6 positions excluded 14951
+Running gaps_many
+primitive words, arcs, nonempty cuts 599 54352 805072
+first and second mismatch counts 41 1 denominator bits 59
+first and second mismatch counts 15601 1 denominator bits 24712
+Running gaps_obstruction
+steps, halvings, denominator bits 15601 24727 24712
+integer exterior 322358483 129088991 206775605
+peak/minimum smaller than 6
+multiple, mismatches, max P and floor min Q for B then Z 1 15601 1728 199193 1 11470
+multiple, mismatches, max P and floor min Q for B then Z 2 4523 1728 22 2187 22
+multiple, mismatches, max P and floor min Q for B then Z 3 15601 1728 199264 1 34409
+multiple 4 fails at 19 2679
+Running gaps_signed
+position 38 separate 243 13 joint 3645 upper 10518044126125217668056989185343488/28858508870969666193231122516007
+primitive words through 18 halvings 9339 shifts 13158 paired gaps 95651
+Running prime_tree_edges
+23 83 max gcd 2163 prime witness 3943
+23 431 max gcd 164991 prime witness 1370359
+83 431 max gcd 51429 prime witness 687403
+Running prime_tree_geometry
+251 (54,) (-1, 1) (244, 44)
+299 (6, 9) (-4, -2) (253, 8)
+305 (3, 18) (-4, -2) (229, 3)
+309 (2, 27) (-2, -1) (232, 3)
+325 (3, 3, 6) (-3, -6) (244, 3)
+345 (2, 3, 9) (-2, -4) (259, 3)
+375 (2, 3, 3, 3) (3, -3) (317, 8)
+covered 24 units mod 72
+covered 288 units mod 864
+covered 6912 units mod 20736
+Running rank_cyclotomic_converse
+cap 3 k 2 levels [2] mass 1 extra denominator bits 318
+cap 2 k 2 levels [2] mass 1 extra denominator bits 318
+cap 3 k 6 levels [6] mass 2 extra denominator bits 634
+cap 2 k 6 levels [2, 3] mass 3 extra denominator bits 954
+cap 3 k 8 levels [8] mass 4 extra denominator bits 1269
+cap 2 k 8 levels [8] mass 4 extra denominator bits 1269
+cap 3 k 12 levels [4, 3] mass 4 extra denominator bits 1271
+cap 2 k 12 levels [4, 3] mass 4 extra denominator bits 1271
+cap 3 k 15 levels [3, 5] mass 6 extra denominator bits 1906
+cap 2 k 15 levels [3, 5] mass 6 extra denominator bits 1906
+cap 3 k 18 levels [18] mass 6 extra denominator bits 1902
+cap 2 k 18 levels [2, 9] mass 7 extra denominator bits 2222
+cap 3 k 30 levels [6, 5] mass 6 extra denominator bits 1905
+cap 2 k 30 levels [2, 3, 5] mass 7 extra denominator bits 2224
+cap 3 k 60 levels [4, 3, 5] mass 8 extra denominator bits 2541
+cap 2 k 60 levels [4, 3, 5] mass 8 extra denominator bits 2541
+cap 3 k 90 levels [18, 5] mass 10 extra denominator bits 3173
+cap 2 k 90 levels [2, 9, 5] mass 11 extra denominator bits 3492
+Running rank_cyclotomic_mask
+k, steps, floor(min), floor(max/min), raw bits, reduced bits 2 40 9 12 63 63
+k, steps, floor(min), floor(max/min), raw bits, reduced bits 3 66 22 12 103 103
+k, steps, floor(min), floor(max/min), raw bits, reduced bits 4 232 98 13 366 273
+k, steps, floor(min), floor(max/min), raw bits, reduced bits 6 174 102 12 274 133
+k, steps, floor(min), floor(max/min), raw bits, reduced bits 8 328 320 13 517 320
+k, steps, floor(min), floor(max/min), raw bits, reduced bits 9 369 320 13 582 451
+k, steps, floor(min), floor(max/min), raw bits, reduced bits 10 14770 16500 14 23407 11698
+k, steps, floor(min), floor(max/min), raw bits, reduced bits 12 2400 3147 14 3800 1578
+k, steps, floor(min), floor(max/min), raw bits, reduced bits 15 3795 6588 14 6011 3601
+k, steps, floor(min), floor(max/min), raw bits, reduced bits 30 7590 6588 14 12027 3601
+k, steps, floor(min), floor(max/min), raw bits, reduced bits 58 2378 413 9 3769 1879
+Running rank_exterior_checks
+CRT masks including extended ternary modulus 8320
+rotated affine identities 256
+Running rank_loss_spacing
+rank constants and first 16383 prime indices passed
+1040 exact sparse products passed
+four marked states [140737488355327, 211106232532991, 316659348799487, 474989023199231]
+unmarked prime 2049638230434913121 full-order witness 6
+unmarked prime 1537228672826184841 full-order witness 7
+unmarked prime 1152921504619638631 full-order witness 3
+unmarked prime 1729382256929457947 full-order witness 2
+unmarked prime 2594073385394186921 full-order witness 3
+Running rank_packet
+q, p, K, u, b, transfer bits 61200 97000 2777 5020 8291 30
+D, F, G, reduced denominator bit lengths 96998 962 959 96040
+n mod 287 = 23 error below 2^-k, k = 254
+exact arithmetic checks passed
+Running rank_rational_bridges
+steps 183 floor(min) 6 floor(max/min) 35053 reduced denominator bits 290
+steps 31755 floor(min) 1324 floor(max/min) 140644 reduced denominator bits 50330
+steps 63327 floor(min) 17060 floor(max/min) 141085 reduced denominator bits 100367
+Running successor_balanced
+m, h, q, p, K, late code 379 2 7588 12027 350 0
+D bits, certified error below 2^-k for k = 12025 37
+largest small-prime part in bits 78
+all numerator rank exponents exceed 3/4
+Running successor_cancellation
+Perturbed phase word (12, [1, 29, 30], 28, 1, True)
+Boundary case ([35504, 16655], 6283, 6283, 6283, 6283, 1909)
+Additional word checks 7779 shifts and 69111 block cuts
+Running successor_edits
+independent pruning checks and metric identities passed
+2 5 4 3 5
+3 21 16 5 7
+4 85 64 9 11
+5 341 256 13 15
+6 1365 1024 14 16
+7 5461 4096 19 21
+8 21845 16384 23 25
+9 87381 65536 23 25
+prescribed root branches at 659 bits
+10 t = 0 mod 2
+1100 t = 1 mod 6
+11010 t = 6 mod 18
+11100 t = 7 mod 18
+1110100 t = 23 mod 54
+1111000 t = 24 mod 54
+1101100 t = 49 mod 54
+Running successor_lattice
+zero primes through 100000 38 first two [1543, 3467]
+pair counts through 99999 {(False, False): 99579, (False, True): 210, (True, False): 210}
+zero neighbors for 345 times A^ 1322279 times B^ 454890
+zero neighbors for 1245 times A^ 2167983 times B^ 2463345
+zero neighbors for 6465 times A^ 2258099 times B^ 1271379
+local pattern formula passed for the first two zero primes
+Running successor_phase
+11 5 10 23 5 20
+83 4 47 167 29 122
+7883 5 6652 15767 5 13304
+17407 27 16750 34815 27 33500
+direct early-alignment checks through 99999 passed
+depth, hit, unresolved, total 18 32773 1001 262144
+depth, hit, unresolved, total 32 537784660 2466537 4294967296
+depth, hit, unresolved, total 46 8812263347872 7426107796 70368744177664
+relative to odd x: 275383229621/2199023255552 2204922363917/17592186044416
+Running successor_rank_loss
+primes with rank^60 <= prime^41: [(2, 1), (3, 2), (5, 3), (11, 5)]
+exponent for ((2, 1), (3, 2)) starts 0.730422710309185
+exponent for ((11, 5), (5, 3)) starts 0.838498924969554
+adjacent starts with both relative rank exponents <0.731: 3712 bits
+first drop with both relative rank exponents <0.839: 4569 bits
+Running successor_ranks
+successors through 10000 [(1, 1), (1881, 160), (3621, 280), (5185, 378), (5425, 396), (6398, 352), (7594, 528), (7846, 544)]
+odd transitions below 2000 [(1, 1, 1), (9, 7, 4), (225, 169, 36), (817, 613, 112), (1291, 1937, 210), (1305, 979, 120), (1641, 1231, 202), (1865, 1399, 222)]
+Running successor_steps
+First hits [(1, 22, 23), (3, 166, 167), (56, 15766, 15767)]
+Composite index, wrong distance 234778 160049
+Rational bounds for the analytic tail passed
+Running successor_width
+5769 small CRT cases plus a large word with bit lengths [344, 296, 296, 217]
+Running colored_carry_experiments
+Running drop_elementary_period
+Continued-fraction terms: 4748, maximum coefficient: 8228.
+Admissible avoidance-family pairs below n = 128: 231.
+All elementary separation and period-bound checks passed.
+Running drop_landing_tree
+31 potential inequalities, phase grid and period constants passed.
+Finite first drops checked: 9,997.
+Rational cycles checked: 528 plus 231 sharpness examples.
+Running drop_overlap_avoidance
+R= 5, upper bound 0.0000047340 (rounded), certified below 1/200000
+R= 8, upper bound 0.0031614417 (rounded), certified below 2/625
+R=10, upper bound 0.0034597124 (rounded), certified below 7/2000
+R=16, upper bound 0.0547280861 (rounded), certified below 11/200
+R=20, upper bound 0.1097876725 (rounded), certified below 11/100
+R=25, upper bound 0.1568076475 (rounded), certified below 4/25
+R=32, upper bound 0.3973159557 (rounded), certified below 2/5
+j=0, t=4, root odd inputs=10, root shortened length=16
+j=1, t=34, root odd inputs=400, root shortened length=634
+j=2, t=146, root odd inputs=59744, root shortened length=94692
+j=3, t=158, root odd inputs=9444496, root shortened length=14969172
+j=4, t=275, root odd inputs=2604274652, root shortened length=4127677665
+j=5, t=633, root odd inputs=1651908520132, root shortened length=2618213059031
+j=6, t=4942, root odd inputs=8174994681513280, root shortened length=12957060013793440
+s=400, floor(m)=1827, landing multiplicities={1: 200, 5: 33, 34: 1}
+s=17, floor(m)=42, landing multiplicities={1: 7, 3: 3}
+Running drop_prime_indices
+3 families 1 gap residues 1 coprime 1.00000000
+6 families 1 gap residues 1 coprime 0.80000000
+8 families 2 gap residues 2 coprime 0.95194508
+11 families 3 gap residues 3 coprime 0.82590136
+13 families 7 gap residues 7 coprime 0.93304207
+16 families 12 gap residues 12 coprime 0.87124448
+19 families 30 gap residues 30 coprime 0.93995245
+21 families 85 gap residues 85 coprime 0.89269646
+24 families 173 gap residues 173 coprime 0.92739353
+26 families 476 gap residues 474 coprime 0.90145917
+29 families 961 gap residues 961 coprime 0.91839749
+32 families 2652 gap residues 2652 coprime 0.90804476
+34 families 8045 gap residues 8045 coprime 0.91526120
+h, s, k, M, switches: 78 30 48 1273 13
+h, s, k, M, switches: 99 38 61 119 18
+h, s, k, M, switches: 368 142 226 55 8
+h, s, k, M, switches: 2560 990 1570 1705 14
+h, s, k, M, switches: 2580 998 1582 1909 15
+Total families: 12449
+CSV families: 57
+Running drop_spine_crt
+Simple counts [3, 4, 4, 4, 4, 4, 4, 4, 3, 4, 4, 4, 4, 4, 4, 4, 4, 3, 4, 4, 4]
+all 7 8000000
+m 96 140145249761626379620599279727
+any 49 914781359212850
+full 94 22644006863099176164557890094
+standard 10 6250000
+m 149 1252485153349197748596346212144013323618663535
+any 74 31150961018190238869556
+full 145 62639654159552592301385128746945452195490798
+binary 21 2097152
+m 340 3067905530130733900535316318910547860173706341870431996794222852518992472051800638105143150512618254447
+any 171 3953298151855117759960458400915681220154129250246594
+full 335 126820849637320985161651084549364494526411963734821168075032165575645099531750149042882918784400270342
+Running drop_spine_primes
+Upper convergent verified. D modulo 25, 7 and 11 is 20, 2 and 9.
+A 3 26599 B 14 C 29
+B 2 26635 C 12 D 4
+C 1 20210 D 4 E 40
+D 0 24140 E 11 B 40
+E 3 26600 B 14 C 29
+All reachable sets checked. Every allowed final phase has 308 terminal triples.
+Running drop_spine_spacing
+Minimum between 34320 and 34321, denominator bits 23660
+Peak/minimum between 2^1816 and 2^1817.
+Landing multiplicities {1: 7468, 5: 147, 6: 1122}
+Longest common parity prefix 237 bits at (12620, 13682)
+Pairs certified 280193628 explicit candidate pairs 5373
+Minimum ratio between 1.02959 and 1.02960, attained at (8, 32)
+Running matula_orbits
+Running prime_index_carries
+Running prime_index_meetings
+Running prime_parent_modes
+Compiling and running drop_index_returns
+reference, previous/next prime, index -1/+1: 6 3 4 3 2
+cyclic block shifts: 6 4 5 2 7 2 6 6 6 6 6 8 2 3 3 5 7 5 3 6 6 6 7 5 6 2 6 5 5 6 5 5
+2* P=3 k=4 s=2 drops 2
+up 3 5 1
+4 P=7 k=9 s=5 drops 5 4
+5* P=11 k=6 s=3 drops 10 5
+up 7 17 2
+10 P=29 k=8 s=4 drops 22 11 10
+14 P=43 k=8 s=4 drops 37 28 14
+19* P=67 k=5 s=2 drops 38 19
+20 P=71 k=59 s=36 drops 61 46 23 20
+23* P=83 k=59 s=36 drops 47 46 23
+up 27 103 14
+46 P=199 k=64 s=39 drops 190 95 91 61 46
+61* P=283 k=26 s=15 drops 244 122 61
+94 P=491 k=23 s=13 drops 415 250 125 94
+227* P=1433 k=9 s=4 drops 1075 605 454 227
+235 P=1483 k=9 s=4 drops 1252 626 313 235
+466 P=3313 k=6 s=2 drops 2485 1864 932 466
+788 P=6043 k=60 s=36 drops 4303 2489 1867 1576 788
+940 P=7411 k=22 s=12 drops 4169 3127 2639 2506 1253 940
+974 P=7681 k=22 s=12 drops 5761 4321 3241 2431 1948 974
+5630 P=55457 k=35 s=20 drops 41593 31195 29612 14806 7403 6247 5630
+6436 P=64279 k=16 s=8 drops 54236 27118 13559 11441 8581 6436
+17452 P=193451 k=32 s=18 drops 163225 122419 68861 51646 25823 20683 17452
+19996 P=224699 k=13 s=6 drops 142193 106645 79984 39992 19996
+19997* P=224711 k=13 s=6 drops 213301 159976 79988 39994 19997
+308951* P=4393969 k=7 s=2 drops 3295477 2471608 1235804 617902 308951
+308975 P=4394309 k=7 s=2 drops 3295732 1647866 823933 617950 308975
+308978 P=4394353 k=7 s=2 drops 3295765 2471824 1235912 617956 308978
+627625 P=9403753 k=15 s=7 drops 7052815 4463110 2231555 1255250 627625
+627626 P=9403763 k=15 s=7 drops 5289617 3967213 2975410 1487705 1115779 627626
+1323577* P=20892163 k=23 s=12 drops 11751842 5875921 4406941 3305206 1652603 1568683 1323577
+3602674 P=60726541 k=12 s=5 drops 45544906 22772453 17079340 8539670 4269835 3602674
+3602675 P=60726563 k=12 s=5 drops 34158692 17079346 8539673 6404755 3602675
+3602887 P=60730141 k=12 s=5 drops 45547606 22773803 19215397 14411548 7205774 3602887
+6710168 P=117553489 k=39 s=22 drops 88165117 66123838 33061919 29789327 18851059 10603721 7952791 6710168
+8401010 P=149182829 k=20 s=10 drops 111887122 55943561 41957671 39827009 29870257 22402693 16802020 8401010
+20555120 P=384539587 k=28 s=15 drops 216303518 108151759 76994759 73084870 36542435 20555120
+26155994 P=495995141 k=9 s=3 drops 371996356 185998178 92999089 69749317 52311988 26155994
+35 returns, 9 prime indices
+double squares: 3 71 394 1817
+Compiling and running successor_prime_steps
+1 22 23
+3 166 167
+56 15766 15767
+checked 349999, last negative 316, final endpoints 602386402 607835281
+Compiling and running successor_unrestricted
+1 1 5 9 11 23
+1 3 23 39 83 167
+1 56 997 1839 7883 15767
+pairs 3889244, safe 131393, modular 3
+Compiling and running denominator_full
+integer arc [67078649, 50308987, 75463481, 56597611, 84896417, 63672313, 47754235, 71631353, 53723515, 80585273, 60438955, 90658433, 67993825]
+a,b,h,m,K,free start,precision 24727 15601 6 47754235 3588 5148 116
+raw 47203839 top cyclotomic 44607508
+original gcd bits 44607511 residual bits 2596328
+flipped gcd bits 1 residual bits 47203839
+original extra gcd 5
+flipped gcd 1
+Full replay passed for 67 branch Python programs, 12 earlier ones and 4 C++ programs

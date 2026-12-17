@@ -560,3 +560,9 @@ or a long single-line example with prescribed convergent counts.
   Count simultaneous ternary histories subject to their common
   exponent word. A contradiction still needs to exclude dense
   mismatches or show that the required excursions cannot close.
+
+## December 16 · Research inventory and handoff
+
+[Theorem inventory](Research-inventory-2026-12-16.md) · [Verification record](Verification-2026-12-16.md) · [Nine research questions](Research-questions-2026-12-16.md)
+
+The replay at 55292a6f passed 79 Python programs and four C++ programs. The prime-index tree move and the matched drops at 23 and 83 have exact formulas. A general excess of prime-index matches remains unproved. Start with Q1 and Q2 for that question, Q4 for the three-term polynomial or Q8 and Q9 for integer cycles.
