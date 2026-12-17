@@ -842,4 +842,53 @@ theorem colored_return_word_unique (w v : List CarryColor) (x : Point)
 #print axioms colored_return_unique
 #print axioms colored_return_word_unique
 
+
+/-! Indexed weights in manuscript eq:weights. Keep one entry for every
+word position (zero for a position not assigned to the chosen color). -/
+
+/-- Offset j records the binary place of the first symbol. -/
+def colorIndexedTerms (c : CarryColor) (j : ℕ) : List CarryColor → List ℤ
+  | [] => []
+  | d :: w =>
+    (if d = c then (2 : ℤ)^j * colorScale w else 0) ::
+      colorIndexedTerms c (j+1) w
+
+theorem colorIndexedTerms_sum (c : CarryColor) (j : ℕ) (w : List CarryColor) :
+    (colorIndexedTerms c j w).sum = (2 : ℤ)^j * colorMass c w := by
+  induction w generalizing j with
+  | nil => simp [colorIndexedTerms,colorMass]
+  | cons d w ih =>
+    by_cases h : d = c <;>
+      simp [colorIndexedTerms,colorMass,h,ih,pow_succ] <;> ring
+
+/-- At position i the suffix odd count is exactly the exponent of 3
+in the manuscript weight. The option is none out of bounds. -/
+theorem colorIndexedTerms_get (c : CarryColor) (j : ℕ) (w : List CarryColor)
+    (i : ℕ) :
+    (colorIndexedTerms c j w)[i]? =
+      (w[i]?).map (fun d =>
+        if d = c then (2 : ℤ)^(j+i) * (3 : ℤ)^colorOddCount (w.drop (i+1))
+        else 0) := by
+  induction w generalizing j i with
+  | nil => simp [colorIndexedTerms]
+  | cons d w ih =>
+    cases i with
+    | zero => simp [colorIndexedTerms,colorScale_eq]
+    | succ i =>
+      change (colorIndexedTerms c (j+1) w)[i]? =
+        (w[i]?).map (fun d =>
+          if d = c then (2 : ℤ)^(j+(i+1)) * (3 : ℤ)^colorOddCount (w.drop (i+1))
+          else 0)
+      rw [ih (j+1) i]
+      have he : j+1+i = j+(i+1) := by omega
+      rw [he]
+
+theorem colorMass_indexed (c : CarryColor) (w : List CarryColor) :
+    (colorIndexedTerms c 0 w).sum = colorMass c w := by
+  simpa using colorIndexedTerms_sum c 0 w
+
+#print axioms colorIndexedTerms_sum
+#print axioms colorIndexedTerms_get
+#print axioms colorMass_indexed
+
 end ColoredCarry
