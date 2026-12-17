@@ -1408,7 +1408,8 @@ binary itinerary and all three nonzero colors present (cor:count). -/
 /-- All length-n words, without a mask or return constraint. -/
 def colorWordsOfLength : ℕ → Finset (List CarryColor)
   | 0 => {[]}
-  | n+1 => (Finset.univ : Finset CarryColor).biUnion
+  | n+1 => ({CarryColor.zero, CarryColor.one, CarryColor.omega, CarryColor.omegaSq} :
+      Finset CarryColor).biUnion
       (fun c => (colorWordsOfLength n).image (List.cons c))
 
 theorem mem_colorWordsOfLength_iff (n : ℕ) (w : List CarryColor) :
@@ -1426,7 +1427,7 @@ theorem mem_colorWordsOfLength_iff (n : ℕ) (w : List CarryColor) :
       cases w with
       | nil => simp at h
       | cons c v =>
-        exact ⟨c, Finset.mem_univ _, Finset.mem_image.mpr
+        exact ⟨c, (by cases c <;> decide), Finset.mem_image.mpr
           ⟨v, (ih v).mpr (by simpa using h), rfl⟩⟩
 
 /-- Filter the complete finite enumeration by the exact itinerary, full
