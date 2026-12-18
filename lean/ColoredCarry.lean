@@ -55,3 +55,5 @@ import ColoredCarry.InteriorCount
 import ColoredCarry.TriangleFaces
 import ColoredCarry.FaceCount
 import ColoredCarry.EisensteinComplex
+import ColoredCarry.HeightBound
+import ColoredCarry.Examples
