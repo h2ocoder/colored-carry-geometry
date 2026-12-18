@@ -1,5 +1,36 @@
 # Research status and backlog
 
+### 18 December — exact interior verified; three open-segment candidates
+
+Actual [job 155460544273](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50388702066/job/155460544273) raw logs confirm checkout `41b79c336cd77d92f6e636161111635ae6bcd99f`, successful build (1,783 jobs; auxiliary build 6 jobs), and 2,162 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_mem_interior_iff and coloredRationalCandidate_mem_interior_iff explicitly print only those axioms; V at that exact commit, superseding C below. Nanoda disabled and skipped; lake check-lint failed and lint was not run. The starting branch head 984562a8678073f7997a3c0985557622844d14bd differed only in STATUS and FORMALIZATION (two commits); no push workflow for that docs-only head.
+
+New [candidate 4a50b7d](https://github.com/h2ocoder/colored-carry-geometry/commit/4a50b7de1e95032ee1ac1526403ebf16928e69e2) adds 85 lines to lean/ColoredCarry/Rational.lean, no deletions. [Job 155495980739](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50398918479/job/155495980739) queued when checked. C, not verified.
+
+```lean
+theorem carryTriangle_mem_openSegment_one_omega_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) ∈ openSegment ℝ ((r,0) : ℝ × ℝ) (0,r) ↔
+      0 < a ∧ 0 < b ∧ g = 0
+
+theorem carryTriangle_mem_openSegment_one_omegaSq_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) ∈ openSegment ℝ ((r,0) : ℝ × ℝ) (-r,-r) ↔
+      0 < a ∧ 0 < g ∧ b = 0
+
+theorem carryTriangle_mem_openSegment_omega_omegaSq_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) ∈ openSegment ℝ ((0,r) : ℝ × ℝ) (-r,-r) ↔
+      0 < b ∧ 0 < g ∧ a = 0
+```
+
+Proof source: manuscript thm:triangle, exact face classification via normalized barycentric support. Dependencies: Mathlib openSegment (strict positive pair of coefficients summing to one), carryTriangle_real_affine_iff, product coordinate projections and elementary ring/linear arithmetic. Forward: extract the two segment coefficients, append a zero coefficient for the missing vertex, and identify them by uniqueness of normalized coordinates. Reverse: supply the two positive coefficients as the segment witnesses. Nonzero r is essential: at r=0 all vertices coincide and Mathlib openSegment of that point with itself contains the origin even for coefficients (1,0,0). No sign restriction on r. This does not yet specialize to color occurrence or prove a formal equivalence with Mathlib intrinsic interior; the open segment between distinct endpoints is the intended relative edge interior. Remaining: color support specialization, vertex geometric equivalence, group-ring coefficient counts, analytic consequences and semantic corpus audit.
+
+Fetched STATUS, Backlog, FORMALIZATION, root imports (48), manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (focused on thm:triangle and cor:count), Rational, Entropy, Symbolic, ParityCoding and Audit.lean. Screened the latter four for obvious line-leading admissions; none found. Consulted Mathlib's public Segment documentation for openSegment; pinned version compatibility and local kernel replay not checked. No full semantic audit or manuscript recompilation. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery paused. Check exact candidate CI before any further proof edits and repair failures first.
+
+
 ### 18 December — strict interior inclusion verified; exact interior candidates
 
 Actual [job 155427531495](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50379406754/job/155427531495) raw logs confirm checkout `082355521c7d7623a06f3ebed9af95d2452fbbd8`, successful build (1,783 jobs), and 2,153 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_mem_interior_of_strict and coloredRationalCandidate_mem_interior_of_colors print only these axioms; V at that exact commit, superseding C below. Nanoda disabled; lake check-lint failed and lint skipped. Comparison to starting head 9bb796c5422d7b518c74a250bc9e26bb37e66070 confirms only STATUS and FORMALIZATION changed in two commits.
