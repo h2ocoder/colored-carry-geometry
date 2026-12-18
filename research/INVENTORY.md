@@ -793,8 +793,8 @@ as reported by the auditors.
 | Lines | Issue | Checked |
 |---|---|---|
 | 931, 940 | Line 940 says the 266.52-billion bound "remains the strongest one in this manuscript" although line 931 states `r > 272405660377` under the same external premise. Stale sentence. | yes |
-| 873 | The sieve "rejected all 1,512,049 candidates" only if the "necessary cycle frequency inequalities" include positivity `2^k > 3^{k−t}`: two candidates, `(r, a) = (5, 1)` and `(1967, 185)`, have integral complements (the known negative cycles through −10 and −136). | no |
-| 972 | For the 837799 example the displayed comparison `2^{2N} > x_0² 3^{2S}(S+1)` does not hold; the stated conclusion follows from the direct budget instead. | no |
+| 873 | The sieve "rejected all 1,512,049 candidates" only if the "necessary cycle frequency inequalities" include positivity `2^k > 3^{k−t}`: two candidates, `(r, a) = (5, 1)` and `(1967, 185)`, have integral complements (the known negative cycles through −10 and −136). Recomputed: both satisfy `8t < 3k` (`(k, t) = (3, 1)` and `(11, 4)`) and fail only `2^k > 3^{k−t}`. | yes |
+| 972 | For the 837799 example the displayed comparison `2^{2N} > x_0² 3^{2S}(S+1)` does not hold (`N = 320`, `S = 192`: false); the stated conclusion follows from the direct budget instead (`2s − N = 66 > 65`). Recomputed: 320 distinct states, 193 odd, width below `2^31`. | yes |
 | 490 | "requires `m < 2343·2^60`" is not derived from the displayed constant 0.1243 (which gives about `2234·2^60`); it is a different row of `research/Shared-lifts.md`. | no |
 | 84–90 | Proof of `thm:triangle`: "an odd power of 3" should read "a power of 3 (an odd integer)". | yes |
 | 211–235 | `thm:order` does not state that `q` is odd, and it and `eq:local` use `lem:cert` for points of `E₂`, while `lem:cert` is stated for `x, y ∈ E` only (the proof transfers). | yes |
