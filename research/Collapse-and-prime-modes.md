@@ -51,10 +51,12 @@ and none concerns a single orbit (§8).
 
 Let $\mathcal H=\ell^2(\mathbb N_{>0})$ with orthonormal basis
 $\lvert n\rangle$. Unique factorization is the statement
+
 $$
 \mathcal H=\bigotimes_p\ell^2(\mathbb N_{\ge0}),\qquad
 \lvert n\rangle=\bigotimes_p\lvert v_p(n)\rangle ,
 $$
+
 with the tensor product taken relative to the vacuum
 $\lvert1\rangle$. This is the bosonic Fock space with one mode
 for each prime, and $\lvert n\rangle$ holds $v_p(n)$ quanta in the
@@ -110,15 +112,19 @@ relation between the two encoded shapes.
 **Theorem 1.** Let $C=\mu_2^\dagger(1+S\mu_3)$ and
 $B_c=1+S^c\mu_3$. Then $C\lvert n\rangle=\lvert T(n)\rangle$ and,
 for $k\ge0$,
+
 $$
 C^k=\mu_{2^k}^\dagger B_{2^{k-1}}\cdots B_2B_1 .
 $$
+
 Expanding the product gives one term for each word
 $w\in\lbrace0,1\rbrace^k$,
+
 $$
 C^k\lvert n\rangle=\sum_w\mu_{2^k}^\dagger\lvert N_w(n)\rangle,\qquad
 N_w(n)=3^sn+\sum_{i=0}^{s-1}h_i,\qquad h_i=3^{s-1-i}2^{j_i},
 $$
+
 where $w$ has $s$ ones, at the positions
 $j_0 < \cdots < j_{s-1}$ counted from 0. The $h_i$ are the carry
 weights of the manuscript. Exactly
@@ -178,10 +184,12 @@ $u\in\lbrace1,\omega,\omega^2\rbrace$ and
 $\chi(S^c)=S_1^c+S_\omega^c+S_{\omega^2}^c$. Then
 $C_F=\mu_2^\dagger(1+\chi(S)\mu_3)$ satisfies
 $C_F\lvert z\rangle=\lvert F(z)\rangle$ and
+
 $$
 C_F^k=\mu_{2^k}^\dagger\sum_wC_w(S)\mu_{3^s},\qquad
 C_w(S)=\prod_{i=0}^{s-1}\chi(S^{h_i}).
 $$
+
 The expansion has $\sum_w3^{s(w)}=4^k$ candidate numerators
 $3^sz+\sum_ih_iu_i$. Exactly one is divisible by $2^k$ and its
 quotient is $F^k(z)$. A wrong candidate is divisible by exactly
@@ -224,9 +232,11 @@ the manuscript. If this $z$ is integral its numerator is
 $3^sz+Dz=2^kz$, so by Theorem 2 the coloring is the true history
 of $z$ and $z$ is a periodic point. Distinct integral colorings
 give distinct points for the same reason. Hence
+
 $$
 \sum_z\langle z\rvert C_F^k\lvert z\rangle=1+\sum_{s(w)\ge1}R_w ,
 $$
+
 the number of fixed points of $F^k$. Here $R_w$ is the
 torsion-projector count of the SU(3) note and the 1 is the point
 $z=0$. The checker finds $4,10,31,10,4,37$ fixed points for
@@ -244,9 +254,11 @@ $[-9,9]^2$, with 492,765 branches.
 Let $K_0=\mu_2^\dagger$ and $K_1=\mu_2^\dagger S\mu_3$. Then $K_0$
 acts as $T$ on even $n$ and annihilates odd $n$, while $K_1$ does
 the opposite, and
+
 $$
 K_0^\dagger K_0+K_1^\dagger K_1=1,\qquad C=K_0+K_1 .
 $$
+
 So $\Phi(\rho)=K_0\rho K_0^\dagger+K_1\rho K_1^\dagger$ is a quantum
 channel. It is the reduced dynamics of the isometry
 $V\lvert n\rangle=\lvert T(n)\rangle\otimes\lvert n\bmod2\rangle$,
@@ -255,12 +267,14 @@ $n$ has become $\lvert T^k(n)\rangle\otimes\lvert w_k(n)\rangle$,
 with $w_k(n)$ the parity word.
 
 **Theorem 3.** For positive integers $a\ne b$ and $k\ge0$,
+
 $$
 \Phi^k(\lvert a\rangle\langle b\rvert)=
 \lvert T^k(a)\rangle\langle T^k(b)\rvert\ \text{ if }k\le v_2(a-b),
 \qquad
 \Phi^k(\lvert a\rangle\langle b\rvert)=0\ \text{ if }k>v_2(a-b).
 $$
+
 Equivalently $\Phi^k(\rho)=\sum_rC^kP_r\rho P_r(C^k)^\dagger$,
 summed over the residues $r$ modulo $2^k$, where $P_r$ projects
 onto $n\equiv r$.
@@ -369,10 +383,12 @@ This is a restatement.
 For a word $w$ with $s$ ones let $a_w=T^k(r_w)$ for the start
 $r_w\le2^k$ with that word. As $L\to\infty$ the state of the record
 converges to
+
 $$
 G_\infty(w,w')=2^{-k}3^{-\lvert s-s'\rvert}
 \left[a_w\equiv a_{w'}\bmod3^{\min(s,s')}\right].
 $$
+
 This is $2^{-k}$ times the Gram matrix of the unit vectors
 $f_w=\mathbf 1_{a_w+3^s\mathbb Z_3}\otimes\mathbf 1_{[0,3^s)}$ in
 $L^2(\mathbb Z_3\times\mathbb R)$.
@@ -395,10 +411,12 @@ places 3 and $\infty$.
 let $Q_k$ be the law of the class $(s,a_w\bmod3^s)$ for a uniform
 word. Since $f_w$ depends only on the class, and classes with the
 same $s$ are orthogonal,
+
 $$
 H(Q_k)-H(\mathrm{Bin}(k,\tfrac12))\le S_k^\infty\le H(Q_k)
 \le\tfrac k2\log_23+H(\mathrm{Bin}(k,\tfrac12)).
 $$
+
 The upper bound is the entropy of a mixture of pure states. The
 lower bound is concavity applied to the decomposition by $s$. The
 last step uses that there are at most $3^s$ residues and that $s$
@@ -528,9 +546,11 @@ where $\sigma>k$ has natural density $a_k/2^k$, where $a_k$ counts
 the words of length $k$ with $3^{s_j}>2^j$ for $1\le j\le k$. With
 $\theta=\log_32$, $b_k=\sum_{s>\theta k}\binom ks$ and
 $\eta=1+\theta\log_2\theta+(1-\theta)\log_2(1-\theta)=0.050044$,
+
 $$
 \frac{b_k}{k}\le a_k\le b_k\le2^{(1-\eta)k}.
 $$
+
 So the survival probability is $2^{-\eta k}$ up to a polynomial
 factor, a half-life of about 20 steps.
 
@@ -582,9 +602,11 @@ bits. On $\mathbb Z_2$ the map is conjugate to the shift
 **At 3.** Let $(Pf)(x)=\tfrac12[f(x/2)+f((3x+1)/2)]$ on functions
 on $\mathbb Z/3^m$, the averaging operator of the
 [residue note](Residue-operators-and-visits.md). Its spectrum is
+
 $$
 \lbrace1\rbrace\ \cup\ \bigsqcup_{t=1}^m\tfrac12\mu_{D_t},\qquad D_t=2\cdot3^{t-1},
 $$
+
 with $\mu_D$ the $D$-th roots of unity, each once. Indeed $P$
 preserves the functions of $x\bmod3^t$. The odd branch of such a
 function depends only on $x\bmod3^{t-1}$. On the quotient of
