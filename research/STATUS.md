@@ -1,5 +1,16 @@
 # Research status and backlog
 
+### 18 December (eighth entry) — twenty-eight manuscript environments matched; paired-window carry content and the packing bound
+
+Verified source state `f75c75d`: 3,608 build jobs, 7,027 audited declarations, all within [propext, Classical.choice, Quot.sound]; no `sorry`/`admit`/`axiom`/`native_decide` in source. Details and exact statements: [INVENTORY.md](INVENTORY.md) §1, §3.39; table of statements in [FORMALIZATION.md](FORMALIZATION.md), eighth entry. Declaration counts are not counts of manuscript theorems: of the 89 theorem, lemma and corollary environments (92 rows), 28 are fully matched by Lean theorems, 9 partly, 20 are paper arguments, and 35 depend on an external theorem or an unreplayed computation (INVENTORY §5).
+
+- **Newly matched manuscript environment**: the unlabeled theorem "Paired-window carry content" (`PairedContent.paired_window_content`, `content_one_unique`, `consecutive_copies_content`), for the explicit model of "fully flanked circuits" already used for the no-three-copies theorem (`SparseCarry.Circuit`).
+- **Unlabeled claims now Lean theorems**: the shift bounds `1/3 < c/(N − D) ≤ 1` for words with labels `≥ 2` (`shift_bounds`); the packing bound for the realizations of one paired record, `≤ 2^{max(0, ⌈log₃(L/3^u)⌉)}` valleys in a half-open interval of width `L` (`valley_packing_clog`, with `valleys_twoChild` and `two_child_card_le`).
+- **Remarks recorded**: the bound `min(g_0, g_{L−1}) ≥ 5^{L−1}` has content only for `L = 2`, because three consecutive copies at different valleys are impossible (already a Lean theorem); no example with `L = 2` is known, so that clause has no kernel-checked instance. The hypotheses of the two-window theorem are kernel-checked to be satisfiable on the manuscript's collision `C_3C_2 / C_2C_3`.
+- **Manuscript sentence made stale by this branch** (the manuscript has not been edited): the packing bound is no longer only a paper proof (INVENTORY §7, row 2212/2293).
+- **Open** (INVENTORY §9, §11): `eq:bridge` and row 15; the exact-clocks table (1955–1969); the shell packing theorem (row 70); coset versions of the successor flow, the chain capacity and the block-product certificates; the language count of row 84; `thm:two_branch` graph analysis (row 91); the asymptotic parts of `thm:primesupport` and `thm:exclusive` (rows 56–57); line-by-line audits of the other 30 high-priority notes.
+- No speculative Collatz exploration was done in this cycle. Nothing is merged into `main`.
+
 ### 18 December (seventh entry) — the visit count at the entropy exponent; six further notes audited line by line
 
 Verified source state `a2ea350`: 3,607 build jobs, 6,975 audited declarations, all within [propext, Classical.choice, Quot.sound]; no `sorry`/`admit`/`axiom`/`native_decide` in source. Details and exact statements: [INVENTORY.md](INVENTORY.md) §1, §3.38, §10.6; table of statements in [FORMALIZATION.md](FORMALIZATION.md), seventh entry. Declaration counts are not counts of manuscript theorems: of the 89 theorem, lemma and corollary environments (92 rows), 27 are fully matched by Lean theorems, 10 partly, 20 are paper arguments, and 35 depend on an external theorem or an unreplayed computation (INVENTORY §5). These four numbers are unchanged since the sixth entry: `eq:entropycount` is a displayed estimate outside any theorem environment.

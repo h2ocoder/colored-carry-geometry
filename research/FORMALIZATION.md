@@ -1,5 +1,21 @@
 # Formalization and proof-audit sprint
 
+### 18 December (eighth entry) — paired-window carry content; packing bound for one paired record
+
+Verified by local `lake build` and `lake env lean Audit.lean` at `f75c75d` (3,608 jobs; 7,027 declarations within [propext, Classical.choice, Quot.sound]); per-commit numbers in [INVENTORY.md](INVENTORY.md) §1. New module since the entry below: `PairedContent` (52 declarations). Exact statements, encodings and limits: INVENTORY §3.39. A window is a sequence of `b` consecutive `SparseCarry.Circuit`s; `c_i`, `y_i`, `z_i` are its carries, valleys and peaks; `N = 3^S`, `D = 2^{S+r}` for a word of `r` labels with sum `S`.
+
+| Exact statement (namespace ColoredCarry.PairedContent) | Proof source / dependencies | Status |
+|---|---|---|
+| for a word with all labels `≥ 2`: `c ≤ N − D ≤ 3c`, and `N − D < 3c` if the word is nonempty; then `c > 0` | "shift `p = c/(N − D) ∈ (1/3, 1]`" (1951); induction on the composition law | V: `shift_bounds`, `carry_pos` |
+| two windows of `b ≥ 1` circuits with the same paired record: there are coprime `h, k > 0`, prime to six, `h < 3k`, `k < 3h`, with `k y'_i = h y_i` (`i ≤ b`), `k z'_i = h z_i`, `k c'_i = h c_i` (`i < b`); `k ∣ gcd_i c_i`, `h ∣ gcd_i c'_i`; `h = k = 1` or `h, k ≥ 5` | "Paired-window carry content", first part (1971–1979, 1988–1996); `Circuit.scale` along the window | V: `paired_window_content`, `scale_chain`, `five_le_of_differ` |
+| if moreover `gcd_i c_i = 1`: the two windows have the same valleys, peaks, words and contraction lengths | "a window with carry content one cannot have a distinct integral realization" (1978) | V: `content_one_unique` |
+| `L·b` consecutive circuits (`b ≥ 1`, `L ≥ 2`) whose record has period `b`: coprime `h, k > 0` prime to six with `k^j c_{i+jb} = h^j c_i`, `k^j y_{jb} = h^j y_0` (`j < L`, `i < b`); `k^{L−1} ∣ g_0`, `h^{L−1} ∣ g_{L−1}`; if `y_b ≠ y_0`: `h, k ≥ 5` and `g_0, g_{L−1} ≥ 5^{L−1}` | second part (1980–1986, 1997–2004) | V: `consecutive_copies_content` |
+| a finite set of integers with the two-child property, congruent modulo `3^e` and pairwise incongruent modulo `3^{e+m}`, has at most `2^m` elements | tree count behind 2274–2279 | V: `two_child_card_le` |
+| the valleys of circuits with one pair of projective coordinates have the two-child property | "the possible initial valleys inherit the two-child ternary property" (2271–2272); `SparseCarry.two_child` | V: `valleys_twoChild` |
+| such valleys, all divisible by `3^u`, in a half-open interval of natural width `L`: at most `2^{clog₃ L − u}`; `L ≤ 3^{u+m} ↔ clog₃ L − u ≤ m` | packing bound (2273–2278) | V: `valley_packing`, `valley_packing_clog`, `le_pow_iff_clog` |
+
+Limitations: the hypotheses are the explicit model `Circuit` of the manuscript's informal "fully flanked maximal expanding stretches" (INVENTORY §3.24, §3.39). The clause `g_0, g_{L−1} ≥ 5^{L−1}` is vacuous for `L ≥ 3` by `SparseCarry.no_three_consecutive_copies` and has no known instance for `L = 2`. Not formalized: the exact-clocks table (1955–1969) and the minimal cyclic period sentence (2007–2009).
+
 ### 18 December (seventh entry) — eq:entropycount with an explicit absolute constant
 
 Verified by local `lake build` and `lake env lean Audit.lean` at `a2ea350` (3,607 jobs; 6,975 declarations within [propext, Classical.choice, Quot.sound]); per-commit numbers in [INVENTORY.md](INVENTORY.md) §1. New module since the entry below: `EntropyTail` (121 declarations; it imports Mathlib's Stirling sequence, which accounts for the larger job count). Exact statements, encodings and limits: INVENTORY §3.38. Here `ρ = log₃ 2`, `α = −ρ log₂ ρ − (1−ρ) log₂ (1−ρ)` (`EntropyTail.alpha`), `tail j σ = ∑_{σ<v≤j} C(j,v)` and `threshold j = ⌊ρ(j−2)⌋`.
