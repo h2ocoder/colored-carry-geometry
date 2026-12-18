@@ -2989,5 +2989,27 @@ How to resume: read §1 for the commands, run them on a clean checkout of the la
 `lean/ColoredCarry.lean`, the full build passes and `Audit.lean` reports no unexpected axiom; §1,
 §3, §5 and §9 are updated when that happens. Statements are compared with the manuscript text,
 not with file headers or status logs. The manuscript has not been edited on this branch; stale
-sentences are listed in §7. Nothing is merged into `main`. Speculative Collatz exploration is out
-of scope until the owner authorizes it.
+sentences are listed in §7. Nothing is merged into `main`.
+
+**Verification paused on 18 December at the owner's request**, after `14e3001` (Lean state
+`f75c75d`). The owner asked to stop the verification work and move toward exploratory work; the
+exploratory direction had not been chosen when this was written. Nothing was in progress in the
+working tree. The item that was about to be started, with what was worked out on paper only
+(none of it is a Lean theorem):
+
+- *Exact-clocks table (1955–1969).* Planned statements, for `Circuit w v y z y'` with
+  `G = 3^S − 2^{S+r}`: the peak satisfies `z ≡ 2 (mod 3)` and `z = 4^v m`, `y' = 3^v m` with `m`
+  odd and prime to three, so `v_3(y') = v` and `v_2(z) = 2v`; for `r_y = a/b` in lowest terms,
+  `v_3(a) = v_3(y)` and `v_2(a + b) = S + r` (from `Circuit.slope`); for `r_z = a/b`,
+  `v_2(a + b) = 2v`, and `v_3(a) = S` **provided `y ≢ 2 (mod 3)`**. That proviso holds when the
+  valley follows a contraction (`3 ∣ y`), which the manuscript assumes; it is needed in the
+  `Circuit` model, which does not record the preceding contraction: by hand,
+  `Circuit [2] 1 167 188 141` holds (`8·188 = 9·167 + 1`, `4·141 = 3·188`) and
+  `r_z = −189 = −3³·7` while `S = 2`. This is a remark about the model, not an error in the
+  manuscript.
+- *Minimal cyclic period (2007–2009).* Planned statement: if `(j+1)·d` consecutive circuits have
+  a record of period `d` and `y_{jd} = y_0`, then valleys, peaks, words and contraction lengths
+  all have period `d`; hence for a cycle of `b` circuits with pairwise distinct valleys every
+  period of the record is a multiple of `b`. Route: `paired_window_content` gives
+  `k y_{i+d} = h y_i`, so `k^j = h^j`, so `h = k = 1`. No cycle in this class is known, so the
+  statement would have no kernel-checked instance.
