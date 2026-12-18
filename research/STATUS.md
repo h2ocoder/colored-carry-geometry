@@ -1,5 +1,7 @@
 # Research status and backlog
 
+Candidate source [83c5d5181079eb06e14616e982cf0cd9380818b9](https://github.com/h2ocoder/colored-carry-geometry/commit/83c5d5181079eb06e14616e982cf0cd9380818b9), exact push [job 154915584182](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50229401162/job/154915584182): in progress, raw logs returned 404 BlobNotFound. All three signed-modulus bridge theorems remain C. Commit diff shows 36 appended Entropy lines and documentation additions only. Recheck this exact job before further Lean edits; latest V source remains ce55663d5d68f0d7b8e527cfc359796f35328dae (2,093 audited declarations).
+
 ### 17 December — exhaustive arithmetic support verified; signed modulus bridge candidate
 
 Actual [job 154904339841](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50225940949/job/154904339841) logs confirm checkout `ce55663d5d68f0d7b8e527cfc359796f35328dae`, 1,222 successful build jobs, 2,093 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit axiom print for `mem_integralThreeEdgePoints_iff` lists precisely those three. Status V at that exact commit; supersedes the C entries below. Starting head `247ca9cc491f4325d0df7b13df3741d4b9c97e3c` is its direct child and changes only the two audit documents; no push run was found for that head. Lint skipped after check-lint failed; nanoda disabled; no local replay.
