@@ -1,5 +1,17 @@
 # Formalization and proof-audit sprint
 
+### 17 December — relabeled point counts verified; concrete union candidate
+
+Actual [job 154840670451](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50206656297/job/154840670451) raw logs confirm exact checkout `8f390c1f81b4437d2fc15059ae8ae49247dff7da`, 1,222 successful build jobs and 2,088 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. V at that source commit: mem_integralRelabeledEdgePoints_iff, integralRelabeledEdgePoints_card, integralRelabeledEdgePoints_card_zeroResidue, integralRelabeledEdgePoints_disjoint (each explicitly printed with all three allowed axioms). This supersedes the queued/C checkpoint below; +6 includes auxiliaries. The documentation-only head `cd29da88818dd803809449e82908005f0409e322` adds no Lean changes. Main was merged independently by explicit user request (PR #2, merge db7fecdd04d941baf1a4aeeff6754779a1d2ae84); no main edits in this run. No combined-main build is claimed here.
+
+Candidate: concrete three-edge union uses identity, swap(omegaSq, omega), swap(omegaSq, one), with missing colors omegaSq, omega, one respectively. Each fixes zero. Pairwise disjointness follows from the verified incompatible-support lemma; the finite union cardinality is the sum of three equal counts. This is not yet an exhaustive characterization of all exactly-two-color returning points or the real open-edge correspondence. Positive odd count remains essential for subtracting distinct endpoints. The next proof must show that every word with exactly two nonzero colors is in one of these three supports, and conversely; indexed subset bijection and signed modulus bridge remain separate.
+
+Re-read status, backlog, inventory, root imports, Entropy and manuscript cor:count. Screened Valley, ValleyTrace, ResidueOperator, VisitPacking, PairedWindows, ThreeWindows, WindowCertificate and AgreementBudget for obvious admission tokens; none found by this limited screening. Local lean/lake absent; direct GitHub DNS fails. Full corpus semantic audit, independent replay, real geometry and analytic formalization remain outstanding. Discovery paused. New source is C until exact CI logs pass.
+
+| Exact statement (namespace ColoredCarry) | Proof source / dependencies | Status |
+|---|---|---|
+| `0 < colorMaskCount (colorBinaryMask v) → (integralThreeEdgePoints v).card = if colorDenom v ∣ colorWeightSum v then 3 * ((edgeZeroResidueChoices v).card - 2) else 0` | cor:count; three explicit zero-fixing permutations, integralRelabeledEdgePoints_disjoint, integralRelabeledEdgePoints_card_zeroResidue, finite union cardinality | C: integralThreeEdgePoints_card |
+
 Candidate source [8f390c1f81b4437d2fc15059ae8ae49247dff7da](https://github.com/h2ocoder/colored-carry-geometry/commit/8f390c1f81b4437d2fc15059ae8ae49247dff7da), exact push [job 154840670451](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50206656297/job/154840670451): queued; actual raw log request returned 404 BlobNotFound. Four new theorems remain C. Comparison reports 89 added Entropy lines and audit additions only, no deletions. Check exact job before further source edits. Prior V baseline 2,082 audited declarations at e95a7738768a4bf1cde5d931b04b6877c066e5a0.
 
 ### 17 December — edge relabeling verified; distinct relabeled edge points candidate

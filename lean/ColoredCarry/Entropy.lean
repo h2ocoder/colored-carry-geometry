@@ -2389,4 +2389,53 @@ theorem integralRelabeledEdgePoints_disjoint (v : List CarryColor)
 #print axioms integralRelabeledEdgePoints_card_zeroResidue
 #print axioms integralRelabeledEdgePoints_disjoint
 
+
+/-! The three concrete reference-edge transports, with distinct missing
+nonzero colors. This counts their union; the exhaustive support and real
+geometric interpretations are separate obligations. -/
+
+noncomputable def integralThreeEdgePoints (v : List CarryColor) : Finset Point :=
+  (integralRelabeledEdgePoints v (Equiv.refl CarryColor) ∪
+    integralRelabeledEdgePoints v (Equiv.swap CarryColor.omegaSq CarryColor.omega)) ∪
+    integralRelabeledEdgePoints v (Equiv.swap CarryColor.omegaSq CarryColor.one)
+
+theorem integralThreeEdgePoints_card (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralThreeEdgePoints v).card =
+      if colorDenom v ∣ colorWeightSum v then
+        3 * ((edgeZeroResidueChoices v).card - 2) else 0 := by
+  classical
+  let e : CarryColor ≃ CarryColor := Equiv.refl CarryColor
+  let f : CarryColor ≃ CarryColor := Equiv.swap CarryColor.omegaSq CarryColor.omega
+  let g : CarryColor ≃ CarryColor := Equiv.swap CarryColor.omegaSq CarryColor.one
+  have he : e .zero = .zero := rfl
+  have hf : f .zero = .zero := by decide
+  have hg : g .zero = .zero := by decide
+  have hef : Disjoint (integralRelabeledEdgePoints v e)
+      (integralRelabeledEdgePoints v f) :=
+    integralRelabeledEdgePoints_disjoint v e f he hf (by decide)
+  have heg : Disjoint (integralRelabeledEdgePoints v e)
+      (integralRelabeledEdgePoints v g) :=
+    integralRelabeledEdgePoints_disjoint v e g he hg (by decide)
+  have hfg : Disjoint (integralRelabeledEdgePoints v f)
+      (integralRelabeledEdgePoints v g) :=
+    integralRelabeledEdgePoints_disjoint v f g hf hg (by decide)
+  have h : Disjoint
+      (integralRelabeledEdgePoints v e ∪ integralRelabeledEdgePoints v f)
+      (integralRelabeledEdgePoints v g) := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hy
+    rcases Finset.mem_union.mp hx with hx | hx
+    · exact Finset.disjoint_left.mp heg hx hy
+    · exact Finset.disjoint_left.mp hfg hx hy
+  change ((integralRelabeledEdgePoints v e ∪ integralRelabeledEdgePoints v f) ∪
+    integralRelabeledEdgePoints v g).card = _
+  rw [Finset.card_union_of_disjoint h, Finset.card_union_of_disjoint hef,
+    integralRelabeledEdgePoints_card_zeroResidue v e he hs,
+    integralRelabeledEdgePoints_card_zeroResidue v f hf hs,
+    integralRelabeledEdgePoints_card_zeroResidue v g hg hs]
+  split <;> omega
+
+#print axioms integralThreeEdgePoints_card
+
 end ColoredCarry
