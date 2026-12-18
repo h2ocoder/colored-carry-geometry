@@ -1,5 +1,34 @@
 # Formalization and proof-audit sprint
 
+### 18 December — exact closed triangle verified; strict interior inclusion candidates
+
+Actual [job 155387048586](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50367976894/job/155387048586) raw logs confirm checkout `25c73bfe86c5a5d399e36102c97523c68b90df69`, successful build (1,485 jobs), and 2,151 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_mem_convexHull_iff and carryTriangle_mem_convexHull_halfplanes_iff explicitly print only these axioms; V at that exact commit, superseding C below. Nanoda disabled; lake check-lint failed and lint skipped. Starting head 16e7f3973d5b5bd9732b868d875d72cbf4384504 differs from verified source only in STATUS and FORMALIZATION (two commits).
+
+New [candidate 0823555](https://github.com/h2ocoder/colored-carry-geometry/commit/082355521c7d7623a06f3ebed9af95d2452fbbd8) adds 56 lines in lean/ColoredCarry/Rational.lean, no deletions. Exact [job 155427531495](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50379406754/job/155427531495) in progress; C pending actual build and axiom audit.
+
+```lean
+theorem carryTriangle_mem_interior_of_strict (r x y : ℝ) (hr : r ≠ 0)
+    (ha : 0 < 1 + 2*(x/r) - y/r) (hb : 0 < 1 + 2*(y/r) - x/r)
+    (hg : 0 < 1 - x/r - y/r) :
+    (x,y) ∈ interior (convexHull ℝ
+      ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ)))
+
+theorem coloredRationalCandidate_mem_interior_of_colors (w : List CarryColor)
+    (hs : 0 < colorOddCount w) (ha : CarryColor.one ∈ w)
+    (hb : CarryColor.omega ∈ w) (hg : CarryColor.omegaSq ∈ w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      interior (convexHull ℝ
+        ({((colorWeightSum w : ℝ) / (colorDenom w : ℝ), 0),
+          (0, (colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+          (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+           -((colorWeightSum w : ℝ) / (colorDenom w : ℝ)))} : Set (ℝ × ℝ)))
+```
+
+Proof source: manuscript thm:triangle and eq:triangle, positive barycentric coordinates. First lemma constructs open intersection of strict continuous affine half-planes and uses carryTriangle_mem_convexHull_halfplanes_iff and interior_maximal. Second uses coloredRationalCandidate_real_barycentric, colorTriangle_real_scale_ne_zero, carryTriangle_real_pos_iff, and colorBarycentric_real_pos_iff. No restriction on sign of scale; r≠0 is necessary (r=0 makes all normalized inequalities strict even at the origin of the singleton hull, which has empty interior). This proves only the sufficient direction, not the reverse interior implication or relative interior of edges. Next check exact CI before extending; reverse direction, open-edge classification, group-ring counts, analytic claims and full semantic audit remain.
+
+Read STATUS, Backlog, FORMALIZATION, all 48 root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (focused on triangle and count), Rational, Entropy, Symbolic, Parity, IntegralComplement, Precision and Contraction. Six supporting modules screened for obvious line-leading admissions, none found; not an exhaustive semantic audit. Public Mathlib Topology.Closure and Real.Lemmas documentation consulted; exact version still requires CI. No local replay or manuscript recompilation. Main and manuscript unchanged by this pass; critical dimension and complementary product preserved. Discovery paused.
+
+
 ### 18 December — convex hull inclusion verified; reverse convex hull candidates
 
 Actual [job 155351773738](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50357837866/job/155351773738) raw logs confirm checkout `a9cb75e715d85db403253c8abda68fb7e3e70710`, successful build (1,485 jobs), and 2,147 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_mem_convexHull and coloredRationalCandidate_mem_real_convexHull explicitly print only these axioms; V at that exact commit, superseding C below. Independent nanoda replay and lint skipped. Starting head 2ac82199a6886eee69ca510a954fa0c753599091 differs from the verified source only in STATUS and FORMALIZATION (two commits).
