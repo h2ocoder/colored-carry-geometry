@@ -6,8 +6,9 @@ import Mathlib.NumberTheory.DiophantineApproximation.Basic
 
 Exploratory material for the question left open by
 `SparseCarry.no_three_consecutive_copies`: can one paired projective record
-occur twice in a row at different starting valleys?  Research note:
-`research/Two-consecutive-copies.md`.  Nothing here decides the question.
+occur twice in a row at different starting valleys?  Research notes:
+`research/Two-consecutive-copies.md`, `research/One-circuit-case.md`.  Nothing
+here decides the question.
 
 Model as in `PairedContent`: `2b` consecutive fully flanked circuits
 `Circuit (w i) (v i) (y i) (z i) (y (i+1))`, the paired coordinates of circuit
@@ -34,9 +35,20 @@ Model as in `PairedContent`: `2b` consecutive fully flanked circuits
   two words of one clock class have carries `k Δ t₀` and `h Δ t₀`, `h ≠ k`, the
   five endpoints form two circuits with the same paired coordinates.
 
+* `one_circuit_dvd`, `one_circuit_two_copies_of_dvd`, `one_circuit_iff_dvd`: the
+  case `b = 1` without valleys: for words `w ≠ w'` of one clock class and
+  `v ≥ 1`, a configuration exists if and only if `2^{S+r+2v} c' - 3^{S+v} c`
+  divides `c²` (note `research/One-circuit-case.md`).
+* `one_circuit_quality`, `one_circuit_quality_of_two_copies`:
+  `(3^v k |t₀| - 1) |Δ| < 2^{S+r+2v}`, with `t₀ ≥ 5` for a positive first valley.
+* `carry_sandwich_sub`, `dvd_middle_sub`, `one_circuit_scale_dvd_middle`: the
+  scale `Δ t₀` divides the carry difference of the middle parts of the two
+  words; `carry_pair`, `carry_pair_sub`, `two_label_gcd_dvd`: two-label words.
+
 Not formalized: the converse for `b ≥ 2` (it needs the 2-adic descent along the
-window), and every statement of the note that rests on a computer search or on
-an external Diophantine theorem.
+window), the passage from the approximation inequality to the size of a partial
+quotient, and every statement of the notes that rests on a computer search or
+on an external Diophantine theorem.
 -/
 
 namespace ColoredCarry.TwoCopies
@@ -779,5 +791,271 @@ theorem one_circuit_two_copies_exist {w w' : List ℕ} {v : ℕ} {h k t₀ : ℤ
     have e' : (3 : ℤ) ^ v * k * t₀ * (h - k) = 0 := by linear_combination e
     have := (mul_eq_zero.mp e').resolve_left (mul_ne_zero (mul_ne_zero p3 kne) tne)
     linarith
+
+/-! ## One circuit per copy: the criterion without valleys -/
+
+/-- **Necessity of the divisibility.**  In the situation of
+`one_circuit_two_copies`, with `β = S + r + 2v`, `a = S + v` and
+`F = 2^β c' - 3^a c`: `F` divides `c²`, and the first two valleys are
+`y₀ = 3^v c² / F`, `y₁ = 3^v c c' / F`. -/
+theorem one_circuit_dvd (w : ℕ → List ℕ) (v : ℕ → ℕ) (y z : ℕ → ℤ)
+    (hC : ∀ i < 2, Circuit (w i) (v i) (y i) (z i) (y (i + 1)))
+    (hrec : valleyCoord (w 0) (y 0) = valleyCoord (w 1) (y 1) ∧
+      peakCoord (w 0) (z 0) = peakCoord (w 1) (z 1))
+    (hne : y 1 ≠ y 0) :
+    (2 ^ ((w 0).sum + (w 0).length + 2 * v 0) * carry (w 1) -
+        3 ^ ((w 0).sum + v 0) * carry (w 0)) ∣ carry (w 0) ^ 2 ∧
+      y 0 * (2 ^ ((w 0).sum + (w 0).length + 2 * v 0) * carry (w 1) -
+        3 ^ ((w 0).sum + v 0) * carry (w 0)) = 3 ^ v 0 * carry (w 0) ^ 2 ∧
+      y 1 * (2 ^ ((w 0).sum + (w 0).length + 2 * v 0) * carry (w 1) -
+        3 ^ ((w 0).sum + v 0) * carry (w 0)) = 3 ^ v 0 * (carry (w 0) * carry (w 1)) := by
+  obtain ⟨h, k, t₀, -, -, -, -, -, -, -, -, c0, c1, y0, y1, -⟩ :=
+    one_circuit_two_copies w v y z hC hrec hne
+  refine ⟨⟨(k : ℤ) ^ 2 * t₀, ?_⟩, ?_, ?_⟩
+  · rw [c0, c1]; ring
+  · rw [y0, c0, c1]; ring
+  · rw [y1, c0, c1]; ring
+
+/-- **Sufficiency of the divisibility.**  Let `w ≠ w'` be expanding words of one
+clock class and `v ≥ 1`.  If `F = 2^β c' - 3^a c` divides `c²`
+(`β = S + r + 2v`, `a = S + v`), then there are two consecutive circuits with
+words `w`, `w'`, contraction length `v`, the same paired coordinates and
+different starting valleys. -/
+theorem one_circuit_two_copies_of_dvd {w w' : List ℕ} {v : ℕ}
+    (hne : w ≠ []) (hw : ∀ a ∈ w, 2 ≤ a) (hne' : w' ≠ []) (hw' : ∀ a ∈ w', 2 ≤ a)
+    (hS : w'.sum = w.sum) (hL : w'.length = w.length) (hv : 1 ≤ v) (hww : w ≠ w')
+    (hd : (2 ^ (w.sum + w.length + 2 * v) * carry w' - 3 ^ (w.sum + v) * carry w) ∣
+      carry w ^ 2) :
+    ∃ y₀ z₀ y₁ z₁ y₂ : ℤ, Circuit w v y₀ z₀ y₁ ∧ Circuit w' v y₁ z₁ y₂ ∧
+      valleyCoord w y₀ = valleyCoord w' y₁ ∧ peakCoord w z₀ = peakCoord w' z₁ ∧ y₁ ≠ y₀ := by
+  have p0 : 0 < carry w := carry_pos hne hw
+  have o0 : carry w % 2 = 1 := by
+    cases w with
+    | nil => exact absurd rfl hne
+    | cons a t => exact carry_odd (hw a (by simp)) t
+  have cne : carry w ≠ carry w' := fun e =>
+    hww (carry_injective (fun a ha => le_trans (by norm_num) (hw a ha))
+      (fun a ha => le_trans (by norm_num) (hw' a ha)) hL.symm hS.symm e)
+  have gpos : 0 < Int.gcd (carry w) (carry w') := Int.gcd_pos_of_ne_zero_left _ p0.ne'
+  obtain ⟨k, h, hkh, ek, eh⟩ := Int.exists_gcd_one gpos
+  have gposZ : (0 : ℤ) < (Int.gcd (carry w) (carry w') : ℤ) := by exact_mod_cast gpos
+  generalize ((Int.gcd (carry w) (carry w') : ℕ) : ℤ) = g at ek eh gposZ
+  have cop : IsCoprime k h := Int.isCoprime_iff_gcd_eq_one.mpr hkh
+  have kodd : k % 2 = 1 := by
+    have : Odd (k * g) := by rw [← ek]; exact Int.odd_iff.mpr o0
+    exact Int.odd_iff.mp (Int.odd_mul.mp this).1
+  have c2 : IsCoprime (2 : ℤ) k := Int.prime_two.coprime_iff_not_dvd.mpr (by omega)
+  have copΔ : IsCoprime (h * 2 ^ (w.sum + w.length + 2 * v) - k * 3 ^ (w.sum + v)) k := by
+    have e : h * 2 ^ (w.sum + w.length + 2 * v) - k * 3 ^ (w.sum + v) =
+        h * 2 ^ (w.sum + w.length + 2 * v) + k * (-3 ^ (w.sum + v)) := by ring
+    rw [e]
+    exact (IsCoprime.mul_left cop.symm c2.pow_left).add_mul_left_left _
+  have hΔg : (h * 2 ^ (w.sum + w.length + 2 * v) - k * 3 ^ (w.sum + v)) ∣ k ^ 2 * g := by
+    obtain ⟨x, hx⟩ := hd
+    refine ⟨x, ?_⟩
+    have e : g * (k ^ 2 * g -
+        (h * 2 ^ (w.sum + w.length + 2 * v) - k * 3 ^ (w.sum + v)) * x) = 0 := by
+      rw [ek, eh] at hx
+      linear_combination hx
+    have := (mul_eq_zero.mp e).resolve_left gposZ.ne'
+    linarith
+  obtain ⟨t₀, ht⟩ : (h * 2 ^ (w.sum + w.length + 2 * v) - k * 3 ^ (w.sum + v)) ∣ g :=
+    (copΔ.pow_right (n := 2)).dvd_of_dvd_mul_left hΔg
+  have hhk : h ≠ k := by
+    rintro rfl
+    exact cne (by rw [ek, eh])
+  have hc : carry w =
+      k * (h * 2 ^ (w.sum + w.length + 2 * v) - k * 3 ^ (w.sum + v)) * t₀ := by
+    rw [mul_assoc, ← ht]; exact ek
+  have hc' : carry w' =
+      h * (h * 2 ^ (w.sum + w.length + 2 * v) - k * 3 ^ (w.sum + v)) * t₀ := by
+    rw [mul_assoc, ← ht]; exact eh
+  obtain ⟨C1, C2, e1, e2, e3⟩ :=
+    one_circuit_two_copies_exist hne hw hne' hw' hS hL hv hhk hc hc'
+  exact ⟨_, _, _, _, _, C1, C2, e1, e2, e3⟩
+
+/-- **Criterion without valleys.**  For two different expanding words `w`, `w'`
+of one clock class `(S, r)` and a contraction length `v ≥ 1`: two consecutive
+circuits with these words and this contraction length, the same paired
+coordinates and different starting valleys exist if and only if
+`2^{S+r+2v} c' - 3^{S+v} c` divides `c²`. -/
+theorem one_circuit_iff_dvd {w w' : List ℕ} {v : ℕ}
+    (hne : w ≠ []) (hw : ∀ a ∈ w, 2 ≤ a) (hne' : w' ≠ []) (hw' : ∀ a ∈ w', 2 ≤ a)
+    (hS : w'.sum = w.sum) (hL : w'.length = w.length) (hv : 1 ≤ v) (hww : w ≠ w') :
+    (∃ y₀ z₀ y₁ z₁ y₂ : ℤ, Circuit w v y₀ z₀ y₁ ∧ Circuit w' v y₁ z₁ y₂ ∧
+      valleyCoord w y₀ = valleyCoord w' y₁ ∧ peakCoord w z₀ = peakCoord w' z₁ ∧ y₁ ≠ y₀) ↔
+    (2 ^ (w.sum + w.length + 2 * v) * carry w' - 3 ^ (w.sum + v) * carry w) ∣ carry w ^ 2 := by
+  constructor
+  · rintro ⟨y₀, z₀, y₁, z₁, y₂, C1, C2, e1, e2, e3⟩
+    have hC : ∀ i < 2, Circuit ((fun i => if i = 0 then w else w') i) ((fun _ => v) i)
+        ((fun i => if i = 0 then y₀ else if i = 1 then y₁ else y₂) i)
+        ((fun i => if i = 0 then z₀ else z₁) i)
+        ((fun i => if i = 0 then y₀ else if i = 1 then y₁ else y₂) (i + 1)) := by
+      intro i hi
+      interval_cases i
+      · simpa using C1
+      · simpa using C2
+    have := (one_circuit_dvd (fun i => if i = 0 then w else w') (fun _ => v)
+      (fun i => if i = 0 then y₀ else if i = 1 then y₁ else y₂)
+      (fun i => if i = 0 then z₀ else z₁) hC (by simpa using ⟨e1, e2⟩) (by simpa using e3)).1
+    simpa using this
+  · exact one_circuit_two_copies_of_dvd hne hw hne' hw' hS hL hv hww
+
+/-! ## One circuit per copy: the quality of the approximation -/
+
+/-- **Sharp approximation inequality.**  If the carry of an expanding word `w'`
+of the clock class of `w` is `c' = h Δ t₀` with `Δ = h 2^β - k 3^a`
+(`β = S + r + 2v`, `a = S + v`) and `h, k > 0`, then
+`(3^v k |t₀| - 1) |Δ| < 2^β`, i.e.
+`|3^a / 2^β - h/k| < 1 / (k (3^v k |t₀| - 1))`.  Only `c' ≤ 3^S - 2^{S+r}` is
+used. -/
+theorem one_circuit_quality {w w' : List ℕ} {v : ℕ} {h k t₀ : ℤ}
+    (hne' : w' ≠ []) (hw' : ∀ a ∈ w', 2 ≤ a)
+    (hS : w'.sum = w.sum) (hL : w'.length = w.length) (hh : 0 < h) (hk : 0 < k)
+    (hc' : carry w' = h * (h * 2 ^ (w.sum + w.length + 2 * v) - k * 3 ^ (w.sum + v)) * t₀) :
+    (3 ^ v * k * |t₀| - 1) * |h * 2 ^ (w.sum + w.length + 2 * v) - k * 3 ^ (w.sum + v)| <
+      2 ^ (w.sum + w.length + 2 * v) := by
+  have p1 : 0 < carry w' := carry_pos hne' hw'
+  obtain ⟨sb, -, -⟩ := shift_bounds w' hw'
+  rw [hS, hL] at sb
+  have e4 : (2 : ℤ) ^ (w.sum + w.length + 2 * v) = 2 ^ (w.sum + w.length) * 4 ^ v := by
+    rw [pow_add, pow_mul]
+    norm_num
+  have e3 : (3 : ℤ) ^ (w.sum + v) = 3 ^ w.sum * 3 ^ v := pow_add _ _ _
+  have Dpos : (0 : ℤ) < 2 ^ (w.sum + w.length) := by positivity
+  have Tpos : (0 : ℤ) < 3 ^ v := by positivity
+  rw [e4, e3] at hc' ⊢
+  clear e4 e3
+  generalize hΔ : h * (2 ^ (w.sum + w.length) * 4 ^ v) - k * (3 ^ w.sum * 3 ^ v) = Δ at hc' ⊢
+  generalize (2 : ℤ) ^ (w.sum + w.length) = D at hΔ sb Dpos ⊢
+  generalize (3 : ℤ) ^ w.sum = N at hΔ sb
+  generalize (3 : ℤ) ^ v = T at hΔ Tpos ⊢
+  generalize (4 : ℤ) ^ v = V at hΔ ⊢
+  have habs : h * |Δ| * |t₀| = carry w' := by
+    rw [← abs_of_pos p1, hc', abs_mul, abs_mul, abs_of_pos hh]
+  have E0 : 0 ≤ |Δ| := abs_nonneg _
+  have hle : h * |Δ| * |t₀| ≤ N - D := by rw [habs]; exact sb
+  have h1 : T * k * (h * |Δ| * |t₀|) ≤ T * k * (N - D) :=
+    mul_le_mul_of_nonneg_left hle (mul_pos Tpos hk).le
+  have h2 : -Δ ≤ |Δ| := neg_le_abs Δ
+  have h3 : |Δ| ≤ h * |Δ| := le_mul_of_one_le_left E0 hh
+  have h4 : 0 < T * k * D := mul_pos (mul_pos Tpos hk) Dpos
+  have key : h * ((T * k * |t₀| - 1) * |Δ|) < h * (D * V) := by
+    nlinarith [h1, h2, h3, h4, hΔ]
+  exact lt_of_mul_lt_mul_left key hh.le
+
+/-- **Quality of the approximation for one circuit per copy.**  In the situation
+of `one_circuit_two_copies`: `(3^v k |t₀| - 1) |Δ| < 2^β`, where `t₀ ≠ 0` and
+`t₀ ≥ 5` when the first valley is positive.  Since `h/k` is a convergent of
+`3^a / 2^β` (`one_circuit_convergent`), the partial quotient following it is
+larger than `3^v |t₀| - 3` (note `research/One-circuit-case.md`, Section 3; this
+last step is not formalized). -/
+theorem one_circuit_quality_of_two_copies (w : ℕ → List ℕ) (v : ℕ → ℕ) (y z : ℕ → ℤ)
+    (hC : ∀ i < 2, Circuit (w i) (v i) (y i) (z i) (y (i + 1)))
+    (hrec : valleyCoord (w 0) (y 0) = valleyCoord (w 1) (y 1) ∧
+      peakCoord (w 0) (z 0) = peakCoord (w 1) (z 1))
+    (hne : y 1 ≠ y 0) :
+    ∃ (h k : ℕ) (t₀ : ℤ), h.Coprime k ∧ 5 ≤ h ∧ 5 ≤ k ∧
+      (k : ℤ) * carry (w 1) = h * carry (w 0) ∧
+      y 0 = 3 ^ v 0 * (k : ℤ) ^ 2 * t₀ ∧ t₀ ≠ 0 ∧ (0 < y 0 → 5 ≤ t₀) ∧
+      (3 ^ v 0 * (k : ℤ) * |t₀| - 1) *
+          |(h : ℤ) * 2 ^ ((w 0).sum + (w 0).length + 2 * v 0) - k * 3 ^ ((w 0).sum + v 0)| <
+        2 ^ ((w 0).sum + (w 0).length + 2 * v 0) := by
+  obtain ⟨h, k, t₀, hcop, -, -, h5, k5, eS, eL, -, c0, c1, y0, -, -, -, -, todd, tmod⟩ :=
+    one_circuit_two_copies w v y z hC hrec hne
+  have hc1 := hC 1 (by norm_num)
+  have hhZ : (0 : ℤ) < h := by exact_mod_cast (by omega : 0 < h)
+  have hkZ : (0 : ℤ) < k := by exact_mod_cast (by omega : 0 < k)
+  refine ⟨h, k, t₀, hcop, h5, k5, by rw [c0, c1]; ring, y0, ?_, ?_, ?_⟩
+  · intro e
+    rw [e] at todd
+    omega
+  · intro hpos
+    have hpk : (0 : ℤ) < 3 ^ v 0 * (k : ℤ) ^ 2 := by positivity
+    have tpos : 0 < t₀ := by
+      by_contra hn
+      have := mul_nonpos_of_nonneg_of_nonpos hpk.le (not_lt.mp hn)
+      rw [y0] at hpos
+      linarith
+    omega
+  · exact one_circuit_quality hc1.ne_nil hc1.two_le eS eL hhZ hkZ c1
+
+/-! ## The common divisor of two carries of one class -/
+
+/-- Words with a common prefix `s` and a common suffix `t` whose middle parts
+have the same sum and length: the carry difference is
+`3^{S_t} 2^{K_s}` times the carry difference of the middle parts. -/
+theorem carry_sandwich_sub (s t : List ℕ) {m m' : List ℕ} (hlen : m.length = m'.length)
+    (hsum : m.sum = m'.sum) :
+    carry (s ++ m ++ t) - carry (s ++ m' ++ t) =
+      3 ^ t.sum * 2 ^ (s.sum + s.length) * (carry m - carry m') := by
+  rw [carry_append (s ++ m) t, carry_append (s ++ m') t, carry_append s m, carry_append s m']
+  simp only [List.sum_append, List.length_append, hlen, hsum]
+  ring
+
+/-- A common divisor, prime to six, of the carries of `s m t` and `s m' t`
+divides the carry difference of the middle parts. -/
+theorem dvd_middle_sub {s t m m' : List ℕ} {g : ℤ} (hlen : m.length = m'.length)
+    (hsum : m.sum = m'.sum) (h2 : IsCoprime g 2) (h3 : IsCoprime g 3)
+    (h : g ∣ carry (s ++ m ++ t)) (h' : g ∣ carry (s ++ m' ++ t)) :
+    g ∣ carry m - carry m' := by
+  have hd : g ∣ 3 ^ t.sum * 2 ^ (s.sum + s.length) * (carry m - carry m') := by
+    rw [← carry_sandwich_sub s t hlen hsum]
+    exact dvd_sub h h'
+  exact (IsCoprime.mul_right h3.pow_right h2.pow_right).dvd_of_dvd_mul_left hd
+
+/-- **The scale of a one-circuit configuration divides the middle difference.**
+If the carries of `s m t` and `s m' t` are `k Δ t₀` and `h Δ t₀`, then
+`Δ t₀` divides `c_m - c_{m'}`. -/
+theorem one_circuit_scale_dvd_middle {s t m m' : List ℕ} {h k Δ t₀ : ℤ}
+    (hne : s ++ m ++ t ≠ []) (hw : ∀ a ∈ s ++ m ++ t, 2 ≤ a)
+    (hlen : m.length = m'.length) (hsum : m.sum = m'.sum)
+    (hc : carry (s ++ m ++ t) = k * Δ * t₀) (hc' : carry (s ++ m' ++ t) = h * Δ * t₀) :
+    Δ * t₀ ∣ carry m - carry m' := by
+  have h6 : IsCoprime (carry (s ++ m ++ t)) 6 :=
+    Int.isCoprime_iff_gcd_eq_one.mpr (carry_gcd_six hne hw)
+  have e : carry (s ++ m ++ t) = Δ * t₀ * k := by rw [hc]; ring
+  rw [e] at h6
+  have g6 : IsCoprime (Δ * t₀) (2 * 3) := by
+    have := h6.of_mul_left_left
+    norm_num at this ⊢
+    exact this
+  exact dvd_middle_sub hlen hsum g6.of_mul_right_left g6.of_mul_right_right
+    ⟨k, by rw [hc]; ring⟩ ⟨h, by rw [hc']; ring⟩
+
+/-- The carry of a two-label word:
+`c_{(p,q)} = 3^{p+q-1} - 2^{p+q} + 2^{p-1} 3^{q-1}`. -/
+theorem carry_pair {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) :
+    carry [p, q] = 3 ^ (p + q - 1) - 2 ^ (p + q) + 2 ^ (p - 1) * 3 ^ (q - 1) := by
+  obtain ⟨p, rfl⟩ : ∃ p', p = p' + 1 := ⟨p - 1, by omega⟩
+  obtain ⟨q, rfl⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by omega⟩
+  have e : p + 1 + (q + 1) - 1 = p + q + 1 := by omega
+  simp only [carry, runCarry, List.sum_cons, List.sum_nil, Nat.add_sub_cancel, add_zero, e]
+  ring
+
+/-- Two-label words of one class: `c_{(p,q+d)} - c_{(p+d,q)} =
+2^{p-1} 3^{q-1} (3^d - 2^d)`. -/
+theorem carry_pair_sub {p q : ℕ} (d : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) :
+    carry [p, q + d] - carry [p + d, q] = 2 ^ (p - 1) * 3 ^ (q - 1) * (3 ^ d - 2 ^ d) := by
+  obtain ⟨p, rfl⟩ : ∃ p', p = p' + 1 := ⟨p - 1, by omega⟩
+  obtain ⟨q, rfl⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by omega⟩
+  rw [carry_pair (by omega) (by omega), carry_pair (by omega) (by omega)]
+  have e1 : p + 1 + (q + 1 + d) - 1 = p + q + d + 1 := by omega
+  have e2 : p + 1 + d + (q + 1) - 1 = p + q + d + 1 := by omega
+  have e3 : q + 1 + d - 1 = q + d := by omega
+  have e4 : p + 1 + d - 1 = p + d := by omega
+  rw [e1, e2, e3, e4]
+  simp only [Nat.add_sub_cancel]
+  ring
+
+/-- **Two labels.**  A common divisor, prime to six, of the carries of
+`(p, q+d)` and `(p+d, q)` divides `3^d - 2^d`. -/
+theorem two_label_gcd_dvd {p q : ℕ} (d : ℕ) {g : ℤ} (hp : 1 ≤ p) (hq : 1 ≤ q)
+    (h2 : IsCoprime g 2) (h3 : IsCoprime g 3)
+    (h : g ∣ carry [p, q + d]) (h' : g ∣ carry [p + d, q]) : g ∣ 3 ^ d - 2 ^ d := by
+  have hd : g ∣ 2 ^ (p - 1) * 3 ^ (q - 1) * (3 ^ d - 2 ^ d) := by
+    rw [← carry_pair_sub d hp hq]
+    exact dvd_sub h h'
+  exact (IsCoprime.mul_right h2.pow_right h3.pow_right).dvd_of_dvd_mul_left hd
 
 end ColoredCarry.TwoCopies
