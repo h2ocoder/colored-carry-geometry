@@ -1,5 +1,6 @@
 import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.List.OfFn
+import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Set.Finite.Lattice
@@ -2639,5 +2640,44 @@ theorem exists_edgeOrdinalChoices_iff (n : ℕ) (t : List Bool) :
 
 #print axioms edgeOrdinalChoices_injective
 #print axioms exists_edgeOrdinalChoices_iff
+
+
+/-! Indexed finite sums for the ordinal subset encoding of cor:count.
+Using Fin indices retains multiplicity even when weight values coincide. -/
+
+theorem edgeSelectedSum_ofFn (n : ℕ) (f : Fin n → ℤ)
+    (q : Fin n → Bool) :
+    edgeSelectedSum (List.ofFn f) (List.ofFn q) =
+      Finset.univ.sum (fun i : Fin n => if q i then f i else 0) := by
+  induction n with
+  | zero => simp [List.ofFn_zero, edgeSelectedSum]
+  | succ n ih =>
+    rw [List.ofFn_succ, List.ofFn_succ, edgeSelectedSum,
+      Fin.sum_univ_succ, ih]
+
+theorem edgeSelectedSum_ordinal_ofFn (n : ℕ) (f : Fin n → ℤ)
+    (S : Finset (Fin n)) :
+    edgeSelectedSum (List.ofFn f) (edgeOrdinalChoices S) = S.sum f := by
+  classical
+  have hfilter : Finset.univ.filter (fun i : Fin n => i ∈ S) = S := by
+    ext i
+    simp
+  calc
+    edgeSelectedSum (List.ofFn f) (edgeOrdinalChoices S) =
+        Finset.univ.sum (fun i : Fin n => if i ∈ S then f i else 0) := by
+      rw [edgeOrdinalChoices, edgeSelectedSum_ofFn]
+      apply Finset.sum_congr rfl
+      intro i hi
+      by_cases hm : i ∈ S <;> simp [hm]
+    _ = S.sum f := by rw [← Finset.sum_filter, hfilter]
+
+theorem edgeSelectedSum_ordinal (a : List ℤ)
+    (S : Finset (Fin a.length)) :
+    edgeSelectedSum a (edgeOrdinalChoices S) = S.sum a.get := by
+  simpa only [List.ofFn_get] using edgeSelectedSum_ordinal_ofFn a.length a.get S
+
+#print axioms edgeSelectedSum_ofFn
+#print axioms edgeSelectedSum_ordinal_ofFn
+#print axioms edgeSelectedSum_ordinal
 
 end ColoredCarry

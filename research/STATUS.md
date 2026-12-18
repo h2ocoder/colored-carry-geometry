@@ -1,5 +1,25 @@
 # Research status and backlog
 
+### 18 December — ordinal encoding verified; indexed weighted sum candidates
+
+Actual [job 155025195701](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50262748447/job/155025195701) confirms checkout `480e5d01fd384a82a838b98fc198cae3e2fb6d29`, 1,222 successful build jobs and 2,111 audited declarations, all within [propext, Classical.choice, Quot.sound]. Explicit axiom prints for edgeOrdinalChoices_injective and exists_edgeOrdinalChoices_iff list all three allowed axioms; both V at that exact source. +6 declarations includes generated auxiliaries. Lint skipped after check-lint failed; nanoda disabled. Starting head ddc53134ef4f29d447e27203f1e70a81f2d6fffe is a documentation-only child with no push workflow run found.
+
+Candidate statements (Entropy.lean; manuscript cor:count):
+
+```lean
+theorem edgeSelectedSum_ofFn (n : ℕ) (f : Fin n → ℤ) (q : Fin n → Bool) :
+    edgeSelectedSum (List.ofFn f) (List.ofFn q) =
+      Finset.univ.sum (fun i : Fin n => if q i then f i else 0)
+theorem edgeSelectedSum_ordinal_ofFn (n : ℕ) (f : Fin n → ℤ)
+    (S : Finset (Fin n)) :
+    edgeSelectedSum (List.ofFn f) (edgeOrdinalChoices S) = S.sum f
+theorem edgeSelectedSum_ordinal (a : List ℤ) (S : Finset (Fin a.length)) :
+    edgeSelectedSum a (edgeOrdinalChoices S) = S.sum a.get
+```
+
+All C until exact push CI. Proof dependencies: List.ofFn_succ, edgeSelectedSum recursion, Fin.sum_univ_succ, Finset.sum_filter, edgeOrdinalChoices and List.ofFn_get; explicit BigOperators.Fin import. No distinct-weight or positivity premise is needed: with weights [1,1], selecting both indices must give 2, not 1 as a set of weight values would. The same index set is used for the weights and the choices, enforcing length alignment. Remaining: specialize to ordered carry weights, filtered zero-residue cardinality, real open-face geometry and group-ring coefficients. Existing edge count retains s>0. Re-read STATUS, Backlog, FORMALIZATION, root, manuscript triangle/cor:count and Entropy; screened IntegralComplement, AgreementBudget, PairedWindows, ThreeWindows, WindowCertificate, VisitPacking, HeightOperator for obvious admission tokens outside comments (none detected, not a semantic audit). Full corpus and analytic audit incomplete. No manuscript or main edits; discovery paused.
+
+
 ### 18 December — zero-residue complement verified; ordinal encoding candidates
 
 Candidate source [480e5d01fd384a82a838b98fc198cae3e2fb6d29](https://github.com/h2ocoder/colored-carry-geometry/commit/480e5d01fd384a82a838b98fc198cae3e2fb6d29), exact push [job 155025195701](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50262748447/job/155025195701): queued when checked. Both ordinal encoding declarations remain C; check actual logs before further Lean edits. Diff: 38 added Lean lines, 18 added lines per audit document, no deletions. Latest V source remains 51952549320dbd82bed6e764c06b7251bda8f490 (2,105 declarations).
