@@ -2,6 +2,9 @@
 
 ### 18 December — zero-residue complement verified; ordinal encoding candidates
 
+Candidate source [480e5d01fd384a82a838b98fc198cae3e2fb6d29](https://github.com/h2ocoder/colored-carry-geometry/commit/480e5d01fd384a82a838b98fc198cae3e2fb6d29), exact push [job 155025195701](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50262748447/job/155025195701): queued when checked. Both ordinal encoding declarations remain C; check actual logs before further Lean edits. Diff: 38 added Lean lines, 18 added lines per audit document, no deletions. Latest V source remains 51952549320dbd82bed6e764c06b7251bda8f490 (2,105 declarations).
+
+
 Actual [job 154996605596](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50254194085/job/154996605596) logs confirm checkout `51952549320dbd82bed6e764c06b7251bda8f490`, 1,222 successful build jobs, and 2,105 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit prints for edgeSelectedSum_complement_dvd_iff and mem_edgeZeroResidueChoices_complement_iff list these three axioms; both are V at this exact commit, superseding C below. +5 includes auxiliaries. Lint skipped after check-lint failed; nanoda disabled (no independent replay). Starting head b74437dc27d3a905e502cde6485ae6a1e0743b34 is a documentation-only child with no push workflow run found. The existing equal-length and total-divisibility hypotheses are unchanged; the counterexample below remains valid.
 
 Candidate source in Entropy.lean, manuscript cor:count, ordinal encoding prerequisite:
