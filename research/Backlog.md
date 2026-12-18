@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After two consecutive copies (18 December 2026)
+
+1. [Two consecutive copies](Two-consecutive-copies.md) reduces "one paired record twice in a row at different valleys" to a determinant condition `Δ ∣ G` with `Δ = hQ − kP` (Lean: `TwoCopies.two_copies_determinant`, exact for one circuit per copy). One circuit per copy: `c'/c` must be a convergent of `3^{S+v}/2^{S+r+2v}` (Lean), no configuration with `S ≤ 8300` in either sign (computed), finitely many in all conditionally on Ridout's theorem (statement not checked against a source; ineffective). Several circuits: no configuration in the bounded searches; the question is a twisted cycle equation `Ω(y_0) = (h/k)·y_0`.
+2. Do not look for a size (archimedean) obstruction for long windows: explicit windows of 38, 73 and 89 circuits of the pair `(3,2)/(2,3)` pass every size condition and fail only the divisibility. Do not treat the counting heuristic of the note's §5.4 as a result.
+3. Next, in this order: check Ridout's statement against a source; decide the one-circuit case (needs more than the size of `h/k`, e.g. the dyadic and ternary structure of the two numbers `kΔt₀`, `hΔt₀` as carries of one class, or an effective bound for a fixed ratio from linear forms in `log 2, log 3, log(h/k)`); formalize the converse for `b ≥ 2`; decide whether every shared carry ratio comes from concatenation, merging and the class identity of the note's §4. Keep the passing Lean checkpoint and the manuscript intact.
+
 ## After affine closing clocks (16 December 2026)
 
 1. [Affine closing clocks](Affine-closing-clocks.md) identifies the entire reduced denominator as the affine/multiplicative order ratio at every D-adic precision and gives complete prime-power spectra. This is equivalent to exact closure, not an independent filter.
