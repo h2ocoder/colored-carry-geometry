@@ -2208,4 +2208,96 @@ theorem mem_edgeZeroResidueChoices_iff_weighted (v : List CarryColor)
 #print axioms edgeSelectedSum_edgeMaskWeights
 #print axioms mem_edgeZeroResidueChoices_iff_weighted
 
+
+/-! Transport of the fixed reference edge under a zero-fixing
+permutation. These families count marked words. Distinct point counts
+and the disjoint union of the three edges are separate obligations. -/
+
+theorem colorMem_map_equiv_iff (e : CarryColor ≃ CarryColor)
+    (c : CarryColor) (w : List CarryColor) :
+    e c ∈ w.map e ↔ c ∈ w := by
+  constructor
+  · intro h
+    obtain ⟨a, ha, he⟩ := List.mem_map.mp h
+    exact (e.injective he) ▸ ha
+  · intro h
+    exact List.mem_map.mpr ⟨c, h, rfl⟩
+
+theorem colorMap_equiv_cancel (e : CarryColor ≃ CarryColor)
+    (w : List CarryColor) : (w.map e).map e.symm = w := by
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    change e.symm (e c) :: (w.map e).map e.symm = c :: w
+    rw [e.symm_apply_apply, ih]
+
+noncomputable def integralRelabeledEdgeWords (v : List CarryColor)
+    (e : CarryColor ≃ CarryColor) : Finset (List CarryColor) :=
+  (integralFixedEdgeWords v).image (fun w => w.map e)
+
+theorem mem_integralRelabeledEdgeWords_iff (v w : List CarryColor)
+    (e : CarryColor ≃ CarryColor) (he : e .zero = .zero) :
+    w ∈ integralRelabeledEdgeWords v e ↔
+      colorBinaryMask w = colorBinaryMask v ∧
+      e CarryColor.omegaSq ∉ w ∧ e CarryColor.one ∈ w ∧
+      e CarryColor.omega ∈ w ∧
+      (∃ x : Point, coloredFollows w x x) := by
+  classical
+  rw [integralRelabeledEdgeWords, Finset.mem_image]
+  constructor
+  · rintro ⟨u, hu, rfl⟩
+    obtain ⟨hm, hg, h1, h2, hr⟩ := (mem_integralFixedEdgeWords_iff v u).mp hu
+    exact ⟨(colorBinaryMask_map_equiv e he u).trans hm,
+      fun h => hg ((colorMem_map_equiv_iff e _ u).mp h),
+      (colorMem_map_equiv_iff e _ u).mpr h1,
+      (colorMem_map_equiv_iff e _ u).mpr h2,
+      (colored_partition_return_map_equiv e he u).mpr hr⟩
+  · rintro ⟨hm, hg, h1, h2, hr⟩
+    let u := w.map e.symm
+    have hu : u.map e = w := colorMap_equiv_cancel e.symm w
+    have hmask : colorBinaryMask u = colorBinaryMask v := by
+      rw [← colorBinaryMask_map_equiv e he u, hu]
+      exact hm
+    have hng : CarryColor.omegaSq ∉ u := by
+      intro h
+      apply hg
+      rw [← hu]
+      exact (colorMem_map_equiv_iff e _ u).mpr h
+    have h1' : CarryColor.one ∈ u := by
+      apply (colorMem_map_equiv_iff e _ u).mp
+      rwa [hu]
+    have h2' : CarryColor.omega ∈ u := by
+      apply (colorMem_map_equiv_iff e _ u).mp
+      rwa [hu]
+    have hr' : ∃ x : Point, coloredFollows u x x := by
+      apply (colored_partition_return_map_equiv e he u).mp
+      rwa [hu]
+    exact ⟨u, (mem_integralFixedEdgeWords_iff v u).mpr
+      ⟨hmask, hng, h1', h2', hr'⟩, hu⟩
+
+theorem integralRelabeledEdgeWords_card (v : List CarryColor)
+    (e : CarryColor ≃ CarryColor) :
+    (integralRelabeledEdgeWords v e).card = (integralFixedEdgeWords v).card := by
+  unfold integralRelabeledEdgeWords
+  apply Finset.card_image_iff.mpr
+  intro w _ z _ h
+  have hh := congrArg (fun t : List CarryColor => t.map e.symm) h
+  change (w.map e).map e.symm = (z.map e).map e.symm at hh
+  rwa [colorMap_equiv_cancel, colorMap_equiv_cancel] at hh
+
+theorem integralRelabeledEdgeWords_card_zeroResidue (v : List CarryColor)
+    (e : CarryColor ≃ CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralRelabeledEdgeWords v e).card =
+      if colorDenom v ∣ colorWeightSum v then
+        (edgeZeroResidueChoices v).card - 2 else 0 := by
+  rw [integralRelabeledEdgeWords_card]
+  exact integralFixedEdgeWords_card_zeroResidue v hs
+
+#print axioms colorMem_map_equiv_iff
+#print axioms colorMap_equiv_cancel
+#print axioms mem_integralRelabeledEdgeWords_iff
+#print axioms integralRelabeledEdgeWords_card
+#print axioms integralRelabeledEdgeWords_card_zeroResidue
+
 end ColoredCarry

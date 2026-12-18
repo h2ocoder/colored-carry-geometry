@@ -1,5 +1,22 @@
 # Formalization and proof-audit sprint
 
+### 17 December — ordered subset weights verified; edge relabeling candidate
+
+Actual [job 154781891738](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50189219583/job/154781891738) raw logs confirm checkout `8c1c38b010b4b031b2e266a6df9127032792243d`, 1,222 successful build jobs, and 2,075 declarations under ColoredCarry audited within [propext, Classical.choice, Quot.sound]. V at that exact commit: edgeMaskWeights_length (propext), edgeSelectedSum_edgeMaskWeights and mem_edgeZeroResidueChoices_iff_weighted (all three allowed axioms). Supersedes C rows below; +29 includes auxiliary declarations. Independent nanoda replay skipped. Starting head 6b3abeb9f1455b101351bfaa20f8e7cae8ecfa36 differs from source only in two audit documents.
+
+This source commit appends a candidate finite relabeling image family and five lemmas for cor:count. The membership theorem explicitly requires a zero-fixing permutation; cardinality of the image itself only requires bijectivity. The positive odd-count premise remains for endpoint subtraction. These are marked-word counts, not yet all three edges, point counts for the relabeled edges, real geometry or indexed subset cardinality. No candidates are V until exact-commit CI logs pass. See inventory for exact statements. Re-read status, backlog, inventory, root imports, Entropy, manuscript cor:count (blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9); screened Symbolic, Rational, CompanionBound, ParityCoding, IntegralComplement, DenominatorClock, GlobalClock, TotientBound, SuccessorCapacity and FiniteHeight for obvious admission tokens, none detected by limited screening. Complete semantic audit, independent replay and analytic formalization remain open. Main and manuscript untouched; discovery paused.
+
+| Exact statement (namespace ColoredCarry) | Proof source / dependencies | Status |
+|---|---|---|
+| `e c ∈ w.map e ↔ c ∈ w` | List.mem_map, equivalence injectivity | C: colorMem_map_equiv_iff |
+| `(w.map e).map e.symm = w` | list induction, inverse law | C: colorMap_equiv_cancel |
+| `e .zero = .zero → (w ∈ integralRelabeledEdgeWords v e ↔ colorBinaryMask w = colorBinaryMask v ∧ e CarryColor.omegaSq ∉ w ∧ e CarryColor.one ∈ w ∧ e CarryColor.omega ∈ w ∧ (∃ x : Point, coloredFollows w x x))` | cor:count; fixed-edge membership, relabeling invariance of mask and return existence, preceding two lemmas | C: mem_integralRelabeledEdgeWords_iff |
+| `(integralRelabeledEdgeWords v e).card = (integralFixedEdgeWords v).card` | image cardinality, inverse law | C: integralRelabeledEdgeWords_card |
+| `0 < colorMaskCount (colorBinaryMask v) → (integralRelabeledEdgeWords v e).card = if colorDenom v ∣ colorWeightSum v then (edgeZeroResidueChoices v).card - 2 else 0` | fixed-edge endpoint formula, preceding cardinality | C: integralRelabeledEdgeWords_card_zeroResidue |
+
+Limitations: moving zero can change the binary mask, e.g. swap zero and one on [zero]. For a geometric edge the permutation must fix zero. Arbitrary bijections still preserve cardinality of the image, not its interpretation as an edge. At s=0 the two endpoints coincide. All new statements are candidate only; no local build in this run.
+
+
 ### 17 December — fixed-edge point correspondence verified; ordered subset weights candidate
 
 Candidate source [8c1c38b010b4b031b2e266a6df9127032792243d](https://github.com/h2ocoder/colored-carry-geometry/commit/8c1c38b010b4b031b2e266a6df9127032792243d), exact push [job 154781891738](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50189219583/job/154781891738): in progress, raw log request returned 404 BlobNotFound. All three new declarations remain C. Source compare confirms 64 added Entropy lines and audit additions only, no deletions. Check this exact job before additional source edits.
