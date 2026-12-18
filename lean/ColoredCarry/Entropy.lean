@@ -2300,4 +2300,93 @@ theorem integralRelabeledEdgeWords_card_zeroResidue (v : List CarryColor)
 #print axioms integralRelabeledEdgeWords_card
 #print axioms integralRelabeledEdgeWords_card_zeroResidue
 
+
+/-! Transfer each relabeled edge to distinct integral returning points.
+The zero-fixing premise is necessary for the itinerary and support
+interpretation. The last lemma separates edges with incompatible support. -/
+
+noncomputable def integralRelabeledEdgePoints (v : List CarryColor)
+    (e : CarryColor ≃ CarryColor) : Finset Point :=
+  (integralRelabeledEdgeWords v e).image colorReturnPoint
+
+theorem mem_integralRelabeledEdgePoints_iff (v : List CarryColor) (x : Point)
+    (e : CarryColor ≃ CarryColor) (he : e .zero = .zero) :
+    x ∈ integralRelabeledEdgePoints v e ↔
+      ∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        e CarryColor.omegaSq ∉ w ∧ e CarryColor.one ∈ w ∧
+        e CarryColor.omega ∈ w ∧ coloredFollows w x x := by
+  classical
+  rw [integralRelabeledEdgePoints, Finset.mem_image]
+  constructor
+  · rintro ⟨w, hw, rfl⟩
+    obtain ⟨hm, hg, h1, h2, hr⟩ :=
+      (mem_integralRelabeledEdgeWords_iff v w e he).mp hw
+    exact ⟨w, hm, hg, h1, h2, colorReturnPoint_follows w hr⟩
+  · rintro ⟨w, hm, hg, h1, h2, hr⟩
+    have hex : ∃ y : Point, coloredFollows w y y := ⟨x, hr⟩
+    have hn : w ≠ [] := by
+      intro h
+      simp [h] at h1
+    exact ⟨w, (mem_integralRelabeledEdgeWords_iff v w e he).mpr
+      ⟨hm, hg, h1, h2, hex⟩,
+      colored_return_unique w _ x hn (colorReturnPoint_follows w hex) hr⟩
+
+theorem integralRelabeledEdgePoints_card (v : List CarryColor)
+    (e : CarryColor ≃ CarryColor) (he : e .zero = .zero) :
+    (integralRelabeledEdgePoints v e).card =
+      (integralRelabeledEdgeWords v e).card := by
+  classical
+  unfold integralRelabeledEdgePoints
+  apply Finset.card_image_iff.mpr
+  intro w hw z hz h
+  obtain ⟨hmw, _, _, _, hrw⟩ :=
+    (mem_integralRelabeledEdgeWords_iff v w e he).mp hw
+  obtain ⟨hmz, _, _, _, hrz⟩ :=
+    (mem_integralRelabeledEdgeWords_iff v z e he).mp hz
+  have hm := hmw.trans hmz.symm
+  have hl : w.length = z.length := by
+    simpa [colorBinaryMask] using congrArg List.length hm
+  have hf := colorReturnPoint_follows z hrz
+  rw [← h] at hf
+  exact colored_return_word_unique w z _ hl (colorScale_eq_of_mask_eq w z hm)
+    (colorReturnPoint_follows w hrw) hf
+
+theorem integralRelabeledEdgePoints_card_zeroResidue (v : List CarryColor)
+    (e : CarryColor ≃ CarryColor) (he : e .zero = .zero)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralRelabeledEdgePoints v e).card =
+      if colorDenom v ∣ colorWeightSum v then
+        (edgeZeroResidueChoices v).card - 2 else 0 := by
+  rw [integralRelabeledEdgePoints_card v e he]
+  exact integralRelabeledEdgeWords_card_zeroResidue v e hs
+
+theorem integralRelabeledEdgePoints_disjoint (v : List CarryColor)
+    (e f : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (hf : f .zero = .zero)
+    (hc : e CarryColor.omegaSq = f CarryColor.one ∨
+      e CarryColor.omegaSq = f CarryColor.omega) :
+    Disjoint (integralRelabeledEdgePoints v e)
+      (integralRelabeledEdgePoints v f) := by
+  classical
+  apply Finset.disjoint_left.mpr
+  intro x hx hy
+  obtain ⟨w, hmw, hgw, _, _, hw⟩ :=
+    (mem_integralRelabeledEdgePoints_iff v x e he).mp hx
+  obtain ⟨z, hmz, _, h1z, h2z, hz⟩ :=
+    (mem_integralRelabeledEdgePoints_iff v x f hf).mp hy
+  have hm := hmw.trans hmz.symm
+  have hl : w.length = z.length := by
+    simpa [colorBinaryMask] using congrArg List.length hm
+  have h : w = z :=
+    colored_return_word_unique w z x hl (colorScale_eq_of_mask_eq w z hm) hw hz
+  rw [h] at hgw
+  rcases hc with hc | hc
+  · exact hgw (hc.symm ▸ h1z)
+  · exact hgw (hc.symm ▸ h2z)
+
+#print axioms mem_integralRelabeledEdgePoints_iff
+#print axioms integralRelabeledEdgePoints_card
+#print axioms integralRelabeledEdgePoints_card_zeroResidue
+#print axioms integralRelabeledEdgePoints_disjoint
+
 end ColoredCarry
