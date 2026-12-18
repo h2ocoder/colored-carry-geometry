@@ -63,7 +63,7 @@ unconditional Lean theorem by formalizing only the manuscript's own arguments.
 | 45 | unlabeled thm near line 2249 — No three consecutive distinct paired copies (lines 2249–2264) | **Verified** | — | — | — | carry content theorem (common scale `λ≠1`); GP-freeness. |
 | 46 | unlabeled thm near line 2342 — Effective expanded-complexity bound (lines 2342–2394) | Conditional | — | Baker–Wüstholz / Matveev (linear forms in logarithms) | — | previous entry (Matveev); contraction outputs ≥ `5·3^v`; carry content theorem. |
 | 47 | unlabeled thm near line 2459 — Effective compressed recurrence bound (lines 2459–2497) | Conditional | — | Baker–Wüstholz / Matveev (linear forms in logarithms) | — | compressed approximations; rotated-window distortion bound; Matveev's theorem. |
-| 48 | thm:overlapcode — finite code for distinct visits (lines 2521–2534) | Partial | — | — | — | parity coding (distinct states in `[1,2^J]` have distinct `J`-bit words); AM–GM. |
+| 48 | thm:overlapcode — finite code for distinct visits (lines 2521–2534) | **Verified** | — | — | — | parity coding (distinct states in `[1,2^J]` have distinct `J`-bit words); AM–GM. |
 | 49 | thm:localperiod — local approximate periods (lines 2539–2590) | Conditional | `thm:threeprefix` | Evertse 1984, Theorem 2; p-adic Subspace Theorem | — | parity coding; normalized carry bound; elementary carry bound `C<2^L(3/2)^s`; successive-difference forms as in thm:threeprefix; EXTERNAL: Subspace Theorem (Evertse 1984, Theorem 4, (17)). |
 | 50 | cor:absolutelag — linearly many mismatches and agreements at logarithmic lags (lines 2592–2602) | Conditional | `thm:localperiod` | — | Evertse 1984, Theorem 2; p-adic Subspace Theorem | thm:localperiod. |
 | 51 | thm:flipobstruction — words defeating the optimized gain (lines 2640–2650) | Paper-only | `eq:shearaffinity`, `lem:onerank` | — | — | cycle-lemma count as in lem:onerank (outside this range); eq:shearaffinity; parity-cylinder bijection. |
@@ -77,7 +77,7 @@ unconditional Lean theorem by formalizing only the manuscript's own arguments.
 | 59 | thm:dominantprime — dominant primes give full rank (3006–3018) | **Verified** | `eq:gapcarry` | — | — | `eq:gapcarry` for the sufficient condition. |
 | 60 | thm:primelifts — every word has a lift with exclusive primes (3022–3036) | Paper-only | `thm:exclusive` | — | — | parity coding; prime list of `thm:exclusive` with `L = n+1`; Rankin's trick. |
 | 61 | thm:denseprimelifts — sharper precision for dense words (3042–3076) | Paper-only | `eq:gapcarry`, `thm:primelifts` | — | — | `thm:primelifts` setup; `eq:gapcarry`; Mertens' estimate (textbook). |
-| 62 | thm:cancelpack — packing of large cancellations (3094–3112) | Partial | — | — | — | rotation invariance; concatenation formula; "length, count, carry determine the word". |
+| 62 | thm:cancelpack — packing of large cancellations (3094–3112) | **Verified** | — | — | — | rotation invariance; concatenation formula; "length, count, carry determine the word". |
 | 63 | cor:typicalmismatch — typical reduced denominators of subwords (3114–3124) | Paper-only | `thm:cancelpack` | — | — | `thm:cancelpack`; irrationality of `log_3 2` at `p = log_3 2`. |
 | 64 | thm:carrymix — equidistribution of the carry at a fixed count, eq:pointmix (3130–3179) | Partial | — | — | — | concatenation formula; Hölder; Fourier inversion. |
 | 65 | thm:gcdlaw — joint cancellation law (3183–3211) | Paper-only | `eq:rankinwindows`, `thm:carrymix` | — | — | `thm:carrymix`; Möbius inversion; `eq:rankinwindows`; suffix uniqueness. |
