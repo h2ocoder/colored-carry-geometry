@@ -113,7 +113,7 @@ and therefore `h/k = c'/c` is a convergent of the continued fraction of `3^a/2^�
 
 Proof (as formalized). `k|Δ| ≤ k|Δ||t₀| = c ≤ N − D < N` and likewise `h|Δ| < N`. If `Δ > 0` then `k·3^v N ≤ h·2^β`, so `h·2k|Δ| < 2kN ≤ k·3^v N ≤ h·2^β`. If `Δ < 0` then `h·2^β = k·3^v N − |Δ| > 3kN − N ≥ 2kN > h·2k|Δ|`. ∎
 
-Sharper form (Paper-only): with `θ = 3^a/2^β`, from `max(h, k)·|Δ|·|t₀| ≤ N − D < 2^β θ/3^v`,
+Sharper form (Paper-only; superseded by the Verified inequality `(3^v k|t₀| − 1)|Δ| < 2^β`, `TwoCopies.one_circuit_quality`, see [One-circuit-case.md](One-circuit-case.md) §2): with `θ = 3^a/2^β`, from `max(h, k)·|Δ|·|t₀| ≤ N − D < 2^β θ/3^v`,
 
     |θ − h/k| < θ / (3^v · max(h, k) · k · |t₀|).
 
@@ -255,7 +255,7 @@ From the repository root:
 
 ## 7. Open
 
-1. Decide the case of one circuit per copy. Proposition 4 leaves a finite, unbounded set. An effective argument would need more than the size of `h/k`: for instance the dyadic and ternary structure of the two numbers `kΔt₀`, `hΔt₀` as carries of one class.
+1. Decide the case of one circuit per copy. Proposition 4 leaves a finite, unbounded set. An effective argument would need more than the size of `h/k`: for instance the dyadic and ternary structure of the two numbers `kΔt₀`, `hΔt₀` as carries of one class. Continued in [One-circuit-case.md](One-circuit-case.md): a criterion without valleys (`F = 2^β c' − 3^a c` divides `c²`), a sharper approximation inequality, first restrictions from the arithmetic of the carries, and an assessment of why sizes alone do not decide the case. Still open.
 2. Check the statement of Ridout's theorem used in §3.5 and §5.2 against a source.
 3. Formalize Proposition 2 for `b ≥ 2` (the 2-adic descent).
 4. Prove or refute: every ratio shared by two pairs of words arises from the two mechanisms of §4.
