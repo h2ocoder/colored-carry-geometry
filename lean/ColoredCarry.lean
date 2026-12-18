@@ -85,3 +85,5 @@ import ColoredCarry.CompanionDivisor
 import ColoredCarry.SuccessorFlow
 import ColoredCarry.OverlapEntropy
 import ColoredCarry.GrammarHeight
+import ColoredCarry.CopyBudget
+import ColoredCarry.UpperFiber
