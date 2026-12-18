@@ -1,0 +1,74 @@
+Two consecutive copies: larger runs and sub-range runs (18 December 2026)
+Note: research/Two-consecutive-copies.md.  Each block is a command, run from the repository
+root, followed by its complete output.  Exact integer and rational arithmetic.
+
+== One circuit per copy: continued-fraction scan (note, section 3.4) ==
+
+$ python3 experiments/two_copies_one_circuit.py scan 29 75
+{"a_range": [29, 75], "fractions": 188, "convergents": 9344, "passed_remainder_filter": 486, "admissible_hk": 42, "size_candidates": 0, "first_carry_decodes": 0, "hits": [], "candidates": [], "min_margin_bits": -14}
+
+$ python3 experiments/two_copies_one_circuit.py scan 55 55
+{"a_range": [55, 55], "fractions": 4, "convergents": 208, "passed_remainder_filter": 2, "admissible_hk": 1, "size_candidates": 0, "first_carry_decodes": 0, "hits": [], "candidates": [], "min_margin_bits": -3}
+
+$ python3 experiments/two_copies_one_circuit.py scan 56 75
+{"a_range": [56, 75], "fractions": 80, "convergents": 4941, "passed_remainder_filter": 7, "admissible_hk": 0, "size_candidates": 0, "first_carry_decodes": 0, "hits": [], "candidates": [], "min_margin_bits": -4}
+
+$ python3 experiments/two_copies_one_circuit.py scan 76 3000
+{"a_range": [76, 3000], "fractions": 11700, "convergents": 16673653, "passed_remainder_filter": 0, "admissible_hk": 0, "size_candidates": 0, "first_carry_decodes": 0, "hits": [], "candidates": [], "min_margin_bits": 1}
+
+$ python3 experiments/two_copies_one_circuit.py scan 101 150
+{"a_range": [101, 150], "fractions": 200, "convergents": 23862, "passed_remainder_filter": 0, "admissible_hk": 0, "size_candidates": 0, "first_carry_decodes": 0, "hits": [], "candidates": [], "min_margin_bits": 9}
+
+$ python3 experiments/two_copies_one_circuit.py scan 401 3000
+{"a_range": [401, 3000], "fractions": 10400, "convergents": 16386166, "passed_remainder_filter": 0, "admissible_hk": 0, "size_candidates": 0, "first_carry_decodes": 0, "hits": [], "candidates": [], "min_margin_bits": 85}
+
+$ python3 experiments/two_copies_one_circuit.py scan 3001 13900
+{"a_range": [3001, 13900], "fractions": 43600, "convergents": 341183659, "passed_remainder_filter": 0, "admissible_hk": 0, "size_candidates": 0, "first_carry_decodes": 0, "hits": [], "candidates": [], "min_margin_bits": 781}
+
+
+$ python3 experiments/two_copies_one_circuit.py scan 13901 17500
+{"a_range": [13901, 17500], "fractions": 14400, "convergents": 209347289, "passed_remainder_filter": 0, "admissible_hk": 0, "size_candidates": 0, "first_carry_decodes": 0, "hits": [], "candidates": [], "min_margin_bits": 3717}
+
+
+$ python3 experiments/two_copies_one_circuit.py scan 17501 20000
+{"a_range": [17501, 20000], "fractions": 10000, "convergents": 173586186, "passed_remainder_filter": 0, "admissible_hk": 0, "size_candidates": 0, "first_carry_decodes": 0, "hits": [], "candidates": [], "min_margin_bits": 4687}
+
+
+$ python3 experiments/two_copies_one_circuit.py crosscheck 18
+[[10, 15, 9, 4, 1, 355, 197, -13], [18, 28, 16, 8, 2, 2963, 2053, -7789]]
+
+
+== Windows of several circuits (note, sections 5.3 and 5.4) ==
+
+$ python3 experiments/two_copies_windows.py same 18 2
+{"mode": "same", "Smax": 18, "b": 2, "sequences": 977562, "windows": 89946020, "abs_Delta_le_G": 0, "all_valleys_ge_k": 0, "all_reduced_valleys_ge_1": 0, "hits": [], "closest": {"abs_Delta_over_G": 12.900908267835286, "types": [[13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [16, 1]}}
+
+$ python3 experiments/two_copies_windows.py same 14 3
+{"mode": "same", "Smax": 14, "b": 3, "sequences": 23616, "windows": 32542272, "abs_Delta_le_G": 0, "all_valleys_ge_k": 0, "all_reduced_valleys_ge_1": 0, "hits": [], "closest": {"abs_Delta_over_G": 8.291902769320586, "types": [[9, 12, 113], [9, 12, 113], [9, 12, 113]], "h": 67, "k": 61, "vs": [14, 1, 1]}}
+
+$ python3 experiments/two_copies_windows.py same 12 4
+{"mode": "same", "Smax": 12, "b": 4, "sequences": 3654, "windows": 77720965, "abs_Delta_le_G": 0, "all_valleys_ge_k": 0, "all_reduced_valleys_ge_1": 0, "hits": [], "closest": {"abs_Delta_over_G": 5.680741800394694, "types": [[11, 14, 307], [11, 14, 307], [11, 14, 307], [11, 14, 307]], "h": 215, "k": 203, "vs": [30, 1, 1, 1]}}
+
+$ python3 experiments/two_copies_windows.py mixed 14 3
+{"mode": "mixed", "Smax": 14, "b": 3, "sequences": 1008, "windows": 757866, "abs_Delta_le_G": 0, "all_valleys_ge_k": 0, "all_reduced_valleys_ge_1": 0, "hits": [], "closest": {"abs_Delta_over_G": 2.2253352552727925, "types": [[5, 7, 1], [13, 17, 10177], [13, 17, 10177]], "h": 61, "k": 67, "vs": [18, 1, 1]}, "shared_ratios": 14}
+
+$ python3 experiments/two_copies_windows.py mixed 15 3
+{"mode": "mixed", "Smax": 15, "b": 3, "sequences": 1560, "windows": 1242606, "abs_Delta_le_G": 3, "all_valleys_ge_k": 0, "all_reduced_valleys_ge_1": 0, "hits": [], "closest": {"abs_Delta_over_G": 0.5768711971447348, "types": [[8, 10, 5], [15, 18, 12215], [15, 18, 12215]], "h": 451, "k": 415, "vs": [32, 1, 1]}, "shared_ratios": 39}
+
+$ python3 experiments/two_copies_windows.py mixed 18 3
+{"mode": "mixed", "Smax": 18, "b": 3, "sequences": 9504, "windows": 13486272, "abs_Delta_le_G": 1173, "all_valleys_ge_k": 0, "all_reduced_valleys_ge_1": 0, "hits": [], "closest": {"abs_Delta_over_G": 0.22521452173687173, "types": [[10, 14, 371], [17, 22, 857105], [17, 22, 857105]], "h": 67, "k": 61, "vs": [26, 1, 1]}, "shared_ratios": 108}
+
+$ python3 experiments/two_copies_windows.py mixed 20 3
+{"mode": "mixed", "Smax": 20, "b": 3, "sequences": 25356, "windows": 45045360, "abs_Delta_le_G": 3332, "all_valleys_ge_k": 0, "all_reduced_valleys_ge_1": 0, "hits": [], "closest": {"abs_Delta_over_G": 0.22521452173687173, "types": [[10, 14, 371], [17, 22, 857105], [17, 22, 857105]], "h": 67, "k": 61, "vs": [26, 1, 1]}, "shared_ratios": 288}
+
+$ python3 experiments/two_copies_windows.py mixed 10 4
+{"mode": "mixed", "Smax": 10, "b": 4, "sequences": 156, "windows": 379040, "abs_Delta_le_G": 0, "all_valleys_ge_k": 0, "all_reduced_valleys_ge_1": 0, "hits": [], "closest": {"abs_Delta_over_G": 3.5898751942539002, "types": [[5, 7, 1], [9, 12, 113], [9, 12, 113], [9, 12, 113]], "h": 61, "k": 67, "vs": [16, 1, 1, 1]}, "shared_ratios": 1}
+
+$ python3 experiments/two_copies_windows.py mixed 11 4
+{"mode": "mixed", "Smax": 11, "b": 4, "sequences": 240, "windows": 1120240, "abs_Delta_le_G": 1, "all_valleys_ge_k": 0, "all_reduced_valleys_ge_1": 0, "hits": [], "closest": {"abs_Delta_over_G": 0.9730722585781905, "types": [[6, 8, 1], [11, 14, 307], [11, 14, 307], [11, 14, 307]], "h": 233, "k": 203, "vs": [25, 1, 1, 1]}, "shared_ratios": 4}
+
+$ python3 experiments/two_copies_windows.py mixed 16 4
+{"mode": "mixed", "Smax": 16, "b": 4, "sequences": 11632, "windows": 254046700, "abs_Delta_le_G": 13394, "all_valleys_ge_k": 59, "all_reduced_valleys_ge_1": 0, "hits": [], "closest": {"abs_Delta_over_G": 0.07643698234171535, "types": [[6, 8, 1], [11, 14, 307], [16, 20, 78697], [16, 20, 78697]], "h": 215, "k": 233, "vs": [35, 1, 1, 1]}, "shared_ratios": 39}
+
+$ python3 experiments/two_copies_windows.py mixed 14 4 list
+{"mode": "mixed", "Smax": 14, "b": 4, "sequences": 4480, "windows": 60868570, "abs_Delta_le_G": 4628, "all_valleys_ge_k": 42, "all_reduced_valleys_ge_1": 0, "hits": [], "closest": {"abs_Delta_over_G": 0.15313469824026668, "types": [[5, 7, 1], [13, 17, 10177], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [25, 1, 1, 1]}, "shared_ratios": 14, "valley_windows": [{"types": [[5, 7, 1], [13, 17, 10177], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [17, 9, 1, 1], "valleys_over_k": [79.014, 1.128, 1.036, 9.507, 86.785]}, {"types": [[5, 7, 1], [13, 17, 10177], [14, 19, 31555], [13, 17, 10177]], "h": 67, "k": 61, "vs": [16, 9, 1, 1], "valleys_over_k": [61.386, 1.168, 1.073, 7.384, 67.424]}, {"types": [[5, 7, 1], [13, 17, 10177], [14, 19, 31555], [13, 17, 10177]], "h": 67, "k": 61, "vs": [17, 8, 1, 1], "valleys_over_k": [70.268, 1.003, 1.229, 8.454, 77.179]}, {"types": [[5, 7, 1], [13, 17, 10177], [14, 19, 34147], [13, 17, 10177]], "h": 67, "k": 61, "vs": [16, 9, 1, 1], "valleys_over_k": [63.863, 1.215, 1.116, 7.683, 70.145]}, {"types": [[5, 7, 1], [13, 17, 10177], [14, 19, 34147], [13, 17, 10177]], "h": 67, "k": 61, "vs": [17, 8, 1, 1], "valleys_over_k": [72.744, 1.038, 1.272, 8.752, 79.9]}, {"types": [[5, 7, 1], [14, 19, 31555], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [16, 8, 2, 1], "valleys_over_k": [61.301, 1.166, 1.071, 7.374, 67.331]}, {"types": [[5, 7, 1], [14, 19, 31555], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [17, 7, 2, 1], "valleys_over_k": [70.481, 1.006, 1.233, 8.479, 77.413]}, {"types": [[5, 7, 1], [14, 19, 31555], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [17, 8, 1, 1], "valleys_over_k": [80.205, 1.145, 1.051, 9.65, 88.094]}, {"types": [[5, 7, 1], [14, 19, 31555], [14, 19, 31555], [13, 17, 10177]], "h": 67, "k": 61, "vs": [16, 8, 1, 1], "valleys_over_k": [62.28, 1.185, 1.088, 7.492, 68.406]}, {"types": [[5, 7, 1], [14, 19, 31555], [14, 19, 31555], [13, 17, 10177]], "h": 67, "k": 61, "vs": [17, 7, 1, 1], "valleys_over_k": [71.459, 1.02, 1.25, 8.597, 78.488]}, {"types": [[5, 7, 1], [14, 19, 31555], [14, 19, 34147], [13, 17, 10177]], "h": 67, "k": 61, "vs": [16, 8, 1, 1], "valleys_over_k": [64.757, 1.232, 1.131, 7.79, 71.126]}, {"types": [[5, 7, 1], [14, 19, 31555], [14, 19, 34147], [13, 17, 10177]], "h": 67, "k": 61, "vs": [17, 7, 1, 1], "valleys_over_k": [73.936, 1.055, 1.293, 8.895, 81.208]}, {"types": [[5, 7, 1], [14, 19, 34147], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [16, 8, 1, 2], "valleys_over_k": [62.498, 1.189, 1.093, 10.026, 68.645]}, {"types": [[5, 7, 1], [14, 19, 34147], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [16, 8, 2, 1], "valleys_over_k": [63.564, 1.21, 1.111, 7.647, 69.816]}, {"types": [[5, 7, 1], [14, 19, 34147], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [17, 7, 1, 2], "valleys_over_k": [72.431, 1.034, 1.267, 11.621, 79.555]}, {"types": [[5, 7, 1], [14, 19, 34147], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [17, 7, 2, 1], "valleys_over_k": [73.497, 1.049, 1.286, 8.842, 80.726]}, {"types": [[5, 7, 1], [14, 19, 34147], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [17, 8, 1, 1], "valleys_over_k": [83.221, 1.188, 1.091, 10.013, 91.407]}, {"types": [[5, 7, 1], [14, 19, 34147], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [18, 7, 1, 1], "valleys_over_k": [96.465, 1.032, 1.266, 11.608, 105.954]}, {"types": [[5, 7, 1], [14, 19, 34147], [13, 17, 10177], [14, 19, 31555]], "h": 67, "k": 61, "vs": [16, 8, 1, 1], "valleys_over_k": [62.605, 1.191, 1.095, 10.043, 68.763]}, {"types": [[5, 7, 1], [14, 19, 34147], [13, 17, 10177], [14, 19, 31555]], "h": 67, "k": 61, "vs": [17, 7, 1, 1], "valleys_over_k": [72.538, 1.035, 1.269, 11.638, 79.673]}, {"types": [[5, 7, 1], [14, 19, 34147], [13, 17, 10177], [14, 19, 34147]], "h": 67, "k": 61, "vs": [16, 8, 1, 1], "valleys_over_k": [62.876, 1.196, 1.099, 10.086, 69.061]}, {"types": [[5, 7, 1], [14, 19, 34147], [13, 17, 10177], [14, 19, 34147]], "h": 67, "k": 61, "vs": [17, 7, 1, 1], "valleys_over_k": [72.81, 1.039, 1.274, 11.681, 79.971]}, {"types": [[5, 7, 1], [14, 19, 34147], [14, 19, 31555], [13, 17, 10177]], "h": 67, "k": 61, "vs": [16, 8, 1, 1], "valleys_over_k": [64.542, 1.228, 1.128, 7.764, 70.89]}, {"types": [[5, 7, 1], [14, 19, 34147], [14, 19, 31555], [13, 17, 10177]], "h": 67, "k": 61, "vs": [17, 7, 1, 1], "valleys_over_k": [74.475, 1.063, 1.303, 8.96, 81.801]}, {"types": [[5, 7, 1], [14, 19, 34147], [14, 19, 34147], [13, 17, 10177]], "h": 67, "k": 61, "vs": [16, 8, 1, 1], "valleys_over_k": [67.019, 1.275, 1.171, 8.062, 73.611]}, {"types": [[5, 7, 1], [14, 19, 34147], [14, 19, 34147], [13, 17, 10177]], "h": 67, "k": 61, "vs": [17, 7, 1, 1], "valleys_over_k": [76.952, 1.098, 1.346, 9.258, 84.521]}, {"types": [[9, 12, 113], [9, 12, 113], [14, 19, 34147], [13, 17, 10177]], "h": 67, "k": 61, "vs": [20, 5, 1, 1], "valleys_over_k": [67.268, 1.025, 1.176, 8.093, 73.885]}, {"types": [[9, 12, 113], [10, 14, 371], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [20, 4, 2, 1], "valleys_over_k": [66.637, 1.016, 1.165, 8.017, 73.192]}, {"types": [[9, 12, 113], [10, 14, 371], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [20, 5, 1, 1], "valleys_over_k": [76.362, 1.164, 1.001, 9.187, 83.873]}, {"types": [[9, 12, 113], [10, 14, 371], [13, 17, 10177], [14, 19, 31555]], "h": 67, "k": 61, "vs": [20, 4, 1, 1], "valleys_over_k": [65.679, 1.001, 1.149, 10.537, 72.139]}, {"types": [[9, 12, 113], [10, 14, 371], [13, 17, 10177], [14, 19, 34147]], "h": 67, "k": 61, "vs": [20, 4, 1, 1], "valleys_over_k": [65.95, 1.005, 1.153, 10.58, 72.437]}, {"types": [[9, 12, 113], [10, 14, 371], [14, 19, 31555], [13, 17, 10177]], "h": 67, "k": 61, "vs": [20, 4, 1, 1], "valleys_over_k": [67.616, 1.03, 1.182, 8.134, 74.267]}, {"types": [[9, 12, 113], [10, 14, 371], [14, 19, 34147], [13, 17, 10177]], "h": 67, "k": 61, "vs": [19, 5, 1, 1], "valleys_over_k": [61.906, 1.258, 1.081, 7.447, 67.996]}, {"types": [[9, 12, 113], [10, 14, 371], [14, 19, 34147], [13, 17, 10177]], "h": 67, "k": 61, "vs": [20, 4, 1, 1], "valleys_over_k": [70.093, 1.068, 1.225, 8.433, 76.987]}, {"types": [[10, 14, 371], [9, 12, 113], [14, 19, 34147], [13, 17, 10177]], "h": 67, "k": 61, "vs": [19, 5, 1, 1], "valleys_over_k": [67.311, 1.026, 1.176, 8.098, 73.932]}, {"types": [[10, 14, 371], [10, 14, 371], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [19, 4, 2, 1], "valleys_over_k": [66.68, 1.016, 1.166, 8.022, 73.239]}, {"types": [[10, 14, 371], [10, 14, 371], [13, 17, 10177], [13, 17, 10177]], "h": 67, "k": 61, "vs": [19, 5, 1, 1], "valleys_over_k": [76.405, 1.164, 1.001, 9.193, 83.92]}, {"types": [[10, 14, 371], [10, 14, 371], [13, 17, 10177], [14, 19, 31555]], "h": 67, "k": 61, "vs": [19, 4, 1, 1], "valleys_over_k": [65.722, 1.002, 1.149, 10.544, 72.186]}, {"types": [[10, 14, 371], [10, 14, 371], [13, 17, 10177], [14, 19, 34147]], "h": 67, "k": 61, "vs": [19, 4, 1, 1], "valleys_over_k": [65.993, 1.006, 1.154, 10.587, 72.484]}, {"types": [[10, 14, 371], [10, 14, 371], [14, 19, 31555], [13, 17, 10177]], "h": 67, "k": 61, "vs": [19, 4, 1, 1], "valleys_over_k": [67.659, 1.031, 1.183, 8.14, 74.314]}, {"types": [[10, 14, 371], [10, 14, 371], [14, 19, 34147], [13, 17, 10177]], "h": 67, "k": 61, "vs": [18, 5, 1, 1], "valleys_over_k": [61.95, 1.259, 1.082, 7.452, 68.043]}, {"types": [[10, 14, 371], [10, 14, 371], [14, 19, 34147], [13, 17, 10177]], "h": 67, "k": 61, "vs": [19, 4, 1, 1], "valleys_over_k": [70.136, 1.069, 1.226, 8.438, 77.034]}]}
