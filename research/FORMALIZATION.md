@@ -1,5 +1,28 @@
 # Formalization and proof-audit sprint
 
+### 18 December — real affine coordinates verified; strict positivity and cast support candidates
+
+Actual [job 155233048518](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50323736422/job/155233048518) logs confirm exact checkout `f2edb567a46fc3e02d79778f04fb949be1866aa6`, 1,233 successful build jobs and 2,141 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_real_affine_iff and carryTriangle_real_nonneg_iff explicitly print those axioms; V at that exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled, no independent replay. Starting branch head a01b47fa2916655871fed8da23d359d68e42fe67 differs from the verified source only in STATUS and FORMALIZATION (two commits).
+
+New [candidate fe395b7f7b1f25cb0186c9607c12c3261bca5a00](https://github.com/h2ocoder/colored-carry-geometry/commit/fe395b7f7b1f25cb0186c9607c12c3261bca5a00) adds 36 Lean lines, zero deletions, to Rational.lean. Exact [push job 155270790075](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50334549284/job/155270790075) is in progress; raw logs returned 404 BlobNotFound. Both declarations C until actual build and audit; recheck exact job before further Lean changes.
+
+```lean
+theorem carryTriangle_real_pos_iff (r x y : ℝ) (hr : r ≠ 0) :
+    (∃ a b g : ℝ, a + b + g = 1 ∧ x = (a-g)*r ∧ y = (b-g)*r ∧
+      0 < a ∧ 0 < b ∧ 0 < g) ↔
+      0 < 1 + 2*(x/r) - y/r ∧
+      0 < 1 + 2*(y/r) - x/r ∧
+      0 < 1 - x/r - y/r
+
+theorem colorBarycentric_real_pos_iff (c : CarryColor) (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    0 < (colorBarycentric c w : ℝ) ↔ c ∈ w
+```
+
+Proof source manuscript thm:triangle and cor:count. First uses carryTriangle_real_affine_iff and linear arithmetic, preserving nonzero signed scale; without it the affine-coordinate inversion fails (at r=0, x=1, y=0 the normalized strict inequalities hold under totalized division but no affine solution exists). Second uses colorBarycentric_pos_iff and rational-to-real order preservation. Positive odd count retained as in the original nondegenerate triangle theorem; no claim for the all-even degenerate case. The cast positivity lemma alone does not transport the whole affine representation. Real convexHull membership, topological interior and relative-interior face classification and group-ring coefficients remain separate obligations. No new discovery.
+
+Re-read STATUS, Backlog, FORMALIZATION, root imports, Rational and Entropy, and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (triangle and exact edge count excerpts). Full semantic corpus audit and analytic formalization incomplete. Main and manuscript not edited.
+
 ### 18 December — positional order verified; real affine triangle coordinates candidates
 
 Actual [job 155194172486](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50312527723/job/155194172486) raw logs confirm exact checkout `510f9db2b153056dc57f0a35f5c45bf6d8635cae`, 1,226 successful build jobs, 2,139 declarations audited under ColoredCarry (including generated declarations), all within [propext, Classical.choice, Quot.sound]. Explicit prints for edgeMaskRank_strictMono and edgeMaskRank_injective list exactly those axioms. Both V at that exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled, no independent replay. Starting branch head de96ed5081b31311b317b6c32cf323bd81333869 differs from verified source only in STATUS and FORMALIZATION (two commits, no push workflow run at that head).
