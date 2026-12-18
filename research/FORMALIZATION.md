@@ -1,5 +1,43 @@
 # Formalization and proof-audit sprint
 
+### 18 December — generic open edges verified; color-support specializations
+
+Actual [job 155495980739](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50398918479/job/155495980739) raw logs confirm checkout `4a50b7de1e95032ee1ac1526403ebf16928e69e2`, successful build (1,783 jobs; auxiliary audit executable build 6 jobs), and 2,165 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The three carryTriangle_mem_openSegment_*_iff statements listed below are V at this exact commit, superseding their earlier C status. The starting head 65cdf63cc6bd9d768274f892970ccbb276d427ef was two commits ahead, differing only in STATUS and FORMALIZATION. Nanoda disabled/skipped; lake check-lint failed so lint was skipped. No independent local kernel replay.
+
+New [candidate 8acf69e](https://github.com/h2ocoder/colored-carry-geometry/commit/8acf69ecb32141ac3cbc301132689e9edb9a7c38) adds 72 lines without deletions to lean/ColoredCarry/Rational.lean. [Job 155525250510](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50407479653/job/155525250510) was in progress when checked. All four following statements are C, not verified.
+
+```lean
+theorem colorBarycentric_real_zero_iff (c : CarryColor) (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (colorBarycentric c w : ℝ) = 0 ↔ c ∉ w
+
+theorem coloredRationalCandidate_mem_openSegment_one_omega_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      openSegment ℝ ((((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),0) : ℝ × ℝ)
+        (0,((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∉ w
+
+theorem coloredRationalCandidate_mem_openSegment_one_omegaSq_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      openSegment ℝ ((((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),0) : ℝ × ℝ)
+        (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),-((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omegaSq ∈ w ∧ CarryColor.omega ∉ w
+
+theorem coloredRationalCandidate_mem_openSegment_omega_omegaSq_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      openSegment ℝ ((0,((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) : ℝ × ℝ)
+        (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),-((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) ↔
+      CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∈ w ∧ CarryColor.one ∉ w
+```
+
+Proof source: manuscript thm:triangle; each open edge is exactly the colorings using the endpoint colors and omitting the third. Dependencies: colorBarycentric_zero_iff and exact rational-to-real cast transport; coloredRationalCandidate_real_barycentric, colorTriangle_real_scale_ne_zero, the corresponding verified carryTriangle_mem_openSegment_*_iff, colorBarycentric_real_pos_iff and the new real-zero lemma. Proof strategy: rewrite actual open-segment membership by the generic affine criterion, then rewrite positivity and vanishing by occurrence and absence. Positive odd count is retained, which excludes an all-even itinerary (H=0, degenerate coincident vertices) and supplies nonzero signed scale. No positivity restriction on D. This is a classification of rational candidates, not a proof of their integrality; actual periodic points still require the congruence condition. Intrinsic-interior API equivalence is not separately established. Vertex specialization, group-ring coefficient formula, analytical bridges and complete semantic corpus audit remain outstanding.
+
+Fetched STATUS, Backlog, FORMALIZATION, 48 root imports, Rational, Parity, Entropy, Audit.lean and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused review of thm:triangle and cor:count. Screened Parity, Entropy and Audit for obvious line-leading admissions, none detected; not exhaustive. Main and manuscript untouched; critical-dimension and complementary-product statements preserved. Discovery paused. Check exact candidate CI before further proof edits; fix failures first.
+
+
 ### 18 December — exact interior verified; three open-segment candidates
 
 Actual [job 155460544273](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50388702066/job/155460544273) raw logs confirm checkout `41b79c336cd77d92f6e636161111635ae6bcd99f`, successful build (1,783 jobs; auxiliary build 6 jobs), and 2,162 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_mem_interior_iff and coloredRationalCandidate_mem_interior_iff explicitly print only those axioms; V at that exact commit, superseding C below. Nanoda disabled and skipped; lake check-lint failed and lint was not run. The starting branch head 984562a8678073f7997a3c0985557622844d14bd differed only in STATUS and FORMALIZATION (two commits); no push workflow for that docs-only head.
