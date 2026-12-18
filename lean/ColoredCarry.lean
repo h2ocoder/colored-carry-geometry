@@ -90,3 +90,4 @@ import ColoredCarry.UpperFiber
 import ColoredCarry.FactorCount
 import ColoredCarry.EntropyTail
 import ColoredCarry.PairedContent
+import ColoredCarry.TwoCopies
