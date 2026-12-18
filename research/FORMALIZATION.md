@@ -2,6 +2,8 @@
 
 ### 18 December — signed modulus repair verified; complementary weight identities candidate
 
+Candidate source [a89bc749ffee7cce6e79eafa643b1a28cef7086a](https://github.com/h2ocoder/colored-carry-geometry/commit/a89bc749ffee7cce6e79eafa643b1a28cef7086a), exact push [job 154969837607](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50246047287/job/154969837607): in progress, raw logs returned 404 BlobNotFound. Comparison against the verified repair shows 34 appended Lean lines, 20 additions in each audit document, zero deletions. Both new declarations remain C; recheck the exact source job before further Lean edits. Latest verified source remains 349278b22ee0657ef1ab126b51304f66498b3d8e (2,096 audited declarations).
+
 Actual [job 154940720137](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50237138584/job/154940720137) logs confirm checkout `349278b22ee0657ef1ab126b51304f66498b3d8e`, 1,222 successful build jobs, 2,096 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit axiom prints: colorDenom_abs_dvd_iff [propext, Quot.sound]; mem_edgeZeroResidueChoices_iff_abs_weighted and integralThreeEdgePoints_card_abs [all three permitted axioms]. These three are V at that exact commit, superseding the failed/candidate entries below. The original conditional cardinality and positive odd-count hypothesis remain unchanged. The preceding failure is retained in the log. Lint and tests were skipped, nanoda disabled; no independent local kernel replay.
 
 Candidate finite identities from manuscript cor:count (namespace ColoredCarry):
