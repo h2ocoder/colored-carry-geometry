@@ -87,3 +87,4 @@ import ColoredCarry.OverlapEntropy
 import ColoredCarry.GrammarHeight
 import ColoredCarry.CopyBudget
 import ColoredCarry.UpperFiber
+import ColoredCarry.FactorCount
