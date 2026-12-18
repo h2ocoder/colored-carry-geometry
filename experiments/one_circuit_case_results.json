@@ -1,0 +1,221 @@
+{
+ "identities": {
+  "Smax": 18,
+  "words": 4180
+ },
+ "criterion": {
+  "Smax": 17,
+  "min_label": 2,
+  "v_min": 1,
+  "ordered_pairs": 384990,
+  "tests": 20807904,
+  "abs_F_at_most_g_squared": 0,
+  "hits": [],
+  "closest": {
+   "abs_F_over_g_squared": 3809.0,
+   "S": 5,
+   "r": 2,
+   "v": 2,
+   "w": [
+    3,
+    2
+   ],
+   "w2": [
+    2,
+    3
+   ]
+  },
+  "log10_least_abs_F_over_g_squared_by_S": {
+   "5": 3.581,
+   "6": 5.251,
+   "7": 5.75,
+   "8": 6.102,
+   "9": 4.346,
+   "10": 4.238,
+   "11": 5.48,
+   "12": 5.426,
+   "13": 4.402,
+   "14": 4.333,
+   "15": 4.287,
+   "16": 5.506,
+   "17": 4.419
+  },
+  "largest_gcd": {
+   "g": 857105,
+   "c": 57426035,
+   "S": 17,
+   "r": 5,
+   "w": [
+    2,
+    4,
+    4,
+    4,
+    3
+   ],
+   "w2": [
+    3,
+    4,
+    4,
+    4,
+    2
+   ],
+   "k": 67,
+   "h": 61
+  },
+  "least_height_for_S_at_least_6": {
+   "height": 67,
+   "g": 113,
+   "S": 9,
+   "r": 3,
+   "w": [
+    2,
+    4,
+    3
+   ],
+   "w2": [
+    3,
+    4,
+    2
+   ],
+   "k": 67,
+   "h": 61
+  }
+ },
+ "relaxed": {
+  "Smax": 10,
+  "min_label": 1,
+  "v_min": 0,
+  "ordered_pairs": 65174,
+  "tests": 2277150,
+  "abs_F_at_most_g_squared": 40,
+  "hits": [],
+  "closest": {
+   "abs_F_over_g_squared": 0.5296949052132701,
+   "S": 10,
+   "r": 5,
+   "v": 1,
+   "w": [
+    1,
+    1,
+    1,
+    6,
+    1
+   ],
+   "w2": [
+    1,
+    1,
+    1,
+    1,
+    6
+   ]
+  },
+  "log10_least_abs_F_over_g_squared_by_S": {
+   "3": 1.079,
+   "4": 0.415,
+   "5": 0.864,
+   "6": 0.262,
+   "7": 0.73,
+   "8": 0.137,
+   "9": 0.193,
+   "10": -0.276
+  }
+ },
+ "quotients": {
+  "a_range": [
+   3,
+   2000
+  ],
+  "fractions": 7986,
+  "partial_quotients": 7413420,
+  "largest_partial_quotient": {
+   "value": 627191,
+   "a": 1425,
+   "b": 2258,
+   "index": 1231
+  },
+  "last_fraction_with_a_partial_quotient_above_the_requirement": {
+   "a": 51,
+   "b": 80,
+   "v_lo": 7,
+   "largest_partial_quotient": 2826
+  },
+  "blocks": [
+   {
+    "a_from": 1,
+    "a_to": 500,
+    "least_gap_bits": -10,
+    "most_bits_of_a_partial_quotient": 18
+   },
+   {
+    "a_from": 501,
+    "a_to": 1000,
+    "least_gap_bits": 118,
+    "most_bits_of_a_partial_quotient": 20
+   },
+   {
+    "a_from": 1001,
+    "a_to": 1500,
+    "least_gap_bits": 252,
+    "most_bits_of_a_partial_quotient": 20
+   },
+   {
+    "a_from": 1501,
+    "a_to": 2000,
+    "least_gap_bits": 385,
+    "most_bits_of_a_partial_quotient": 20
+   }
+  ],
+  "fractions_by_bits_of_largest_partial_quotient": {
+   "2": 2,
+   "3": 7,
+   "4": 23,
+   "5": 43,
+   "6": 82,
+   "7": 184,
+   "8": 351,
+   "9": 748,
+   "10": 1395,
+   "11": 1678,
+   "12": 1473,
+   "13": 950,
+   "14": 520,
+   "15": 273,
+   "16": 146,
+   "17": 67,
+   "18": 27,
+   "19": 14,
+   "20": 3
+  }
+ },
+ "two_label": {
+  "Smax": 160,
+  "ordered_pairs": 1289912,
+  "tests": 5159647,
+  "abs_F_at_most_m_squared": 0,
+  "F_divides_m_squared": 0,
+  "hits": [],
+  "closest": {
+   "log10_abs_F_over_m_squared": 3.580810972660946,
+   "S": 5,
+   "p": 3,
+   "p2": 2,
+   "v": 2
+  }
+ },
+ "weight": {
+  "Smax": 60,
+  "log10_weight_by_S": {
+   "5": -5.299486324363668,
+   "6": -6.253728833802993,
+   "7": -6.6998158547826865,
+   "8": -7.909330869325317,
+   "10": -9.270951896127958,
+   "20": -17.559544331725824,
+   "30": -26.005463747176965,
+   "40": -34.40402944752927,
+   "50": -42.776699744819794,
+   "60": -51.09737272152275
+  },
+  "log10_total": -5.237263309478556
+ }
+}
