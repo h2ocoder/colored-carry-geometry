@@ -1,5 +1,7 @@
 # Research status and backlog
 
+Candidate source [8f390c1f81b4437d2fc15059ae8ae49247dff7da](https://github.com/h2ocoder/colored-carry-geometry/commit/8f390c1f81b4437d2fc15059ae8ae49247dff7da), exact push [job 154840670451](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50206656297/job/154840670451): queued; actual raw log request returned 404 BlobNotFound. Four new theorems remain C. Comparison reports 89 added Entropy lines and audit additions only, no deletions. Check exact job before further source edits. Prior V baseline 2,082 audited declarations at e95a7738768a4bf1cde5d931b04b6877c066e5a0.
+
 ### 17 December — edge relabeling verified; distinct relabeled edge points candidate
 
 Actual [job 154814406633](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50198747133/job/154814406633) raw logs confirm checkout `e95a7738768a4bf1cde5d931b04b6877c066e5a0`, 1,222 successful build jobs, 2,082 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. V at that exact source commit: colorMem_map_equiv_iff [propext, Quot.sound], colorMap_equiv_cancel [Quot.sound], mem_integralRelabeledEdgeWords_iff, integralRelabeledEdgeWords_card, integralRelabeledEdgeWords_card_zeroResidue [all three allowed]. Supersedes C rows below; +7 includes auxiliary declarations. Tests, lint and independent replay were not established. Starting head `45963409413be7a68b7b44a3b7dae40940ba12d8` differs only in the two audit documents; no push workflow for that documentation head.
