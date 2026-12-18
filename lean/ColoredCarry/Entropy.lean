@@ -1,4 +1,5 @@
 import Mathlib.Basic.Finite.Prod
+import Mathlib.Data.List.OfFn
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Set.Finite.Lattice
@@ -2601,5 +2602,42 @@ theorem mem_edgeZeroResidueChoices_complement_iff (v : List CarryColor)
 
 #print axioms edgeSelectedSum_complement_dvd_iff
 #print axioms mem_edgeZeroResidueChoices_complement_iff
+
+/-! The finite ordinal subset encoding used in manuscript cor:count.
+This is the bijection with fixed-length Boolean lists; a separate
+lemma is needed to identify the selected sum with a Finset sum. -/
+
+def edgeOrdinalChoices {n : ℕ} (S : Finset (Fin n)) : List Bool :=
+  List.ofFn (fun i : Fin n => decide (i ∈ S))
+
+theorem edgeOrdinalChoices_injective (n : ℕ) :
+    Function.Injective (@edgeOrdinalChoices n) := by
+  intro S T h
+  unfold edgeOrdinalChoices at h
+  have hh := List.ofFn_injective h
+  ext i
+  have hi := congrFun hh i
+  by_cases hs : i ∈ S <;> by_cases ht : i ∈ T <;> simp_all
+
+theorem exists_edgeOrdinalChoices_iff (n : ℕ) (t : List Bool) :
+    (∃ S : Finset (Fin n), edgeOrdinalChoices S = t) ↔ t.length = n := by
+  constructor
+  · rintro ⟨S, rfl⟩
+    simp [edgeOrdinalChoices]
+  · intro h
+    subst n
+    classical
+    refine ⟨Finset.univ.filter (fun i : Fin t.length => t.get i = true), ?_⟩
+    have hf : (fun i : Fin t.length =>
+        decide (i ∈ Finset.univ.filter (fun j : Fin t.length => t.get j = true))) =
+        t.get := by
+      funext i
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      cases t.get i <;> simp
+    unfold edgeOrdinalChoices
+    rw [hf, List.ofFn_get]
+
+#print axioms edgeOrdinalChoices_injective
+#print axioms exists_edgeOrdinalChoices_iff
 
 end ColoredCarry

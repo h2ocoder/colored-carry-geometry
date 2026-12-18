@@ -1,5 +1,23 @@
 # Formalization and proof-audit sprint
 
+### 18 December — zero-residue complement verified; ordinal encoding candidates
+
+Actual [job 154996605596](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50254194085/job/154996605596) logs confirm checkout `51952549320dbd82bed6e764c06b7251bda8f490`, 1,222 successful build jobs, and 2,105 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit prints for edgeSelectedSum_complement_dvd_iff and mem_edgeZeroResidueChoices_complement_iff list these three axioms; both are V at this exact commit, superseding C below. +5 includes auxiliaries. Lint skipped after check-lint failed; nanoda disabled (no independent replay). Starting head b74437dc27d3a905e502cde6485ae6a1e0743b34 is a documentation-only child with no push workflow run found. The existing equal-length and total-divisibility hypotheses are unchanged; the counterexample below remains valid.
+
+Candidate source in Entropy.lean, manuscript cor:count, ordinal encoding prerequisite:
+
+```lean
+def edgeOrdinalChoices {n : ℕ} (S : Finset (Fin n)) : List Bool :=
+  List.ofFn (fun i : Fin n => decide (i ∈ S))
+theorem edgeOrdinalChoices_injective (n : ℕ) :
+    Function.Injective (@edgeOrdinalChoices n)
+theorem exists_edgeOrdinalChoices_iff (n : ℕ) (t : List Bool) :
+    (∃ S : Finset (Fin n), edgeOrdinalChoices S = t) ↔ t.length = n
+```
+
+Both C until exact source CI. Proof uses List.ofFn_injective, List.ofFn_get, Finset.ext/mem_filter and Boolean case analysis; added explicit Mathlib.Data.List.OfFn import. Surjectivity witness is the subset of indices where the bit is true, not the set of distinct weight values. Repeated weights must not collapse indices. No positivity or nonzero modulus is required for this encoding alone. Still need weighted Finset sum correspondence, filtered zero-residue cardinality, real open-face interpretation and group-ring count; no claim those are verified. Re-read STATUS, Backlog, FORMALIZATION, root imports, manuscript cor:count, Entropy and IntegralComplement. Screened EvenCharge, DropSum, DualSum, QuarterShift, OrderedSums, EndpointDefect, InverseLift for obvious admissions outside comments; none detected (limited scan, not a semantic audit). Local Lean/lake absent and direct GitHub DNS failed. Full corpus and analytic audit incomplete. Main and manuscript untouched; discovery paused.
+
+
 ### 18 December — complementary weight identities verified; zero-residue complement candidates
 
 Candidate source [51952549320dbd82bed6e764c06b7251bda8f490](https://github.com/h2ocoder/colored-carry-geometry/commit/51952549320dbd82bed6e764c06b7251bda8f490), exact push [job 154996605596](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50254194085/job/154996605596): in progress when checked; both new declarations remain C. Recheck this exact source job before any further Lean edits. Latest verified source is a89bc749ffee7cce6e79eafa643b1a28cef7086a (2,100 audited declarations).
