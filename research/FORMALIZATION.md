@@ -1,5 +1,7 @@
 # Formalization and proof-audit sprint
 
+Candidate source [e95a7738768a4bf1cde5d931b04b6877c066e5a0](https://github.com/h2ocoder/colored-carry-geometry/commit/e95a7738768a4bf1cde5d931b04b6877c066e5a0), exact push [job 154814406633](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50198747133/job/154814406633): in progress, raw logs returned 404 BlobNotFound. All five candidates remain C. Compare to starting head reports 92 added Entropy lines and documentation additions only, no deletions. Local Lean/lake absent and direct GitHub DNS failed on this run. Check exact job before further source edits.
+
 ### 17 December — ordered subset weights verified; edge relabeling candidate
 
 Actual [job 154781891738](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50189219583/job/154781891738) raw logs confirm checkout `8c1c38b010b4b031b2e266a6df9127032792243d`, 1,222 successful build jobs, and 2,075 declarations under ColoredCarry audited within [propext, Classical.choice, Quot.sound]. V at that exact commit: edgeMaskWeights_length (propext), edgeSelectedSum_edgeMaskWeights and mem_edgeZeroResidueChoices_iff_weighted (all three allowed axioms). Supersedes C rows below; +29 includes auxiliary declarations. Independent nanoda replay skipped. Starting head 6b3abeb9f1455b101351bfaa20f8e7cae8ecfa36 differs from source only in two audit documents.
