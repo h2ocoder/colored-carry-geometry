@@ -1,5 +1,6 @@
 import ColoredCarry.Entropy
 import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
@@ -237,5 +238,51 @@ theorem coloredRationalCandidate_barycentric_unique (w : List CarryColor)
 
 #print axioms colorBarycentric_pos_iff
 #print axioms coloredRationalCandidate_barycentric_unique
+
+
+/-! Real affine coordinates for the manuscript triangle.  The scale r = H/D
+may have either sign.  This establishes the coordinate criterion, not yet
+the topological interior or relative-interior identification. -/
+
+/-- The unique normalized real affine coefficients of the three vertices
+(r,0), (0,r), (-r,-r), expressed in terms of the normalized point. -/
+theorem carryTriangle_real_affine_iff (r x y a b g : ℝ) (hr : r ≠ 0) :
+    (a + b + g = 1 ∧ x = (a-g)*r ∧ y = (b-g)*r) ↔
+      a = (1 + 2*(x/r) - y/r)/3 ∧
+      b = (1 + 2*(y/r) - x/r)/3 ∧
+      g = (1 - x/r - y/r)/3 := by
+  constructor
+  · rintro ⟨ht, hx, hy⟩
+    have hx' : x/r = a-g := (div_eq_iff hr).mpr hx
+    have hy' : y/r = b-g := (div_eq_iff hr).mpr hy
+    rw [hx', hy']
+    exact ⟨by linarith, by linarith, by linarith⟩
+  · rintro ⟨ha, hb, hg⟩
+    have hx' : x/r = a-g := by linarith
+    have hy' : y/r = b-g := by linarith
+    exact ⟨by linarith, (div_eq_iff hr).mp hx', (div_eq_iff hr).mp hy'⟩
+
+/-- Membership in the triangle expressed by nonnegative normalized
+affine coefficients, equivalently the three normalized half-plane
+inequalities. No positivity of the signed scale is assumed. -/
+theorem carryTriangle_real_nonneg_iff (r x y : ℝ) (hr : r ≠ 0) :
+    (∃ a b g : ℝ, a + b + g = 1 ∧ x = (a-g)*r ∧ y = (b-g)*r ∧
+      0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ g) ↔
+      0 ≤ 1 + 2*(x/r) - y/r ∧
+      0 ≤ 1 + 2*(y/r) - x/r ∧
+      0 ≤ 1 - x/r - y/r := by
+  constructor
+  · rintro ⟨a,b,g,ht,hx,hy,ha,hb,hg⟩
+    obtain ⟨ea,eb,eg⟩ := (carryTriangle_real_affine_iff r x y a b g hr).mp
+      ⟨ht,hx,hy⟩
+    exact ⟨by linarith, by linarith, by linarith⟩
+  · rintro ⟨ha,hb,hg⟩
+    obtain ⟨ht,hx,hy⟩ := (carryTriangle_real_affine_iff r x y
+      ((1+2*(x/r)-y/r)/3) ((1+2*(y/r)-x/r)/3)
+      ((1-x/r-y/r)/3) hr).mpr ⟨rfl,rfl,rfl⟩
+    exact ⟨_,_,_,ht,hx,hy,by linarith,by linarith,by linarith⟩
+
+#print axioms carryTriangle_real_affine_iff
+#print axioms carryTriangle_real_nonneg_iff
 
 end ColoredCarry
