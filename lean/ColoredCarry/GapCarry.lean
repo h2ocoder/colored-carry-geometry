@@ -588,6 +588,26 @@ theorem sameTrace_of_class (q M z : ℤ) (hq : q % 2 = 1) (hM : M % 2 = 1) (n : 
     · exact Or.inl (hp.trans h)
     · exact Or.inr h
 
+/-- The manuscript works with positive integers: every compatible word is
+realized by a positive integer with the trace of `z` (any `M ≠ 0`). -/
+theorem compatible_pos_witness (q M z : ℤ) (hq : q % 2 = 1) (hM : M % 2 = 1) (n : ℕ)
+    (w : Fin n → Bool) (h : Compatible q M z n w) :
+    ∃ x : ℤ, 0 < x ∧ SameTrace q M x z n ∧ parityWord q n x = w := by
+  obtain ⟨x, hx, hw⟩ := h
+  have hne : M * 2^n ≠ 0 := by
+    have hM0 : M ≠ 0 := by rintro rfl; simp at hM
+    exact mul_ne_zero hM0 (by positivity)
+  have habs : (1:ℤ) ≤ |M * 2^n| := Int.one_le_abs hne
+  have hd : M * 2^n ∣ (x + (|x| + 1) * |M * 2^n|) - x := by
+    rw [add_sub_cancel_left]
+    exact dvd_mul_of_dvd_right ((dvd_abs _ _).mpr dvd_rfl) _
+  obtain ⟨ht, hw'⟩ := sameTrace_of_class q M z hq hM n hx hd
+  refine ⟨x + (|x| + 1) * |M * 2^n|, ?_, ht, hw'.trans hw⟩
+  have h1 : (|x| + 1) * 1 ≤ (|x| + 1) * |M * 2^n| :=
+    mul_le_mul_of_nonneg_left habs (by positivity)
+  have h2 := neg_abs_le x
+  linarith
+
 /-- **Exact fiber count** (the equality version of `TraceRecovery.fiber_card`,
 for every odd `Q`): in a complete residue system modulo `M 2^n`, exactly
 `2^{b_M}` integers have the trace of `z` through time `n`. -/
