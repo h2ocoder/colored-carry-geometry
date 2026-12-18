@@ -175,7 +175,8 @@ The table lists, for each `(k, s)`, the total number of marked colored words
 (returning starting points) with one, two and three colors, summed over the
 `binom k s` binary words. The cells with `k ≤ 5` are checked here word by
 word; the totals of the table are the per-word counts times the number of
-words. The cells `(8, 5)` and `(11, 7)` are not kernel-checked. -/
+words. The cells `(8, 5)` and `(11, 7)`, and the cell totals of all six rows,
+are kernel-checked in `FastCounts.lean`. -/
 
 /-- Cell `(k, s) = (1, 1)`: the single word `1` has three vertices and
 nothing else (total `3`). -/

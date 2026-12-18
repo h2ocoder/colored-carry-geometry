@@ -72,3 +72,4 @@ import ColoredCarry.UniformLimit
 import ColoredCarry.GapCarry
 import ColoredCarry.DominantPrime
 import ColoredCarry.FastCounts
+import ColoredCarry.FiberDimension

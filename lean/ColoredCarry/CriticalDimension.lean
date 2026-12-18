@@ -42,7 +42,8 @@ verified discrete theorems with the real-analytic hypothesis.
 
 `lowerExponent w` is *defined* here as the lower odd-frequency exponent.
 Nothing in this file identifies it with a Hausdorff dimension; the dimension
-half of manuscript Theorem `thm:fiberdim` is not formalized.
+half of manuscript Theorem `thm:fiberdim` is proved in `FiberDimension.lean`
+(`dimH_binaryFiber`).
 
 ## Conventions
 
@@ -58,7 +59,8 @@ namespace ColoredCarry
 open Filter
 
 /-- The manuscript's `d_w` as the lower odd-frequency exponent
-(NOT a Hausdorff dimension claim). -/
+(not by itself a Hausdorff dimension claim; see `dimH_binaryFiber` in
+`FiberDimension.lean`). -/
 noncomputable def lowerExponent (w : ℕ → Bool) : ℝ :=
   Filter.liminf (fun n : ℕ => ((oddCount w n : ℝ) / (n : ℝ)) * Real.logb 2 3) Filter.atTop
 
