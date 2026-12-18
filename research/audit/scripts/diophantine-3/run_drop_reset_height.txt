@@ -1,0 +1,8 @@
+all 240000 intervals and the 219/20 height exponent verified
+slope, two-prime and combined count bounds verified
+variable stopping and period exponents verified
+2592 local order reconstructions verified
+
+real	0m1.146s
+user	0m1.142s
+sys	0m0.004s

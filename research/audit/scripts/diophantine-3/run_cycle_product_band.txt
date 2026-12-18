@@ -1,0 +1,15 @@
+CF prefix length 9598 largest partial quotient 8228
+width numerator 2199024304128 avoiding 11 512-step count bit length 304
+width numerator 2385858819064 avoiding 11 512-step count bit length 347
+width numerator 2199024304128 avoiding 19 512-step count bit length 364
+width numerator 2385858819064 avoiding 19 512-step count bit length 395
+width numerator 2199024304128 avoiding 27 512-step count bit length 307
+width numerator 2385858819064 avoiding 27 512-step count bit length 347
+small interval/type checks 489 largest count fraction 33312730155/34382011328
+low band avoiding 27 256-position count 18837842672330736275214841943616326503011433775729756602368
+low band avoiding 11 256-position count 31279587969222626174215956763279601448901145372708216933376
+low band avoiding 19 256-position count 22157035984394813140369359617243612863748184448421920243712
+
+real	0m3.918s
+user	0m3.892s
+sys	0m0.024s

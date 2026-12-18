@@ -68,7 +68,7 @@ unconditional Lean theorem by formalizing only the manuscript's own arguments.
 | 50 | cor:absolutelag — linearly many mismatches and agreements at logarithmic lags (lines 2592–2602) | Conditional | `thm:localperiod` | — | Evertse 1984, Theorem 2; p-adic Subspace Theorem | thm:localperiod. |
 | 51 | thm:flipobstruction — words defeating the optimized gain (lines 2640–2650) | Paper-only | `eq:shearaffinity`, `lem:onerank` | — | — | cycle-lemma count as in lem:onerank (outside this range); eq:shearaffinity; parity-cylinder bijection. |
 | 52 | unlabeled thm near line 2686 — Arithmetic grammar-height bound (lines 2677–2720) | **Verified** | — | — | — | periodic-shadow bound (c); growth bound `log2(x_P+1)≤h+P·log2(3/2)`. |
-| 53 | unlabeled thm near line 2805 — Upper fiber exponent and grammar complexity (lines 2805–2834) | Partial | — | — | — | copy budget (b); scalar growth distortion `log2 x_i=log2 x_0+s_i log2 3−i+O(log(i+1))`. |
+| 53 | unlabeled thm near line 2805 — Upper fiber exponent and grammar complexity (lines 2805–2834) | **Verified** | — | — | — | copy budget (b); scalar growth distortion `log2 x_i=log2 x_0+s_i log2 3−i+O(log(i+1))`. |
 | 54 | thm:blindtrace — compatible words for a residue trace (2870–2875) | **Verified** | — | — | — | parity coding (word ↔ class mod `2^n`); CRT. |
 | 55 | thm:primepoisson — Poisson law for blind visits, with eq:resolvent (2885–2913) | Paper-only | `eq:gapcarry` | — | — | `eq:gapcarry`; parity coding; method of moments (textbook). |
 | 56 | thm:primesupport — few positions are supported on a small prime set (2946–2959) | Partial | `eq:gapcarry`, `eq:reuse` | — | — | `eq:gapcarry`; unweighted `eq:reuse`; elementary `π(B) ≪ B/log B`. |

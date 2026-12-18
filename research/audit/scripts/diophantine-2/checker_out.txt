@@ -1,0 +1,8 @@
+Continued-fraction terms: 4748, maximum coefficient: 8228.
+Admissible avoidance-family pairs below n = 128: 231.
+All elementary separation and period-bound checks passed.
+
+real	0m0.304s
+user	0m0.272s
+sys	0m0.007s
+exit=0
