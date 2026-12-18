@@ -1,6 +1,9 @@
 import ColoredCarry.Entropy
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.Convex.Combination
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
@@ -356,5 +359,46 @@ theorem colorTriangle_real_scale_ne_zero (w : List CarryColor)
 
 #print axioms coloredRationalCandidate_real_barycentric
 #print axioms colorTriangle_real_scale_ne_zero
+
+
+/-- Every normalized nonnegative affine combination belongs to the
+actual real convex hull of the three manuscript vertices. -/
+theorem carryTriangle_mem_convexHull (r x y a b g : ℝ)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hg : 0 ≤ g) :
+    (x,y) ∈ convexHull ℝ ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ)) := by
+  classical
+  let coeff : Fin 3 → ℝ := ![a,b,g]
+  let verts : Fin 3 → ℝ × ℝ := ![(r,0),(0,r),(-r,-r)]
+  apply mem_convexHull_of_exists_fintype coeff verts
+  · intro i
+    fin_cases i <;> simp [coeff, ha, hb, hg]
+  · simpa [Fin.sum_univ_three, coeff] using ht
+  · intro i
+    fin_cases i <;> simp [verts]
+  · rw [Fin.sum_univ_three]
+    apply Prod.ext <;> simp [coeff, verts, smul_eq_mul] <;>
+      nlinarith [hx, hy]
+
+/-- The real embedding of each manuscript rational candidate belongs to
+the actual convex hull, with the original positive odd-count premise. -/
+theorem coloredRationalCandidate_mem_real_convexHull (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      convexHull ℝ
+        ({((colorWeightSum w : ℝ) / (colorDenom w : ℝ), 0),
+          (0, (colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+          (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+           -((colorWeightSum w : ℝ) / (colorDenom w : ℝ)))} : Set (ℝ × ℝ)) := by
+  obtain ⟨ht,hx,hy⟩ := coloredRationalCandidate_real_barycentric w hs
+  apply carryTriangle_mem_convexHull _ _ _
+    (colorBarycentric .one w : ℝ) (colorBarycentric .omega w : ℝ)
+    (colorBarycentric .omegaSq w : ℝ) ht hx hy
+  · exact_mod_cast colorBarycentric_nonneg .one w hs
+  · exact_mod_cast colorBarycentric_nonneg .omega w hs
+  · exact_mod_cast colorBarycentric_nonneg .omegaSq w hs
+
+#print axioms carryTriangle_mem_convexHull
+#print axioms coloredRationalCandidate_mem_real_convexHull
 
 end ColoredCarry
