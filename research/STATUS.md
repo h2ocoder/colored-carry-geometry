@@ -1,5 +1,25 @@
 # Research status and backlog
 
+### 18 December — signed modulus repair verified; complementary weight identities candidate
+
+Actual [job 154940720137](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50237138584/job/154940720137) logs confirm checkout `349278b22ee0657ef1ab126b51304f66498b3d8e`, 1,222 successful build jobs, 2,096 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit axiom prints: colorDenom_abs_dvd_iff [propext, Quot.sound]; mem_edgeZeroResidueChoices_iff_abs_weighted and integralThreeEdgePoints_card_abs [all three permitted axioms]. These three are V at that exact commit, superseding the failed/candidate entries below. The original conditional cardinality and positive odd-count hypothesis remain unchanged. The preceding failure is retained in the log. Lint and tests were skipped, nanoda disabled; no independent local kernel replay.
+
+Candidate finite identities from manuscript cor:count (namespace ColoredCarry):
+
+```lean
+theorem edgeMaskWeights_sum (v : List CarryColor) (j : ℕ) :
+    (edgeMaskWeights j (colorBinaryMask v)).sum =
+      (2 : ℤ)^j * colorWeightSum v
+theorem edgeSelectedSum_complement (a : List ℤ) (t : List Bool)
+    (h : t.length = a.length) :
+    edgeSelectedSum a t + edgeSelectedSum a (t.map fun q => !q) =
+      a.sum
+```
+
+Status C pending exact source CI. First proof uses induction on the colored word, colorMaskCount_binary, colorScale_eq, and the definitions of edgeMaskWeights and colorWeightSum; second uses induction on the weight list and Boolean cases, edgeSelectedSum and integer addition. At j=0 the first identifies H with the sum of the manuscript's ordered weights. The second explicitly justifies complementary subset sums with the necessary length premise: for a=[1], t=[], both selected sums are zero, not 1. These are finite arithmetic identities, not the ordinal-index bijection, group-ring coefficient formula, or real face correspondence. No new discovery or analytic claim.
+
+Re-read STATUS, Backlog, FORMALIZATION, manuscript triangle theorem and cor:count, root imports and Entropy. Screened Overlap, Shear, PrimeCuts, CarryFrequency, WindowDivisors, MixedDigits, ShellCrossing, TraceRecovery for obvious source admissions; none detected by this limited scan, not a semantic proof audit. Local lean/lake absent; direct GitHub DNS failed. The full manuscript and corpus audit remain incomplete. Main and manuscript unchanged; discovery paused.
+
 ### 18 December — signed-modulus CI failure and isolated repair candidate
 
 Actual [job 154915584182](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50229401162/job/154915584182) checked out `83c5d5181079eb06e14616e982cf0cd9380818b9` and failed on Entropy.lean:2515:6: rewrite motive not type correct (the conditional's decidability depends on the proposition). Axiom print for colorDenom_abs_dvd_iff: [propext, Quot.sound]; mem_edgeZeroResidueChoices_iff_abs_weighted: [propext, Classical.choice, Quot.sound]; integralThreeEdgePoints_card_abs: [propext, sorryAx, Classical.choice, Quot.sound] due to failed elaboration, not an explicit source admission. No successful full build/audit at that commit. All three remain C under the exact-commit gate. Last V source remains `ce55663d5d68f0d7b8e527cfc359796f35328dae`: actual [job 154904339841](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50225940949/job/154904339841) re-read, 1,222 build jobs, 2,093 declarations, standard allowlist only. Starting head `501dbe63874e9ac0290d7644001f59d9a07b7703` is a docs-only child of the failed commit, no push run found.

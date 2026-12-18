@@ -2524,4 +2524,38 @@ theorem integralThreeEdgePoints_card_abs (v : List CarryColor)
 #print axioms mem_edgeZeroResidueChoices_iff_abs_weighted
 #print axioms integralThreeEdgePoints_card_abs
 
+/-! The total of the ordered weights is H. Complementary Boolean choices
+partition this total, provided there is exactly one choice per weight.
+These are finite identities for the proof of manuscript cor:count. -/
+
+theorem edgeMaskWeights_sum (v : List CarryColor) (j : ℕ) :
+    (edgeMaskWeights j (colorBinaryMask v)).sum =
+      (2 : ℤ)^j * colorWeightSum v := by
+  induction v generalizing j with
+  | nil => simp [colorBinaryMask, edgeMaskWeights, colorWeightSum]
+  | cons c v ih =>
+    have hs : (3 : ℤ)^colorMaskCount (colorBinaryMask v) = colorScale v := by
+      rw [colorMaskCount_binary, colorScale_eq]
+    change (edgeMaskWeights j
+      (decide (c ≠ CarryColor.zero) :: colorBinaryMask v)).sum = _
+    cases c <;>
+      simp [edgeMaskWeights, colorWeightSum, ih, hs, pow_succ] <;> ring
+
+theorem edgeSelectedSum_complement (a : List ℤ) (t : List Bool)
+    (h : t.length = a.length) :
+    edgeSelectedSum a t + edgeSelectedSum a (t.map fun q => !q) =
+      a.sum := by
+  induction a generalizing t with
+  | nil => simp [edgeSelectedSum]
+  | cons x a ih =>
+    cases t with
+    | nil => simp at h
+    | cons q t =>
+      have ht : t.length = a.length := by simpa using h
+      have he := ih t ht
+      cases q <;> simp [edgeSelectedSum] <;> omega
+
+#print axioms edgeMaskWeights_sum
+#print axioms edgeSelectedSum_complement
+
 end ColoredCarry
