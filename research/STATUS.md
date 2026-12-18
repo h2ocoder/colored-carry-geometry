@@ -4,6 +4,8 @@
 
 Actual [job 155061903527](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50273618490/job/155061903527) raw logs confirm checkout `d69a09d424cb22367b5df3eeb87f0d9cb74867f8`, 1,226 successful build jobs and 2,114 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The explicit prints for edgeSelectedSum_ofFn, edgeSelectedSum_ordinal_ofFn and edgeSelectedSum_ordinal all list only these axioms; V at that exact source, superseding the pending entry below. Lint skipped after lake check-lint failed; nanoda disabled (no independent replay). Starting head c8184b4bcdea412525a3ce5d1bb4f9c69b3dbb8f is a documentation-only child with no push workflow run; compare confirms no Lean or manuscript differences.
 
+Candidate source [17786c74a4a05468ac8da0c589ca472833d82ccc](https://github.com/h2ocoder/colored-carry-geometry/commit/17786c74a4a05468ac8da0c589ca472833d82ccc), exact push [job 155095471464](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50283510139/job/155095471464): in progress when checked; raw log retrieval returned 404 BlobNotFound. All four new theorems remain C. Recheck exact job before any further Lean edits. Diff: 59 Lean lines added, no deletions.
+
 Next candidates (Entropy.lean, manuscript cor:count; all C until exact push CI):
 
 ```lean
