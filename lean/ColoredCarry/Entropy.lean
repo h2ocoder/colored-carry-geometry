@@ -2438,4 +2438,49 @@ theorem integralThreeEdgePoints_card (v : List CarryColor)
 
 #print axioms integralThreeEdgePoints_card
 
+
+/-! The three transported families exhaust exactly two nonzero colors.
+This is an arithmetic support statement, not yet a real convex-face theorem. -/
+
+theorem mem_integralThreeEdgePoints_iff (v : List CarryColor) (x : Point) :
+    x ∈ integralThreeEdgePoints v ↔
+      ∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        coloredFollows w x x ∧
+        ((CarryColor.omegaSq ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omega ∈ w) ∨
+         (CarryColor.omega ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omegaSq ∈ w) ∨
+         (CarryColor.one ∉ w ∧ CarryColor.omegaSq ∈ w ∧ CarryColor.omega ∈ w)) := by
+  classical
+  let e : CarryColor ≃ CarryColor := Equiv.refl CarryColor
+  let f : CarryColor ≃ CarryColor := Equiv.swap CarryColor.omegaSq CarryColor.omega
+  let g : CarryColor ≃ CarryColor := Equiv.swap CarryColor.omegaSq CarryColor.one
+  have he : e .zero = .zero := rfl
+  have hf : f .zero = .zero := by decide
+  have hg : g .zero = .zero := by decide
+  have fe : f .omegaSq = .omega := by decide
+  have f1 : f .one = .one := by decide
+  have f2 : f .omega = .omegaSq := by decide
+  have ge : g .omegaSq = .one := by decide
+  have g1 : g .one = .omegaSq := by decide
+  have g2 : g .omega = .omega := by decide
+  have E := mem_integralRelabeledEdgePoints_iff v x e he
+  have F := mem_integralRelabeledEdgePoints_iff v x f hf
+  have G := mem_integralRelabeledEdgePoints_iff v x g hg
+  rw [fe, f1, f2] at F
+  rw [ge, g1, g2] at G
+  change x ∈ (integralRelabeledEdgePoints v e ∪ integralRelabeledEdgePoints v f) ∪
+    integralRelabeledEdgePoints v g ↔ _
+  rw [Finset.mem_union, Finset.mem_union, E, F, G]
+  constructor
+  · rintro ((⟨w, hm, hn, h1, h2, hr⟩ | ⟨w, hm, hn, h1, h2, hr⟩) |
+      ⟨w, hm, hn, h1, h2, hr⟩)
+    · exact ⟨w, hm, hr, Or.inl ⟨hn, h1, h2⟩⟩
+    · exact ⟨w, hm, hr, Or.inr (Or.inl ⟨hn, h1, h2⟩)⟩
+    · exact ⟨w, hm, hr, Or.inr (Or.inr ⟨hn, h1, h2⟩)⟩
+  · rintro ⟨w, hm, hr, h | h | h⟩
+    · exact Or.inl (Or.inl ⟨w, hm, h.1, h.2.1, h.2.2, hr⟩)
+    · exact Or.inl (Or.inr ⟨w, hm, h.1, h.2.1, h.2.2, hr⟩)
+    · exact Or.inr ⟨w, hm, h.1, h.2.1, h.2.2, hr⟩
+
+#print axioms mem_integralThreeEdgePoints_iff
+
 end ColoredCarry

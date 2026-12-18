@@ -1,5 +1,23 @@
 # Formalization and proof-audit sprint
 
+### 17 December — concrete three-edge union verified; exhaustive support candidate
+
+Actual [job 154870041266](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50215477999/job/154870041266) logs confirm checkout `c27429c60897a25d67692f12df86642e57366abc`, 1,222 successful build jobs and 2,092 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit axiom print for integralThreeEdgePoints_card lists all three. V at that exact source commit; supersedes C below. +4 includes auxiliaries. Starting head 9373b87deb46f4d9033a001f641e36673221dd50 differs only in the two audit documents; no push run for that head. Lint was skipped after check-lint failed; nanoda disabled. No independent local replay.
+
+New candidate `mem_integralThreeEdgePoints_iff` identifies the union exactly with integral returning points admitting a word with the fixed binary mask and precisely two of the three nonzero colors. Uses the verified relabeled point membership theorem and evaluation of the three concrete permutations; no new assumptions, and no positive odd-count premise needed for membership (empty or one-color words cannot satisfy it). The cardinality theorem still requires positive odd count. This is not a real open-edge or indexed-subset/modulus equivalence; these are outstanding.
+
+Exact statement (namespace ColoredCarry; proof source manuscript cor:count and preceding concrete union):
+```lean
+theorem mem_integralThreeEdgePoints_iff (v : List CarryColor) (x : Point) :
+    x ∈ integralThreeEdgePoints v ↔
+      ∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        coloredFollows w x x ∧
+        ((CarryColor.omegaSq ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omega ∈ w) ∨
+         (CarryColor.omega ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omegaSq ∈ w) ∨
+         (CarryColor.one ∉ w ∧ CarryColor.omegaSq ∈ w ∧ CarryColor.omega ∈ w))
+```
+Status C pending exact source build and audit. Dependencies: integralThreeEdgePoints, mem_integralRelabeledEdgePoints_iff, Finset.mem_union, concrete equivalence evaluation. The zero color may appear anywhere consistent with the mask; no primitive-cycle interpretation is claimed. Re-read status, backlog, inventory, root imports, Entropy and manuscript cor:count. Screened Symbolic, ParityCoding, IntegralComplement, GlobalClock, FiniteHeight, SuccessorCapacity, Rational and Parity for obvious admissions; only a comment mentioning the prohibition was flagged. Full corpus semantic audit, real geometry, signed modulus/indexed subset correspondence and analytic formalization remain incomplete. Local Lean/lake absent and GitHub DNS failed. Main and manuscript untouched; discovery paused.
+
 Candidate source [c27429c60897a25d67692f12df86642e57366abc](https://github.com/h2ocoder/colored-carry-geometry/commit/c27429c60897a25d67692f12df86642e57366abc), exact push [job 154870041266](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50215477999/job/154870041266): queued; raw log request returned 404 BlobNotFound. New union cardinality declaration remains C. Comparison to starting head reports 49 added Entropy lines and documentation additions only, zero deletions. Check this exact job before additional Lean edits. Last verified source remains 8f390c1f81b4437d2fc15059ae8ae49247dff7da (2,088 audited declarations).
 
 ### 17 December — relabeled point counts verified; concrete union candidate
