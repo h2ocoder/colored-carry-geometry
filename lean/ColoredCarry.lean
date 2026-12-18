@@ -89,3 +89,4 @@ import ColoredCarry.CopyBudget
 import ColoredCarry.UpperFiber
 import ColoredCarry.FactorCount
 import ColoredCarry.EntropyTail
+import ColoredCarry.PairedContent
