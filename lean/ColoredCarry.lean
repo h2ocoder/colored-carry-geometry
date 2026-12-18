@@ -50,3 +50,4 @@ import ColoredCarry.EdgeCount
 import ColoredCarry.CriticalDimension
 import ColoredCarry.RationalTransport
 import ColoredCarry.CriticalRational
+import ColoredCarry.Weyl
