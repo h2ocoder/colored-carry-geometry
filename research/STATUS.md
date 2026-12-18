@@ -1,5 +1,28 @@
 # Research status and backlog
 
+### 18 December — convex hull inclusion verified; reverse convex hull candidates
+
+Actual [job 155351773738](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50357837866/job/155351773738) raw logs confirm checkout `a9cb75e715d85db403253c8abda68fb7e3e70710`, successful build (1,485 jobs), and 2,147 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_mem_convexHull and coloredRationalCandidate_mem_real_convexHull explicitly print only these axioms; V at that exact commit, superseding C below. Independent nanoda replay and lint skipped. Starting head 2ac82199a6886eee69ca510a954fa0c753599091 differs from the verified source only in STATUS and FORMALIZATION (two commits).
+
+New [candidate 25c73bfe86c5a5d399e36102c97523c68b90df69](https://github.com/h2ocoder/colored-carry-geometry/commit/25c73bfe86c5a5d399e36102c97523c68b90df69) adds 58 Lean lines without deletions in lean/ColoredCarry/Rational.lean. Exact [job 155387048586](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50367976894/job/155387048586) in progress; raw logs returned 404 BlobNotFound. Both declarations C pending exact successful build and audit:
+
+```lean
+theorem carryTriangle_mem_convexHull_iff (r x y : ℝ) :
+    (x,y) ∈ convexHull ℝ ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ)) ↔
+    ∃ a b g : ℝ, a+b+g = 1 ∧ x = (a-g)*r ∧ y = (b-g)*r ∧
+      0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ g
+
+theorem carryTriangle_mem_convexHull_halfplanes_iff (r x y : ℝ) (hr : r ≠ 0) :
+    (x,y) ∈ convexHull ℝ ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ)) ↔
+    0 ≤ 1 + 2*(x/r) - y/r ∧
+    0 ≤ 1 + 2*(y/r) - x/r ∧
+    0 ≤ 1 - x/r - y/r
+```
+
+Proof source: manuscript thm:triangle, eq:triangle, normalized barycentric argument. The reverse inclusion constructs the convex set of nonnegative normalized affine combinations, proves all three vertices are in it and uses Mathlib convexHull_min; forward inclusion uses carryTriangle_mem_convexHull. Second theorem uses carryTriangle_real_nonneg_iff. The first equivalence remains valid at r=0, but the half-plane equivalence needs r≠0: at r=0 and (x,y)=(1,0), totalized division makes all three inequalities true while the convex hull is the singleton origin. Negative r allowed. These do not yet prove topological interior or relative interior of edges. Remaining: actual topological face classification, group-ring coefficient count, analytic formalization and semantic corpus audit.
+
+Fetched STATUS, Backlog, FORMALIZATION, manuscript (396869 chars), all 48 root imports, Rational, Entropy and Symbolic. Focused review of manuscript triangle and exact edge count, relevant definitions and proofs; no full semantic audit. Public Mathlib Convex.Basic/Hull documentation checked; candidate pinned-version compilation pending. No local replay. Main and manuscript untouched by this pass; critical dimension and complementary product unchanged. Discovery paused.
+
 ### 18 December — real barycentric transport verified; actual convex hull membership candidates
 
 Actual [job 155311786331](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50346335859/job/155311786331) logs confirm exact checkout `c3d087eb6a31ed5e9c684638e95187cfaa4fc5af`, 1,233 successful build jobs, and 2,145 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both coloredRationalCandidate_real_barycentric and colorTriangle_real_scale_ne_zero explicitly print only those axioms; V at that exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled. Starting head 300221d79e2c79cfb8d76fd4ce62e54e9497d0b3 differs from the verified source only in STATUS and FORMALIZATION (two commits).
