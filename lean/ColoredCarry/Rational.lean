@@ -677,4 +677,76 @@ theorem carryTriangle_mem_openSegment_omega_omegaSq_iff
 
 #print axioms carryTriangle_mem_openSegment_omega_omegaSq_iff
 
+
+/-- Vanishing barycentric coefficients are preserved by the real embedding. -/
+theorem colorBarycentric_real_zero_iff (c : CarryColor) (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (colorBarycentric c w : ℝ) = 0 ↔ c ∉ w := by
+  constructor
+  · intro h
+    apply (colorBarycentric_zero_iff c w hs).mp
+    exact_mod_cast h
+  · intro h
+    have hz := (colorBarycentric_zero_iff c w hs).mpr h
+    exact_mod_cast hz
+
+#print axioms colorBarycentric_real_zero_iff
+
+/-- The indicated open edge contains exactly the colorings using its
+two endpoint colors, with no occurrence of the third color. -/
+theorem coloredRationalCandidate_mem_openSegment_one_omega_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      openSegment ℝ ((((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),0) : ℝ × ℝ)
+        (0,((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∉ w := by
+  obtain ⟨ht,hx,hy⟩ := coloredRationalCandidate_real_barycentric w hs
+  have hr := colorTriangle_real_scale_ne_zero w hs
+  rw [carryTriangle_mem_openSegment_one_omega_iff _ _ _
+    (colorBarycentric .one w : ℝ) (colorBarycentric .omega w : ℝ)
+    (colorBarycentric .omegaSq w : ℝ) hr ht hx hy,
+    colorBarycentric_real_pos_iff .one w hs,
+    colorBarycentric_real_pos_iff .omega w hs,
+    colorBarycentric_real_zero_iff .omegaSq w hs]
+
+#print axioms coloredRationalCandidate_mem_openSegment_one_omega_iff
+
+/-- The indicated open edge contains exactly the colorings using its
+two endpoint colors, with no occurrence of the third color. -/
+theorem coloredRationalCandidate_mem_openSegment_one_omegaSq_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      openSegment ℝ ((((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),0) : ℝ × ℝ)
+        (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),-((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omegaSq ∈ w ∧ CarryColor.omega ∉ w := by
+  obtain ⟨ht,hx,hy⟩ := coloredRationalCandidate_real_barycentric w hs
+  have hr := colorTriangle_real_scale_ne_zero w hs
+  rw [carryTriangle_mem_openSegment_one_omegaSq_iff _ _ _
+    (colorBarycentric .one w : ℝ) (colorBarycentric .omega w : ℝ)
+    (colorBarycentric .omegaSq w : ℝ) hr ht hx hy,
+    colorBarycentric_real_pos_iff .one w hs,
+    colorBarycentric_real_pos_iff .omegaSq w hs,
+    colorBarycentric_real_zero_iff .omega w hs]
+
+#print axioms coloredRationalCandidate_mem_openSegment_one_omegaSq_iff
+
+/-- The indicated open edge contains exactly the colorings using its
+two endpoint colors, with no occurrence of the third color. -/
+theorem coloredRationalCandidate_mem_openSegment_omega_omegaSq_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      openSegment ℝ ((0,((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) : ℝ × ℝ)
+        (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),-((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) ↔
+      CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∈ w ∧ CarryColor.one ∉ w := by
+  obtain ⟨ht,hx,hy⟩ := coloredRationalCandidate_real_barycentric w hs
+  have hr := colorTriangle_real_scale_ne_zero w hs
+  rw [carryTriangle_mem_openSegment_omega_omegaSq_iff _ _ _
+    (colorBarycentric .one w : ℝ) (colorBarycentric .omega w : ℝ)
+    (colorBarycentric .omegaSq w : ℝ) hr ht hx hy,
+    colorBarycentric_real_pos_iff .omega w hs,
+    colorBarycentric_real_pos_iff .omegaSq w hs,
+    colorBarycentric_real_zero_iff .one w hs]
+
+#print axioms coloredRationalCandidate_mem_openSegment_omega_omegaSq_iff
+
 end ColoredCarry
