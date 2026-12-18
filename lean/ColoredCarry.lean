@@ -60,3 +60,5 @@ import ColoredCarry.Examples
 import ColoredCarry.LabelPermutations
 import ColoredCarry.PeriodOrder
 import ColoredCarry.PeriodicTail
+import ColoredCarry.WeylOrbits
+import ColoredCarry.Lifts
