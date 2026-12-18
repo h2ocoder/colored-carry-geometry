@@ -69,3 +69,4 @@ import ColoredCarry.LabelPermutationsE2
 import ColoredCarry.GrowthDistortion
 import ColoredCarry.CriticalScarcity
 import ColoredCarry.UniformLimit
+import ColoredCarry.GapCarry
