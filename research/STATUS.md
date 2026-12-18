@@ -1,5 +1,35 @@
 # Research status and backlog
 
+### 18 December — strict interior inclusion verified; exact interior candidates
+
+Actual [job 155427531495](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50379406754/job/155427531495) raw logs confirm checkout `082355521c7d7623a06f3ebed9af95d2452fbbd8`, successful build (1,783 jobs), and 2,153 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_mem_interior_of_strict and coloredRationalCandidate_mem_interior_of_colors print only these axioms; V at that exact commit, superseding C below. Nanoda disabled; lake check-lint failed and lint skipped. Comparison to starting head 9bb796c5422d7b518c74a250bc9e26bb37e66070 confirms only STATUS and FORMALIZATION changed in two commits.
+
+New [candidate 41b79c3](https://github.com/h2ocoder/colored-carry-geometry/commit/41b79c336cd77d92f6e636161111635ae6bcd99f) adds 77 lines to lean/ColoredCarry/Rational.lean without removing prior statements. [Job 155460544273](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50388702066/job/155460544273) in progress when checked; C, not verified.
+
+```lean
+theorem carryTriangle_mem_interior_iff (r x y : ℝ) (hr : r ≠ 0) :
+    (x,y) ∈ interior (convexHull ℝ
+      ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))) ↔
+      0 < 1 + 2*(x/r) - y/r ∧
+      0 < 1 + 2*(y/r) - x/r ∧ 0 < 1 - x/r - y/r
+
+theorem coloredRationalCandidate_mem_interior_iff (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      interior (convexHull ℝ
+        ({((colorWeightSum w : ℝ) / (colorDenom w : ℝ), 0),
+          (0, (colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+          (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+           -((colorWeightSum w : ℝ) / (colorDenom w : ℝ)))} : Set (ℝ × ℝ))) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∈ w
+```
+
+Proof source: manuscript thm:triangle, eq:triangle, positive barycentric coordinate characterization. First lemma uses openness of the preimage of the interior under two continuous paths (x±rt,y±rt), Metric.isOpen_iff to obtain positive nearby t, interior_subset and carryTriangle_mem_convexHull_halfplanes_iff to force the first two inequalities strictly positive for the minus path and the third strictly positive for the plus path. Converse reuses carryTriangle_mem_interior_of_strict. Second lemma uses coloredRationalCandidate_real_barycentric, colorTriangle_real_scale_ne_zero, carryTriangle_real_affine_iff, colorBarycentric_real_pos_iff and coloredRationalCandidate_mem_interior_of_colors. Both signs of r are supported; r=0 is excluded (strict normalized half-planes otherwise hold even at the origin of a singleton hull). The positive odd-count assumption excludes the all-even degenerate triangle. No assertion that rational candidates are integral or that their periods are primitive. Relative interiors of edges, group-ring counts, analytic bridge and full semantic audit remain.
+
+Read STATUS, Backlog, FORMALIZATION, all 48 root imports, Rational and six supporting modules (Entropy, Symbolic, ParityCoding, Period, CompanionBound, FiniteHeight); screened those six for obvious line-leading proof admissions, none found. Fetched manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 and focused on thm:triangle and cor:count. Not an exhaustive semantic audit; no local Lean replay or manuscript recompilation performed. Main and manuscript untouched in this pass; critical dimension and complementary product preserved. Check actual exact candidate build and axiom audit before further proof work; fix any failures first. Discovery paused.
+
+
+
 ### 18 December — exact closed triangle verified; strict interior inclusion candidates
 
 Actual [job 155387048586](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50367976894/job/155387048586) raw logs confirm checkout `25c73bfe86c5a5d399e36102c97523c68b90df69`, successful build (1,485 jobs), and 2,151 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_mem_convexHull_iff and carryTriangle_mem_convexHull_halfplanes_iff explicitly print only these axioms; V at that exact commit, superseding C below. Nanoda disabled; lake check-lint failed and lint skipped. Starting head 16e7f3973d5b5bd9732b868d875d72cbf4384504 differs from verified source only in STATUS and FORMALIZATION (two commits).
