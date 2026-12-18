@@ -2,6 +2,9 @@
 
 ### 18 December — ordinal encoding verified; indexed weighted sum candidates
 
+Candidate source [d69a09d424cb22367b5df3eeb87f0d9cb74867f8](https://github.com/h2ocoder/colored-carry-geometry/commit/d69a09d424cb22367b5df3eeb87f0d9cb74867f8), exact push [job 155061903527](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50273618490/job/155061903527): in progress when checked; raw logs returned 404 BlobNotFound. All three weighted sum declarations remain C. Check this exact job before further Lean edits; latest V source is 480e5d01fd384a82a838b98fc198cae3e2fb6d29 (2,111 audited declarations).
+
+
 Actual [job 155025195701](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50262748447/job/155025195701) confirms checkout `480e5d01fd384a82a838b98fc198cae3e2fb6d29`, 1,222 successful build jobs and 2,111 audited declarations, all within [propext, Classical.choice, Quot.sound]. Explicit axiom prints for edgeOrdinalChoices_injective and exists_edgeOrdinalChoices_iff list all three allowed axioms; both V at that exact source. +6 declarations includes generated auxiliaries. Lint skipped after check-lint failed; nanoda disabled. Starting head ddc53134ef4f29d447e27203f1e70a81f2d6fffe is a documentation-only child with no push workflow run found.
 
 Candidate statements (Entropy.lean; manuscript cor:count):
