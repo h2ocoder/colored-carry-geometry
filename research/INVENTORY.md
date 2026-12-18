@@ -1,8 +1,8 @@
 # Mathematical inventory: manuscript claims versus Lean
 
 **Started 18 December 2026.** Verified source state for everything marked Verified below:
-commit `8cdcf89` on branch `claude/practical-lamport-lrskkm` (local build and axiom audit,
-commands in §1). Later commits on the branch add documentation only unless §1 says otherwise.
+the last commit listed in the table of §1, on branch `claude/practical-lamport-lrskkm` (local
+build and axiom audit, commands in §1). Commits not listed there add documentation only.
 
 This file is the entry point for a new reader or a new agent. It answers, for the manuscript
 `paper/colored_carry_geometry.tex` (4,935 lines, 89 theorem/lemma/corollary environments):
@@ -63,6 +63,7 @@ grep -rn -E 'sorry|admit|axiom|native_decide|unsafe|implemented_by|@\[extern' Co
 | `a60aacb`, `f61a4c4` | `InteriorCount.lean`, `TriangleFaces.lean` (verified together at `f61a4c4`) | 3,254 jobs | 2,876 |
 | `7d9e052` | `FaceCount.lean` | 3,255 jobs | 2,921 |
 | `8cdcf89` | `EisensteinComplex.lean` | 3,256 jobs | 2,956 |
+| `6d87537` | `HeightBound.lean`, `Examples.lean` | 3,258 jobs | 3,103 |
 
 The job count jumps when a module first imports a part of Mathlib that was not needed before
 (real analysis at `1ac6b59`, p-adic numbers at `9cf9b06`, convexity at `f61a4c4`); it is not a
@@ -70,7 +71,8 @@ measure of mathematical content. Declaration counts include definitions, auxilia
 instances and compiler-generated declarations; they are **not** counts of manuscript theorems.
 Declarations added on 18 December: `EdgeCount` 147, `CriticalDimension` 106,
 `RationalTransport` 152, `CriticalRational` 3, `Weyl` 73, `InteriorCount` 96, `TriangleFaces` 211,
-`FaceCount` 45, `EisensteinComplex` 35 (total 868 = 2,956 − 2,088).
+`FaceCount` 45, `EisensteinComplex` 35, `HeightBound` 93, `Examples` 54
+(total 1,015 = 3,103 − 2,088).
 
 The baseline build also settles the four declarations that the older logs still list as
 candidates awaiting CI (`mem_integralRelabeledEdgePoints_iff`, `integralRelabeledEdgePoints_card`,
@@ -263,9 +265,9 @@ are not vacuous), and the comparison with `ℤ₂` (`oddDen_iff_padic_norm_le_on
 ### 3.6 Summary of what changed for manuscript environments
 
 At the audit baseline 3 of the 89 environments were fully matched by Lean theorems
-(`cor:projection`, `thm:pol`, `thm:pairinteger`). At `8cdcf89` there are 7: those three and
-`thm:triangle`, `cor:count`, `thm:subcritical`, `thm:product`. `lem:cert` and `thm:fiberdim`
-moved closer but remain Partial for the reasons given above.
+(`cor:projection`, `thm:pol`, `thm:pairinteger`). At `6d87537` there are 8: those three and
+`thm:triangle`, `cor:count`, `thm:subcritical`, `thm:product`, `thm:precision` (§3.8).
+`lem:cert` and `thm:fiberdim` moved closer but remain Partial for the reasons given above.
 
 ### 3.7 Dependency chains of the core results
 
@@ -308,6 +310,59 @@ the abstract's bound is: `cor:mixedlate` ← `thm:mixedseeds` ← `lem:mixedmass
 {supermartingale `eq:mixedmart`, digit-energy bound, `lem:mixedseparation` ← Evertse Theorem 2,
 Fejér kernel, parity coding}, plus the halving iteration from the proof of `thm:threetargets`.
 
+### 3.8 `thm:precision` — simultaneous height bound (manuscript 788–842)
+
+Status: **Verified**, with exactly the manuscript's hypotheses (`HeightBound.lean`).
+
+~~~lean
+theorem precision_height_bound {a q r x y : ℤ} {m L : ℕ} (ha : 0 < a)
+    (hq0 : 0 < q) (hq : q % 2 = 1) (hr0 : 0 < r) (hr : r % 2 = 1)
+    (hx : ∀ i, i < L → scalarOrbit q x i % 2 = UOrbit a i % 2)
+    (hy : ∀ i, i < L → scalarOrbit r y i % 2 ≠ UOrbit a i % 2)
+    (hm1 : 1 ≤ m) (hmL : m ≤ L) (hgap : UOrbit a m - a < 2 ^ (L - m)) :
+    (4 / 3 : ℚ) ^ (m - 1) / (heightB q (m - 1) * heightB r (m - 1)) ≤
+        |((x * y : ℤ) : ℚ)| ∧
+      ((m - 1 : ℕ) : ℤ) < 60 * max (max |x| |y|) (max q r)
+~~~
+
+`heightB q n` is the manuscript's `B_q(n)`, written with the literal ceiling
+(`heightB_eq`, `heightB_three` confirm the pattern 1, 1, 3, 3, …). The rational starts `x/q`,
+`y/r` are integer numerators with fixed odd denominators, which is the manuscript's own set-up.
+Ingredients, each a theorem: no repetition through time `m` for both lists
+(`precision_no_repeat`, from `line_prefix_no_repeat`); the signed ranking lemma `rank_prod_le`
+(a set of at most `n` odd integers has `∏(1 + q/(3|o|)) ≤ B_q(n)`); the one-step inequality
+`complementary_step_product` and its telescoped form; `heightB_le_choose`,
+`choose_add_le_seventeen_pow` (`B_q(n) ≤ C(n+q, q) ≤ (17/16)^n 17^q`). The Lean proof of the
+binomial bound uses Pascal's rule instead of the manuscript's "degree-q term" argument, and the
+numeric step uses `(1024/867)^5 ≥ 2` directly; the statement is unchanged. Remarks after the
+theorem: `UOrbit_succ_le`, `gap_of_three_pow_le`, `precision_height_bound_of_three_pow`
+(`3^m (a+1) ≤ 2^L` suffices), `precision_example_one` (the `a = 1` example),
+`precision_swap_pair`, and `precision_instance` (the hypotheses are satisfiable). Not
+formalized: the asymptotic sentence that the required product grows exponentially in `L`
+(only its explicit form `precision_height_product_choose`).
+
+### 3.9 Polarity formula and worked examples (manuscript 121–175)
+
+`Examples.lean`. Finite evaluations use `decide` and `decide +kernel`; both are checked by the
+kernel and add no axiom (the audit confirms the three standard axioms only).
+
+- `eq:pol`: `cubicPolarity_eq_two_re_cube : (cubicPolarity z : ℝ) = 2 * ((toEis z)^3).re`.
+  **Verified.**
+- Word `110`: `word110_weights` (3, 2), `word110_total` (H = 5), `word110_denom` (D = −1),
+  `word110_vertices` (3), `word110_edges` (6), `word110_interior` (0), `word110_returns` (9).
+  **Verified.** The sentence that each two-color point projects to the scalar cycle through −5 is
+  not formalized as such (the general statement is `cor:projection`).
+- Word `11101010`: `word11101010_weights` (81, 54, 36, 48, 64), `_total` (283), `_denom` (13),
+  `_masses` ((A, B, G) = (129, 90, 64)), `_point_returns` (5 + 2ω returns along the stated
+  coloring), `_point_polarity` (56), `_point_period` (exact period eight), `_no_boundary`,
+  `_partitions`, `_interior`, `_returns` (exactly six returning points) and `_returns_eq` (they
+  are the six Weyl images of 5 + 2ω listed in `fig:triangle`). **Verified**; this replaces the
+  unchecked enumeration of the `3^5` colorings.
+- `tab:counts`: the cells `(1,1)`, `(2,1)`, `(3,2)`, `(5,3)` are checked word by word
+  (`tab_counts_1_1`, `tab_counts_2_1`, `tab_counts_3_2`, `tab_counts_5_3`); the table's totals
+  are the per-word counts times the number of words. The cells `(8,5)` (96 three-color points)
+  and `(11,7)` (33 one-color points) are **not** kernel-checked: status of the table is Partial.
+
 ## 4. Roll-up of all 271 audited claims
 
 Counts at the audit baseline (before the 18 December modules), as recorded in the audit files:
@@ -322,7 +377,7 @@ Counts at the audit baseline (before the 18 December modules), as recorded in th
 
 Entries include running-text claims, examples and computations as well as theorem environments,
 and four of the fourteen "Verified" entries are sentences of the manuscript describing what Lean
-proves (found accurate). Changes at `8cdcf89` (all in lines 34–778):
+proves (found accurate). Changes since the audit baseline (all in lines 34–842):
 
 | Entry | Baseline | Now |
 |---|---|---|
@@ -333,6 +388,12 @@ proves (found accurate). Changes at `8cdcf89` (all in lines 34–778):
 | running text 300–305 (Lean predicate ⇔ `d_w < 1`) | Paper-only | Verified (§3.4) |
 | `thm:fiberdim` | Paper-only | Partial (§3.4) |
 | `thm:product` | Partial | Verified (§3.5) |
+| `thm:precision` | Partial | Verified (§3.8) |
+| remarks 834–842 after `thm:precision` | Paper-only | Verified except the asymptotic sentence (§3.8) |
+| running text 121–125 (`eq:pol`) | Paper-only | Verified (§3.9) |
+| example, word `110` (137) | Paper-only | Verified (§3.9) |
+| example, word `11101010` and `fig:triangle` (139–156) | Conditional | Verified (§3.9) |
+| `tab:counts` (158–175) | Conditional | Partial: cells with `k ≤ 5` kernel-checked (§3.9) |
 
 ## 5. All theorem, lemma and corollary environments
 
@@ -340,7 +401,7 @@ proves (found accurate). Changes at `8cdcf89` (all in lines 34–778):
 "finite/asymptotic", "upper/lower"), giving 92 rows. "Conditional" names the external input in
 the note; details are in the audit files.
 
-| # | Environment (manuscript lines) | Status at audit baseline | Status at `8cdcf89` | Note |
+| # | Environment (manuscript lines) | Status at audit baseline | Current status | Note |
 |---|---|---|---|---|
 | 1 | lem:cert — Affine realization (lines 55–64) | Partial | Partial | equivalence Verified (`colored_affine_iff`; complex form `coloredFollows_iff_toEis`); residue-class sentence not stated |
 | 2 | thm:triangle — Carry triangle and exact face classification (lines 71–90) | Partial | **Verified** | `TriangleFaces`, `Rational`, `Entropy`; see §3.2 |
@@ -359,7 +420,7 @@ the note; details are in the audit files.
 | 15 | unlabeled corollary near line 667 — Summability at the entropy exponent (lines 667–687) | Paper-only | Paper-only |  |
 | 16 | thm:product — Complementary rational product descent (lines 768–777) | Partial | **Verified** | `complementary_rational_both_periodic`; see §3.5 |
 | 17 | thm:s4 — Global rationality-preserving label permutations (lines 780–786) | Partial | Partial |  |
-| 18 | thm:precision — Simultaneous height bound (lines 788–832) | Partial | Partial |  |
+| 18 | thm:precision — Simultaneous height bound (lines 788–832) | Partial | **Verified** | `precision_height_bound` (`HeightBound`); see §3.8 |
 | 19 | thm:pairinteger — Integral complementary pairs and finite-prefix obstruction (lines 844–857) | Verified | Verified | baseline |
 | 20 | thm:ranked — N ≥ 165 nodes; dimer b ≥ 706 (lines 1061–1115) | Conditional | Conditional | Barina 2^71; Simons–de Weger Lemma 12/Rhin |
 | 21 | lem:window — Window lemma (Evertse) (lines 1117–1147) | Conditional | Conditional | Evertse 1984 Thm 2; ineffective |
@@ -436,7 +497,7 @@ the note; details are in the audit files.
 | 92 | thm:interlace — labelled counts determine the word up to rotation (4837–4890) | Paper-only | Paper-only |  |
 
 Environment-level totals: at the audit baseline Verified 3, Partial 23, Paper-only 31,
-Conditional 35 (92 rows); at `8cdcf89` Verified 7, Partial 20, Paper-only 30, Conditional 35.
+Conditional 35 (92 rows); at `6d87537` Verified 8, Partial 19, Paper-only 30, Conditional 35.
 
 ## 6. External inputs behind the Conditional claims
 
@@ -535,7 +596,7 @@ Items 1–5 were assigned on 18 December; see §11 for their state.
 3. Residue form of `lem:cert`, distinct subset sums modulo `2^k`, `thm:lifts`, the `n = 27`
    computation.
 4. `thm:s4` in a form that does not need `E₂` (rational realizability of relabeled codes).
-5. `thm:precision` (signed ranking product, `B_q(n)`, the constant 60).
+5. `thm:precision` (signed ranking product, `B_q(n)`, the constant 60). **Done** at `6d87537` (§3.8).
 6. Cycle multiplier identity for a periodic `scalarOrbit q` word, with the residue-class ranking
    lemma and the binomial product bound: discharges `hprod` in every companion-denominator bound
    (`eq:complementdenom`, `eq:companionrank`, the divisor and coset refinements).
@@ -552,7 +613,9 @@ Items 1–5 were assigned on 18 December; see §11 for their state.
 11. `ShiftBound` for finite sets of periodic points (`thm:sparse` for cycles); the two-sided step
     bound and packing bound of `thm:growthdistortion`; `cor:criticalscarcity`.
 12. `P(z) = 2 Re(z³)` in coordinates via `toEis` (manuscript 121–125); kernel-checked versions of
-    `tab:counts` and the worked examples.
+    `tab:counts` and the worked examples. **Done** at `6d87537` except the cells `(8,5)` and
+    `(11,7)` of `tab:counts` (§3.9); those need a faster certificate than evaluating all triples
+    of index sets (about 45 s per word with five odd steps, 56 words in the `(8,5)` cell).
 13. Statements that need new foundations: `E₂` with its metric, the coding `Q`, `X_w` and
     `thm:fiberdim` (Hausdorff dimension by the mass distribution principle). Mathlib has
     `dimH` and `ℤ_[2]`; nothing in the project uses them yet beyond `RationalTransport`.
@@ -574,9 +637,10 @@ such a theorem must be reported as Conditional, never as Verified.
 
 ## 11. Checkpoint for the next session
 
-State at the time of writing: four isolated formalization tasks are in progress as new files
-that are **not yet part of the build**, hence Candidate at best: `PeriodOrder.lean` (queue item 1),
-`WeylOrbits.lean` (2), `Lifts.lean` (3), `LabelPermutations.lean` (4), `HeightBound.lean` (5).
+State at the time of writing: isolated formalization tasks are in progress as new files that
+are **not yet part of the build**, hence Candidate at best: `PeriodOrder.lean` (queue item 1),
+`WeylOrbits.lean` (2), `Lifts.lean` (3), `LabelPermutations.lean` (4), `CompanionRank.lean`
+(6), `ParityTwoSided.lean` (7). `HeightBound.lean` (5) and `Examples.lean` (12) are integrated.
 A file counts only after it is imported by `lean/ColoredCarry.lean`, the full build passes and
 `Audit.lean` reports no unexpected axiom; §1 is updated when that happens.
 
