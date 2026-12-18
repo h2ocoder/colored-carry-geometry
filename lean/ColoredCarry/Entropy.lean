@@ -2839,4 +2839,48 @@ theorem edgeMaskWeights_get_rank (b : List Bool) (j r : ℕ)
 #print axioms exists_edgeMask_true_at_rank
 #print axioms edgeMaskWeights_get_rank
 
+
+/-! The true positions occur in strictly increasing ordinal rank.
+This proves uniqueness of the positional representative without assuming
+that the list of numerical weights has already been shown injective. -/
+theorem edgeMaskRank_strictMono (b : List Bool) (i k : ℕ)
+    (hi : b[i]? = some true) (hk : b[k]? = some true) (hik : i < k) :
+    colorMaskCount (b.take i) < colorMaskCount (b.take k) := by
+  induction b generalizing i k with
+  | nil => simp at hi
+  | cons p b ih =>
+    cases i with
+    | zero =>
+      cases k with
+      | zero => omega
+      | succ k =>
+        have hp : p = true := by simpa using hi
+        change colorMaskCount [] < colorMaskCount (p :: b.take k)
+        simp [colorMaskCount, hp] <;> omega
+    | succ i =>
+      cases k with
+      | zero => omega
+      | succ k =>
+        have hti : b[i]? = some true := by simpa using hi
+        have htk : b[k]? = some true := by simpa using hk
+        have h := ih i k hti htk (by omega)
+        change colorMaskCount (p :: b.take i) <
+          colorMaskCount (p :: b.take k)
+        simp only [colorMaskCount]
+        omega
+
+theorem edgeMaskRank_injective (b : List Bool) (i k : ℕ)
+    (hi : b[i]? = some true) (hk : b[k]? = some true)
+    (he : colorMaskCount (b.take i) = colorMaskCount (b.take k)) :
+    i = k := by
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with h | h
+  · have hh := edgeMaskRank_strictMono b i k hi hk h
+    omega
+  · have hh := edgeMaskRank_strictMono b k i hk hi h
+    omega
+
+#print axioms edgeMaskRank_strictMono
+#print axioms edgeMaskRank_injective
+
 end ColoredCarry
