@@ -59,3 +59,4 @@ import ColoredCarry.HeightBound
 import ColoredCarry.Examples
 import ColoredCarry.LabelPermutations
 import ColoredCarry.PeriodOrder
+import ColoredCarry.PeriodicTail
