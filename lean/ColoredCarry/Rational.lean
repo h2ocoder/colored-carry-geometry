@@ -6,6 +6,7 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import Mathlib.Topology.Instances.Real.Lemmas
 
 /-! Keep a common odd denominator q, storing only the numerator pair. -/
 
@@ -458,5 +459,60 @@ theorem carryTriangle_mem_convexHull_halfplanes_iff (r x y : ℝ) (hr : r ≠ 0)
 
 #print axioms carryTriangle_mem_convexHull_iff
 #print axioms carryTriangle_mem_convexHull_halfplanes_iff
+
+
+/-- Strict normalized half-plane inequalities place a point in the actual
+topological interior, for either sign of the nonzero scale. -/
+theorem carryTriangle_mem_interior_of_strict (r x y : ℝ) (hr : r ≠ 0)
+    (ha : 0 < 1 + 2*(x/r) - y/r) (hb : 0 < 1 + 2*(y/r) - x/r)
+    (hg : 0 < 1 - x/r - y/r) :
+    (x,y) ∈ interior (convexHull ℝ
+      ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))) := by
+  let U : Set (ℝ × ℝ) := {p | 0 < 1 + 2*(p.1/r) - p.2/r ∧
+    0 < 1 + 2*(p.2/r) - p.1/r ∧ 0 < 1 - p.1/r - p.2/r}
+  have c₁ : Continuous (fun p : ℝ × ℝ => 1 + 2*(p.1/r) - p.2/r) := by
+    exact (continuous_const.add (continuous_const.mul
+      (continuous_fst.div_const r))).sub (continuous_snd.div_const r)
+  have c₂ : Continuous (fun p : ℝ × ℝ => 1 + 2*(p.2/r) - p.1/r) := by
+    exact (continuous_const.add (continuous_const.mul
+      (continuous_snd.div_const r))).sub (continuous_fst.div_const r)
+  have c₃ : Continuous (fun p : ℝ × ℝ => 1 - p.1/r - p.2/r) := by
+    exact (continuous_const.sub (continuous_fst.div_const r)).sub
+      (continuous_snd.div_const r)
+  have hU : IsOpen U :=
+    (isOpen_lt continuous_const c₁).inter
+      ((isOpen_lt continuous_const c₂).inter (isOpen_lt continuous_const c₃))
+  have hsub : U ⊆ convexHull ℝ
+      ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ)) := by
+    rintro ⟨u,v⟩ hp
+    obtain ⟨h₁,h₂,h₃⟩ := hp
+    exact (carryTriangle_mem_convexHull_halfplanes_iff r u v hr).mpr
+      ⟨h₁.le,h₂.le,h₃.le⟩
+  exact interior_maximal hsub hU ⟨ha,hb,hg⟩
+
+/-- An itinerary using each of the three nonzero colors lies in the
+topological interior of its carry triangle. This is one direction of
+the manuscript's interior classification. -/
+theorem coloredRationalCandidate_mem_interior_of_colors (w : List CarryColor)
+    (hs : 0 < colorOddCount w) (ha : CarryColor.one ∈ w)
+    (hb : CarryColor.omega ∈ w) (hg : CarryColor.omegaSq ∈ w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      interior (convexHull ℝ
+        ({((colorWeightSum w : ℝ) / (colorDenom w : ℝ), 0),
+          (0, (colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+          (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+           -((colorWeightSum w : ℝ) / (colorDenom w : ℝ)))} : Set (ℝ × ℝ))) := by
+  obtain ⟨ht,hx,hy⟩ := coloredRationalCandidate_real_barycentric w hs
+  have hr := colorTriangle_real_scale_ne_zero w hs
+  have hp := (carryTriangle_real_pos_iff _ _ _ hr).mp
+    ⟨(colorBarycentric .one w : ℝ), (colorBarycentric .omega w : ℝ),
+      (colorBarycentric .omegaSq w : ℝ), ht,hx,hy,
+      (colorBarycentric_real_pos_iff .one w hs).mpr ha,
+      (colorBarycentric_real_pos_iff .omega w hs).mpr hb,
+      (colorBarycentric_real_pos_iff .omegaSq w hs).mpr hg⟩
+  exact carryTriangle_mem_interior_of_strict _ _ _ hr hp.1 hp.2.1 hp.2.2
+
+#print axioms carryTriangle_mem_interior_of_strict
+#print axioms coloredRationalCandidate_mem_interior_of_colors
 
 end ColoredCarry
