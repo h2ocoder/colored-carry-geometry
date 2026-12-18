@@ -1,5 +1,7 @@
 # Research status and backlog
 
+Candidate source [ce55663d5d68f0d7b8e527cfc359796f35328dae](https://github.com/h2ocoder/colored-carry-geometry/commit/ce55663d5d68f0d7b8e527cfc359796f35328dae), exact push [job 154904339841](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50225940949/job/154904339841): in progress, raw logs returned 404 BlobNotFound. Membership theorem remains C. Comparison to starting head confirms 45 appended Entropy lines and documentation additions only, zero deletions. Check this job before further Lean edits. Latest V source c27429c60897a25d67692f12df86642e57366abc (2,092 audited declarations).
+
 ### 17 December — concrete three-edge union verified; exhaustive support candidate
 
 Actual [job 154870041266](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50215477999/job/154870041266) logs confirm checkout `c27429c60897a25d67692f12df86642e57366abc`, 1,222 successful build jobs and 2,092 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit axiom print for integralThreeEdgePoints_card lists all three. V at that exact source commit; supersedes C below. +4 includes auxiliaries. Starting head 9373b87deb46f4d9033a001f641e36673221dd50 differs only in the two audit documents; no push run for that head. Lint was skipped after check-lint failed; nanoda disabled. No independent local replay.
