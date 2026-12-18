@@ -24,7 +24,7 @@ unconditional Lean theorem by formalizing only the manuscript's own arguments.
 | 6 | thm:lifts — Finite split lifts (lines 179–188) | **Verified** | `cor:projection`, `lem:cert` | — | — | lem:cert (residue form), cor:projection, 2-adic valuations of the weights. |
 | 7 | thm:periodlock — Period locking (lines 197–202) | **Verified** | `eq:pair` | — | — | eq:pair. |
 | 8 | thm:order — Rational block returns (lines 211–235) | **Verified** | `lem:cert`, `thm:periodlock` | — | — | block affine identity (lem:cert over `E_2`), the integer-gap argument of thm:periodlock. |
-| 9 | thm:fiberdim — Binary fiber dimension (lines 274–283) | Partial | — | — | — | the coding of lines 193–195; mass distribution principle (standard). |
+| 9 | thm:fiberdim — Binary fiber dimension (lines 274–283) | **Verified** | — | — | — | the coding of lines 193–195; mass distribution principle (standard). |
 | 10 | thm:subcritical — Subcritical fibers have only eventually periodic rational states (lines 285–297) | **Verified** | — | — | — | affine expansion; finiteness of bounded subsets of `q^{-1}E`. |
 | 11 | thm:growthdistortion — Actual growth on distinct rational lattice trajectories (lines 307–324) | **Verified** | `thm:fiberdim` | — | — | thm:fiberdim only through the liminf identity. |
 | 12 | cor:criticalscarcity — Scarcity of low-surplus scalar prefixes (lines 326–340) | **Verified** | — | — | — | product formula `x_i = x_0 M_i Π(1+1/(3x_j))`; Bernoulli's inequality. |
@@ -74,7 +74,7 @@ unconditional Lean theorem by formalizing only the manuscript's own arguments.
 | 56 | thm:primesupport — few positions are supported on a small prime set (2946–2959) | Partial | `eq:gapcarry`, `eq:reuse` | — | — | `eq:gapcarry`; unweighted `eq:reuse`; elementary `π(B) ≪ B/log B`. |
 | 57 | thm:exclusive — an exclusive prime at every position of most windows (2965–2990) | Partial | `eq:gapcarry` | — | — | `eq:gapcarry`; Rankin's trick; elementary prime bounds. |
 | 58 | cor:primerank — multiplicative rank grows (2998–3004) | Paper-only | `thm:primesupport` | — | — | proof of `thm:primesupport` with `ε = 1/2`. |
-| 59 | thm:dominantprime — dominant primes give full rank (3006–3018) | Partial | `eq:gapcarry` | — | — | `eq:gapcarry` for the sufficient condition. |
+| 59 | thm:dominantprime — dominant primes give full rank (3006–3018) | **Verified** | `eq:gapcarry` | — | — | `eq:gapcarry` for the sufficient condition. |
 | 60 | thm:primelifts — every word has a lift with exclusive primes (3022–3036) | Paper-only | `thm:exclusive` | — | — | parity coding; prime list of `thm:exclusive` with `L = n+1`; Rankin's trick. |
 | 61 | thm:denseprimelifts — sharper precision for dense words (3042–3076) | Paper-only | `eq:gapcarry`, `thm:primelifts` | — | — | `thm:primelifts` setup; `eq:gapcarry`; Mertens' estimate (textbook). |
 | 62 | thm:cancelpack — packing of large cancellations (3094–3112) | Partial | — | — | — | rotation invariance; concatenation formula; "length, count, carry determine the word". |
