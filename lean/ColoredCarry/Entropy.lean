@@ -2512,8 +2512,13 @@ theorem integralThreeEdgePoints_card_abs (v : List CarryColor)
     (integralThreeEdgePoints v).card =
       if |colorDenom v| ∣ colorWeightSum v then
         3 * ((edgeZeroResidueChoices v).card - 2) else 0 := by
-  rw [colorDenom_abs_dvd_iff]
-  exact integralThreeEdgePoints_card v hs
+  by_cases h : colorDenom v ∣ colorWeightSum v
+  · have ha : |colorDenom v| ∣ colorWeightSum v :=
+      (colorDenom_abs_dvd_iff v _).mpr h
+    simpa only [if_pos h, if_pos ha] using integralThreeEdgePoints_card v hs
+  · have ha : ¬ (|colorDenom v| ∣ colorWeightSum v) :=
+      fun ha => h ((colorDenom_abs_dvd_iff v _).mp ha)
+    simpa only [if_neg h, if_neg ha] using integralThreeEdgePoints_card v hs
 
 #print axioms colorDenom_abs_dvd_iff
 #print axioms mem_edgeZeroResidueChoices_iff_abs_weighted
