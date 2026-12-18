@@ -253,4 +253,61 @@ theorem integral_complementary_iff (x y : ℤ) :
 #print axioms integral_complement_two_step
 #print axioms integral_complementary_iff
 
+
+/-- Iterate the existing two-step contraction over a finite complementary
+prefix, without assuming infinite complementarity or a return. -/
+theorem integral_complement_prefix_product (x y : ℤ) (j : ℕ)
+    (hx : x ≠ 0) (hy : y ≠ 0) (hs : ¬ SpecialPair x y)
+    (hpar : ∀ i < 2*j, scalarOrbit 1 x i % 2 ≠ scalarOrbit 1 y i % 2) :
+    (6 : ℕ)^j ≤ pairProduct x y * 5^j := by
+  let P : ℕ → ℕ := fun i => pairProduct (scalarOrbit 1 x i) (scalarOrbit 1 y i)
+  have hns : ∀ i ≤ 2*j, ¬ SpecialPair (scalarOrbit 1 x i) (scalarOrbit 1 y i) := by
+    intro i
+    induction i with
+    | zero => intro _; exact hs
+    | succ i ih =>
+      intro hi h
+      exact ih (by omega) (special_predecessor (hpar i (by omega)) h)
+  have hb : ∀ k ≤ j, (6 : ℕ)^k * P (2*k) ≤ 5^k * P 0 := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      intro hk
+      have hp : scalarStep 1 (scalarOrbit 1 x (2*k)) % 2 ≠
+          scalarStep 1 (scalarOrbit 1 y (2*k)) % 2 := hpar (2*k+1) (by omega)
+      have h := integral_complement_two_step (hpar (2*k) (by omega)) hp
+        (hns (2*k) (by omega))
+      change 6*P (2*k+2) ≤ 5*P (2*k) at h
+      rw [show 2*(k+1) = 2*k+2 by omega, pow_succ, pow_succ]
+      calc
+        _ = 6^k * (6*P (2*k+2)) := by ring
+        _ ≤ 6^k * (5*P (2*k)) := Nat.mul_le_mul_left _ h
+        _ = 5*(6^k * P (2*k)) := by ring
+        _ ≤ 5*(5^k * P 0) := Nat.mul_le_mul_left _ (ih (by omega))
+        _ = _ := by ring
+  have hp : 0 < P (2*j) :=
+    Nat.mul_pos (natAbs_pos_of_ne_zero (orbit_ne_zero hx _))
+      (natAbs_pos_of_ne_zero (orbit_ne_zero hy _))
+  calc
+    (6 : ℕ)^j = 6^j * 1 := by simp
+    _ ≤ 6^j * P (2*j) := Nat.mul_le_mul_left _ (by omega)
+    _ ≤ 5^j * P 0 := hb j le_rfl
+    _ = pairProduct x y * 5^j := by
+      change 5^j * pairProduct x y = pairProduct x y * 5^j
+      exact Nat.mul_comm _ _
+
+/-- Exact finite-prefix clause of manuscript Theorem thm:pairinteger.
+The first L input parities suffice; an odd trailing step is not needed. -/
+theorem integral_complement_finite_prefix (x y : ℤ) (L : ℕ)
+    (hx : x ≠ 0) (hy : y ≠ 0) (hs : ¬ SpecialPair x y)
+    (hpar : ∀ i < L, scalarOrbit 1 x i % 2 ≠ scalarOrbit 1 y i % 2) :
+    (6 : ℕ)^(L/2) ≤ pairProduct x y * 5^(L/2) := by
+  apply integral_complement_prefix_product x y (L/2) hx hy hs
+  intro i hi
+  exact hpar i (by omega)
+
+#print axioms integral_complement_prefix_product
+#print axioms integral_complement_finite_prefix
+
 end ColoredCarry
