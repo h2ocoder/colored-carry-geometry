@@ -79,3 +79,5 @@ import ColoredCarry.CarryCalculus
 import ColoredCarry.PairedMass
 import ColoredCarry.NarrowShell
 import ColoredCarry.FactorCharge
+import ColoredCarry.CancelBudget
+import ColoredCarry.EntropyCount
