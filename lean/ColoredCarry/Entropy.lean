@@ -2797,4 +2797,46 @@ theorem edgeMaskWeights_get_ordinal_at_true (b : List Bool) (j i : ℕ)
 #print axioms edgeMaskWeights_get_at_true
 #print axioms edgeMaskWeights_get_ordinal_at_true
 
+
+/-! Every ordinal rank is realized by a nonzero binary position.
+This completes the existence direction of the explicit positional lookup. -/
+
+theorem exists_edgeMask_true_at_rank (b : List Bool) (r : ℕ)
+    (hr : r < colorMaskCount b) :
+    ∃ i : ℕ, b[i]? = some true ∧ colorMaskCount (b.take i) = r := by
+  induction b generalizing r with
+  | nil => simp [colorMaskCount] at hr
+  | cons p b ih =>
+    cases p with
+    | false =>
+      have ht : r < colorMaskCount b := by simpa [colorMaskCount] using hr
+      obtain ⟨i, hi, he⟩ := ih r ht
+      refine ⟨i+1, ?_, ?_⟩
+      · simpa using hi
+      · change colorMaskCount (false :: b.take i) = r
+        simpa [colorMaskCount] using he
+    | true =>
+      cases r with
+      | zero => exact ⟨0, rfl, rfl⟩
+      | succ r =>
+        have ht : r < colorMaskCount b := by
+          simpa [colorMaskCount] using hr
+        obtain ⟨i, hi, he⟩ := ih r ht
+        refine ⟨i+1, ?_, ?_⟩
+        · simpa using hi
+        · change colorMaskCount (true :: b.take i) = r+1
+          simp [colorMaskCount, he]
+
+theorem edgeMaskWeights_get_rank (b : List Bool) (j r : ℕ)
+    (hr : r < colorMaskCount b) :
+    ∃ i : ℕ, b[i]? = some true ∧ colorMaskCount (b.take i) = r ∧
+      (edgeMaskWeights j b)[r]? =
+        some ((2 : ℤ)^(j+i) * (3 : ℤ)^(colorMaskCount b - 1 - r)) := by
+  obtain ⟨i, hi, he⟩ := exists_edgeMask_true_at_rank b r hr
+  refine ⟨i, hi, he, ?_⟩
+  simpa only [he] using edgeMaskWeights_get_ordinal_at_true b j i hi
+
+#print axioms exists_edgeMask_true_at_rank
+#print axioms edgeMaskWeights_get_rank
+
 end ColoredCarry
