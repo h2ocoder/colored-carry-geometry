@@ -64,3 +64,5 @@ import ColoredCarry.WeylOrbits
 import ColoredCarry.Lifts
 import ColoredCarry.CompanionRank
 import ColoredCarry.ParityTwoSided
+import ColoredCarry.E2Coding
+import ColoredCarry.LabelPermutationsE2
