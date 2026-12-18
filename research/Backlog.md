@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After collapse and prime modes (18 December 2026)
+
+1. [Collapse and prime modes](Collapse-and-prime-modes.md) writes one step as branch then select, mu_2^†(1+S mu_3), with 2^k scalar or 4^k colored candidates of which exactly one is divisible by 2^k, and proves that under the parity record the coherence between a and b lasts exactly v_2(a-b) steps. This is ordinary decoherence of an isometric dilation. It is an ensemble statement, equivalent in content to the classical parity bijection, and says nothing about a single orbit. Do not cite it as progress on cycles or divergence.
+2. The entanglement entropy with the record rises by at most (1/2)log2(3) per step, proved up to a logarithmic term. The matching lower bound needs near uniformity of a_w mod 3^s at fixed length; the computed deficit is 2.32 to 2.35 bits for 16<=k<=29 and is not proved bounded. The falling phase and the 4.82L relaxation time are leading-order heuristics, far from sharp at the sizes computed. Seek a proof of the bounded deficit, possibly from fine-scale mixing of Syracuse variables, whose statement was not read again.
+3. Open: the lifetime law for a minimal record on positive integers, the Weyl-sector decomposition of the colored F_4 record, and a Lean proof of the pinching formula from scalar_parity_prefix_dvd. Paper proofs and exact finite checks only. No new Lean result, manuscript unchanged.
+
 ## After affine closing clocks (16 December 2026)
 
 1. [Affine closing clocks](Affine-closing-clocks.md) identifies the entire reduced denominator as the affine/multiplicative order ratio at every D-adic precision and gives complete prime-power spectra. This is equivalent to exact closure, not an independent filter.

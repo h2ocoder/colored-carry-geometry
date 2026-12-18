@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-label="Eight candidate numerators for three Collatz steps from 7, drawn as Matula trees. Only 208 has at least three leaves at its root, and 208 divided by 8 is 26."><rect width="1080" height="560" fill="#fbfaf6"/>
+<text x="28.0" y="37.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="25" fill="#163645" font-weight="650" text-anchor="start">Three steps from 7: eight candidate shapes, one with enough leaves</text>
+<text x="28.0" y="67.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17" fill="#48616a" font-weight="400" text-anchor="start">Each history gives a numerator 3ˢ·7 + carry. A leaf at the root is one factor 2. Halving three times needs three.</text>
+<text x="92.0" y="126.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17" fill="#163645" font-weight="600" text-anchor="middle">0 0 0</text>
+<line x1="92.0" y1="214.0" x2="82.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="92.0" y1="214.0" x2="102.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="92.0" y1="168.0" x2="92.0" y2="214.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<circle cx="92.0" cy="168.0" r="6.5" fill="#163645" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="92.0" cy="214.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="82.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="102.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<text x="92.0" y="384.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="20" fill="#163645" font-weight="600" text-anchor="middle">7</text>
+<text x="92.0" y="407.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#48616a" font-weight="400" text-anchor="middle">prime</text>
+<text x="220.0" y="126.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17" fill="#163645" font-weight="600" text-anchor="middle">0 0 1</text>
+<line x1="210.0" y1="260.0" x2="210.0" y2="306.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="210.0" y1="214.0" x2="210.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="220.0" y1="168.0" x2="210.0" y2="214.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="230.0" y1="260.0" x2="230.0" y2="306.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="230.0" y1="214.0" x2="230.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="220.0" y1="168.0" x2="230.0" y2="214.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<circle cx="220.0" cy="168.0" r="6.5" fill="#163645" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="210.0" cy="214.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="210.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="210.0" cy="306.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="230.0" cy="214.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="230.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="230.0" cy="306.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<text x="220.0" y="384.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="20" fill="#163645" font-weight="600" text-anchor="middle">25</text>
+<text x="220.0" y="407.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#48616a" font-weight="400" text-anchor="middle">5²</text>
+<text x="348.0" y="126.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17" fill="#163645" font-weight="600" text-anchor="middle">0 1 0</text>
+<line x1="338.0" y1="260.0" x2="338.0" y2="306.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="348.0" y1="214.0" x2="338.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="358.0" y1="260.0" x2="358.0" y2="306.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="348.0" y1="214.0" x2="358.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="348.0" y1="168.0" x2="348.0" y2="214.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<circle cx="348.0" cy="168.0" r="6.5" fill="#163645" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="348.0" cy="214.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="338.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="338.0" cy="306.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="358.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="358.0" cy="306.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<text x="348.0" y="384.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="20" fill="#163645" font-weight="600" text-anchor="middle">23</text>
+<text x="348.0" y="407.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#48616a" font-weight="400" text-anchor="middle">prime</text>
+<text x="476.0" y="126.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17" fill="#163645" font-weight="600" text-anchor="middle">0 1 1</text>
+<line x1="456.0" y1="260.0" x2="456.0" y2="306.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="471.0" y1="214.0" x2="456.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="486.0" y1="260.0" x2="476.0" y2="306.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="486.0" y1="260.0" x2="496.0" y2="306.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="471.0" y1="214.0" x2="486.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="471.0" y1="168.0" x2="471.0" y2="214.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<circle cx="471.0" cy="168.0" r="6.5" fill="#163645" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="471.0" cy="214.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="456.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="456.0" cy="306.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="486.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="476.0" cy="306.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="496.0" cy="306.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<text x="476.0" y="384.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="20" fill="#163645" font-weight="600" text-anchor="middle">73</text>
+<text x="476.0" y="407.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#48616a" font-weight="400" text-anchor="middle">prime</text>
+<text x="604.0" y="126.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17" fill="#163645" font-weight="600" text-anchor="middle">1 0 0</text>
+<line x1="604.0" y1="168.0" x2="594.0" y2="214.0" stroke="#257de0" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="614.0" y1="306.0" x2="614.0" y2="352.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="614.0" y1="260.0" x2="614.0" y2="306.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="614.0" y1="214.0" x2="614.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="604.0" y1="168.0" x2="614.0" y2="214.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<circle cx="604.0" cy="168.0" r="6.5" fill="#163645" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="594.0" cy="214.0" r="5" fill="#257de0" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="614.0" cy="214.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="614.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="614.0" cy="306.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="614.0" cy="352.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<text x="604.0" y="384.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="20" fill="#163645" font-weight="600" text-anchor="middle">22</text>
+<text x="604.0" y="407.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#48616a" font-weight="400" text-anchor="middle">2 · 11</text>
+<text x="732.0" y="126.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17" fill="#163645" font-weight="600" text-anchor="middle">1 0 1</text>
+<line x1="727.0" y1="168.0" x2="702.0" y2="214.0" stroke="#257de0" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="722.0" y1="260.0" x2="722.0" y2="306.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="722.0" y1="214.0" x2="722.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="727.0" y1="168.0" x2="722.0" y2="214.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="752.0" y1="214.0" x2="742.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="752.0" y1="214.0" x2="762.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="727.0" y1="168.0" x2="752.0" y2="214.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<circle cx="727.0" cy="168.0" r="6.5" fill="#163645" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="702.0" cy="214.0" r="5" fill="#257de0" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="722.0" cy="214.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="722.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="722.0" cy="306.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="752.0" cy="214.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="742.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="762.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<text x="732.0" y="384.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="20" fill="#163645" font-weight="600" text-anchor="middle">70</text>
+<text x="732.0" y="407.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#48616a" font-weight="400" text-anchor="middle">2 · 5 · 7</text>
+<text x="860.0" y="126.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17" fill="#163645" font-weight="600" text-anchor="middle">1 1 0</text>
+<line x1="855.0" y1="168.0" x2="830.0" y2="214.0" stroke="#257de0" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="855.0" y1="168.0" x2="850.0" y2="214.0" stroke="#257de0" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="880.0" y1="260.0" x2="870.0" y2="306.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="880.0" y1="260.0" x2="890.0" y2="306.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="880.0" y1="214.0" x2="880.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="855.0" y1="168.0" x2="880.0" y2="214.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<circle cx="855.0" cy="168.0" r="6.5" fill="#163645" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="830.0" cy="214.0" r="5" fill="#257de0" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="850.0" cy="214.0" r="5" fill="#257de0" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="880.0" cy="214.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="880.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="870.0" cy="306.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="890.0" cy="306.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<text x="860.0" y="384.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="20" fill="#163645" font-weight="600" text-anchor="middle">68</text>
+<text x="860.0" y="407.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#48616a" font-weight="400" text-anchor="middle">2² · 17</text>
+<rect x="928" y="96" width="120" height="322" rx="10" fill="#cce3fd" fill-opacity="0.5"/>
+<text x="988.0" y="126.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17" fill="#163645" font-weight="600" text-anchor="middle">1 1 1</text>
+<line x1="983.0" y1="168.0" x2="938.0" y2="214.0" stroke="#257de0" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="983.0" y1="168.0" x2="958.0" y2="214.0" stroke="#257de0" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="983.0" y1="168.0" x2="978.0" y2="214.0" stroke="#257de0" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="983.0" y1="168.0" x2="998.0" y2="214.0" stroke="#257de0" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1028.0" y1="214.0" x2="1018.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="1038.0" y1="260.0" x2="1038.0" y2="306.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="1028.0" y1="214.0" x2="1038.0" y2="260.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<line x1="983.0" y1="168.0" x2="1028.0" y2="214.0" stroke="#b5c9ca" stroke-width="2" stroke-linecap="round"/>
+<circle cx="983.0" cy="168.0" r="6.5" fill="#163645" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="938.0" cy="214.0" r="5" fill="#257de0" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="958.0" cy="214.0" r="5" fill="#257de0" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="978.0" cy="214.0" r="5" fill="#257de0" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="998.0" cy="214.0" r="5" fill="#257de0" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="1028.0" cy="214.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="1018.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="1038.0" cy="260.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<circle cx="1038.0" cy="306.0" r="5" fill="#8fa6a8" stroke="#fbfaf6" stroke-width="2"/>
+<text x="988.0" y="384.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="20" fill="#163645" font-weight="600" text-anchor="middle">208</text>
+<text x="988.0" y="407.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#48616a" font-weight="400" text-anchor="middle">2⁴ · 13</text>
+<line x1="38" y1="436" x2="530" y2="436" stroke="#c3c9c5" stroke-width="1.5" stroke-linecap="round"/>
+<text x="284.0" y="460.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#163645" font-weight="600" text-anchor="middle">wrong at step 1</text>
+<text x="284.0" y="481.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#48616a" font-weight="400" text-anchor="middle">no leaf at the root</text>
+<line x1="550" y1="436" x2="786" y2="436" stroke="#c3c9c5" stroke-width="1.5" stroke-linecap="round"/>
+<text x="668.0" y="460.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#163645" font-weight="600" text-anchor="middle">wrong at step 2</text>
+<text x="668.0" y="481.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#48616a" font-weight="400" text-anchor="middle">one leaf at the root</text>
+<line x1="806" y1="436" x2="914" y2="436" stroke="#c3c9c5" stroke-width="1.5" stroke-linecap="round"/>
+<text x="860.0" y="460.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#163645" font-weight="600" text-anchor="middle">wrong at step 3</text>
+<text x="860.0" y="481.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#48616a" font-weight="400" text-anchor="middle">two leaves</text>
+<line x1="934" y1="436" x2="1042" y2="436" stroke="#c3c9c5" stroke-width="1.5" stroke-linecap="round"/>
+<text x="988.0" y="460.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#163645" font-weight="600" text-anchor="middle">the true history</text>
+<text x="988.0" y="481.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#48616a" font-weight="400" text-anchor="middle">208 / 8 = 26</text>
+<circle cx="35" cy="521" r="5" fill="#257de0" stroke="#fbfaf6" stroke-width="2"/>
+<text x="48.0" y="526.0" font-family="system-ui, -apple-system, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="14" fill="#48616a" font-weight="400" text-anchor="start">leaf at the root (a factor 2).  History digits, left to right: 1 = triple and add 2ʲ at step j, 0 = keep.  The digits of the true history are the parities of 7, 11, 17.</text>
+</svg>
