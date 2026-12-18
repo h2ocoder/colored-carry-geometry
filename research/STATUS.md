@@ -4,7 +4,7 @@
 
 Actual [job 155125209912](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50292292972/job/155125209912) raw logs confirm checkout `b01bf64eb273ed838e5ebdf1e03a9e281a85540e`, 1,226 successful build jobs and 2,129 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Explicit prints for edgeMaskCount_at_true, edgeMaskWeights_get_at_true and edgeMaskWeights_get_ordinal_at_true list only those axioms. All three are V at this exact commit, superseding C below. +7 counts generated auxiliaries as well. Lint skipped after lake check-lint failed; nanoda disabled. Starting branch head a5567acd2a5a3abade912ce73d2708ee83e73723 differs only in FORMALIZATION and STATUS.
 
-Candidate source [1a084f22ed0f415c9e658d0bb3d02091b0aa75f1](https://github.com/h2ocoder/colored-carry-geometry/commit/1a084f22ed0f415c9e658d0bb3d02091b0aa75f1) adds 42 Lean lines, no deletions, in Entropy.lean. No push workflow run was returned on first lookup; no build or audit evidence yet. Both declarations remain C; recheck this exact commit before further Lean edits.
+Candidate source [1a084f22ed0f415c9e658d0bb3d02091b0aa75f1](https://github.com/h2ocoder/colored-carry-geometry/commit/1a084f22ed0f415c9e658d0bb3d02091b0aa75f1) adds 42 Lean lines, no deletions, in Entropy.lean. First lookup returned no push run, then exact [run 50302466894, job 155159682580](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50302466894/job/155159682580) appeared in progress; actual logs returned 404 BlobNotFound. Both declarations remain C; recheck this exact job before further Lean edits.
 
 ```lean
 theorem exists_edgeMask_true_at_rank (b : List Bool) (r : ℕ)
