@@ -62,3 +62,5 @@ import ColoredCarry.PeriodOrder
 import ColoredCarry.PeriodicTail
 import ColoredCarry.WeylOrbits
 import ColoredCarry.Lifts
+import ColoredCarry.CompanionRank
+import ColoredCarry.ParityTwoSided
