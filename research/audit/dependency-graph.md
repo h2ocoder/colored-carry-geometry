@@ -89,7 +89,7 @@ unconditional Lean theorem by formalizing only the manuscript's own arguments.
 | 71 | unlabeled thm near line 3501 — two-sided shell packing (3477–3516) | Paper-only | — | — | — | one-sided packing proof with `B_e = (1 + 2^e/(3L))^m`. |
 | 72 | unlabeled thm near line 3525 — disjoint adaptive height dispersion (3518–3556) | Paper-only | — | — | — | two-sided packing; central bands `5L/4 ≤ x < 5L/2`. |
 | 73 | unlabeled cor near line 3558 — logarithmic-lag displacement (3558–3593) | Paper-only | — | — | — | preceding theorem; entropy bound. |
-| 74 | unlabeled thm near line 3732 — near-mechanical denominator bound (3713–3768) | Paper-only | — | — | — | rotation identity; carries distinct with parity `w_i`; all `H_i ∈ (0, s·2^n·3^{b−1}]`. |
+| 74 | unlabeled thm near line 3732 — near-mechanical denominator bound (3713–3768) | Partial | — | — | — | rotation identity; carries distinct with parity `w_i`; all `H_i ∈ (0, s·2^n·3^{b−1}]`. |
 | 75 | unlabeled thm near line 3824 — anchored denominator and displacement bound, finite part (3804–3862) | Paper-only | — | — | — | rotation identity; anchors have `0 < H_i ≤ s·2^n`. |
 | 76 | unlabeled thm near line 3824 — anchored bound, asymptotic part (3837–3875) | Conditional | — | Baker–Wüstholz / Matveev (linear forms in logarithms) | — | finite part; Baker–Wüstholz; `s ≥ n/2`. |
 | 77 | thm:mixedvisits — return images below the entropy exponent (4036–4043; proof 4181–4189) | Conditional | `lem:mixedseparation`, `thm:mixedseeds`, `thm:threetargets` | Evertse 1984, Theorem 2 | p-adic Subspace Theorem | `thm:mixedseeds` (`M = 1`); auxiliary halving iteration from the proof of `thm:threetargets` (1736–1743); definitions of `R_H`, `D_H` (Sections `sec:visitpacking`, `sec:paired`); Evertse Thm 2 through `lem:mixedseparation`. |
@@ -106,7 +106,7 @@ unconditional Lean theorem by formalizing only the manuscript's own arguments.
 | 88 | thm:sharp_trace — upper bounds (4569–4650) | Conditional | — | Evertse 1984, Theorem 2; p-adic Subspace Theorem | — | Subspace Theorem in the form of Evertse 1984, Theorem 4; gap carry bounds. |
 | 89 | thm:sharp_trace — lower-bound construction (4652–4665) | Paper-only | — | — | — | none. |
 | 90 | thm:neighbors — two adjacent windows with equal marginals (4708–4747) | Paper-only | — | — | — | determinant formula; pencil theory for `2 × 5 × 5` tensors. |
-| 91 | thm:two_branch — few branching residues on short closed walks (4755–4825) | Paper-only | — | — | — | `C_{PQ} = 3^{s_Q}C_P + 2^{\|P\|}C_Q`; `0 ≤ C_P ≤ 2^{\|P\|−s_P}(3^{s_P} − 2^{s_P})`; parity of `C_P` is the first bit. |
+| 91 | thm:two_branch — few branching residues on short closed walks (4755–4825) | Partial | — | — | — | `C_{PQ} = 3^{s_Q}C_P + 2^{\|P\|}C_Q`; `0 ≤ C_P ≤ 2^{\|P\|−s_P}(3^{s_P} − 2^{s_P})`; parity of `C_P` is the first bit. |
 | 92 | thm:interlace — labelled counts determine the word up to rotation (4837–4890) | Paper-only | `thm:two_branch` | — | — | `thm:two_branch`; the three-word carry formula; the integer certificate `experiments/interlace.py`. |
 
 Of the 92 rows, 35 depend on at least one external theorem directly or through
