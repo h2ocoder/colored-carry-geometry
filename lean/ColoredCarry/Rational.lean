@@ -1,4 +1,7 @@
 import ColoredCarry.Entropy
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 
 /-! Keep a common odd denominator q, storing only the numerator pair. -/
 
@@ -50,5 +53,189 @@ theorem rational_subcritical_repeat {q : ℤ} (hq : q % 2 = 1) (z : Point)
 
 #print axioms numerator_equations
 #print axioms rational_subcritical_repeat
+
+
+/-! Rational coordinate closing candidates (manuscript thm:triangle).
+These are affine candidates, not a claim about all rational points under
+a separately defined 2-adic dynamical map. -/
+
+def coloredRationalCandidate (w : List CarryColor) : ℚ × ℚ :=
+  (((colorCarry w).1 : ℚ) / (colorDenom w : ℚ),
+   ((colorCarry w).2 : ℚ) / (colorDenom w : ℚ))
+
+theorem coloredRationalCandidate_closes (w : List CarryColor) (hw : w ≠ []) :
+    (colorDenom w : ℚ) * (coloredRationalCandidate w).1 = ((colorCarry w).1 : ℚ) ∧
+    (colorDenom w : ℚ) * (coloredRationalCandidate w).2 = ((colorCarry w).2 : ℚ) := by
+  have hd : (colorDenom w : ℚ) ≠ 0 := by
+    exact_mod_cast colorDenom_ne_zero w hw
+  constructor <;> simp only [coloredRationalCandidate, Prod.fst, Prod.snd] <;>
+    field_simp [hd] <;> ring
+
+/-- The rational solution of the two affine closing equations is unique
+for every nonempty word, regardless of the sign of the denominator. -/
+theorem coloredRationalCandidate_iff (w : List CarryColor) (hw : w ≠ [])
+    (x : ℚ × ℚ) :
+    x = coloredRationalCandidate w ↔
+      (colorDenom w : ℚ) * x.1 = ((colorCarry w).1 : ℚ) ∧
+      (colorDenom w : ℚ) * x.2 = ((colorCarry w).2 : ℚ) := by
+  have hd : (colorDenom w : ℚ) ≠ 0 := by
+    exact_mod_cast colorDenom_ne_zero w hw
+  obtain ⟨ha,hb⟩ := coloredRationalCandidate_closes w hw
+  constructor
+  · rintro rfl
+    exact ⟨ha,hb⟩
+  · rintro ⟨hx,hy⟩
+    exact Prod.ext (mul_left_cancel₀ hd (hx.trans ha.symm))
+      (mul_left_cancel₀ hd (hy.trans hb.symm))
+
+/-- In particular, distinct colorings of a fixed nonempty binary word
+give distinct rational candidates. Equal length and scale suffice. -/
+theorem coloredRationalCandidate_inj (w v : List CarryColor)
+    (hw : w ≠ []) (hl : w.length = v.length) (hs : colorScale w = colorScale v)
+    (hc : coloredRationalCandidate w = coloredRationalCandidate v) : w = v := by
+  have hv : v ≠ [] := by
+    intro he
+    subst v
+    cases w <;> simp_all
+  have hd : colorDenom w = colorDenom v := by
+    simp only [colorDenom,hl,hs]
+  obtain ⟨ha,hb⟩ := coloredRationalCandidate_closes w hw
+  obtain ⟨hva,hvb⟩ := coloredRationalCandidate_closes v hv
+  rw [← hd, ← hc] at hva hvb
+  have ea : (colorCarry w).1 = (colorCarry v).1 := by
+    exact_mod_cast ha.symm.trans hva
+  have eb : (colorCarry w).2 = (colorCarry v).2 := by
+    exact_mod_cast hb.symm.trans hvb
+  exact colorCarry_inj w v hl hs (Prod.ext ea eb)
+
+#print axioms coloredRationalCandidate_closes
+#print axioms coloredRationalCandidate_iff
+#print axioms coloredRationalCandidate_inj
+
+
+/-! Barycentric coordinates of the existing manuscript carry triangle.
+The algebra below works for either sign of D and uses H > 0. -/
+
+def colorBarycentric (c : CarryColor) (w : List CarryColor) : ℚ :=
+  (colorMass c w : ℚ) / (colorWeightSum w : ℚ)
+
+theorem colorBarycentric_nonneg (c : CarryColor) (w : List CarryColor)
+    (hs : 0 < colorOddCount w) : 0 ≤ colorBarycentric c w := by
+  have hH : (0 : ℚ) < (colorWeightSum w : ℚ) := by
+    exact_mod_cast colorWeightSum_pos w hs
+  have hm : (0 : ℚ) ≤ (colorMass c w : ℚ) := by
+    exact_mod_cast colorMass_nonneg c w
+  exact div_nonneg hm hH.le
+
+theorem colorBarycentric_zero_iff (c : CarryColor) (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    colorBarycentric c w = 0 ↔ c ∉ w := by
+  have hH : (0 : ℚ) < (colorWeightSum w : ℚ) := by
+    exact_mod_cast colorWeightSum_pos w hs
+  constructor
+  · intro hz
+    have hm : (colorMass c w : ℚ) = 0 := by
+      have he := (div_eq_iff hH.ne').mp hz
+      simpa using he
+    have hi : colorMass c w = 0 := by exact_mod_cast hm
+    exact (colorMass_zero_iff c w).mp hi
+  · intro hn
+    simp [colorBarycentric, (colorMass_zero_iff c w).mpr hn]
+
+theorem colorBarycentric_total (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    colorBarycentric .one w + colorBarycentric .omega w +
+      colorBarycentric .omegaSq w = 1 := by
+  have hH : (0 : ℚ) < (colorWeightSum w : ℚ) := by
+    exact_mod_cast colorWeightSum_pos w hs
+  have ht : (colorMass .one w : ℚ) + (colorMass .omega w : ℚ) +
+      (colorMass .omegaSq w : ℚ) = (colorWeightSum w : ℚ) := by
+    exact_mod_cast colorMass_total w
+  unfold colorBarycentric
+  rw [← add_div, ← add_div, ht, div_self hH.ne']
+
+/-- Exact affine combination of the vertices (H/D,0), (0,H/D),
+and (-H/D,-H/D), in the rational coordinate plane. -/
+theorem coloredRationalCandidate_barycentric (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (coloredRationalCandidate w).1 =
+      (colorBarycentric .one w - colorBarycentric .omegaSq w) *
+        ((colorWeightSum w : ℚ) / (colorDenom w : ℚ)) ∧
+    (coloredRationalCandidate w).2 =
+      (colorBarycentric .omega w - colorBarycentric .omegaSq w) *
+        ((colorWeightSum w : ℚ) / (colorDenom w : ℚ)) := by
+  have hw : w ≠ [] := by
+    intro he
+    subst w
+    simp [colorOddCount] at hs
+  have hH : (0 : ℚ) < (colorWeightSum w : ℚ) := by
+    exact_mod_cast colorWeightSum_pos w hs
+  have hD : (colorDenom w : ℚ) ≠ 0 := by
+    exact_mod_cast colorDenom_ne_zero w hw
+  have ha : ((colorCarry w).1 : ℚ) =
+      (colorMass .one w : ℚ) - (colorMass .omegaSq w : ℚ) := by
+    exact_mod_cast (colorCarry_partition w).1
+  have hb : ((colorCarry w).2 : ℚ) =
+      (colorMass .omega w : ℚ) - (colorMass .omegaSq w : ℚ) := by
+    exact_mod_cast (colorCarry_partition w).2
+  constructor
+  · simp only [coloredRationalCandidate, Prod.fst, colorBarycentric, ha]
+    field_simp [hH.ne', hD] <;> ring
+  · simp only [coloredRationalCandidate, Prod.snd, colorBarycentric, hb]
+    field_simp [hH.ne', hD] <;> ring
+
+#print axioms colorBarycentric_nonneg
+#print axioms colorBarycentric_zero_iff
+#print axioms colorBarycentric_total
+#print axioms coloredRationalCandidate_barycentric
+
+
+/-! Affine independence and support of the rational barycentric representation.
+These are coordinate statements, not yet a real-topological face theorem. -/
+
+theorem colorBarycentric_pos_iff (c : CarryColor) (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    0 < colorBarycentric c w ↔ c ∈ w := by
+  constructor
+  · intro hp
+    by_contra hn
+    exact (ne_of_gt hp) ((colorBarycentric_zero_iff c w hs).mpr hn)
+  · intro hm
+    have hn := colorBarycentric_nonneg c w hs
+    have hz : colorBarycentric c w ≠ 0 := by
+      intro he
+      exact ((colorBarycentric_zero_iff c w hs).mp he) hm
+    exact lt_of_le_of_ne hn (Ne.symm hz)
+
+/-- The three noncollinear vertices have unique normalized affine
+coordinates, even without requiring the proposed coefficients nonnegative. -/
+theorem coloredRationalCandidate_barycentric_unique (w : List CarryColor)
+    (hs : 0 < colorOddCount w) (a b g : ℚ)
+    (ht : a + b + g = 1)
+    (hx : (coloredRationalCandidate w).1 =
+      (a-g) * ((colorWeightSum w : ℚ) / (colorDenom w : ℚ)))
+    (hy : (coloredRationalCandidate w).2 =
+      (b-g) * ((colorWeightSum w : ℚ) / (colorDenom w : ℚ))) :
+    a = colorBarycentric .one w ∧ b = colorBarycentric .omega w ∧
+      g = colorBarycentric .omegaSq w := by
+  have hw : w ≠ [] := by
+    intro he
+    subst w
+    simp [colorOddCount] at hs
+  have hH : (0 : ℚ) < (colorWeightSum w : ℚ) := by
+    exact_mod_cast colorWeightSum_pos w hs
+  have hD : (colorDenom w : ℚ) ≠ 0 := by
+    exact_mod_cast colorDenom_ne_zero w hw
+  have hr : (colorWeightSum w : ℚ) / (colorDenom w : ℚ) ≠ 0 :=
+    div_ne_zero hH.ne' hD
+  obtain ⟨ha,hb⟩ := coloredRationalCandidate_barycentric w hs
+  have h₁ : a-g = colorBarycentric .one w - colorBarycentric .omegaSq w :=
+    mul_right_cancel₀ hr (hx.symm.trans ha)
+  have h₂ : b-g = colorBarycentric .omega w - colorBarycentric .omegaSq w :=
+    mul_right_cancel₀ hr (hy.symm.trans hb)
+  have htotal := colorBarycentric_total w hs
+  refine ⟨?_,?_,?_⟩ <;> linarith only [h₁,h₂,ht,htotal]
+
+#print axioms colorBarycentric_pos_iff
+#print axioms coloredRationalCandidate_barycentric_unique
 
 end ColoredCarry

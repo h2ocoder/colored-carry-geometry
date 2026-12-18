@@ -1,4 +1,5 @@
 import Mathlib.Basic.Finite.Prod
+import Mathlib.Data.Fintype.Perm
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Nat.GCD.Basic
@@ -254,5 +255,2138 @@ theorem subcritical_eventuallyPeriodic (z : Point)
   exact periodic_of_returns z K hK
 
 #print axioms subcritical_eventuallyPeriodic
+
+
+/-! Finite lattice polarity and complete axis invariance, manuscript
+Theorem thm:pol. These statements concern the existing integer-pair map. -/
+
+/-- Each scalar axis is completely invariant, not merely forward invariant. -/
+theorem step_axes_iff (z : Point) :
+    ((step z).1 = 0 ↔ z.1 = 0) ∧
+    ((step z).2 = 0 ↔ z.2 = 0) ∧
+    ((step z).1 = (step z).2 ↔ z.1 = z.2) := by
+  rcases z with ⟨a,b⟩
+  have ha01 := Int.emod_two_eq_zero_or_one a
+  have hb01 := Int.emod_two_eq_zero_or_one b
+  by_cases ha : a % 2 = 0 <;> by_cases hb : b % 2 = 0 <;>
+    simp [step,ha,hb] <;> omega
+
+/-- Every nonzero linear polarity factor retains its strict sign. -/
+theorem step_polarity_factors (z : Point) :
+    (0 < 2*z.1-z.2 → 0 < 2*(step z).1-(step z).2) ∧
+    (2*z.1-z.2 < 0 → 2*(step z).1-(step z).2 < 0) ∧
+    (0 < z.1-2*z.2 → 0 < (step z).1-2*(step z).2) ∧
+    (z.1-2*z.2 < 0 → (step z).1-2*(step z).2 < 0) ∧
+    (0 < z.1+z.2 → 0 < (step z).1+(step z).2) ∧
+    (z.1+z.2 < 0 → (step z).1+(step z).2 < 0) := by
+  rcases z with ⟨a,b⟩
+  have ha01 := Int.emod_two_eq_zero_or_one a
+  have hb01 := Int.emod_two_eq_zero_or_one b
+  by_cases ha : a % 2 = 0 <;> by_cases hb : b % 2 = 0
+  all_goals
+    simp only [step,ha,hb,if_true,if_false,Prod.fst,Prod.snd]
+    omega
+
+def cubicPolarity (z : Point) : ℤ :=
+  (2*z.1-z.2)*(z.1-2*z.2)*(z.1+z.2)
+
+/-- Both strict polarity sectors are forward invariant. Neutral points
+can enter the negative sector, so the negative implication is not reversed. -/
+theorem step_polarity (z : Point) :
+    (0 < cubicPolarity z → 0 < cubicPolarity (step z)) ∧
+    (cubicPolarity z < 0 → cubicPolarity (step z) < 0) := by
+  obtain ⟨hp₁,hn₁,hp₂,hn₂,hp₃,hn₃⟩ := step_polarity_factors z
+  constructor
+  · intro h
+    unfold cubicPolarity at h ⊢
+    rcases mul_pos_iff.mp h with ⟨h₁,h₃⟩ | ⟨h₁,h₃⟩
+    · rcases mul_pos_iff.mp h₁ with ⟨ha,hb⟩ | ⟨ha,hb⟩
+      · exact mul_pos (mul_pos (hp₁ ha) (hp₂ hb)) (hp₃ h₃)
+      · exact mul_pos (mul_pos_of_neg_of_neg (hn₁ ha) (hn₂ hb)) (hp₃ h₃)
+    · rcases mul_neg_iff.mp h₁ with ⟨ha,hb⟩ | ⟨ha,hb⟩
+      · exact mul_pos_of_neg_of_neg (mul_neg_of_pos_of_neg (hp₁ ha) (hn₂ hb)) (hn₃ h₃)
+      · exact mul_pos_of_neg_of_neg (mul_neg_of_neg_of_pos (hn₁ ha) (hp₂ hb)) (hn₃ h₃)
+  · intro h
+    unfold cubicPolarity at h ⊢
+    rcases mul_neg_iff.mp h with ⟨h₁,h₃⟩ | ⟨h₁,h₃⟩
+    · rcases mul_pos_iff.mp h₁ with ⟨ha,hb⟩ | ⟨ha,hb⟩
+      · exact mul_neg_of_pos_of_neg (mul_pos (hp₁ ha) (hp₂ hb)) (hn₃ h₃)
+      · exact mul_neg_of_pos_of_neg (mul_pos_of_neg_of_neg (hn₁ ha) (hn₂ hb)) (hn₃ h₃)
+    · rcases mul_neg_iff.mp h₁ with ⟨ha,hb⟩ | ⟨ha,hb⟩
+      · exact mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (hp₁ ha) (hn₂ hb)) (hp₃ h₃)
+      · exact mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (hn₁ ha) (hp₂ hb)) (hp₃ h₃)
+
+#print axioms step_axes_iff
+#print axioms step_polarity_factors
+#print axioms step_polarity
+
+
+/-- The first non-even input on any of the three neutral lines goes
+strictly negative. All three lines are handled directly, without
+assuming a rotation-equivariance theorem. -/
+theorem neutral_odd_step (z : Point) (h : cubicPolarity z = 0)
+    (he : ¬ (z.1 % 2 = 0 ∧ z.2 % 2 = 0)) :
+    cubicPolarity (step z) < 0 := by
+  rcases z with ⟨a,b⟩
+  have ha01 := Int.emod_two_eq_zero_or_one a
+  have hb01 := Int.emod_two_eq_zero_or_one b
+  unfold cubicPolarity at h ⊢
+  simp only [Prod.fst, Prod.snd] at h he
+  have hl : (2*a-b = 0 ∨ a-2*b = 0) ∨ a+b = 0 := by
+    rcases mul_eq_zero.mp h with h | h
+    · exact Or.inl (mul_eq_zero.mp h)
+    · exact Or.inr h
+  by_cases ha : a % 2 = 0 <;> by_cases hb : b % 2 = 0
+  · exact False.elim (he ⟨ha,hb⟩)
+  · have hab : a = 2*b := by rcases hl with (h|h)|h <;> omega
+    simp only [step,ha,hb,if_true,if_false,Prod.fst,Prod.snd]
+    by_cases hp : 0 < b
+    · exact mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (by omega) (by omega)) (by omega)
+    · exact mul_neg_of_pos_of_neg (mul_pos_of_neg_of_neg (by omega) (by omega)) (by omega)
+  · have hab : b = 2*a := by rcases hl with (h|h)|h <;> omega
+    simp only [step,ha,hb,if_true,if_false,Prod.fst,Prod.snd]
+    by_cases hp : 0 < a
+    · exact mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (by omega) (by omega)) (by omega)
+    · exact mul_neg_of_pos_of_neg (mul_pos (by omega) (by omega)) (by omega)
+  · have hab : a+b = 0 := by rcases hl with (h|h)|h <;> omega
+    simp only [step,ha,hb,if_true,if_false,Prod.fst,Prod.snd]
+    by_cases hp : 0 < a
+    · exact mul_neg_of_pos_of_neg (mul_pos (by omega) (by omega)) (by omega)
+    · exact mul_neg_of_pos_of_neg (mul_pos_of_neg_of_neg (by omega) (by omega)) (by omega)
+
+/-- An even step from a nonzero neutral point stays neutral and
+nonzero and strictly decreases the integer height. -/
+theorem neutral_even_step (z : Point) (hz : z ≠ (0,0))
+    (h : cubicPolarity z = 0)
+    (he : z.1 % 2 = 0 ∧ z.2 % 2 = 0) :
+    cubicPolarity (step z) = 0 ∧
+      height (step z) < height z ∧ step z ≠ (0,0) := by
+  rcases z with ⟨a,b⟩
+  obtain ⟨ha,hb⟩ := he
+  change a % 2 = 0 at ha
+  change b % 2 = 0 at hb
+  have hna : a.natAbs ≤ height (a,b) := le_max_left _ _
+  have hnb : b.natAbs ≤ height (a,b) := le_max_right _ _
+  have hge : 2 ≤ height (a,b) := by
+    by_contra hh
+    have ha0 : a = 0 := by
+      rcases Int.natAbs_eq a with e|e <;> omega
+    have hb0 : b = 0 := by
+      rcases Int.natAbs_eq b with e|e <;> omega
+    exact hz (by simp [ha0,hb0])
+  have hb0 : binaryOdd (a,b) = false := by simp [binaryOdd,ha,hb]
+  have hbound := step_height (a,b)
+  rw [hb0] at hbound
+  simp [multiplier] at hbound
+  refine ⟨?_, by omega, ?_⟩
+  · unfold cubicPolarity at h ⊢
+    simp only [Prod.fst,Prod.snd] at h
+    simp only [step,ha,hb,if_true,Prod.fst,Prod.snd]
+    rcases mul_eq_zero.mp h with h | h
+    · rcases mul_eq_zero.mp h with h | h
+      · exact mul_eq_zero.mpr (Or.inl (mul_eq_zero.mpr (Or.inl (by omega))))
+      · exact mul_eq_zero.mpr (Or.inl (mul_eq_zero.mpr (Or.inr (by omega))))
+    · exact mul_eq_zero.mpr (Or.inr (by omega))
+  · intro hstep
+    have hx := (step_axes_iff (a,b)).1.mp (congrArg Prod.fst hstep)
+    have hy := (step_axes_iff (a,b)).2.1.mp (congrArg Prod.snd hstep)
+    exact hz (Prod.ext hx hy)
+
+private theorem polarity_orbit_from_step (z : Point) (n : ℕ) :
+    orbit (step z) n = orbit z (n+1) := by
+  induction n with
+  | zero => rfl
+  | succ n ih => exact congrArg step ih
+
+/-- Every nonzero neutral integer point eventually enters negative
+polarity, the remaining clause of manuscript Theorem thm:pol. -/
+theorem neutral_eventually_negative (z : Point) (hz : z ≠ (0,0))
+    (h : cubicPolarity z = 0) :
+    ∃ n : ℕ, cubicPolarity (orbit z n) < 0 := by
+  have aux (k : ℕ) : ∀ p : Point, height p < k → p ≠ (0,0) →
+      cubicPolarity p = 0 → ∃ n : ℕ, cubicPolarity (orbit p n) < 0 := by
+    induction k with
+    | zero =>
+      intro p hp
+      omega
+    | succ k ih =>
+      intro p hp hn hc
+      by_cases he : p.1 % 2 = 0 ∧ p.2 % 2 = 0
+      · obtain ⟨hc',hd,hn'⟩ := neutral_even_step p hn hc he
+        obtain ⟨n,hnn⟩ := ih (step p) (by omega) hn' hc'
+        exact ⟨n+1, by rw [← polarity_orbit_from_step]; exact hnn⟩
+      · exact ⟨1, neutral_odd_step p hc he⟩
+  exact aux (height z + 1) z (by omega) hz h
+
+#print axioms neutral_odd_step
+#print axioms neutral_even_step
+#print axioms neutral_eventually_negative
+
+
+/-! Exact colored affine realization (manuscript lem:cert).
+The four constructors encode the actual Eisenstein residue representatives
+in the basis 1, omega. No assumption of a scalar axis is made. -/
+
+inductive CarryColor where
+  | zero | one | omega | omegaSq
+  deriving DecidableEq
+
+def colorOf (z : Point) : CarryColor :=
+  if z.1 % 2 = 0 then
+    if z.2 % 2 = 0 then .zero else .omega
+  else
+    if z.2 % 2 = 0 then .one else .omegaSq
+
+def colorCorrection : CarryColor → Point
+  | .zero => (0,0)
+  | .one => (1,0)
+  | .omega => (0,1)
+  | .omegaSq => (-1,-1)
+
+def colorMul : CarryColor → ℤ
+  | .zero => 1
+  | _ => 3
+
+/-- The two cleared equations characterize exactly one legal colored step. -/
+theorem colored_branch_iff (c : CarryColor) (x y : Point) :
+    (colorMul c * x.1 + (colorCorrection c).1 = 2*y.1 ∧
+      colorMul c * x.2 + (colorCorrection c).2 = 2*y.2) ↔
+      colorOf x = c ∧ step x = y := by
+  rcases x with ⟨a,b⟩
+  rcases y with ⟨u,v⟩
+  have ha01 := Int.emod_two_eq_zero_or_one a
+  have hb01 := Int.emod_two_eq_zero_or_one b
+  cases c <;> by_cases ha : a % 2 = 0 <;> by_cases hb : b % 2 = 0 <;>
+    simp [colorMul,colorCorrection,colorOf,step,ha,hb,Prod.mk.injEq] <;> omega
+
+def colorScale : List CarryColor → ℤ
+  | [] => 1
+  | c :: w => colorScale w * colorMul c
+
+def colorOddCount : List CarryColor → ℕ
+  | [] => 0
+  | c :: w => colorOddCount w + (if c = .zero then 0 else 1)
+
+theorem colorScale_eq (w : List CarryColor) :
+    colorScale w = (3:ℤ)^colorOddCount w := by
+  induction w with
+  | nil => simp [colorScale,colorOddCount]
+  | cons c w ih =>
+    cases c <;> simp [colorScale,colorOddCount,colorMul,ih,pow_succ]
+
+theorem colorScale_odd (w : List CarryColor) : colorScale w % 2 = 1 := by
+  induction w with
+  | nil => decide
+  | cons c w ih =>
+    rw [colorScale,Int.mul_emod,ih]
+    cases c <;> decide
+
+/-- Recursive carry: the first correction is multiplied by the scale of
+the remaining word, and the remaining carry is shifted by one binary digit. -/
+def colorCarry : List CarryColor → Point
+  | [] => (0,0)
+  | c :: w =>
+      (colorScale w * (colorCorrection c).1 + 2*(colorCarry w).1,
+       colorScale w * (colorCorrection c).2 + 2*(colorCarry w).2)
+
+def coloredAffine (w : List CarryColor) (x y : Point) : Prop :=
+  colorScale w*x.1 + (colorCarry w).1 = (2:ℤ)^w.length*y.1 ∧
+  colorScale w*x.2 + (colorCarry w).2 = (2:ℤ)^w.length*y.2
+
+/-- Follow the prescribed ordered word, with no freedom in the states. -/
+def coloredFollows : List CarryColor → Point → Point → Prop
+  | [], x, y => x = y
+  | c :: w, x, y => colorOf x = c ∧ coloredFollows w (step x) y
+
+private theorem colored_affine_strip (a m c b x y : ℤ) (n : ℕ)
+    (ha : a % 2 = 1) :
+    (a*m)*x+(a*c+2*b) = (2:ℤ)^(n+1)*y ↔
+      ∃ v : ℤ, m*x+c = 2*v ∧ a*v+b = (2:ℤ)^n*y := by
+  constructor
+  · intro h
+    have he : a*(m*x+c) = 2*((2:ℤ)^n*y-b) := by
+      calc
+        a*(m*x+c) = (a*m)*x+(a*c+2*b)-2*b := by ring
+        _ = (2:ℤ)^(n+1)*y-2*b := by rw [h]
+        _ = _ := by rw [pow_succ]; ring
+    have hu : m*x+c = 2*((2:ℤ)^n*y-b-(a/2)*(m*x+c)) := by
+      calc
+        m*x+c = (a-2*(a/2))*(m*x+c) := by
+          rw [show a-2*(a/2) = 1 by omega,one_mul]
+        _ = a*(m*x+c)-2*(a/2)*(m*x+c) := by ring
+        _ = _ := by rw [he]; ring
+    let v : ℤ := (m*x+c)/2
+    have hv : m*x+c = 2*v := by dsimp [v]; omega
+    have ht : 2*(a*v+b) = 2*((2:ℤ)^n*y) := by
+      calc
+        2*(a*v+b) = a*(2*v)+2*b := by ring
+        _ = _ := by rw [← hv,he]; ring
+    exact ⟨v,hv,by omega⟩
+  · rintro ⟨v,hv,ht⟩
+    calc
+      (a*m)*x+(a*c+2*b) = a*(m*x+c)+2*b := by ring
+      _ = 2*(a*v+b) := by rw [hv]; ring
+      _ = (2:ℤ)^(n+1)*y := by rw [ht,pow_succ]; ring
+
+/-- Full two-coordinate cleared affine equations are necessary AND
+sufficient for realization of an arbitrary finite colored word. -/
+theorem colored_affine_iff (w : List CarryColor) (x y : Point) :
+    coloredAffine w x y ↔ coloredFollows w x y := by
+  induction w generalizing x y with
+  | nil =>
+    simp [coloredAffine,colorScale,colorCarry,coloredFollows,Prod.ext_iff]
+  | cons c w ih =>
+    have ha := colorScale_odd w
+    let strip := colored_affine_strip (colorScale w) (colorMul c)
+    constructor
+    · rintro ⟨h₁,h₂⟩
+      obtain ⟨u,hu,htu⟩ := (strip (colorCorrection c).1 (colorCarry w).1
+        x.1 y.1 w.length ha).mp h₁
+      obtain ⟨v,hv,htv⟩ := (strip (colorCorrection c).2 (colorCarry w).2
+        x.2 y.2 w.length ha).mp h₂
+      obtain ⟨hc,hs⟩ := (colored_branch_iff c x (u,v)).mp ⟨hu,hv⟩
+      refine ⟨hc, (ih (step x) y).mp ?_⟩
+      rw [hs]
+      exact ⟨htu,htv⟩
+    · rintro ⟨hc,hw⟩
+      have hs := (colored_branch_iff c x (step x)).mpr ⟨hc,rfl⟩
+      have ht := (ih (step x) y).mpr hw
+      exact ⟨(strip (colorCorrection c).1 (colorCarry w).1 x.1 y.1 w.length ha).mpr
+        ⟨(step x).1,hs.1,ht.1⟩,
+        (strip (colorCorrection c).2 (colorCarry w).2 x.2 y.2 w.length ha).mpr
+        ⟨(step x).2,hs.2,ht.2⟩⟩
+
+theorem colored_follows_endpoint (w : List CarryColor) (x y : Point)
+    (h : coloredFollows w x y) : orbit x w.length = y := by
+  induction w generalizing x with
+  | nil => simpa [coloredFollows,orbit] using h
+  | cons c w ih =>
+    rw [List.length_cons, ← polarity_orbit_from_step]
+    exact ih (step x) h.2
+
+#print axioms colored_branch_iff
+#print axioms colorScale_eq
+#print axioms colorScale_odd
+#print axioms colored_affine_iff
+#print axioms colored_follows_endpoint
+
+
+/-! Integer arithmetic of the carry triangle (manuscript thm:triangle).
+The mass recursion uses precisely the suffix scale of the weight at
+the current position. Convex geometry and finite counting are separate. -/
+
+def colorMass (c : CarryColor) : List CarryColor → ℤ
+  | [] => 0
+  | d :: w => (if d = c then colorScale w else 0) + 2 * colorMass c w
+
+theorem colorMass_nonneg (c : CarryColor) (w : List CarryColor) :
+    0 ≤ colorMass c w := by
+  induction w with
+  | nil => simp [colorMass]
+  | cons d w ih =>
+    have hp : 0 < colorScale w := by rw [colorScale_eq]; positivity
+    rw [colorMass]
+    split <;> omega
+
+/-- The two carry coordinates are exactly the differences of the three
+labeled sums. Zero symbols contribute to neither side. -/
+theorem colorCarry_partition (w : List CarryColor) :
+    (colorCarry w).1 = colorMass .one w - colorMass .omegaSq w ∧
+    (colorCarry w).2 = colorMass .omega w - colorMass .omegaSq w := by
+  induction w with
+  | nil => simp [colorCarry,colorMass]
+  | cons c w ih =>
+    cases c <;> constructor <;>
+      simp [colorCarry,colorMass,colorCorrection,ih.1,ih.2] <;> ring
+
+private theorem color_head_unique (a b : ℤ) (ha : a % 2 = 1) (hb : b % 2 = 1)
+    (c d : CarryColor) (p q : Point)
+    (h₁ : a*(colorCorrection c).1+2*p.1 = b*(colorCorrection d).1+2*q.1)
+    (h₂ : a*(colorCorrection c).2+2*p.2 = b*(colorCorrection d).2+2*q.2) :
+    c = d := by
+  cases c <;> cases d <;> simp [colorCorrection] at h₁ h₂ ⊢ <;> omega
+
+/-- Same length and homogeneous multiplier suffice for carry injectivity,
+in particular for all colorings of a fixed binary itinerary. -/
+theorem colorCarry_inj (w v : List CarryColor) (hl : w.length = v.length)
+    (hs : colorScale w = colorScale v) (hc : colorCarry w = colorCarry v) :
+    w = v := by
+  induction w generalizing v with
+  | nil =>
+    cases v with
+    | nil => rfl
+    | cons d v => simp at hl
+  | cons c w ih =>
+    cases v with
+    | nil => simp at hl
+    | cons d v =>
+      have h₁ := congrArg Prod.fst hc
+      have h₂ := congrArg Prod.snd hc
+      simp only [colorCarry,Prod.fst,Prod.snd] at h₁ h₂
+      have hh : c = d := color_head_unique (colorScale w) (colorScale v)
+        (colorScale_odd w) (colorScale_odd v) c d (colorCarry w) (colorCarry v) h₁ h₂
+      subst d
+      have hm : colorScale w = colorScale v := by
+        simp only [colorScale] at hs
+        cases c <;> simp [colorMul] at hs <;> omega
+      rw [hm] at h₁ h₂
+      have ht : colorCarry w = colorCarry v := Prod.ext (by omega) (by omega)
+      exact congrArg (List.cons c) (ih v (by simpa using hl) hm ht)
+
+def colorDenom (w : List CarryColor) : ℤ := (2:ℤ)^w.length - colorScale w
+
+theorem colorDenom_ne_zero (w : List CarryColor) (hw : w ≠ []) :
+    colorDenom w ≠ 0 := by
+  cases w with
+  | nil => exact (hw rfl).elim
+  | cons c w =>
+    have h := colorScale_odd (c::w)
+    unfold colorDenom
+    rw [List.length_cons,pow_succ]
+    omega
+
+/-- An integral return is equivalent to the two exact closing equations.
+This does not impose that the indicated return length is the least period. -/
+theorem colored_return_iff (w : List CarryColor) (x : Point) :
+    coloredFollows w x x ↔
+      colorDenom w*x.1 = (colorCarry w).1 ∧
+      colorDenom w*x.2 = (colorCarry w).2 := by
+  rw [← colored_affine_iff]
+  unfold coloredAffine colorDenom
+  simp only [sub_mul]
+  omega
+
+theorem colored_integral_return_iff (w : List CarryColor) :
+    (∃ x : Point, coloredFollows w x x) ↔
+      colorDenom w ∣ (colorCarry w).1 ∧ colorDenom w ∣ (colorCarry w).2 := by
+  constructor
+  · rintro ⟨x,hx⟩
+    obtain ⟨ha,hb⟩ := (colored_return_iff w x).mp hx
+    exact ⟨⟨x.1,ha.symm⟩,⟨x.2,hb.symm⟩⟩
+  · rintro ⟨⟨a,ha⟩,⟨b,hb⟩⟩
+    exact ⟨(a,b),(colored_return_iff w (a,b)).mpr ⟨ha.symm,hb.symm⟩⟩
+
+/-- The three partition sums agree modulo the signed denominator exactly
+when the word has an integral return. Signed divisibility is equivalent
+to divisibility by its absolute value. -/
+theorem colored_partition_return_iff (w : List CarryColor) :
+    (∃ x : Point, coloredFollows w x x) ↔
+      colorDenom w ∣ colorMass .one w - colorMass .omegaSq w ∧
+      colorDenom w ∣ colorMass .omega w - colorMass .omegaSq w := by
+  rw [colored_integral_return_iff,(colorCarry_partition w).1,(colorCarry_partition w).2]
+
+#print axioms colorMass_nonneg
+#print axioms colorCarry_partition
+#print axioms colorCarry_inj
+#print axioms colorDenom_ne_zero
+#print axioms colored_return_iff
+#print axioms colored_integral_return_iff
+#print axioms colored_partition_return_iff
+
+
+/-! Finite mass and axis facts for manuscript thm:triangle and cor:count.
+No geometric identification or enumeration is asserted here. -/
+
+theorem colorMass_zero_iff (c : CarryColor) (w : List CarryColor) :
+    colorMass c w = 0 ↔ c ∉ w := by
+  induction w with
+  | nil => simp [colorMass]
+  | cons d w ih =>
+    have hp : 0 < colorScale w := by rw [colorScale_eq]; positivity
+    have hn := colorMass_nonneg c w
+    by_cases h : d = c
+    · constructor
+      · intro hz
+        rw [colorMass, if_pos h] at hz
+        omega
+      · intro hnot
+        exact False.elim (hnot (by simp [h]))
+    · rw [colorMass, if_neg h, zero_add]
+      have hm : c ∈ d :: w ↔ c ∈ w := by simp [Ne.symm h]
+      rw [hm, ← ih]
+      omega
+
+/-- The scalar total of all nonzero-symbol weights, using the
+same suffix-scale recursion as the individual masses. -/
+def colorWeightSum : List CarryColor → ℤ
+  | [] => 0
+  | c :: w => (if c = .zero then 0 else colorScale w) + 2 * colorWeightSum w
+
+theorem colorMass_total (w : List CarryColor) :
+    colorMass .one w + colorMass .omega w + colorMass .omegaSq w =
+      colorWeightSum w := by
+  induction w with
+  | nil => simp [colorMass,colorWeightSum]
+  | cons c w ih =>
+    cases c <;> simp [colorMass,colorWeightSum] <;> omega
+
+/-- Disjoint color classes cannot have equal nonzero mass. The first
+head assigned to either color contributes an odd suffix scale. -/
+theorem colorMass_equal_zero (a b : CarryColor) (hab : a ≠ b)
+    (w : List CarryColor) (he : colorMass a w = colorMass b w) :
+    colorMass a w = 0 ∧ colorMass b w = 0 := by
+  induction w with
+  | nil => simp [colorMass]
+  | cons d w ih =>
+    have ho := colorScale_odd w
+    by_cases ha : d = a
+    · have hb : d ≠ b := fun h => hab (ha.symm.trans h)
+      simp only [colorMass, if_pos ha, if_neg hb, zero_add] at he
+      omega
+    · by_cases hb : d = b
+      · simp only [colorMass, if_neg ha, if_pos hb, zero_add] at he
+        omega
+      · have ht : colorMass a w = colorMass b w := by
+          simp only [colorMass, if_neg ha, if_neg hb, zero_add] at he
+          omega
+        obtain ⟨h₁,h₂⟩ := ih ht
+        simp [colorMass,ha,hb,h₁,h₂]
+
+/-- The boundary congruence forces the total weight to be divisible
+by the closing denominator whenever at least one color mass vanishes. -/
+theorem colorPartition_boundary_dvd (w : List CarryColor)
+    (h₁ : colorDenom w ∣ colorMass .one w - colorMass .omegaSq w)
+    (h₂ : colorDenom w ∣ colorMass .omega w - colorMass .omegaSq w)
+    (hz : colorMass .one w = 0 ∨ colorMass .omega w = 0 ∨
+      colorMass .omegaSq w = 0) : colorDenom w ∣ colorWeightSum w := by
+  obtain ⟨u,hu⟩ := h₁
+  obtain ⟨v,hv⟩ := h₂
+  rw [← colorMass_total]
+  rcases hz with ha | hb | hg
+  · refine ⟨v-2*u, ?_⟩
+    calc
+      _ = (colorMass .omega w - colorMass .omegaSq w) -
+          2*(colorMass .one w - colorMass .omegaSq w) := by omega
+      _ = _ := by rw [hu,hv]; ring
+  · refine ⟨u-2*v, ?_⟩
+    calc
+      _ = (colorMass .one w - colorMass .omegaSq w) -
+          2*(colorMass .omega w - colorMass .omegaSq w) := by omega
+      _ = _ := by rw [hu,hv]; ring
+  · refine ⟨u+v, ?_⟩
+    calc
+      _ = (colorMass .one w - colorMass .omegaSq w) +
+          (colorMass .omega w - colorMass .omegaSq w) := by omega
+      _ = _ := by rw [hu,hv]; ring
+
+/-- An actual return on any of the three scalar axes has no mass
+in the other two nonzero colors. The all-even origin is allowed. -/
+theorem colored_return_axis_mass_zero (w : List CarryColor) (x : Point)
+    (hx : coloredFollows w x x) :
+    (x.2 = 0 → colorMass .omega w = 0 ∧ colorMass .omegaSq w = 0) ∧
+    (x.1 = 0 → colorMass .one w = 0 ∧ colorMass .omegaSq w = 0) ∧
+    (x.1 = x.2 → colorMass .one w = 0 ∧ colorMass .omega w = 0) := by
+  obtain ⟨h₁,h₂⟩ := (colored_return_iff w x).mp hx
+  rw [(colorCarry_partition w).1] at h₁
+  rw [(colorCarry_partition w).2] at h₂
+  refine ⟨?_,?_,?_⟩
+  · intro h
+    rw [h,mul_zero] at h₂
+    exact colorMass_equal_zero .omega .omegaSq (by decide) w (by omega)
+  · intro h
+    rw [h,mul_zero] at h₁
+    exact colorMass_equal_zero .one .omegaSq (by decide) w (by omega)
+  · intro h
+    rw [h] at h₁
+    exact colorMass_equal_zero .one .omega (by decide) w (by omega)
+
+#print axioms colorMass_zero_iff
+#print axioms colorMass_total
+#print axioms colorMass_equal_zero
+#print axioms colorPartition_boundary_dvd
+#print axioms colored_return_axis_mass_zero
+
+
+/-! Nondegeneracy and uniqueness for the finite carry triangle.
+These integer statements do not yet identify rational convex faces. -/
+
+theorem colorWeightSum_pos (w : List CarryColor) (h : 0 < colorOddCount w) :
+    0 < colorWeightSum w := by
+  induction w with
+  | nil => simp [colorOddCount] at h
+  | cons c w ih =>
+    have hn₁ := colorMass_nonneg .one w
+    have hn₂ := colorMass_nonneg .omega w
+    have hn₃ := colorMass_nonneg .omegaSq w
+    have ht := colorMass_total w
+    have hn : 0 ≤ colorWeightSum w := by omega
+    have hp : 0 < colorScale w := by rw [colorScale_eq]; positivity
+    cases c <;> simp [colorOddCount,colorWeightSum] at h ⊢ <;> omega
+
+/-- A nonempty word has at most one integral returning point. The
+empty word is excluded because every point returns in zero steps. -/
+theorem colored_return_unique (w : List CarryColor) (x y : Point)
+    (hw : w ≠ []) (hx : coloredFollows w x x) (hy : coloredFollows w y y) :
+    x = y := by
+  obtain ⟨hx₁,hx₂⟩ := (colored_return_iff w x).mp hx
+  obtain ⟨hy₁,hy₂⟩ := (colored_return_iff w y).mp hy
+  have hD := colorDenom_ne_zero w hw
+  exact Prod.ext (mul_left_cancel₀ hD (hx₁.trans hy₁.symm))
+    (mul_left_cancel₀ hD (hx₂.trans hy₂.symm))
+
+/-- Distinct words of the same length and scale cannot yield the same
+integral returning point. This is the integral part of distinctness
+in manuscript thm:triangle, not yet the rational candidate statement. -/
+theorem colored_return_word_unique (w v : List CarryColor) (x : Point)
+    (hl : w.length = v.length) (hs : colorScale w = colorScale v)
+    (hw : coloredFollows w x x) (hv : coloredFollows v x x) :
+    w = v := by
+  have hD : colorDenom w = colorDenom v := by
+    simp only [colorDenom,hl,hs]
+  obtain ⟨hw₁,hw₂⟩ := (colored_return_iff w x).mp hw
+  obtain ⟨hv₁,hv₂⟩ := (colored_return_iff v x).mp hv
+  rw [hD] at hw₁ hw₂
+  exact colorCarry_inj w v hl hs
+    (Prod.ext (hw₁.symm.trans hv₁) (hw₂.symm.trans hv₂))
+
+#print axioms colorWeightSum_pos
+#print axioms colored_return_unique
+#print axioms colored_return_word_unique
+
+
+/-! Indexed weights in manuscript eq:weights. Keep one entry for every
+word position (zero for a position not assigned to the chosen color). -/
+
+/-- Offset j records the binary place of the first symbol. -/
+def colorIndexedTerms (c : CarryColor) (j : ℕ) : List CarryColor → List ℤ
+  | [] => []
+  | d :: w =>
+    (if d = c then (2 : ℤ)^j * colorScale w else 0) ::
+      colorIndexedTerms c (j+1) w
+
+theorem colorIndexedTerms_sum (c : CarryColor) (j : ℕ) (w : List CarryColor) :
+    (colorIndexedTerms c j w).sum = (2 : ℤ)^j * colorMass c w := by
+  induction w generalizing j with
+  | nil => simp [colorIndexedTerms,colorMass]
+  | cons d w ih =>
+    by_cases h : d = c <;>
+      simp [colorIndexedTerms,colorMass,h,ih,pow_succ] <;> ring
+
+/-- At position i the suffix odd count is exactly the exponent of 3
+in the manuscript weight. The option is none out of bounds. -/
+theorem colorIndexedTerms_get (c : CarryColor) (j : ℕ) (w : List CarryColor)
+    (i : ℕ) :
+    (colorIndexedTerms c j w)[i]? =
+      (w[i]?).map (fun d =>
+        if d = c then (2 : ℤ)^(j+i) * (3 : ℤ)^colorOddCount (w.drop (i+1))
+        else 0) := by
+  induction w generalizing j i with
+  | nil => simp [colorIndexedTerms]
+  | cons d w ih =>
+    cases i with
+    | zero => simp [colorIndexedTerms,colorScale_eq]
+    | succ i =>
+      change (colorIndexedTerms c (j+1) w)[i]? =
+        (w[i]?).map (fun d =>
+          if d = c then (2 : ℤ)^(j+(i+1)) * (3 : ℤ)^colorOddCount (w.drop (i+1))
+          else 0)
+      rw [ih (j+1) i]
+      have he : j+1+i = j+(i+1) := by omega
+      rw [he]
+
+theorem colorMass_indexed (c : CarryColor) (w : List CarryColor) :
+    (colorIndexedTerms c 0 w).sum = colorMass c w := by
+  simpa using colorIndexedTerms_sum c 0 w
+
+#print axioms colorIndexedTerms_sum
+#print axioms colorIndexedTerms_get
+#print axioms colorMass_indexed
+
+
+/-! Convert manuscript positional weights to the ordinal among nonzero
+symbols. The prefix count is zero-based; no assumption on D is needed. -/
+
+theorem colorOddCount_at_nonzero (w : List CarryColor) (i : ℕ)
+    (d : CarryColor) (hi : w[i]? = some d) (hd : d ≠ .zero) :
+    colorOddCount w = colorOddCount (w.take i) + 1 +
+      colorOddCount (w.drop (i+1)) := by
+  induction w generalizing i with
+  | nil => simp at hi
+  | cons a w ih =>
+    cases i with
+    | zero =>
+      have ha : a = d := by simpa using hi
+      subst a
+      simp [colorOddCount,hd] <;> omega
+    | succ i =>
+      have hh : w[i]? = some d := by simpa using hi
+      have h := ih i hh
+      change colorOddCount (a::w) =
+        colorOddCount (a :: w.take i) + 1 + colorOddCount (w.drop (i+1))
+      simp only [colorOddCount]
+      omega
+
+/-- At an occurrence of a nonzero color c, the suffix exponent is
+s-1-r, where r counts the nonzero symbols strictly before this occurrence.
+The binary position is i (or j+i when an offset is supplied). -/
+theorem colorIndexedTerms_get_ordinal (c : CarryColor) (j : ℕ)
+    (w : List CarryColor) (i : ℕ) (hi : w[i]? = some c)
+    (hc : c ≠ .zero) :
+    (colorIndexedTerms c j w)[i]? =
+      some ((2 : ℤ)^(j+i) *
+        (3 : ℤ)^(colorOddCount w - 1 - colorOddCount (w.take i))) := by
+  have h := colorOddCount_at_nonzero w i c hi hc
+  have he : colorOddCount (w.drop (i+1)) =
+      colorOddCount w - 1 - colorOddCount (w.take i) := by omega
+  rw [colorIndexedTerms_get, hi]
+  simp [he]
+
+#print axioms colorOddCount_at_nonzero
+#print axioms colorIndexedTerms_get_ordinal
+
+
+/-! Exact per-word boundary integrality, manuscript cor:count.
+These are arithmetic criteria, not yet cardinality statements. -/
+
+/-- On the edge with the third mass zero, a return exists precisely when
+the total mass and the first mass are divisible by the signed denominator.
+The endpoints are included; strict support is a separate condition. -/
+theorem colored_edge_return_iff (w : List CarryColor)
+    (hg : colorMass .omegaSq w = 0) :
+    (∃ x : Point, coloredFollows w x x) ↔
+      colorDenom w ∣ colorMass .one w ∧ colorDenom w ∣ colorWeightSum w := by
+  simp only [colored_partition_return_iff, hg, sub_zero]
+  have ht := colorMass_total w
+  constructor
+  · rintro ⟨ha,hb⟩
+    refine ⟨ha, ?_⟩
+    obtain ⟨a,ha⟩ := ha
+    obtain ⟨b,hb⟩ := hb
+    refine ⟨a+b, ?_⟩
+    rw [← ht,hg,ha,hb]
+    ring
+  · rintro ⟨ha,hH⟩
+    refine ⟨ha, ?_⟩
+    obtain ⟨a,ha⟩ := ha
+    obtain ⟨t,hh⟩ := hH
+    refine ⟨t-a, ?_⟩
+    calc
+      colorMass .omega w = colorWeightSum w - colorMass .one w := by omega
+      _ = _ := by rw [hh,ha]; ring
+
+/-- The monochromatic vertex criterion, including all three possible
+nonzero colors. Nondegeneracy of the triangle is supplied separately
+by a positive odd count. -/
+theorem colored_vertex_return_iff (w : List CarryColor)
+    (hz : (colorMass .one w = 0 ∧ colorMass .omega w = 0) ∨
+      (colorMass .one w = 0 ∧ colorMass .omegaSq w = 0) ∨
+      (colorMass .omega w = 0 ∧ colorMass .omegaSq w = 0)) :
+    (∃ x : Point, coloredFollows w x x) ↔ colorDenom w ∣ colorWeightSum w := by
+  have ht := colorMass_total w
+  rw [colored_partition_return_iff]
+  rcases hz with ⟨ha,hb⟩ | ⟨ha,hg⟩ | ⟨hb,hg⟩
+  · have he : colorWeightSum w = colorMass .omegaSq w := by omega
+    rw [he]
+    simp [ha,hb]
+  · have he : colorWeightSum w = colorMass .omega w := by omega
+    rw [he]
+    simp [ha,hg]
+  · have he : colorWeightSum w = colorMass .one w := by omega
+    rw [he]
+    simp [hb,hg]
+
+#print axioms colored_edge_return_iff
+#print axioms colored_vertex_return_iff
+
+/-! Boundary integrality and support separation for the counting proof.
+These are per-assignment facts, not yet the finite cardinality formula. -/
+
+/-- With any missing color, all three masses must be multiples of D,
+and conversely. This includes all three edges and the vertices. -/
+theorem colored_boundary_return_all_dvd_iff (w : List CarryColor)
+    (hz : colorMass .one w = 0 ∨ colorMass .omega w = 0 ∨
+      colorMass .omegaSq w = 0) :
+    (∃ x : Point, coloredFollows w x x) ↔
+      colorDenom w ∣ colorMass .one w ∧
+      colorDenom w ∣ colorMass .omega w ∧
+      colorDenom w ∣ colorMass .omegaSq w := by
+  rw [colored_partition_return_iff]
+  constructor
+  · rintro ⟨⟨a,ha⟩,⟨b,hb⟩⟩
+    have hg : colorDenom w ∣ colorMass .omegaSq w := by
+      rcases hz with h | h | h
+      · refine ⟨-a, ?_⟩
+        calc
+          _ = -(colorMass .one w - colorMass .omegaSq w) := by omega
+          _ = _ := by rw [ha]; ring
+      · refine ⟨-b, ?_⟩
+        calc
+          _ = -(colorMass .omega w - colorMass .omegaSq w) := by omega
+          _ = _ := by rw [hb]; ring
+      · rw [h]
+        exact dvd_zero _
+    obtain ⟨g,hg⟩ := hg
+    refine ⟨⟨a+g, ?_⟩,⟨b+g, ?_⟩,⟨g,hg⟩⟩
+    · calc
+        _ = (colorMass .one w - colorMass .omegaSq w) +
+            colorMass .omegaSq w := by ring
+        _ = _ := by rw [ha,hg]; ring
+    · calc
+        _ = (colorMass .omega w - colorMass .omegaSq w) +
+            colorMass .omegaSq w := by ring
+        _ = _ := by rw [hb,hg]; ring
+  · rintro ⟨ha,hb,hg⟩
+    exact ⟨dvd_sub ha hg,dvd_sub hb hg⟩
+
+/-- The masses of any two distinct occurring colors differ. In
+particular, the three masses of an interior assignment are pairwise
+distinct; no permutation of unequal masses can be hidden by equality. -/
+theorem colorMass_ne_of_mem (a b : CarryColor) (w : List CarryColor)
+    (hab : a ≠ b) (ha : a ∈ w) :
+    colorMass a w ≠ colorMass b w := by
+  intro h
+  exact ((colorMass_zero_iff a w).mp
+    (colorMass_equal_zero a b hab w h).1) ha
+
+#print axioms colored_boundary_return_all_dvd_iff
+#print axioms colorMass_ne_of_mem
+
+/-! Relabeling transport for manuscript cor:count.
+An arbitrary permutation of the four letters fixing zero restricts
+to a permutation of the three nonzero labels. The binary positions
+and weights are unchanged. This is not yet the cardinality argument. -/
+
+theorem colorOddCount_map_equiv (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor) :
+    colorOddCount (w.map e) = colorOddCount w := by
+  induction w with
+  | nil => rfl
+  | cons d w ih =>
+    have hz : e d = .zero ↔ d = .zero := by
+      constructor
+      · intro h
+        exact e.injective (h.trans he.symm)
+      · intro h
+        exact (congrArg e h).trans he
+    simp only [List.map_cons, colorOddCount, ih, hz]
+
+theorem colorScale_map_equiv (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor) :
+    colorScale (w.map e) = colorScale w := by
+  simp only [colorScale_eq, colorOddCount_map_equiv e he]
+
+theorem colorDenom_map_equiv (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor) :
+    colorDenom (w.map e) = colorDenom w := by
+  simp only [colorDenom, List.length_map, colorScale_map_equiv e he]
+
+/-- Relabeling transports the mass of each color, including the zero
+letter. The zero-fixing premise preserves the suffix multiplier. -/
+theorem colorMass_map_equiv (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (c : CarryColor) (w : List CarryColor) :
+    colorMass (e c) (w.map e) = colorMass c w := by
+  induction w with
+  | nil => rfl
+  | cons d w ih =>
+    have hc : e d = e c ↔ d = c := by
+      constructor
+      · intro h
+        exact e.injective h
+      · intro h
+        exact congrArg e h
+    simp only [List.map_cons, colorMass, colorScale_map_equiv e he, ih, hc]
+
+#print axioms colorOddCount_map_equiv
+#print axioms colorScale_map_equiv
+#print axioms colorDenom_map_equiv
+#print axioms colorMass_map_equiv
+
+
+/-! Pairwise congruences and trivial stabilizers for manuscript cor:count.
+These establish invariance and freeness, not the orbit cardinality formula. -/
+
+theorem colored_partition_return_pairwise_iff (w : List CarryColor) :
+    (∃ x : Point, coloredFollows w x x) ↔
+      ∀ a b : CarryColor, a ≠ .zero → b ≠ .zero →
+        colorDenom w ∣ colorMass a w - colorMass b w := by
+  rw [colored_partition_return_iff]
+  constructor
+  · rintro ⟨h₁,h₂⟩
+    have hbase (c : CarryColor) (hc : c ≠ .zero) :
+        colorDenom w ∣ colorMass c w - colorMass .omegaSq w := by
+      cases c with
+      | zero => exact False.elim (hc rfl)
+      | one => exact h₁
+      | omega => exact h₂
+      | omegaSq => simp
+    intro a b ha hb
+    have h := dvd_sub (hbase a ha) (hbase b hb)
+    rw [show (colorMass a w - colorMass .omegaSq w) -
+        (colorMass b w - colorMass .omegaSq w) =
+        colorMass a w - colorMass b w by ring] at h
+    exact h
+  · intro h
+    exact ⟨h .one .omegaSq (by decide) (by decide),
+      h .omega .omegaSq (by decide) (by decide)⟩
+
+/-- Return existence is invariant under every permutation fixing zero. -/
+theorem colored_partition_return_map_equiv (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor) :
+    (∃ x : Point, coloredFollows (w.map e) x x) ↔
+      (∃ x : Point, coloredFollows w x x) := by
+  rw [colored_partition_return_pairwise_iff, colored_partition_return_pairwise_iff]
+  constructor
+  · intro h a b ha hb
+    have hne (c : CarryColor) (hc : c ≠ .zero) : e c ≠ .zero := by
+      intro hz
+      exact hc (e.injective (hz.trans he.symm))
+    have hd := h (e a) (e b) (hne a ha) (hne b hb)
+    rw [colorDenom_map_equiv e he, colorMass_map_equiv e he a w,
+      colorMass_map_equiv e he b w] at hd
+    exact hd
+  · intro h a b ha hb
+    obtain ⟨a',ha'⟩ := e.surjective a
+    obtain ⟨b',hb'⟩ := e.surjective b
+    have hna : a' ≠ .zero := fun hz => ha (by rw [← ha',hz,he])
+    have hnb : b' ≠ .zero := fun hz => hb (by rw [← hb',hz,he])
+    rw [← ha', ← hb', colorDenom_map_equiv e he,
+      colorMass_map_equiv e he a' w, colorMass_map_equiv e he b' w]
+    exact h a' b' hna hnb
+
+/-- An occurring color is fixed by any zero-fixing stabilizer of a word.
+This uses the existing mass-separation theorem, without a cardinality claim. -/
+theorem colorMap_stabilizer_fixes_mem (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor)
+    (hw : w.map e = w) (c : CarryColor) (hc : c ∈ w) :
+    e c = c := by
+  have hm := colorMass_map_equiv e he c w
+  rw [hw] at hm
+  by_contra hn
+  exact (colorMass_ne_of_mem c (e c) w (Ne.symm hn) hc) hm.symm
+
+#print axioms colored_partition_return_pairwise_iff
+#print axioms colored_partition_return_map_equiv
+#print axioms colorMap_stabilizer_fixes_mem
+
+/-! Full-support relabeling orbits for manuscript cor:count.
+Freeness and support preservation are separated from cardinality. -/
+
+/-- Relabeling by a zero-fixing equivalence preserves full nonzero support. -/
+theorem colorMap_full_support (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor)
+    (hw : ∀ c : CarryColor, c ≠ .zero → c ∈ w) :
+    ∀ c : CarryColor, c ≠ .zero → c ∈ w.map e := by
+  intro c hc
+  obtain ⟨a, ha⟩ := e.surjective c
+  have hna : a ≠ .zero := by
+    intro hz
+    exact hc (ha.symm.trans ((congrArg e hz).trans he))
+  exact List.mem_map.mpr ⟨a, hw a hna, ha⟩
+
+/-- For a fully supported word, two zero-fixing relabelings give the
+same word only if they are the same equivalence. -/
+theorem colorMap_injective_of_support (w : List CarryColor)
+    (hs : ∀ c : CarryColor, c ≠ .zero → c ∈ w)
+    (e f : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (hf : f .zero = .zero)
+    (h : w.map e = w.map f) : e = f := by
+  have hpoint : ∀ (v : List CarryColor), v.map e = v.map f →
+      ∀ c : CarryColor, c ∈ v → e c = f c := by
+    intro v
+    induction v with
+    | nil =>
+      intro _ c hc
+      simp at hc
+    | cons a v ih =>
+      intro hh c hc
+      simp only [List.map_cons, List.cons.injEq] at hh
+      rcases List.mem_cons.mp hc with hca | hcv
+      · subst c
+        exact hh.1
+      · exact ih hh.2 c hcv
+  apply Equiv.ext
+  intro c
+  by_cases hc : c = .zero
+  · subst c
+    exact he.trans hf.symm
+  · exact hpoint w h c (hs c hc)
+
+#print axioms colorMap_full_support
+#print axioms colorMap_injective_of_support
+
+
+/-! Exact finite relabeling orbits for manuscript cor:count.
+The binary mask is positionwise, not merely the length and odd count. -/
+
+def colorBinaryMask (w : List CarryColor) : List Bool :=
+  w.map (fun c => decide (c ≠ CarryColor.zero))
+
+theorem colorBinaryMask_map_equiv (e : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor) :
+    colorBinaryMask (w.map e) = colorBinaryMask w := by
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    have hz : e c = .zero ↔ c = .zero := by
+      constructor
+      · intro h
+        exact e.injective (h.trans he.symm)
+      · intro h
+        exact (congrArg e h).trans he
+    change decide (e c ≠ CarryColor.zero) :: colorBinaryMask (w.map e) =
+      decide (c ≠ CarryColor.zero) :: colorBinaryMask w
+    rw [ih]
+    by_cases hc : c = CarryColor.zero
+    · simp [hc, he]
+    · have hec : e c ≠ CarryColor.zero := fun h => hc (hz.mp h)
+      simp [hc, hec]
+
+/-- Precisely the permutations supported on the three nonzero letters. -/
+def colorPerms : Finset (Equiv.Perm CarryColor) :=
+  permsOfFinset {CarryColor.one, CarryColor.omega, CarryColor.omegaSq}
+
+theorem mem_colorPerms_iff (e : Equiv.Perm CarryColor) :
+    e ∈ colorPerms ↔ e .zero = .zero := by
+  unfold colorPerms
+  rw [mem_perms_of_finset_iff]
+  constructor
+  · intro h
+    by_contra hn
+    have hm := h hn
+    exact (by decide : CarryColor.zero ∉
+      ({CarryColor.one, CarryColor.omega, CarryColor.omegaSq} : Finset CarryColor)) hm
+  · intro h c hc
+    cases c with
+    | zero => exact False.elim (hc h)
+    | one => decide
+    | omega => decide
+    | omegaSq => decide
+
+theorem colorPerms_card : colorPerms.card = 6 := by
+  rw [colorPerms, card_perms_of_finset]
+  decide
+
+/-- The relabeling orbit of a fully supported word has exactly six
+distinct marked words. This is not yet the partition of the entire fiber. -/
+theorem colorMap_orbit_card (w : List CarryColor)
+    (hs : ∀ c : CarryColor, c ≠ .zero → c ∈ w) :
+    (colorPerms.image (fun e : Equiv.Perm CarryColor => w.map e)).card = 6 := by
+  have hcard : (colorPerms.image (fun e : Equiv.Perm CarryColor => w.map e)).card =
+      colorPerms.card := by
+    apply Finset.card_image_iff.mpr
+    intro e he f hf h
+    exact colorMap_injective_of_support w hs e f
+      ((mem_colorPerms_iff e).mp he) ((mem_colorPerms_iff f).mp hf) h
+  exact hcard.trans colorPerms_card
+
+#print axioms colorBinaryMask_map_equiv
+#print axioms mem_colorPerms_iff
+#print axioms colorPerms_card
+#print axioms colorMap_orbit_card
+
+
+/-! The equivalence classes used in the manuscript's interior count.
+These are finite orbits of marked words, not least-period cycles. -/
+
+def colorOrbit (w : List CarryColor) : Finset (List CarryColor) :=
+  colorPerms.image (fun e : Equiv.Perm CarryColor => w.map e)
+
+theorem colorOrbit_self_mem (w : List CarryColor) : w ∈ colorOrbit w := by
+  unfold colorOrbit
+  apply Finset.mem_image.mpr
+  refine ⟨Equiv.refl CarryColor, (mem_colorPerms_iff _).mpr rfl, ?_⟩
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    change c :: w.map (Equiv.refl CarryColor) = c :: w
+    rw [ih]
+
+theorem colorOrbit_map_subset (e : Equiv.Perm CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor) :
+    colorOrbit (w.map e) ⊆ colorOrbit w := by
+  intro v hv
+  unfold colorOrbit at hv ⊢
+  obtain ⟨f,hf,hv⟩ := Finset.mem_image.mp hv
+  have hf0 := (mem_colorPerms_iff f).mp hf
+  have hg0 : (e.trans f) CarryColor.zero = CarryColor.zero := by
+    change f (e CarryColor.zero) = CarryColor.zero
+    rw [he,hf0]
+  apply Finset.mem_image.mpr
+  refine ⟨e.trans f, (mem_colorPerms_iff _).mpr hg0, ?_⟩
+  rw [← hv, List.map_map]
+  rfl
+
+theorem colorOrbit_map_eq (e : Equiv.Perm CarryColor)
+    (he : e .zero = .zero) (w : List CarryColor) :
+    colorOrbit (w.map e) = colorOrbit w := by
+  have he' : e.symm CarryColor.zero = CarryColor.zero := by
+    apply e.injective
+    rw [e.apply_symm_apply, he]
+  have hcancel : (w.map e).map e.symm = w := by
+    induction w with
+    | nil => rfl
+    | cons c w ih =>
+      change e.symm (e c) :: (w.map e).map e.symm = c :: w
+      rw [e.symm_apply_apply, ih]
+  have h := colorOrbit_map_subset e.symm he' (w.map e)
+  rw [hcancel] at h
+  exact Finset.Subset.antisymm (colorOrbit_map_subset e he w) h
+
+theorem colorOrbit_eq_of_mem (w v : List CarryColor) (hv : v ∈ colorOrbit w) :
+    colorOrbit v = colorOrbit w := by
+  unfold colorOrbit at hv
+  obtain ⟨e,he,hv⟩ := Finset.mem_image.mp hv
+  rw [← hv]
+  exact colorOrbit_map_eq e ((mem_colorPerms_iff e).mp he) w
+
+theorem colorOrbit_mem_invariants (w v : List CarryColor)
+    (hv : v ∈ colorOrbit w)
+    (hs : ∀ c : CarryColor, c ≠ .zero → c ∈ w) :
+    colorBinaryMask v = colorBinaryMask w ∧
+      (∀ c : CarryColor, c ≠ .zero → c ∈ v) ∧
+      ((∃ x : Point, coloredFollows v x x) ↔
+        (∃ x : Point, coloredFollows w x x)) := by
+  unfold colorOrbit at hv
+  obtain ⟨e,he,hv⟩ := Finset.mem_image.mp hv
+  have h0 := (mem_colorPerms_iff e).mp he
+  rw [← hv]
+  exact ⟨colorBinaryMask_map_equiv e h0 w,
+    colorMap_full_support e h0 w hs, colored_partition_return_map_equiv e h0 w⟩
+
+#print axioms colorOrbit_self_mem
+#print axioms colorOrbit_map_subset
+#print axioms colorOrbit_map_eq
+#print axioms colorOrbit_eq_of_mem
+#print axioms colorOrbit_mem_invariants
+
+
+/-! Counting the disjoint orbit classes of a finite relabeling-closed
+family. The complete fixed-mask family still needs an enumeration bridge. -/
+
+/-- The fiber of the orbit map over a member's orbit is exactly that orbit,
+provided the finite family contains every relabeling of each member. -/
+theorem colorOrbit_filter_eq (S : Finset (List CarryColor))
+    (hclosed : ∀ w ∈ S, colorOrbit w ⊆ S)
+    (w : List CarryColor) (hw : w ∈ S) :
+    S.filter (fun v => colorOrbit v = colorOrbit w) = colorOrbit w := by
+  classical
+  ext v
+  rw [Finset.mem_filter]
+  constructor
+  · rintro ⟨_, hv⟩
+    rw [← hv]
+    exact colorOrbit_self_mem v
+  · intro hv
+    exact ⟨hclosed w hw hv, colorOrbit_eq_of_mem w v hv⟩
+
+/-- Each class has six elements, so the family cardinality is six times
+the number of distinct orbits. Full nonzero support is essential. -/
+theorem colorOrbit_family_card (S : Finset (List CarryColor))
+    (hclosed : ∀ w ∈ S, colorOrbit w ⊆ S)
+    (hs : ∀ w ∈ S, ∀ c : CarryColor, c ≠ .zero → c ∈ w) :
+    S.card = 6 * (S.image colorOrbit).card := by
+  classical
+  have hf : ∀ O ∈ S.image colorOrbit,
+      (S.filter (fun v => colorOrbit v = O)).card = 6 := by
+    intro O hO
+    obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hO
+    rw [colorOrbit_filter_eq S hclosed w hw]
+    exact colorMap_orbit_card w (hs w hw)
+  calc
+    S.card = (S.image colorOrbit).sum
+        (fun O => (S.filter (fun v => colorOrbit v = O)).card) :=
+      Finset.card_eq_sum_card_fiberwise
+        (fun w hw => Finset.mem_image.mpr ⟨w, hw, rfl⟩)
+    _ = (S.image colorOrbit).sum (fun _ => (6 : ℕ)) :=
+      Finset.sum_congr rfl hf
+    _ = 6 * (S.image colorOrbit).card := by simp [Nat.mul_comm]
+
+theorem colorOrbit_family_six_dvd (S : Finset (List CarryColor))
+    (hclosed : ∀ w ∈ S, colorOrbit w ⊆ S)
+    (hs : ∀ w ∈ S, ∀ c : CarryColor, c ≠ .zero → c ∈ w) :
+    6 ∣ S.card :=
+  ⟨(S.image colorOrbit).card, colorOrbit_family_card S hclosed hs⟩
+
+#print axioms colorOrbit_filter_eq
+#print axioms colorOrbit_family_card
+#print axioms colorOrbit_family_six_dvd
+
+
+/-! The complete finite family of integral marked words with a prescribed
+binary itinerary and all three nonzero colors present (cor:count). -/
+
+/-- All length-n words, without a mask or return constraint. -/
+def colorWordsOfLength : ℕ → Finset (List CarryColor)
+  | 0 => {[]}
+  | n+1 => ({CarryColor.zero, CarryColor.one, CarryColor.omega, CarryColor.omegaSq} :
+      Finset CarryColor).biUnion
+      (fun c => (colorWordsOfLength n).image (List.cons c))
+
+theorem mem_colorWordsOfLength_iff (n : ℕ) (w : List CarryColor) :
+    w ∈ colorWordsOfLength n ↔ w.length = n := by
+  induction n generalizing w with
+  | zero =>
+    cases w <;> simp [colorWordsOfLength]
+  | succ n ih =>
+    rw [colorWordsOfLength, Finset.mem_biUnion]
+    constructor
+    · rintro ⟨c, _, hc⟩
+      obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hc
+      simpa using congrArg Nat.succ ((ih v).mp hv)
+    · intro h
+      cases w with
+      | nil => simp at h
+      | cons c v =>
+        exact ⟨c, (by cases c <;> decide), Finset.mem_image.mpr
+          ⟨v, (ih v).mpr (by simpa using h), rfl⟩⟩
+
+/-- Filter the complete finite enumeration by the exact itinerary, full
+support and existence of an integral return. No numerical bound on points
+or least-period assumption enters the definition. -/
+noncomputable def integralInteriorWords (b : List Bool) :
+    Finset (List CarryColor) := by
+  classical
+  exact (colorWordsOfLength b.length).filter (fun w =>
+    colorBinaryMask w = b ∧ (∀ c : CarryColor, c ≠ .zero → c ∈ w) ∧
+      (∃ x : Point, coloredFollows w x x))
+
+theorem mem_integralInteriorWords_iff (b : List Bool) (w : List CarryColor) :
+    w ∈ integralInteriorWords b ↔
+      colorBinaryMask w = b ∧ (∀ c : CarryColor, c ≠ .zero → c ∈ w) ∧
+        (∃ x : Point, coloredFollows w x x) := by
+  classical
+  rw [integralInteriorWords, Finset.mem_filter]
+  constructor
+  · exact fun h => h.2
+  · intro h
+    refine ⟨(mem_colorWordsOfLength_iff _ _).mpr ?_, h⟩
+    have hl := congrArg List.length h.1
+    simpa [colorBinaryMask] using hl
+
+theorem integralInteriorWords_closed (b : List Bool) (w : List CarryColor)
+    (hw : w ∈ integralInteriorWords b) :
+    colorOrbit w ⊆ integralInteriorWords b := by
+  obtain ⟨hm, hs, hr⟩ := (mem_integralInteriorWords_iff b w).mp hw
+  intro v hv
+  obtain ⟨hm', hs', hr'⟩ := colorOrbit_mem_invariants w v hv hs
+  exact (mem_integralInteriorWords_iff b v).mpr
+    ⟨hm'.trans hm, hs', hr'.mpr hr⟩
+
+/-- The marked-word version of the interior divisibility assertion.
+The identification with real open-interior geometry is separate. -/
+theorem integralInteriorWords_six_dvd (b : List Bool) :
+    6 ∣ (integralInteriorWords b).card := by
+  apply colorOrbit_family_six_dvd
+  · exact integralInteriorWords_closed b
+  · intro w hw
+    exact ((mem_integralInteriorWords_iff b w).mp hw).2.1
+
+#print axioms mem_colorWordsOfLength_iff
+#print axioms mem_integralInteriorWords_iff
+#print axioms integralInteriorWords_closed
+#print axioms integralInteriorWords_six_dvd
+
+
+/-! The fixed-mask marked-word count transfers to distinct integral
+returning points. This is a discrete correspondence, not a convexity claim. -/
+
+theorem colorScale_eq_of_mask_eq (w v : List CarryColor)
+    (h : colorBinaryMask w = colorBinaryMask v) :
+    colorScale w = colorScale v := by
+  induction w generalizing v with
+  | nil =>
+    cases v with
+    | nil => rfl
+    | cons d v => simp [colorBinaryMask] at h
+  | cons c w ih =>
+    cases v with
+    | nil => simp [colorBinaryMask] at h
+    | cons d v =>
+      change decide (c ≠ CarryColor.zero) :: colorBinaryMask w =
+        decide (d ≠ CarryColor.zero) :: colorBinaryMask v at h
+      have hh := List.cons.inj h
+      have ht := ih v hh.2
+      cases c <;> cases d <;>
+        simp [colorScale, colorMul, ht] at hh ⊢
+
+/-- A total representative function, used only on words known to return. -/
+noncomputable def colorReturnPoint (w : List CarryColor) : Point := by
+  classical
+  exact if h : ∃ x : Point, coloredFollows w x x then Classical.choose h else (0, 0)
+
+theorem colorReturnPoint_follows (w : List CarryColor)
+    (h : ∃ x : Point, coloredFollows w x x) :
+    coloredFollows w (colorReturnPoint w) (colorReturnPoint w) := by
+  classical
+  simpa only [colorReturnPoint, dif_pos h] using Classical.choose_spec h
+
+noncomputable def integralInteriorPoints (b : List Bool) : Finset Point :=
+  (integralInteriorWords b).image colorReturnPoint
+
+theorem mem_integralInteriorPoints_iff (b : List Bool) (x : Point) :
+    x ∈ integralInteriorPoints b ↔
+      ∃ w : List CarryColor, colorBinaryMask w = b ∧
+        (∀ c : CarryColor, c ≠ .zero → c ∈ w) ∧ coloredFollows w x x := by
+  classical
+  rw [integralInteriorPoints, Finset.mem_image]
+  constructor
+  · rintro ⟨w, hw, rfl⟩
+    obtain ⟨hm, hs, hr⟩ := (mem_integralInteriorWords_iff b w).mp hw
+    exact ⟨w, hm, hs, colorReturnPoint_follows w hr⟩
+  · rintro ⟨w, hm, hs, hr⟩
+    have he : ∃ y : Point, coloredFollows w y y := ⟨x, hr⟩
+    have hn : w ≠ [] := by
+      intro h
+      have hc := hs .one (by decide)
+      simp [h] at hc
+    exact ⟨w, (mem_integralInteriorWords_iff b w).mpr ⟨hm, hs, he⟩,
+      colored_return_unique w _ x hn (colorReturnPoint_follows w he) hr⟩
+
+theorem integralInteriorPoints_card (b : List Bool) :
+    (integralInteriorPoints b).card = (integralInteriorWords b).card := by
+  classical
+  unfold integralInteriorPoints
+  apply Finset.card_image_iff.mpr
+  intro w hw v hv h
+  obtain ⟨hmw, _, hrw⟩ := (mem_integralInteriorWords_iff b w).mp hw
+  obtain ⟨hmv, _, hrv⟩ := (mem_integralInteriorWords_iff b v).mp hv
+  have hm := hmw.trans hmv.symm
+  have hl : w.length = v.length := by
+    simpa [colorBinaryMask] using congrArg List.length hm
+  have hf := colorReturnPoint_follows v hrv
+  rw [← h] at hf
+  exact colored_return_word_unique w v _ hl (colorScale_eq_of_mask_eq w v hm)
+    (colorReturnPoint_follows w hrw) hf
+
+theorem integralInteriorPoints_six_dvd (b : List Bool) :
+    6 ∣ (integralInteriorPoints b).card := by
+  rw [integralInteriorPoints_card]
+  exact integralInteriorWords_six_dvd b
+
+#print axioms colorScale_eq_of_mask_eq
+#print axioms colorReturnPoint_follows
+#print axioms mem_integralInteriorPoints_iff
+#print axioms integralInteriorPoints_card
+#print axioms integralInteriorPoints_six_dvd
+
+
+/-! Fixed-itinerary arithmetic and the three strict affine inequalities
+for the existing carry triangle. These do not invoke real convex topology. -/
+
+theorem colorDenom_eq_of_mask_eq (w v : List CarryColor)
+    (h : colorBinaryMask w = colorBinaryMask v) :
+    colorDenom w = colorDenom v := by
+  have hl : w.length = v.length := by
+    simpa [colorBinaryMask] using congrArg List.length h
+  simp only [colorDenom, hl, colorScale_eq_of_mask_eq w v h]
+
+theorem colorWeightSum_eq_of_mask_eq (w v : List CarryColor)
+    (h : colorBinaryMask w = colorBinaryMask v) :
+    colorWeightSum w = colorWeightSum v := by
+  induction w generalizing v with
+  | nil =>
+    cases v with
+    | nil => rfl
+    | cons d v => simp [colorBinaryMask] at h
+  | cons c w ih =>
+    cases v with
+    | nil => simp [colorBinaryMask] at h
+    | cons d v =>
+      change decide (c ≠ CarryColor.zero) :: colorBinaryMask w =
+        decide (d ≠ CarryColor.zero) :: colorBinaryMask v at h
+      have hh := List.cons.inj h
+      have ht := ih v hh.2
+      have hs := colorScale_eq_of_mask_eq w v hh.2
+      cases c <;> cases d <;>
+        simp [colorWeightSum, ht, hs] at hh ⊢
+
+/-- Three times each mass is the corresponding affine numerator.
+The signed denominator is used, so both signs of D are covered. -/
+theorem colored_return_mass_coordinates (w : List CarryColor) (x : Point)
+    (hx : coloredFollows w x x) :
+    3 * colorMass .one w =
+      colorWeightSum w + 2 * (colorDenom w * x.1) - colorDenom w * x.2 ∧
+    3 * colorMass .omega w =
+      colorWeightSum w + 2 * (colorDenom w * x.2) - colorDenom w * x.1 ∧
+    3 * colorMass .omegaSq w =
+      colorWeightSum w - colorDenom w * x.1 - colorDenom w * x.2 := by
+  obtain ⟨ha, hb⟩ := (colored_return_iff w x).mp hx
+  rw [(colorCarry_partition w).1] at ha
+  rw [(colorCarry_partition w).2] at hb
+  have ht := colorMass_total w
+  refine ⟨?_, ?_, ?_⟩ <;> omega
+
+theorem colored_return_full_support_iff_strict (w : List CarryColor)
+    (x : Point) (hx : coloredFollows w x x) :
+    (∀ c : CarryColor, c ≠ .zero → c ∈ w) ↔
+      0 < colorWeightSum w + 2 * (colorDenom w * x.1) - colorDenom w * x.2 ∧
+      0 < colorWeightSum w + 2 * (colorDenom w * x.2) - colorDenom w * x.1 ∧
+      0 < colorWeightSum w - colorDenom w * x.1 - colorDenom w * x.2 := by
+  obtain ⟨ha, hb, hg⟩ := colored_return_mass_coordinates w x hx
+  have hp (c : CarryColor) : 0 < colorMass c w ↔ c ∈ w := by
+    have hn := colorMass_nonneg c w
+    constructor
+    · intro h
+      by_contra hnot
+      have hz := (colorMass_zero_iff c w).mpr hnot
+      omega
+    · intro hm
+      by_contra hnot
+      have hz : colorMass c w = 0 := by omega
+      exact (colorMass_zero_iff c w).mp hz hm
+  constructor
+  · intro h
+    have hA := (hp .one).mpr (h .one (by decide))
+    have hB := (hp .omega).mpr (h .omega (by decide))
+    have hG := (hp .omegaSq).mpr (h .omegaSq (by decide))
+    refine ⟨?_, ?_, ?_⟩ <;> omega
+  · rintro ⟨hA, hB, hG⟩ c hc
+    cases c with
+    | zero => exact (hc rfl).elim
+    | one => exact (hp .one).mp (by omega)
+    | omega => exact (hp .omega).mp (by omega)
+    | omegaSq => exact (hp .omegaSq).mp (by omega)
+
+/-- A fixed reference word supplies the same H and D for every
+word with its binary mask. This is the arithmetic point criterion. -/
+theorem mem_integralInteriorPoints_iff_strict (v : List CarryColor) (x : Point) :
+    x ∈ integralInteriorPoints (colorBinaryMask v) ↔
+      (∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        coloredFollows w x x) ∧
+      0 < colorWeightSum v + 2 * (colorDenom v * x.1) - colorDenom v * x.2 ∧
+      0 < colorWeightSum v + 2 * (colorDenom v * x.2) - colorDenom v * x.1 ∧
+      0 < colorWeightSum v - colorDenom v * x.1 - colorDenom v * x.2 := by
+  rw [mem_integralInteriorPoints_iff]
+  constructor
+  · rintro ⟨w, hm, hs, hr⟩
+    have h := (colored_return_full_support_iff_strict w x hr).mp hs
+    rw [colorWeightSum_eq_of_mask_eq w v hm, colorDenom_eq_of_mask_eq w v hm] at h
+    exact ⟨⟨w, hm, hr⟩, h⟩
+  · rintro ⟨⟨w, hm, hr⟩, h⟩
+    refine ⟨w, hm, ?_, hr⟩
+    apply (colored_return_full_support_iff_strict w x hr).mpr
+    rw [colorWeightSum_eq_of_mask_eq w v hm, colorDenom_eq_of_mask_eq w v hm]
+    exact h
+
+#print axioms colorDenom_eq_of_mask_eq
+#print axioms colorWeightSum_eq_of_mask_eq
+#print axioms colored_return_mass_coordinates
+#print axioms colored_return_full_support_iff_strict
+#print axioms mem_integralInteriorPoints_iff_strict
+
+
+/-! A fixed edge (colors one and omega) is encoded by one Boolean per
+nonzero position, in order. This is the word/subset bridge for cor:count,
+not yet the finite residue cardinality formula. -/
+
+def colorMaskCount : List Bool → ℕ
+  | [] => 0
+  | p :: b => colorMaskCount b + (if p then 1 else 0)
+
+def colorEdgeChoices : List CarryColor → List Bool
+  | [] => []
+  | .zero :: w => colorEdgeChoices w
+  | .one :: w => true :: colorEdgeChoices w
+  | .omega :: w => false :: colorEdgeChoices w
+  | .omegaSq :: w => false :: colorEdgeChoices w
+
+/-- Decode a choice at each nonzero position. Missing choices default to
+omega; the inverse theorem requires exactly the prescribed length. -/
+def colorEdgeWord : List Bool → List Bool → List CarryColor
+  | [], _ => []
+  | false :: b, t => .zero :: colorEdgeWord b t
+  | true :: b, [] => .omega :: colorEdgeWord b []
+  | true :: b, q :: t => (if q then .one else .omega) :: colorEdgeWord b t
+
+theorem colorMaskCount_binary (w : List CarryColor) :
+    colorMaskCount (colorBinaryMask w) = colorOddCount w := by
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    change colorMaskCount (decide (c ≠ CarryColor.zero) :: colorBinaryMask w) =
+      colorOddCount (c :: w)
+    cases c <;> simp [colorMaskCount, colorOddCount, ih]
+
+theorem colorEdgeChoices_length (w : List CarryColor) :
+    (colorEdgeChoices w).length = colorOddCount w := by
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    cases c <;> simp [colorEdgeChoices, colorOddCount, ih]
+
+theorem colorEdgeWord_mask (b t : List Bool) :
+    colorBinaryMask (colorEdgeWord b t) = b := by
+  induction b generalizing t with
+  | nil => rfl
+  | cons p b ih =>
+    cases p with
+    | false =>
+      change false :: colorBinaryMask (colorEdgeWord b t) = false :: b
+      rw [ih t]
+    | true =>
+      cases t with
+      | nil =>
+        change true :: colorBinaryMask (colorEdgeWord b []) = true :: b
+        rw [ih []]
+      | cons q t =>
+        cases q <;>
+          change true :: colorBinaryMask (colorEdgeWord b t) = true :: b <;>
+          rw [ih t]
+
+theorem colorEdgeWord_no_omegaSq (b t : List Bool) :
+    CarryColor.omegaSq ∉ colorEdgeWord b t := by
+  induction b generalizing t with
+  | nil => simp [colorEdgeWord]
+  | cons p b ih =>
+    cases p with
+    | false => simp [colorEdgeWord, ih t]
+    | true =>
+      cases t with
+      | nil => simp [colorEdgeWord, ih []]
+      | cons q t => cases q <;> simp [colorEdgeWord, ih t]
+
+theorem colorEdgeWord_roundtrip (w : List CarryColor)
+    (h : CarryColor.omegaSq ∉ w) :
+    colorEdgeWord (colorBinaryMask w) (colorEdgeChoices w) = w := by
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    have ht : CarryColor.omegaSq ∉ w := fun hm =>
+      h (List.mem_cons_of_mem c hm)
+    have hi := ih ht
+    cases c with
+    | zero =>
+      change CarryColor.zero :: colorEdgeWord (colorBinaryMask w)
+        (colorEdgeChoices w) = CarryColor.zero :: w
+      rw [hi]
+    | one =>
+      change CarryColor.one :: colorEdgeWord (colorBinaryMask w)
+        (colorEdgeChoices w) = CarryColor.one :: w
+      rw [hi]
+    | omega =>
+      change CarryColor.omega :: colorEdgeWord (colorBinaryMask w)
+        (colorEdgeChoices w) = CarryColor.omega :: w
+      rw [hi]
+    | omegaSq => exact (h (by simp)).elim
+
+theorem colorEdgeChoices_roundtrip (b t : List Bool)
+    (h : t.length = colorMaskCount b) :
+    colorEdgeChoices (colorEdgeWord b t) = t := by
+  induction b generalizing t with
+  | nil =>
+    cases t with
+    | nil => rfl
+    | cons q t => simp [colorMaskCount] at h
+  | cons p b ih =>
+    cases p with
+    | false =>
+      have ht : t.length = colorMaskCount b := by simpa [colorMaskCount] using h
+      change colorEdgeChoices (colorEdgeWord b t) = t
+      exact ih t ht
+    | true =>
+      cases t with
+      | nil => simp [colorMaskCount] at h
+      | cons q t =>
+        have ht : t.length = colorMaskCount b := by simpa [colorMaskCount] using h
+        cases q with
+        | false =>
+          change false :: colorEdgeChoices (colorEdgeWord b t) = false :: t
+          rw [ih t ht]
+        | true =>
+          change true :: colorEdgeChoices (colorEdgeWord b t) = true :: t
+          rw [ih t ht]
+
+#print axioms colorMaskCount_binary
+#print axioms colorEdgeChoices_length
+#print axioms colorEdgeWord_mask
+#print axioms colorEdgeWord_no_omegaSq
+#print axioms colorEdgeWord_roundtrip
+#print axioms colorEdgeChoices_roundtrip
+
+
+
+/-! Translate the fixed-edge integrality and proper-subset predicates to
+the verified Boolean encoding (manuscript cor:count). -/
+
+theorem colorEdgeChoices_true_mem (w : List CarryColor) :
+    true ∈ colorEdgeChoices w ↔ CarryColor.one ∈ w := by
+  induction w with
+  | nil => simp [colorEdgeChoices]
+  | cons c w ih =>
+    cases c <;> simp [colorEdgeChoices, ih]
+
+theorem colorEdgeChoices_false_mem (w : List CarryColor)
+    (h : CarryColor.omegaSq ∉ w) :
+    false ∈ colorEdgeChoices w ↔ CarryColor.omega ∈ w := by
+  induction w with
+  | nil => simp [colorEdgeChoices]
+  | cons c w ih =>
+    have ht : CarryColor.omegaSq ∉ w := fun hm =>
+      h (List.mem_cons_of_mem c hm)
+    have hi := ih ht
+    cases c with
+    | zero => simp [colorEdgeChoices, hi]
+    | one => simp [colorEdgeChoices, hi]
+    | omega => simp [colorEdgeChoices, hi]
+    | omegaSq => exact (h (by simp)).elim
+
+theorem colorEdgeWord_proper_iff (b t : List Bool)
+    (h : t.length = colorMaskCount b) :
+    (CarryColor.one ∈ colorEdgeWord b t ∧
+      CarryColor.omega ∈ colorEdgeWord b t) ↔
+      true ∈ t ∧ false ∈ t := by
+  have h₁ := colorEdgeChoices_true_mem (colorEdgeWord b t)
+  have h₂ := colorEdgeChoices_false_mem (colorEdgeWord b t)
+    (colorEdgeWord_no_omegaSq b t)
+  rw [colorEdgeChoices_roundtrip b t h] at h₁ h₂
+  exact and_congr h₁.symm h₂.symm
+
+theorem colorEdgeWord_return_iff (v : List CarryColor) (t : List Bool) :
+    (∃ x : Point, coloredFollows (colorEdgeWord (colorBinaryMask v) t) x x) ↔
+      colorDenom v ∣ colorMass .one (colorEdgeWord (colorBinaryMask v) t) ∧
+      colorDenom v ∣ colorWeightSum v := by
+  have hm := colorEdgeWord_mask (colorBinaryMask v) t
+  have hg := (colorMass_zero_iff .omegaSq _).mpr
+    (colorEdgeWord_no_omegaSq (colorBinaryMask v) t)
+  rw [colored_edge_return_iff _ hg, colorDenom_eq_of_mask_eq _ v hm,
+    colorWeightSum_eq_of_mask_eq _ v hm]
+
+#print axioms colorEdgeChoices_true_mem
+#print axioms colorEdgeChoices_false_mem
+#print axioms colorEdgeWord_proper_iff
+#print axioms colorEdgeWord_return_iff
+
+
+/-! Finite fixed-reference edge families for manuscript cor:count.
+The residue family uses the selected carry mass; the bridge to the
+indexed weights in the manuscript and the two endpoint subtraction
+are separate obligations. -/
+
+def edgeBoolWordsOfLength : ℕ → Finset (List Bool)
+  | 0 => {[]}
+  | n+1 => ({false, true} : Finset Bool).biUnion
+      (fun c => (edgeBoolWordsOfLength n).image (List.cons c))
+
+theorem mem_edgeBoolWordsOfLength_iff (n : ℕ) (t : List Bool) :
+    t ∈ edgeBoolWordsOfLength n ↔ t.length = n := by
+  induction n generalizing t with
+  | zero =>
+    cases t <;> simp [edgeBoolWordsOfLength]
+  | succ n ih =>
+    rw [edgeBoolWordsOfLength, Finset.mem_biUnion]
+    constructor
+    · rintro ⟨c, _, hc⟩
+      obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hc
+      simpa using congrArg Nat.succ ((ih v).mp hv)
+    · intro h
+      cases t with
+      | nil => simp at h
+      | cons c v =>
+        exact ⟨c, (by cases c <;> decide), Finset.mem_image.mpr
+          ⟨v, (ih v).mpr (by simpa using h), rfl⟩⟩
+
+noncomputable def edgeZeroResidueChoices (v : List CarryColor) :
+    Finset (List Bool) := by
+  classical
+  exact (edgeBoolWordsOfLength (colorMaskCount (colorBinaryMask v))).filter
+    (fun t => colorDenom v ∣ colorMass .one (colorEdgeWord (colorBinaryMask v) t))
+
+noncomputable def edgeProperResidueChoices (v : List CarryColor) :
+    Finset (List Bool) := by
+  classical
+  exact (edgeZeroResidueChoices v).filter (fun t => true ∈ t ∧ false ∈ t)
+
+theorem mem_edgeProperResidueChoices_iff (v : List CarryColor) (t : List Bool) :
+    t ∈ edgeProperResidueChoices v ↔
+      t.length = colorMaskCount (colorBinaryMask v) ∧
+      colorDenom v ∣ colorMass .one (colorEdgeWord (colorBinaryMask v) t) ∧
+      true ∈ t ∧ false ∈ t := by
+  classical
+  simp only [edgeProperResidueChoices, edgeZeroResidueChoices, Finset.mem_filter,
+    mem_edgeBoolWordsOfLength_iff, and_assoc]
+
+noncomputable def integralFixedEdgeWords (v : List CarryColor) :
+    Finset (List CarryColor) := by
+  classical
+  exact if colorDenom v ∣ colorWeightSum v then
+    (edgeProperResidueChoices v).image (colorEdgeWord (colorBinaryMask v))
+    else ∅
+
+theorem mem_integralFixedEdgeWords_iff (v w : List CarryColor) :
+    w ∈ integralFixedEdgeWords v ↔
+      colorBinaryMask w = colorBinaryMask v ∧
+      CarryColor.omegaSq ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧
+      (∃ x : Point, coloredFollows w x x) := by
+  classical
+  constructor
+  · intro hw
+    unfold integralFixedEdgeWords at hw
+    split at hw
+    next hd =>
+      obtain ⟨t, ht, rfl⟩ := Finset.mem_image.mp hw
+      obtain ⟨hl, ha, hp⟩ := (mem_edgeProperResidueChoices_iff v t).mp ht
+      obtain ⟨h1, h2⟩ := (colorEdgeWord_proper_iff _ t hl).mpr hp
+      exact ⟨colorEdgeWord_mask _ _, colorEdgeWord_no_omegaSq _ _, h1, h2,
+        (colorEdgeWord_return_iff v t).mpr ⟨ha, hd⟩⟩
+    next _ => simp at hw
+  · rintro ⟨hm, hg, h1, h2, hr⟩
+    let t := colorEdgeChoices w
+    have he : colorEdgeWord (colorBinaryMask v) t = w := by
+      rw [← hm]
+      exact colorEdgeWord_roundtrip w hg
+    have hl : t.length = colorMaskCount (colorBinaryMask v) := by
+      rw [← hm, colorMaskCount_binary]
+      exact colorEdgeChoices_length w
+    have hp : true ∈ t ∧ false ∈ t :=
+      (colorEdgeWord_proper_iff _ t hl).mp (by rw [he]; exact ⟨h1, h2⟩)
+    have hr' : ∃ x : Point, coloredFollows (colorEdgeWord (colorBinaryMask v) t) x x := by
+      rw [he]
+      exact hr
+    obtain ⟨ha, hd⟩ := (colorEdgeWord_return_iff v t).mp hr'
+    rw [integralFixedEdgeWords, if_pos hd]
+    exact Finset.mem_image.mpr ⟨t,
+      (mem_edgeProperResidueChoices_iff v t).mpr ⟨hl, ha, hp⟩, he⟩
+
+theorem integralFixedEdgeWords_card (v : List CarryColor) :
+    (integralFixedEdgeWords v).card =
+      if colorDenom v ∣ colorWeightSum v then (edgeProperResidueChoices v).card else 0 := by
+  classical
+  by_cases hd : colorDenom v ∣ colorWeightSum v
+  · rw [integralFixedEdgeWords, if_pos hd, if_pos hd]
+    apply Finset.card_image_iff.mpr
+    intro t ht u hu h
+    have ht' := ((mem_edgeProperResidueChoices_iff v t).mp ht).1
+    have hu' := ((mem_edgeProperResidueChoices_iff v u).mp hu).1
+    have hh := congrArg colorEdgeChoices h
+    rwa [colorEdgeChoices_roundtrip _ t ht', colorEdgeChoices_roundtrip _ u hu'] at hh
+  · rw [integralFixedEdgeWords, if_neg hd, if_neg hd]
+    simp
+
+#print axioms mem_edgeBoolWordsOfLength_iff
+#print axioms mem_edgeProperResidueChoices_iff
+#print axioms mem_integralFixedEdgeWords_iff
+#print axioms integralFixedEdgeWords_card
+
+
+/-! The two monochromatic endpoint choices in cor:count.  This counts
+Boolean residue choices, not yet the indexed subsets or all three edges. -/
+
+theorem mem_edgeZeroResidueChoices_iff (v : List CarryColor) (t : List Bool) :
+    t ∈ edgeZeroResidueChoices v ↔
+      t.length = colorMaskCount (colorBinaryMask v) ∧
+      colorDenom v ∣ colorMass .one (colorEdgeWord (colorBinaryMask v) t) := by
+  classical
+  simp only [edgeZeroResidueChoices, Finset.mem_filter,
+    mem_edgeBoolWordsOfLength_iff]
+
+theorem edgeBool_eq_replicate_of_absent (t : List Bool) (q : Bool)
+    (h : (!q) ∉ t) : t = List.replicate t.length q := by
+  induction t with
+  | nil => rfl
+  | cons c t ih =>
+    have hc : c = q := by
+      cases c <;> cases q <;> simp_all
+    have ht : (!q) ∉ t := fun hm => h (List.mem_cons_of_mem c hm)
+    change c :: t = List.replicate (t.length + 1) q
+    rw [List.replicate_succ, hc]
+    exact congrArg (List.cons q) (ih ht)
+
+theorem edgeZeroResidueChoices_endpoints (v : List CarryColor)
+    (hd : colorDenom v ∣ colorWeightSum v) :
+    List.replicate (colorMaskCount (colorBinaryMask v)) true ∈ edgeZeroResidueChoices v ∧
+    List.replicate (colorMaskCount (colorBinaryMask v)) false ∈ edgeZeroResidueChoices v := by
+  let n := colorMaskCount (colorBinaryMask v)
+  let t := List.replicate n true
+  let u := List.replicate n false
+  let w := colorEdgeWord (colorBinaryMask v) t
+  let z := colorEdgeWord (colorBinaryMask v) u
+  have ht : t.length = n := by simp [t]
+  have hu : u.length = n := by simp [u]
+  have hw : colorEdgeChoices w = t := colorEdgeChoices_roundtrip _ _ ht
+  have hz : colorEdgeChoices z = u := colorEdgeChoices_roundtrip _ _ hu
+  have hω : CarryColor.omega ∉ w := by
+    intro hm
+    have hf := (colorEdgeChoices_false_mem w (colorEdgeWord_no_omegaSq _ _)).mpr hm
+    rw [hw] at hf
+    simpa [t] using hf
+  have hg : CarryColor.omegaSq ∉ w := colorEdgeWord_no_omegaSq _ _
+  have hm : colorMass .one w = colorWeightSum v := by
+    have he := colorMass_total w
+    rw [(colorMass_zero_iff .omega w).mpr hω,
+      (colorMass_zero_iff .omegaSq w).mpr hg,
+      colorWeightSum_eq_of_mask_eq w v (colorEdgeWord_mask _ _)] at he
+    omega
+  have h1 : CarryColor.one ∉ z := by
+    intro hm
+    have hf := (colorEdgeChoices_true_mem z).mpr hm
+    rw [hz] at hf
+    simpa [u] using hf
+  have hzero := (colorMass_zero_iff .one z).mpr h1
+  constructor
+  · apply (mem_edgeZeroResidueChoices_iff v t).mpr
+    exact ⟨ht, by change colorDenom v ∣ colorMass .one w; rw [hm]; exact hd⟩
+  · apply (mem_edgeZeroResidueChoices_iff v u).mpr
+    exact ⟨hu, by change colorDenom v ∣ colorMass .one z; rw [hzero]; exact dvd_zero _⟩
+
+theorem edgeZeroResidueChoices_eq_insert (v : List CarryColor)
+    (hd : colorDenom v ∣ colorWeightSum v) :
+    edgeZeroResidueChoices v =
+      insert (List.replicate (colorMaskCount (colorBinaryMask v)) true)
+        (insert (List.replicate (colorMaskCount (colorBinaryMask v)) false)
+          (edgeProperResidueChoices v)) := by
+  classical
+  obtain ⟨ha, hb⟩ := edgeZeroResidueChoices_endpoints v hd
+  ext t
+  simp only [Finset.mem_insert]
+  constructor
+  · intro ht
+    have hl := ((mem_edgeZeroResidueChoices_iff v t).mp ht).1
+    by_cases hf : false ∈ t
+    · by_cases htr : true ∈ t
+      · exact Or.inr (Or.inr (Finset.mem_filter.mpr ⟨ht, htr, hf⟩))
+      · right; left
+        simpa [hl] using edgeBool_eq_replicate_of_absent t false htr
+    · left
+      simpa [hl] using edgeBool_eq_replicate_of_absent t true hf
+  · rintro (rfl | rfl | ht)
+    · exact ha
+    · exact hb
+    · exact (Finset.mem_filter.mp ht).1
+
+theorem edgeProperResidueChoices_card (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v))
+    (hd : colorDenom v ∣ colorWeightSum v) :
+    (edgeProperResidueChoices v).card + 2 = (edgeZeroResidueChoices v).card := by
+  classical
+  let n := colorMaskCount (colorBinaryMask v)
+  let a := List.replicate n true
+  let b := List.replicate n false
+  have hna : a ∉ edgeProperResidueChoices v := by
+    intro h
+    have hf := ((mem_edgeProperResidueChoices_iff v a).mp h).2.2.2
+    simpa [a] using hf
+  have hnb : b ∉ edgeProperResidueChoices v := by
+    intro h
+    have hf := ((mem_edgeProperResidueChoices_iff v b).mp h).2.2.1
+    simpa [b] using hf
+  have hab : a ≠ b := by
+    intro h
+    have hn : n ≠ 0 := Nat.ne_of_gt hs
+    have hf : true ∈ a := by simp [a, hn]
+    rw [h] at hf
+    simpa [b] using hf
+  have hnab : a ∉ insert b (edgeProperResidueChoices v) := by
+    simp [hab, hna]
+  rw [edgeZeroResidueChoices_eq_insert v hd]
+  change _ + 2 = (insert a (insert b (edgeProperResidueChoices v))).card
+  rw [Finset.card_insert_of_notMem hnab, Finset.card_insert_of_notMem hnb]
+
+theorem integralFixedEdgeWords_card_zeroResidue (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralFixedEdgeWords v).card =
+      if colorDenom v ∣ colorWeightSum v then
+        (edgeZeroResidueChoices v).card - 2 else 0 := by
+  by_cases hd : colorDenom v ∣ colorWeightSum v
+  · rw [integralFixedEdgeWords_card, if_pos hd, if_pos hd]
+    have h := edgeProperResidueChoices_card v hs hd
+    omega
+  · rw [integralFixedEdgeWords_card, if_neg hd, if_neg hd]
+
+#print axioms mem_edgeZeroResidueChoices_iff
+#print axioms edgeBool_eq_replicate_of_absent
+#print axioms edgeZeroResidueChoices_endpoints
+#print axioms edgeZeroResidueChoices_eq_insert
+#print axioms edgeProperResidueChoices_card
+#print axioms integralFixedEdgeWords_card_zeroResidue
+
+
+/-! Transfer the fixed-reference edge word count to distinct integral
+returning points, as required by manuscript cor:count. This is not yet
+the real relative-interior identification or transport to other edges. -/
+
+noncomputable def integralFixedEdgePoints (v : List CarryColor) : Finset Point :=
+  (integralFixedEdgeWords v).image colorReturnPoint
+
+theorem mem_integralFixedEdgePoints_iff (v : List CarryColor) (x : Point) :
+    x ∈ integralFixedEdgePoints v ↔
+      ∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        CarryColor.omegaSq ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧
+        coloredFollows w x x := by
+  classical
+  rw [integralFixedEdgePoints, Finset.mem_image]
+  constructor
+  · rintro ⟨w, hw, rfl⟩
+    obtain ⟨hm, hg, h1, h2, hr⟩ := (mem_integralFixedEdgeWords_iff v w).mp hw
+    exact ⟨w, hm, hg, h1, h2, colorReturnPoint_follows w hr⟩
+  · rintro ⟨w, hm, hg, h1, h2, hr⟩
+    have he : ∃ y : Point, coloredFollows w y y := ⟨x, hr⟩
+    have hn : w ≠ [] := by
+      intro h
+      simp [h] at h1
+    exact ⟨w, (mem_integralFixedEdgeWords_iff v w).mpr ⟨hm, hg, h1, h2, he⟩,
+      colored_return_unique w _ x hn (colorReturnPoint_follows w he) hr⟩
+
+theorem integralFixedEdgePoints_card (v : List CarryColor) :
+    (integralFixedEdgePoints v).card = (integralFixedEdgeWords v).card := by
+  classical
+  unfold integralFixedEdgePoints
+  apply Finset.card_image_iff.mpr
+  intro w hw z hz h
+  obtain ⟨hmw, _, _, _, hrw⟩ := (mem_integralFixedEdgeWords_iff v w).mp hw
+  obtain ⟨hmz, _, _, _, hrz⟩ := (mem_integralFixedEdgeWords_iff v z).mp hz
+  have hm := hmw.trans hmz.symm
+  have hl : w.length = z.length := by
+    simpa [colorBinaryMask] using congrArg List.length hm
+  have hf := colorReturnPoint_follows z hrz
+  rw [← h] at hf
+  exact colored_return_word_unique w z _ hl (colorScale_eq_of_mask_eq w z hm)
+    (colorReturnPoint_follows w hrw) hf
+
+theorem integralFixedEdgePoints_card_zeroResidue (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralFixedEdgePoints v).card =
+      if colorDenom v ∣ colorWeightSum v then
+        (edgeZeroResidueChoices v).card - 2 else 0 := by
+  rw [integralFixedEdgePoints_card]
+  exact integralFixedEdgeWords_card_zeroResidue v hs
+
+#print axioms mem_integralFixedEdgePoints_iff
+#print axioms integralFixedEdgePoints_card
+#print axioms integralFixedEdgePoints_card_zeroResidue
+
+/-! Explicit ordered weights and Boolean subset sums for manuscript
+cor:count. The length premise prevents missing choices from being confused
+with a subset of the prescribed ordinal set. -/
+
+def edgeMaskWeights (j : ℕ) : List Bool → List ℤ
+  | [] => []
+  | false :: b => edgeMaskWeights (j+1) b
+  | true :: b => ((2 : ℤ)^j * (3 : ℤ)^colorMaskCount b) ::
+      edgeMaskWeights (j+1) b
+
+def edgeSelectedSum : List ℤ → List Bool → ℤ
+  | [], _ => 0
+  | _, [] => 0
+  | a :: as, q :: t => (if q then a else 0) + edgeSelectedSum as t
+
+theorem edgeMaskWeights_length (b : List Bool) (j : ℕ) :
+    (edgeMaskWeights j b).length = colorMaskCount b := by
+  induction b generalizing j with
+  | nil => rfl
+  | cons p b ih =>
+    cases p <;> simp [edgeMaskWeights, colorMaskCount, ih]
+
+theorem edgeSelectedSum_edgeMaskWeights (b t : List Bool) (j : ℕ)
+    (h : t.length = colorMaskCount b) :
+    edgeSelectedSum (edgeMaskWeights j b) t =
+      (2 : ℤ)^j * colorMass .one (colorEdgeWord b t) := by
+  induction b generalizing t j with
+  | nil => simp [edgeMaskWeights, edgeSelectedSum, colorEdgeWord, colorMass]
+  | cons p b ih =>
+    cases p with
+    | false =>
+      have ht : t.length = colorMaskCount b := by simpa [colorMaskCount] using h
+      simp [edgeMaskWeights, colorEdgeWord, colorMass, ih t (j+1) ht, pow_succ] <;> ring
+    | true =>
+      cases t with
+      | nil => simp [colorMaskCount] at h
+      | cons q t =>
+        have ht : t.length = colorMaskCount b := by simpa [colorMaskCount] using h
+        have hscale : colorScale (colorEdgeWord b t) = (3 : ℤ)^colorMaskCount b := by
+          rw [colorScale_eq, ← colorMaskCount_binary, colorEdgeWord_mask]
+        cases q <;>
+          simp [edgeMaskWeights, edgeSelectedSum, colorEdgeWord, colorMass,
+            hscale, ih t (j+1) ht, pow_succ] <;> ring
+
+theorem mem_edgeZeroResidueChoices_iff_weighted (v : List CarryColor)
+    (t : List Bool) :
+    t ∈ edgeZeroResidueChoices v ↔
+      t.length = colorMaskCount (colorBinaryMask v) ∧
+        colorDenom v ∣ edgeSelectedSum (edgeMaskWeights 0 (colorBinaryMask v)) t := by
+  rw [mem_edgeZeroResidueChoices_iff]
+  constructor
+  · rintro ⟨hl, hd⟩
+    have he := edgeSelectedSum_edgeMaskWeights (colorBinaryMask v) t 0 hl
+    simp at he
+    exact ⟨hl, by rw [he]; exact hd⟩
+  · rintro ⟨hl, hd⟩
+    have he := edgeSelectedSum_edgeMaskWeights (colorBinaryMask v) t 0 hl
+    simp at he
+    exact ⟨hl, by rw [he] at hd; exact hd⟩
+
+#print axioms edgeMaskWeights_length
+#print axioms edgeSelectedSum_edgeMaskWeights
+#print axioms mem_edgeZeroResidueChoices_iff_weighted
+
+
+/-! Transport of the fixed reference edge under a zero-fixing
+permutation. These families count marked words. Distinct point counts
+and the disjoint union of the three edges are separate obligations. -/
+
+theorem colorMem_map_equiv_iff (e : CarryColor ≃ CarryColor)
+    (c : CarryColor) (w : List CarryColor) :
+    e c ∈ w.map e ↔ c ∈ w := by
+  constructor
+  · intro h
+    obtain ⟨a, ha, he⟩ := List.mem_map.mp h
+    exact (e.injective he) ▸ ha
+  · intro h
+    exact List.mem_map.mpr ⟨c, h, rfl⟩
+
+theorem colorMap_equiv_cancel (e : CarryColor ≃ CarryColor)
+    (w : List CarryColor) : (w.map e).map e.symm = w := by
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    change e.symm (e c) :: (w.map e).map e.symm = c :: w
+    rw [e.symm_apply_apply, ih]
+
+noncomputable def integralRelabeledEdgeWords (v : List CarryColor)
+    (e : CarryColor ≃ CarryColor) : Finset (List CarryColor) :=
+  (integralFixedEdgeWords v).image (fun w => w.map e)
+
+theorem mem_integralRelabeledEdgeWords_iff (v w : List CarryColor)
+    (e : CarryColor ≃ CarryColor) (he : e .zero = .zero) :
+    w ∈ integralRelabeledEdgeWords v e ↔
+      colorBinaryMask w = colorBinaryMask v ∧
+      e CarryColor.omegaSq ∉ w ∧ e CarryColor.one ∈ w ∧
+      e CarryColor.omega ∈ w ∧
+      (∃ x : Point, coloredFollows w x x) := by
+  classical
+  rw [integralRelabeledEdgeWords, Finset.mem_image]
+  constructor
+  · rintro ⟨u, hu, rfl⟩
+    obtain ⟨hm, hg, h1, h2, hr⟩ := (mem_integralFixedEdgeWords_iff v u).mp hu
+    exact ⟨(colorBinaryMask_map_equiv e he u).trans hm,
+      fun h => hg ((colorMem_map_equiv_iff e _ u).mp h),
+      (colorMem_map_equiv_iff e _ u).mpr h1,
+      (colorMem_map_equiv_iff e _ u).mpr h2,
+      (colored_partition_return_map_equiv e he u).mpr hr⟩
+  · rintro ⟨hm, hg, h1, h2, hr⟩
+    let u := w.map e.symm
+    have hu : u.map e = w := colorMap_equiv_cancel e.symm w
+    have hmask : colorBinaryMask u = colorBinaryMask v := by
+      rw [← colorBinaryMask_map_equiv e he u, hu]
+      exact hm
+    have hng : CarryColor.omegaSq ∉ u := by
+      intro h
+      apply hg
+      rw [← hu]
+      exact (colorMem_map_equiv_iff e _ u).mpr h
+    have h1' : CarryColor.one ∈ u := by
+      apply (colorMem_map_equiv_iff e _ u).mp
+      rwa [hu]
+    have h2' : CarryColor.omega ∈ u := by
+      apply (colorMem_map_equiv_iff e _ u).mp
+      rwa [hu]
+    have hr' : ∃ x : Point, coloredFollows u x x := by
+      apply (colored_partition_return_map_equiv e he u).mp
+      rwa [hu]
+    exact ⟨u, (mem_integralFixedEdgeWords_iff v u).mpr
+      ⟨hmask, hng, h1', h2', hr'⟩, hu⟩
+
+theorem integralRelabeledEdgeWords_card (v : List CarryColor)
+    (e : CarryColor ≃ CarryColor) :
+    (integralRelabeledEdgeWords v e).card = (integralFixedEdgeWords v).card := by
+  unfold integralRelabeledEdgeWords
+  apply Finset.card_image_iff.mpr
+  intro w _ z _ h
+  have hh := congrArg (fun t : List CarryColor => t.map e.symm) h
+  change (w.map e).map e.symm = (z.map e).map e.symm at hh
+  rwa [colorMap_equiv_cancel, colorMap_equiv_cancel] at hh
+
+theorem integralRelabeledEdgeWords_card_zeroResidue (v : List CarryColor)
+    (e : CarryColor ≃ CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralRelabeledEdgeWords v e).card =
+      if colorDenom v ∣ colorWeightSum v then
+        (edgeZeroResidueChoices v).card - 2 else 0 := by
+  rw [integralRelabeledEdgeWords_card]
+  exact integralFixedEdgeWords_card_zeroResidue v hs
+
+#print axioms colorMem_map_equiv_iff
+#print axioms colorMap_equiv_cancel
+#print axioms mem_integralRelabeledEdgeWords_iff
+#print axioms integralRelabeledEdgeWords_card
+#print axioms integralRelabeledEdgeWords_card_zeroResidue
+
+
+/-! Transfer each relabeled edge to distinct integral returning points.
+The zero-fixing premise is necessary for the itinerary and support
+interpretation. The last lemma separates edges with incompatible support. -/
+
+noncomputable def integralRelabeledEdgePoints (v : List CarryColor)
+    (e : CarryColor ≃ CarryColor) : Finset Point :=
+  (integralRelabeledEdgeWords v e).image colorReturnPoint
+
+theorem mem_integralRelabeledEdgePoints_iff (v : List CarryColor) (x : Point)
+    (e : CarryColor ≃ CarryColor) (he : e .zero = .zero) :
+    x ∈ integralRelabeledEdgePoints v e ↔
+      ∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        e CarryColor.omegaSq ∉ w ∧ e CarryColor.one ∈ w ∧
+        e CarryColor.omega ∈ w ∧ coloredFollows w x x := by
+  classical
+  rw [integralRelabeledEdgePoints, Finset.mem_image]
+  constructor
+  · rintro ⟨w, hw, rfl⟩
+    obtain ⟨hm, hg, h1, h2, hr⟩ :=
+      (mem_integralRelabeledEdgeWords_iff v w e he).mp hw
+    exact ⟨w, hm, hg, h1, h2, colorReturnPoint_follows w hr⟩
+  · rintro ⟨w, hm, hg, h1, h2, hr⟩
+    have hex : ∃ y : Point, coloredFollows w y y := ⟨x, hr⟩
+    have hn : w ≠ [] := by
+      intro h
+      simp [h] at h1
+    exact ⟨w, (mem_integralRelabeledEdgeWords_iff v w e he).mpr
+      ⟨hm, hg, h1, h2, hex⟩,
+      colored_return_unique w _ x hn (colorReturnPoint_follows w hex) hr⟩
+
+theorem integralRelabeledEdgePoints_card (v : List CarryColor)
+    (e : CarryColor ≃ CarryColor) (he : e .zero = .zero) :
+    (integralRelabeledEdgePoints v e).card =
+      (integralRelabeledEdgeWords v e).card := by
+  classical
+  unfold integralRelabeledEdgePoints
+  apply Finset.card_image_iff.mpr
+  intro w hw z hz h
+  obtain ⟨hmw, _, _, _, hrw⟩ :=
+    (mem_integralRelabeledEdgeWords_iff v w e he).mp hw
+  obtain ⟨hmz, _, _, _, hrz⟩ :=
+    (mem_integralRelabeledEdgeWords_iff v z e he).mp hz
+  have hm := hmw.trans hmz.symm
+  have hl : w.length = z.length := by
+    simpa [colorBinaryMask] using congrArg List.length hm
+  have hf := colorReturnPoint_follows z hrz
+  rw [← h] at hf
+  exact colored_return_word_unique w z _ hl (colorScale_eq_of_mask_eq w z hm)
+    (colorReturnPoint_follows w hrw) hf
+
+theorem integralRelabeledEdgePoints_card_zeroResidue (v : List CarryColor)
+    (e : CarryColor ≃ CarryColor) (he : e .zero = .zero)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralRelabeledEdgePoints v e).card =
+      if colorDenom v ∣ colorWeightSum v then
+        (edgeZeroResidueChoices v).card - 2 else 0 := by
+  rw [integralRelabeledEdgePoints_card v e he]
+  exact integralRelabeledEdgeWords_card_zeroResidue v e hs
+
+theorem integralRelabeledEdgePoints_disjoint (v : List CarryColor)
+    (e f : CarryColor ≃ CarryColor)
+    (he : e .zero = .zero) (hf : f .zero = .zero)
+    (hc : e CarryColor.omegaSq = f CarryColor.one ∨
+      e CarryColor.omegaSq = f CarryColor.omega) :
+    Disjoint (integralRelabeledEdgePoints v e)
+      (integralRelabeledEdgePoints v f) := by
+  classical
+  apply Finset.disjoint_left.mpr
+  intro x hx hy
+  obtain ⟨w, hmw, hgw, _, _, hw⟩ :=
+    (mem_integralRelabeledEdgePoints_iff v x e he).mp hx
+  obtain ⟨z, hmz, _, h1z, h2z, hz⟩ :=
+    (mem_integralRelabeledEdgePoints_iff v x f hf).mp hy
+  have hm := hmw.trans hmz.symm
+  have hl : w.length = z.length := by
+    simpa [colorBinaryMask] using congrArg List.length hm
+  have h : w = z :=
+    colored_return_word_unique w z x hl (colorScale_eq_of_mask_eq w z hm) hw hz
+  rw [h] at hgw
+  rcases hc with hc | hc
+  · exact hgw (hc.symm ▸ h1z)
+  · exact hgw (hc.symm ▸ h2z)
+
+#print axioms mem_integralRelabeledEdgePoints_iff
+#print axioms integralRelabeledEdgePoints_card
+#print axioms integralRelabeledEdgePoints_card_zeroResidue
+#print axioms integralRelabeledEdgePoints_disjoint
 
 end ColoredCarry
