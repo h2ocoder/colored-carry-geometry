@@ -57,3 +57,4 @@ import ColoredCarry.FaceCount
 import ColoredCarry.EisensteinComplex
 import ColoredCarry.HeightBound
 import ColoredCarry.Examples
+import ColoredCarry.LabelPermutations
