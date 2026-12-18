@@ -1,5 +1,31 @@
 # Research status and backlog
 
+### 18 December — positional order verified; real affine triangle coordinates candidates
+
+Actual [job 155194172486](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50312527723/job/155194172486) raw logs confirm exact checkout `510f9db2b153056dc57f0a35f5c45bf6d8635cae`, 1,226 successful build jobs, 2,139 declarations audited under ColoredCarry (including generated declarations), all within [propext, Classical.choice, Quot.sound]. Explicit prints for edgeMaskRank_strictMono and edgeMaskRank_injective list exactly those axioms. Both V at that exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled, no independent replay. Starting branch head de96ed5081b31311b317b6c32cf323bd81333869 differs from verified source only in STATUS and FORMALIZATION (two commits, no push workflow run at that head).
+
+New [candidate f2edb567a46fc3e02d79778f04fb949be1866aa6](https://github.com/h2ocoder/colored-carry-geometry/commit/f2edb567a46fc3e02d79778f04fb949be1866aa6) adds 47 Lean lines (no deletions) to Rational.lean, including the Real.Basic import. Exact [push job 155233048518](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50323736422/job/155233048518) in progress; raw logs returned 404 BlobNotFound. Both lemmas C pending actual build and audit, which must be checked before further Lean edits.
+
+```lean
+theorem carryTriangle_real_affine_iff (r x y a b g : ℝ) (hr : r ≠ 0) :
+    (a + b + g = 1 ∧ x = (a-g)*r ∧ y = (b-g)*r) ↔
+      a = (1 + 2*(x/r) - y/r)/3 ∧
+      b = (1 + 2*(y/r) - x/r)/3 ∧
+      g = (1 - x/r - y/r)/3
+
+theorem carryTriangle_real_nonneg_iff (r x y : ℝ) (hr : r ≠ 0) :
+    (∃ a b g : ℝ, a + b + g = 1 ∧ x = (a-g)*r ∧ y = (b-g)*r ∧
+      0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ g) ↔
+      0 ≤ 1 + 2*(x/r) - y/r ∧
+      0 ≤ 1 + 2*(y/r) - x/r ∧
+      0 ≤ 1 - x/r - y/r
+```
+
+Proof source: manuscript thm:triangle, eq:triangle, cor:count; invert normalized affine coordinates by div_eq_iff and linear arithmetic, then substitute the unique coefficients. Second theorem depends on first. In application r=H/D is nonzero by positive odd count (colorWeightSum_pos) and nonempty closing word (colorDenom_ne_zero). The condition r≠0 is indispensable: at r=0, x=y=0, every normalized triple solves the affine equations, not just (1/3,1/3,1/3). Negative r is permitted, so inequalities are expressed after normalization instead of multiplying by r. These are real affine coordinate statements, not a formal convexHull or topological interior/relative-interior theorem; connecting cast rational candidates to these criteria, proving convex hull membership and face classification, and the group-ring coefficient formula remain open formalization obligations. No new Collatz discovery.
+
+Fetched STATUS, Backlog, FORMALIZATION, root imports, Entropy, Rational, and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (triangle, affine realization and count reviewed, not full semantic audit). Screened EndpointDefect, InverseLift and OrderedSums for obvious line-leading admissions (none detected; not an exhaustive scan or semantic verification). Full corpus and analytic audit remain incomplete. Main and manuscript unchanged.
+
+
 ### 18 December — positional existence verified; strict rank order and uniqueness candidates
 
 Actual [job 155159682580](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50302466894/job/155159682580) raw logs confirm checkout `1a084f22ed0f415c9e658d0bb3d02091b0aa75f1`, 1,226 successful build jobs and 2,131 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Explicit prints for exists_edgeMask_true_at_rank and edgeMaskWeights_get_rank list those same axioms. Both are V at this exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled, so no separate replay. Starting head 5f6c5baabcbf1eb4d93b4255496f142f4d6e253c differs only in STATUS and FORMALIZATION (four commits, no push workflow run at that head).
