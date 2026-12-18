@@ -66,3 +66,6 @@ import ColoredCarry.CompanionRank
 import ColoredCarry.ParityTwoSided
 import ColoredCarry.E2Coding
 import ColoredCarry.LabelPermutationsE2
+import ColoredCarry.GrowthDistortion
+import ColoredCarry.CriticalScarcity
+import ColoredCarry.UniformLimit
