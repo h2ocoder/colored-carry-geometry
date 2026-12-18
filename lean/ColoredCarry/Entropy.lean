@@ -2144,4 +2144,68 @@ theorem integralFixedEdgePoints_card_zeroResidue (v : List CarryColor)
 #print axioms integralFixedEdgePoints_card
 #print axioms integralFixedEdgePoints_card_zeroResidue
 
+/-! Explicit ordered weights and Boolean subset sums for manuscript
+cor:count. The length premise prevents missing choices from being confused
+with a subset of the prescribed ordinal set. -/
+
+def edgeMaskWeights (j : ℕ) : List Bool → List ℤ
+  | [] => []
+  | false :: b => edgeMaskWeights (j+1) b
+  | true :: b => ((2 : ℤ)^j * (3 : ℤ)^colorMaskCount b) ::
+      edgeMaskWeights (j+1) b
+
+def edgeSelectedSum : List ℤ → List Bool → ℤ
+  | [], _ => 0
+  | _, [] => 0
+  | a :: as, q :: t => (if q then a else 0) + edgeSelectedSum as t
+
+theorem edgeMaskWeights_length (b : List Bool) (j : ℕ) :
+    (edgeMaskWeights j b).length = colorMaskCount b := by
+  induction b generalizing j with
+  | nil => rfl
+  | cons p b ih =>
+    cases p <;> simp [edgeMaskWeights, colorMaskCount, ih]
+
+theorem edgeSelectedSum_edgeMaskWeights (b t : List Bool) (j : ℕ)
+    (h : t.length = colorMaskCount b) :
+    edgeSelectedSum (edgeMaskWeights j b) t =
+      (2 : ℤ)^j * colorMass .one (colorEdgeWord b t) := by
+  induction b generalizing t j with
+  | nil => simp [edgeMaskWeights, edgeSelectedSum, colorEdgeWord, colorMass]
+  | cons p b ih =>
+    cases p with
+    | false =>
+      have ht : t.length = colorMaskCount b := by simpa [colorMaskCount] using h
+      simp [edgeMaskWeights, colorEdgeWord, colorMass, ih t (j+1) ht, pow_succ] <;> ring
+    | true =>
+      cases t with
+      | nil => simp [colorMaskCount] at h
+      | cons q t =>
+        have ht : t.length = colorMaskCount b := by simpa [colorMaskCount] using h
+        have hscale : colorScale (colorEdgeWord b t) = (3 : ℤ)^colorMaskCount b := by
+          rw [colorScale_eq, ← colorMaskCount_binary, colorEdgeWord_mask]
+        cases q <;>
+          simp [edgeMaskWeights, edgeSelectedSum, colorEdgeWord, colorMass,
+            hscale, ih t (j+1) ht, pow_succ] <;> ring
+
+theorem mem_edgeZeroResidueChoices_iff_weighted (v : List CarryColor)
+    (t : List Bool) :
+    t ∈ edgeZeroResidueChoices v ↔
+      t.length = colorMaskCount (colorBinaryMask v) ∧
+        colorDenom v ∣ edgeSelectedSum (edgeMaskWeights 0 (colorBinaryMask v)) t := by
+  rw [mem_edgeZeroResidueChoices_iff]
+  constructor
+  · rintro ⟨hl, hd⟩
+    have he := edgeSelectedSum_edgeMaskWeights (colorBinaryMask v) t 0 hl
+    simp at he
+    exact ⟨hl, by rw [he]; exact hd⟩
+  · rintro ⟨hl, hd⟩
+    have he := edgeSelectedSum_edgeMaskWeights (colorBinaryMask v) t 0 hl
+    simp at he
+    exact ⟨hl, by rw [he] at hd; exact hd⟩
+
+#print axioms edgeMaskWeights_length
+#print axioms edgeSelectedSum_edgeMaskWeights
+#print axioms mem_edgeZeroResidueChoices_iff_weighted
+
 end ColoredCarry

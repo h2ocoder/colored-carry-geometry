@@ -1,5 +1,20 @@
 # Formalization and proof-audit sprint
 
+### 17 December — fixed-edge point correspondence verified; ordered subset weights candidate
+
+Actual [job 154748338343](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50179498876/job/154748338343) raw logs on source commit [0c4e00ea96fc179b363a45ed5a8f77167aa5be98](https://github.com/h2ocoder/colored-carry-geometry/commit/0c4e00ea96fc179b363a45ed5a8f77167aa5be98) report 1,222 successful build jobs (including the repeat build before the audit), 2,046 declarations under ColoredCarry audited, all within [propext, Classical.choice, Quot.sound]. Explicit axiom prints at Entropy.lean:2143–2145 show the same allowlist for mem_integralFixedEdgePoints_iff, integralFixedEdgePoints_card and integralFixedEdgePoints_card_zeroResidue. **V at that exact source commit**; supersedes the C rows below. Increase of five includes auxiliaries, not five research theorems. Comparison to starting head 5da23a8fcfc906df9abc39608afa2bdd8f6651bf shows only two audit documents changed. No workflow runs for the documentation-only head.
+
+Three new candidates implement the ordered positive-position weight list and Boolean selection sum, a prerequisite for the explicit indexed subset count in manuscript cor:count. No verification claimed for these additions until exact source CI. The weights are generated in increasing binary-position order, skipping zero positions, using the suffix odd count as the exponent of 3. The earlier colorIndexedTerms_get_ordinal lemma gives the corresponding per-position exponent; the formal ordinal-index bijection and full finite-subset cardinality remain separate. Signed D is retained; conversion to modulus |D| is another explicit bridge. The length condition is necessary for a correspondence to subsets of the prescribed ordinal set (extra choices would otherwise be ignored). Main and manuscript untouched, discovery paused.
+
+Root imports, backlog, status, inventory, Entropy and manuscript cor:count revisited. Nine further imported modules (TraceRatio, MergedEndpoint, EvenCharge, DropSum, DualSum, QuarterShift, OrderedSums, EndpointDefect, InverseLift) fetched and screened for obvious source admissions; none detected by this limited scan. This is not a full semantic corpus audit. Local Lean/lake absent; direct GitHub DNS failed. No independent local kernel replay or manuscript recompilation. Other-edge transport, real convex geometry, analytic bridges and complete corpus audit remain open.
+
+| Exact statement (namespace ColoredCarry) | Proof source / dependencies | Status |
+|---|---|---|
+| `(edgeMaskWeights j b).length = colorMaskCount b` | mask induction, length recursion | C: edgeMaskWeights_length |
+| `t.length = colorMaskCount b → edgeSelectedSum (edgeMaskWeights j b) t = (2:ℤ)^j * colorMass .one (colorEdgeWord b t)` | mask/choice induction, colorScale_eq, colorMaskCount_binary, colorEdgeWord_mask, ring arithmetic | C: edgeSelectedSum_edgeMaskWeights |
+| `t ∈ edgeZeroResidueChoices v ↔ t.length = colorMaskCount (colorBinaryMask v) ∧ colorDenom v ∣ edgeSelectedSum (edgeMaskWeights 0 (colorBinaryMask v)) t` | preceding mass equality, mem_edgeZeroResidueChoices_iff | C: mem_edgeZeroResidueChoices_iff_weighted |
+
+
 ### 17 December — endpoint subtraction verified; fixed-edge point correspondence candidate
 
 Candidate source [`0c4e00ea96fc179b363a45ed5a8f77167aa5be98`](https://github.com/h2ocoder/colored-carry-geometry/commit/0c4e00ea96fc179b363a45ed5a8f77167aa5be98), exact push [CI job 154748338343](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50179498876/job/154748338343): queued at lookup; raw logs returned 404 BlobNotFound. All three remain C. Compare to prior head confirms 55 appended Entropy lines and audit-document additions only; no deletions. Check exact job before further Lean edits.
