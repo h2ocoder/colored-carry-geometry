@@ -327,6 +327,12 @@ RationalTransport`; `HeightBound ← Contraction`; `Examples ← EisensteinCompl
 `PeriodicTail ← Precision`; `WeylOrbits ← Weyl`; `Lifts ← EdgeCount, FaceCount, Weyl`. The root file `lean/ColoredCarry.lean` imports every module, and
 `Audit.lean` walks all of them.
 
+The dependencies of all 89 environments, as recorded by the auditors, with the external theorems
+each one reaches directly or through its dependencies, are tabulated in
+[`audit/dependency-graph.md`](audit/dependency-graph.md) (35 of the 92 rows reach an external
+theorem; the most-used internal results are `eq:gapcarry`, `cor:uniform`, `eq:pair`, `lem:cert`,
+`thm:ranked`).
+
 The analytic results of the later sections do not depend on any of the above beyond `eq:pair`
 and the parity coding; their dependency chains end in the external inputs of §6. The chain for
 the abstract's bound is: `cor:mixedlate` ← `thm:mixedseeds` ← `lem:mixedmass` ←
