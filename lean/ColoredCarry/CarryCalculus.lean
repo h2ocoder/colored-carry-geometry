@@ -57,9 +57,10 @@ Contents (manuscript lines are recorded in each docstring).
     `rot_eq_of_carry_eq`: the agreement-run divisibility used in the
     near-mechanical and anchored denominator theorems.
 
-Limits.  Nothing here is probabilistic or asymptotic.  Not formalized: the
-product budget `eq:cancelbudget` and the counting assertion of
-`thm:cancelpack`; the graph case analysis of `thm:two_branch` (only its two
+Limits.  Nothing here is probabilistic or asymptotic.  The product budget
+`eq:cancelbudget` and the counting assertion of `thm:cancelpack` are in
+`CancelBudget.lean`.  Not formalized: the graph case analysis of
+`thm:two_branch` (only its two
 arithmetic tests are proved) and its tensor-rank assertion; the certificate
 and the excursion argument of `thm:interlace`; the reduction of balanced
 words to mechanical words (manuscript lines 3676–3683); the size bounds
