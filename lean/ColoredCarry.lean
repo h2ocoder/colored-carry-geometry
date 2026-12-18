@@ -47,3 +47,4 @@ import ColoredCarry.OrderedSums
 import ColoredCarry.EndpointDefect
 import ColoredCarry.InverseLift
 import ColoredCarry.EdgeCount
+import ColoredCarry.CriticalDimension
