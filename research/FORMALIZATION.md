@@ -1,5 +1,26 @@
 # Formalization and proof-audit sprint
 
+### 18 December — complementary weight identities verified; zero-residue complement candidates
+
+Actual [job 154969837607](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50246047287/job/154969837607) logs confirm checkout `a89bc749ffee7cce6e79eafa643b1a28cef7086a`, 1,222 successful build jobs, and 2,100 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit prints: edgeMaskWeights_sum [propext, Quot.sound]; edgeSelectedSum_complement [all three permitted axioms]. These two statements below are V at that exact commit, superseding their pending status. Nanoda replay skipped; this is not an independent replay or full semantic audit. Starting head `b436feba4290f0b0076f2dab318f14ad02cee0f9` is a documentation-only child with no push run found.
+
+Candidate finite consequences of manuscript cor:count:
+
+```lean
+theorem edgeSelectedSum_complement_dvd_iff (a : List ℤ) (t : List Bool)
+    (d : ℤ) (h : t.length = a.length) (hd : d ∣ a.sum) :
+    d ∣ edgeSelectedSum a (t.map fun q => !q) ↔
+      d ∣ edgeSelectedSum a t
+theorem mem_edgeZeroResidueChoices_complement_iff (v : List CarryColor)
+    (t : List Bool) (hd : |colorDenom v| ∣ colorWeightSum v) :
+    (t.map fun q => !q) ∈ edgeZeroResidueChoices v ↔
+      t ∈ edgeZeroResidueChoices v
+```
+
+Status C pending exact source CI. First proof uses edgeSelectedSum_complement, subtraction and dvd_sub; second uses edgeMaskWeights_sum at zero, edgeMaskWeights_length, mem_edgeZeroResidueChoices_iff_abs_weighted and List.length_map. The total-divisibility premise is essential (d=2, a=[1], t=[false]: selected sum 0, complement 1). Length premise retained in generic lemma and derived from membership in the specialization. No claim of indexed subset bijection, geometric face correspondence, or new discovery. Existing cardinality theorem and positive odd-count hypothesis unchanged.
+
+Re-read STATUS, Backlog, FORMALIZATION, manuscript cor:count and root imports, Entropy. Screened Transition, ResonantClosure, PrefixGap, TraceRatio, RotationGap, OrbitFingerprint, MergedEndpoint, RuleQueries for obvious source admission tokens outside comments; none detected in this limited scan, not a semantic proof audit. Full manuscript/corpus audit, analytic formalization, ordinal-index bijection and real geometry remain incomplete. Main and manuscript unchanged; discovery paused.
+
 ### 18 December — signed modulus repair verified; complementary weight identities candidate
 
 Candidate source [a89bc749ffee7cce6e79eafa643b1a28cef7086a](https://github.com/h2ocoder/colored-carry-geometry/commit/a89bc749ffee7cce6e79eafa643b1a28cef7086a), exact push [job 154969837607](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50246047287/job/154969837607): in progress, raw logs returned 404 BlobNotFound. Comparison against the verified repair shows 34 appended Lean lines, 20 additions in each audit document, zero deletions. Both new declarations remain C; recheck the exact source job before further Lean edits. Latest verified source remains 349278b22ee0657ef1ab126b51304f66498b3d8e (2,096 audited declarations).

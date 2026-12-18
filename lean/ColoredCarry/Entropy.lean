@@ -2558,4 +2558,48 @@ theorem edgeSelectedSum_complement (a : List ℤ) (t : List Bool)
 #print axioms edgeMaskWeights_sum
 #print axioms edgeSelectedSum_complement
 
+/-! Complementation preserves the zero-residue condition when the total
+weight is divisible by the modulus. The total-divisibility premise is
+essential, not a conclusion of this equivalence. -/
+theorem edgeSelectedSum_complement_dvd_iff (a : List ℤ) (t : List Bool)
+    (d : ℤ) (h : t.length = a.length) (hd : d ∣ a.sum) :
+    d ∣ edgeSelectedSum a (t.map fun q => !q) ↔
+      d ∣ edgeSelectedSum a t := by
+  have he := edgeSelectedSum_complement a t h
+  constructor
+  · intro ht
+    have hc : edgeSelectedSum a t =
+        a.sum - edgeSelectedSum a (t.map fun q => !q) := by omega
+    rw [hc]
+    exact dvd_sub hd ht
+  · intro ht
+    have hc : edgeSelectedSum a (t.map fun q => !q) =
+        a.sum - edgeSelectedSum a t := by omega
+    rw [hc]
+    exact dvd_sub hd ht
+
+theorem mem_edgeZeroResidueChoices_complement_iff (v : List CarryColor)
+    (t : List Bool) (hd : |colorDenom v| ∣ colorWeightSum v) :
+    (t.map fun q => !q) ∈ edgeZeroResidueChoices v ↔
+      t ∈ edgeZeroResidueChoices v := by
+  have hs : (edgeMaskWeights 0 (colorBinaryMask v)).sum =
+      colorWeightSum v := by
+    simpa using edgeMaskWeights_sum v 0
+  have hsum : |colorDenom v| ∣ (edgeMaskWeights 0 (colorBinaryMask v)).sum := by
+    rw [hs]
+    exact hd
+  simp only [mem_edgeZeroResidueChoices_iff_abs_weighted, List.length_map]
+  constructor
+  · rintro ⟨hl, hm⟩
+    have hlen : t.length = (edgeMaskWeights 0 (colorBinaryMask v)).length :=
+      hl.trans (edgeMaskWeights_length (colorBinaryMask v) 0).symm
+    exact ⟨hl, (edgeSelectedSum_complement_dvd_iff _ t _ hlen hsum).mp hm⟩
+  · rintro ⟨hl, hm⟩
+    have hlen : t.length = (edgeMaskWeights 0 (colorBinaryMask v)).length :=
+      hl.trans (edgeMaskWeights_length (colorBinaryMask v) 0).symm
+    exact ⟨hl, (edgeSelectedSum_complement_dvd_iff _ t _ hlen hsum).mpr hm⟩
+
+#print axioms edgeSelectedSum_complement_dvd_iff
+#print axioms mem_edgeZeroResidueChoices_complement_iff
+
 end ColoredCarry
