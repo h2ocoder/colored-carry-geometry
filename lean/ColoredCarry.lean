@@ -48,3 +48,5 @@ import ColoredCarry.EndpointDefect
 import ColoredCarry.InverseLift
 import ColoredCarry.EdgeCount
 import ColoredCarry.CriticalDimension
+import ColoredCarry.RationalTransport
+import ColoredCarry.CriticalRational
