@@ -1,5 +1,41 @@
 # Research status and backlog
 
+### 18 December — indexed sums verified; filtered ordinal residue count candidates
+
+Actual [job 155061903527](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50273618490/job/155061903527) raw logs confirm checkout `d69a09d424cb22367b5df3eeb87f0d9cb74867f8`, 1,226 successful build jobs and 2,114 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The explicit prints for edgeSelectedSum_ofFn, edgeSelectedSum_ordinal_ofFn and edgeSelectedSum_ordinal all list only these axioms; V at that exact source, superseding the pending entry below. Lint skipped after lake check-lint failed; nanoda disabled (no independent replay). Starting head c8184b4bcdea412525a3ce5d1bb4f9c69b3dbb8f is a documentation-only child with no push workflow run; compare confirms no Lean or manuscript differences.
+
+Next candidates (Entropy.lean, manuscript cor:count; all C until exact push CI):
+
+```lean
+/-! Filter the ordinal subsets by the manuscript's zero-residue condition.
+The index length is the actual weight-list length, already proved equal
+to the odd count by edgeMaskWeights_length. -/
+
+noncomputable def edgeOrdinalZeroResidueSubsets (v : List CarryColor) :
+    Finset (Finset (Fin (edgeMaskWeights 0 (colorBinaryMask v)).length)) [proof omitted]
+
+theorem mem_edgeOrdinalZeroResidueSubsets_iff (v : List CarryColor)
+    (S : Finset (Fin (edgeMaskWeights 0 (colorBinaryMask v)).length)) :
+    S ∈ edgeOrdinalZeroResidueSubsets v ↔
+      edgeOrdinalChoices S ∈ edgeZeroResidueChoices v [proof omitted]
+
+theorem edgeOrdinalZeroResidueSubsets_image (v : List CarryColor) :
+    (edgeOrdinalZeroResidueSubsets v).image (fun S => edgeOrdinalChoices S) =
+      edgeZeroResidueChoices v [proof omitted]
+
+theorem edgeOrdinalZeroResidueSubsets_card (v : List CarryColor) :
+    (edgeZeroResidueChoices v).card = (edgeOrdinalZeroResidueSubsets v).card [proof omitted]
+
+theorem integralThreeEdgePoints_card_ordinal (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralThreeEdgePoints v).card =
+      if |colorDenom v| ∣ colorWeightSum v then
+        3 * ((edgeOrdinalZeroResidueSubsets v).card - 2) else 0 [proof omitted]
+```
+
+Dependencies: edgeMaskWeights_length, edgeSelectedSum_ordinal, mem_edgeZeroResidueChoices_iff_abs_weighted, exists_edgeOrdinalChoices_iff, edgeOrdinalChoices_injective, Finset.mem_image and Finset.card_image_iff; final count uses integralThreeEdgePoints_card_abs. The filter counts subsets of indices, not subsets of distinct weight values; the weight-list length equals the odd count. No positivity assumption for the filter or bijection; positive odd count retained for the endpoint subtraction/count theorem. Without it, the empty and full subsets coincide when s=0, so subtracting two distinct endpoints is not justified. Counts are arithmetic returning points of a fixed marked itinerary, not primitive cycles; real open-face correspondence, explicit manuscript weight indexing and group-ring coefficients remain separate obligations. Re-read STATUS, Backlog, FORMALIZATION, manuscript triangle/cor:count, root imports, Entropy and screened Symbolic, IntegralComplement, CompanionBound, ParityCoding, DenominatorClock, GlobalClock, TotientBound for obvious admissions outside comments (none detected; not semantic audit). Full corpus and analytic audit incomplete. Main and manuscript unchanged; discovery paused.
+
+
 ### 18 December — ordinal encoding verified; indexed weighted sum candidates
 
 Candidate source [d69a09d424cb22367b5df3eeb87f0d9cb74867f8](https://github.com/h2ocoder/colored-carry-geometry/commit/d69a09d424cb22367b5df3eeb87f0d9cb74867f8), exact push [job 155061903527](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50273618490/job/155061903527): in progress when checked; raw logs returned 404 BlobNotFound. All three weighted sum declarations remain C. Check this exact job before further Lean edits; latest V source is 480e5d01fd384a82a838b98fc198cae3e2fb6d29 (2,111 audited declarations).

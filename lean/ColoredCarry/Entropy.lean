@@ -2680,4 +2680,63 @@ theorem edgeSelectedSum_ordinal (a : List ℤ)
 #print axioms edgeSelectedSum_ordinal_ofFn
 #print axioms edgeSelectedSum_ordinal
 
+/-! Filter the ordinal subsets by the manuscript's zero-residue condition.
+The index length is the actual weight-list length, already proved equal
+to the odd count by edgeMaskWeights_length. -/
+
+noncomputable def edgeOrdinalZeroResidueSubsets (v : List CarryColor) :
+    Finset (Finset (Fin (edgeMaskWeights 0 (colorBinaryMask v)).length)) := by
+  classical
+  exact Finset.univ.filter (fun S =>
+    |colorDenom v| ∣ S.sum (edgeMaskWeights 0 (colorBinaryMask v)).get)
+
+theorem mem_edgeOrdinalZeroResidueSubsets_iff (v : List CarryColor)
+    (S : Finset (Fin (edgeMaskWeights 0 (colorBinaryMask v)).length)) :
+    S ∈ edgeOrdinalZeroResidueSubsets v ↔
+      edgeOrdinalChoices S ∈ edgeZeroResidueChoices v := by
+  classical
+  have hl : (edgeOrdinalChoices S).length = colorMaskCount (colorBinaryMask v) := by
+    rw [edgeOrdinalChoices, List.length_ofFn, edgeMaskWeights_length]
+  rw [mem_edgeZeroResidueChoices_iff_abs_weighted, edgeSelectedSum_ordinal]
+  simp only [edgeOrdinalZeroResidueSubsets, Finset.mem_filter,
+    Finset.mem_univ, true_and, hl]
+
+theorem edgeOrdinalZeroResidueSubsets_image (v : List CarryColor) :
+    (edgeOrdinalZeroResidueSubsets v).image (fun S => edgeOrdinalChoices S) =
+      edgeZeroResidueChoices v := by
+  classical
+  ext t
+  rw [Finset.mem_image]
+  constructor
+  · rintro ⟨S, hS, rfl⟩
+    exact (mem_edgeOrdinalZeroResidueSubsets_iff v S).mp hS
+  · intro ht
+    have hl := ((mem_edgeZeroResidueChoices_iff_abs_weighted v t).mp ht).1
+    have hlen : t.length = (edgeMaskWeights 0 (colorBinaryMask v)).length :=
+      hl.trans (edgeMaskWeights_length (colorBinaryMask v) 0).symm
+    obtain ⟨S, hS⟩ := (exists_edgeOrdinalChoices_iff _ t).mpr hlen
+    refine ⟨S, (mem_edgeOrdinalZeroResidueSubsets_iff v S).mpr ?_, hS⟩
+    rw [hS]
+    exact ht
+
+theorem edgeOrdinalZeroResidueSubsets_card (v : List CarryColor) :
+    (edgeZeroResidueChoices v).card = (edgeOrdinalZeroResidueSubsets v).card := by
+  classical
+  rw [← edgeOrdinalZeroResidueSubsets_image v]
+  apply Finset.card_image_iff.mpr
+  intro S hS T hT h
+  exact edgeOrdinalChoices_injective _ h
+
+theorem integralThreeEdgePoints_card_ordinal (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralThreeEdgePoints v).card =
+      if |colorDenom v| ∣ colorWeightSum v then
+        3 * ((edgeOrdinalZeroResidueSubsets v).card - 2) else 0 := by
+  rw [integralThreeEdgePoints_card_abs v hs, edgeOrdinalZeroResidueSubsets_card]
+
+#print axioms mem_edgeOrdinalZeroResidueSubsets_iff
+#print axioms edgeOrdinalZeroResidueSubsets_image
+#print axioms edgeOrdinalZeroResidueSubsets_card
+#print axioms integralThreeEdgePoints_card_ordinal
+
 end ColoredCarry
