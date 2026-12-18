@@ -401,4 +401,62 @@ theorem coloredRationalCandidate_mem_real_convexHull (w : List CarryColor)
 #print axioms carryTriangle_mem_convexHull
 #print axioms coloredRationalCandidate_mem_real_convexHull
 
+
+/-- Conversely, the convex hull contains only normalized nonnegative
+affine combinations of the manuscript vertices. The signed scale need
+not be nonzero for this equivalence. -/
+theorem carryTriangle_mem_convexHull_iff (r x y : ℝ) :
+    (x,y) ∈ convexHull ℝ ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ)) ↔
+    ∃ a b g : ℝ, a+b+g = 1 ∧ x = (a-g)*r ∧ y = (b-g)*r ∧
+      0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ g := by
+  let T : Set (ℝ × ℝ) := {p | ∃ a b g : ℝ,
+    a+b+g = 1 ∧ p.1 = (a-g)*r ∧ p.2 = (b-g)*r ∧
+    0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ g}
+  have hsub : ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ)) ⊆ T := by
+    intro p hp
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp
+    rcases hp with hp | hp | hp
+    · subst p
+      exact ⟨1,0,0,by norm_num,by simp,by simp,by norm_num,by norm_num,by norm_num⟩
+    · subst p
+      exact ⟨0,1,0,by norm_num,by simp,by simp,by norm_num,by norm_num,by norm_num⟩
+    · subst p
+      exact ⟨0,0,1,by norm_num,by simp,by simp,by norm_num,by norm_num,by norm_num⟩
+  have hconv : Convex ℝ T := by
+    intro p hp q hq u v hu hv huv
+    obtain ⟨a,b,g,ht,hx,hy,ha,hb,hg⟩ := hp
+    obtain ⟨d,e,f,ht',hx',hy',hd,he,hf⟩ := hq
+    refine ⟨u*a+v*d,u*b+v*e,u*g+v*f,?_,?_,?_,?_,?_,?_⟩
+    · calc
+        u*a+v*d+(u*b+v*e)+(u*g+v*f) =
+            u*(a+b+g)+v*(d+e+f) := by ring
+        _ = 1 := by simpa [ht, ht'] using huv
+    · change u*p.1+v*q.1 = (u*a+v*d-(u*g+v*f))*r
+      rw [hx,hx']
+      ring
+    · change u*p.2+v*q.2 = (u*b+v*e-(u*g+v*f))*r
+      rw [hy,hy']
+      ring
+    · exact add_nonneg (mul_nonneg hu ha) (mul_nonneg hv hd)
+    · exact add_nonneg (mul_nonneg hu hb) (mul_nonneg hv he)
+    · exact add_nonneg (mul_nonneg hu hg) (mul_nonneg hv hf)
+  constructor
+  · intro h
+    exact convexHull_min hsub hconv h
+  · rintro ⟨a,b,g,ht,hx,hy,ha,hb,hg⟩
+    exact carryTriangle_mem_convexHull r x y a b g ht hx hy ha hb hg
+
+/-- Exact closed half-plane characterization of the real carry triangle.
+Division by the signed scale requires nondegeneracy. -/
+theorem carryTriangle_mem_convexHull_halfplanes_iff (r x y : ℝ) (hr : r ≠ 0) :
+    (x,y) ∈ convexHull ℝ ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ)) ↔
+    0 ≤ 1 + 2*(x/r) - y/r ∧
+    0 ≤ 1 + 2*(y/r) - x/r ∧
+    0 ≤ 1 - x/r - y/r :=
+  (carryTriangle_mem_convexHull_iff r x y).trans
+    (carryTriangle_real_nonneg_iff r x y hr)
+
+#print axioms carryTriangle_mem_convexHull_iff
+#print axioms carryTriangle_mem_convexHull_halfplanes_iff
+
 end ColoredCarry
