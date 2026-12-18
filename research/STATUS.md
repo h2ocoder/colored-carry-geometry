@@ -1,5 +1,33 @@
 # Research status and backlog
 
+### 18 December — strict real positivity verified; real barycentric transport candidates
+
+Actual [job 155270790075](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50334549284/job/155270790075) logs confirm checkout `fe395b7f7b1f25cb0186c9607c12c3261bca5a00`, 1,233 successful build jobs and 2,143 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both `carryTriangle_real_pos_iff` and `colorBarycentric_real_pos_iff` explicitly print those axioms; V at that exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled (no independent replay). Starting head `fdb04d18d2fce4a52b540f9a3f937666155fad10` differs from the verified source only in STATUS and FORMALIZATION.
+
+New [candidate c3d087eb6a31ed5e9c684638e95187cfaa4fc5af](https://github.com/h2ocoder/colored-carry-geometry/commit/c3d087eb6a31ed5e9c684638e95187cfaa4fc5af) adds 36 Lean lines without deletions to Rational.lean. Exact [push job 155311786331](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50346335859/job/155311786331) was in progress. Raw job log unavailable: NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version="1.0" encoding="utf-8"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.
+Re Both declarations C until exact build and audit evidence; check this commit before further Lean edits.
+
+```lean
+theorem coloredRationalCandidate_real_barycentric (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (colorBarycentric .one w : ℝ) + (colorBarycentric .omega w : ℝ) +
+      (colorBarycentric .omegaSq w : ℝ) = 1 ∧
+    ((coloredRationalCandidate w).1 : ℝ) =
+      ((colorBarycentric .one w : ℝ) - (colorBarycentric .omegaSq w : ℝ)) *
+        ((colorWeightSum w : ℝ) / (colorDenom w : ℝ)) ∧
+    ((coloredRationalCandidate w).2 : ℝ) =
+      ((colorBarycentric .omega w : ℝ) - (colorBarycentric .omegaSq w : ℝ)) *
+        ((colorWeightSum w : ℝ) / (colorDenom w : ℝ))
+
+theorem colorTriangle_real_scale_ne_zero (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (colorWeightSum w : ℝ) / (colorDenom w : ℝ) ≠ 0
+```
+
+Proof source manuscript thm:triangle, rational barycentric proof. First uses coloredRationalCandidate_barycentric, colorBarycentric_total, and exact_mod_cast; second uses colorWeightSum_pos and colorDenom_ne_zero, deriving w ≠ [] from positive odd count. Neither assumes D positive. The all-even nonempty word gives H=0 and degenerate scale; hence the second lemma cannot be extended to all nonempty words. These statements transport the actual candidate coordinates, not convexHull membership or topological interior. Remaining: real convex hull, relative-interior/open-edge classification, group-ring coefficient count, analytic claims and full semantic corpus audit. No new discovery.
+
+Fetched STATUS, Backlog, FORMALIZATION, manuscript, root imports, Rational, Entropy, Symbolic and Parity; inspected triangle proof and relevant rational lemmas. No obvious line-leading sorry/admit/axiom in the three screened modules (not a semantic audit). Full documents are large; this checkpoint is focused, not an exhaustive reread. Core.lean lookup failed (404); no reliance on that path. Manuscript, main, critical dimension and complementary product unchanged. Local replay not performed.
+
 ### 18 December — real affine coordinates verified; strict positivity and cast support candidates
 
 Actual [job 155233048518](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50323736422/job/155233048518) logs confirm exact checkout `f2edb567a46fc3e02d79778f04fb949be1866aa6`, 1,233 successful build jobs and 2,141 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_real_affine_iff and carryTriangle_real_nonneg_iff explicitly print those axioms; V at that exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled, no independent replay. Starting branch head a01b47fa2916655871fed8da23d359d68e42fe67 differs from the verified source only in STATUS and FORMALIZATION (two commits).
