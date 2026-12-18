@@ -4,6 +4,8 @@
 
 Actual [job 155095471464](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50283510139/job/155095471464) raw logs confirm checkout `17786c74a4a05468ac8da0c589ca472833d82ccc`, 1,226 successful build jobs and 2,122 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Explicit prints for mem_edgeOrdinalZeroResidueSubsets_iff, edgeOrdinalZeroResidueSubsets_image, edgeOrdinalZeroResidueSubsets_card and integralThreeEdgePoints_card_ordinal all list exactly these three axioms. All four are V at this exact source; +8 includes generated auxiliaries. This supersedes the pending entry below. Lint skipped after lake check-lint failed; nanoda disabled, no independent replay. Starting branch head 70e91f73e2fd7021bde923d9f64276aac2bbfebc differs only in STATUS and FORMALIZATION, with no push run.
 
+Candidate source [b01bf64eb273ed838e5ebdf1e03a9e281a85540e](https://github.com/h2ocoder/colored-carry-geometry/commit/b01bf64eb273ed838e5ebdf1e03a9e281a85540e), exact push [job 155125209912](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50292292972/job/155125209912): queued when checked; actual raw log retrieval returned 404 BlobNotFound. All three candidate lemmas remain C; recheck this exact job before further Lean edits. Compare confirms 58 added Lean lines, zero deletions, plus documentation only.
+
 Next candidates in Entropy.lean (manuscript eq:weights, thm:triangle and cor:count; C until exact push CI):
 
 ```lean
