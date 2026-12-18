@@ -77,3 +77,5 @@ import ColoredCarry.ExclusivePrimes
 import ColoredCarry.SparseCarry
 import ColoredCarry.CarryCalculus
 import ColoredCarry.PairedMass
+import ColoredCarry.NarrowShell
+import ColoredCarry.FactorCharge
