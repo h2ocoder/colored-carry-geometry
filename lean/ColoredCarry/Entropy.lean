@@ -2483,4 +2483,40 @@ theorem mem_integralThreeEdgePoints_iff (v : List CarryColor) (x : Point) :
 
 #print axioms mem_integralThreeEdgePoints_iff
 
+/-! The manuscript uses the nonnegative modulus M = |D| rather than
+the signed closing denominator D. Divisibility is unchanged even for
+the negative-denominator itineraries. No indexed subset or real geometry
+claim is made in this bridge. -/
+
+theorem colorDenom_abs_dvd_iff (v : List CarryColor) (a : ℤ) :
+    |colorDenom v| ∣ a ↔ colorDenom v ∣ a := by
+  by_cases h : 0 ≤ colorDenom v
+  · rw [abs_of_nonneg h]
+  · rw [abs_of_neg (lt_of_not_ge h)]
+    constructor
+    · rintro ⟨k, hk⟩
+      exact ⟨-k, by rw [hk]; ring⟩
+    · rintro ⟨k, hk⟩
+      exact ⟨-k, by rw [hk]; ring⟩
+
+theorem mem_edgeZeroResidueChoices_iff_abs_weighted
+    (v : List CarryColor) (t : List Bool) :
+    t ∈ edgeZeroResidueChoices v ↔
+      t.length = colorMaskCount (colorBinaryMask v) ∧
+        |colorDenom v| ∣ edgeSelectedSum (edgeMaskWeights 0 (colorBinaryMask v)) t := by
+  rw [colorDenom_abs_dvd_iff]
+  exact mem_edgeZeroResidueChoices_iff_weighted v t
+
+theorem integralThreeEdgePoints_card_abs (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralThreeEdgePoints v).card =
+      if |colorDenom v| ∣ colorWeightSum v then
+        3 * ((edgeZeroResidueChoices v).card - 2) else 0 := by
+  rw [colorDenom_abs_dvd_iff]
+  exact integralThreeEdgePoints_card v hs
+
+#print axioms colorDenom_abs_dvd_iff
+#print axioms mem_edgeZeroResidueChoices_iff_abs_weighted
+#print axioms integralThreeEdgePoints_card_abs
+
 end ColoredCarry

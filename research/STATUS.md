@@ -1,5 +1,28 @@
 # Research status and backlog
 
+### 17 December — exhaustive arithmetic support verified; signed modulus bridge candidate
+
+Actual [job 154904339841](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50225940949/job/154904339841) logs confirm checkout `ce55663d5d68f0d7b8e527cfc359796f35328dae`, 1,222 successful build jobs, 2,093 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit axiom print for `mem_integralThreeEdgePoints_iff` lists precisely those three. Status V at that exact commit; supersedes the C entries below. Starting head `247ca9cc491f4325d0df7b13df3741d4b9c97e3c` is its direct child and changes only the two audit documents; no push run was found for that head. Lint skipped after check-lint failed; nanoda disabled; no local replay.
+
+New candidate bridge to manuscript cor:count, M = |D|:
+```lean
+theorem colorDenom_abs_dvd_iff (v : List CarryColor) (a : ℤ) :
+    |colorDenom v| ∣ a ↔ colorDenom v ∣ a
+theorem mem_edgeZeroResidueChoices_iff_abs_weighted
+    (v : List CarryColor) (t : List Bool) :
+    t ∈ edgeZeroResidueChoices v ↔
+      t.length = colorMaskCount (colorBinaryMask v) ∧
+        |colorDenom v| ∣ edgeSelectedSum (edgeMaskWeights 0 (colorBinaryMask v)) t
+theorem integralThreeEdgePoints_card_abs (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralThreeEdgePoints v).card =
+      if |colorDenom v| ∣ colorWeightSum v then
+        3 * ((edgeZeroResidueChoices v).card - 2) else 0
+```
+Status C until exact source CI. First proof splits on sign and negates the divisibility witness; latter two use previously verified weighted membership and three-edge cardinality. No positivity assumption on D, no new axioms. D=0 is allowed for the divisibility equivalence only; nonempty mask with positive odd count excludes the degenerate denominator in the counting interpretation by colorDenom_ne_zero. The original positive odd-count premise is unchanged. Divisibility by |D| is the zero residue condition for positive M, but this is not yet an ordinal-index subset bijection or a real open-face equivalence. Empty choice words cannot justify a subtraction-of-two formula without nondegeneracy.
+
+Re-read status, backlog, inventory, root imports, Entropy, manuscript cor:count. Screened DenominatorClock, TotientBound, CompanionBound, Sparsity, Precision, Contraction, Period, Valley for obvious admissions; two comment-only mentions, no apparent source admissions in this limited scan. Full semantic corpus audit and analytic/real geometric claims remain incomplete. Local Lean/lake absent; git DNS failed. Main and manuscript untouched; discovery paused.
+
 Candidate source [ce55663d5d68f0d7b8e527cfc359796f35328dae](https://github.com/h2ocoder/colored-carry-geometry/commit/ce55663d5d68f0d7b8e527cfc359796f35328dae), exact push [job 154904339841](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50225940949/job/154904339841): in progress, raw logs returned 404 BlobNotFound. Membership theorem remains C. Comparison to starting head confirms 45 appended Entropy lines and documentation additions only, zero deletions. Check this job before further Lean edits. Latest V source c27429c60897a25d67692f12df86642e57366abc (2,092 audited declarations).
 
 ### 17 December — concrete three-edge union verified; exhaustive support candidate
