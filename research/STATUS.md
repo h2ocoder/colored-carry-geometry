@@ -1,5 +1,26 @@
 # Research status and backlog
 
+### 18 December — positional existence verified; strict rank order and uniqueness candidates
+
+Actual [job 155159682580](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50302466894/job/155159682580) raw logs confirm checkout `1a084f22ed0f415c9e658d0bb3d02091b0aa75f1`, 1,226 successful build jobs and 2,131 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Explicit prints for exists_edgeMask_true_at_rank and edgeMaskWeights_get_rank list those same axioms. Both are V at this exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled, so no separate replay. Starting head 5f6c5baabcbf1eb4d93b4255496f142f4d6e253c differs only in STATUS and FORMALIZATION (four commits, no push workflow run at that head).
+
+Candidate source [510f9db2b153056dc57f0a35f5c45bf6d8635cae](https://github.com/h2ocoder/colored-carry-geometry/commit/510f9db2b153056dc57f0a35f5c45bf6d8635cae) adds 44 Lean lines in Entropy.lean, no deletions. Exact push [run 50312527723, job 155194172486](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50312527723/job/155194172486) is in progress; raw logs returned 404 BlobNotFound. Both lemmas C until actual build and audit; check exact job before further Lean edits.
+
+```lean
+theorem edgeMaskRank_strictMono (b : List Bool) (i k : ℕ)
+    (hi : b[i]? = some true) (hk : b[k]? = some true) (hik : i < k) :
+    colorMaskCount (b.take i) < colorMaskCount (b.take k)
+theorem edgeMaskRank_injective (b : List Bool) (i k : ℕ)
+    (hi : b[i]? = some true) (hk : b[k]? = some true)
+    (he : colorMaskCount (b.take i) = colorMaskCount (b.take k)) :
+    i = k
+```
+
+Proof source: induction on b, case split on i and k, colorMaskCount recursion and natural arithmetic; injectivity follows by strict rank order in both directions. With the verified rank existence and forward weight formula, these candidates supply the unique ordered positions in manuscript eq:weights. This is a theorem on positions, not an assertion about numerical weight injectivity. True-position restrictions matter: e.g. b=[false,true] has equal prefix counts at positions 0 and 1, despite 0<1. No extra positive odd-count assumption is needed for the ordering identities; s>0 remains necessary in the manuscript edge count for distinct endpoint subtraction. Real convex face geometry and group-ring coefficient formula remain paper-only. No claim of a primitive-cycle count or exclusion of general Collatz cycles.
+
+Fetched STATUS, Backlog, FORMALIZATION, root imports, Entropy, manuscript (triangle, cor:count and weights excerpts; not full semantic audit); screened Overlap, Shear, PrimeCuts, CarryFrequency, WindowDivisors, MixedDigits, ShellCrossing for obvious admission tokens outside comments (none detected; not kernel or semantic verification). Local lean/lake unavailable. Full corpus and analytic audit incomplete. Main and manuscript unchanged; discovery paused.
+
+
 ### 18 December — explicit positional weights verified; ordinal rank realization candidates
 
 Actual [job 155125209912](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50292292972/job/155125209912) raw logs confirm checkout `b01bf64eb273ed838e5ebdf1e03a9e281a85540e`, 1,226 successful build jobs and 2,129 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Explicit prints for edgeMaskCount_at_true, edgeMaskWeights_get_at_true and edgeMaskWeights_get_ordinal_at_true list only those axioms. All three are V at this exact commit, superseding C below. +7 counts generated auxiliaries as well. Lint skipped after lake check-lint failed; nanoda disabled. Starting branch head a5567acd2a5a3abade912ce73d2708ee83e73723 differs only in FORMALIZATION and STATUS.
