@@ -81,3 +81,6 @@ import ColoredCarry.NarrowShell
 import ColoredCarry.FactorCharge
 import ColoredCarry.CancelBudget
 import ColoredCarry.EntropyCount
+import ColoredCarry.CompanionDivisor
+import ColoredCarry.SuccessorFlow
+import ColoredCarry.OverlapEntropy
