@@ -9,12 +9,14 @@ import Mathlib.Tactic
 Manuscript section "Arithmetic height and reusable parity grammars"
 (`paper/colored_carry_geometry.tex`, lines 2657–2720).
 
-Two statements are formalized, for the shortened map `scalarStep q` with any odd
+Two groups of statements are formalized, for the shortened map `scalarStep q` with any odd
 `q > 0` (the manuscript has `q = 1`):
 
-* `repetition_bound` (manuscript lines 2660–2674, "the classical periodic-shadow
-  divisibility argument"): if the parity word of a nonnegative orbit starts with
-  `U^t`, `|U| = ℓ`, and the base does not return to its starting state, then
+* `power_identity`, `power_dvd`, `shadow_eq_zero_iff`, `repetition_bound`
+  (manuscript lines 2660–2674, "the classical periodic-shadow divisibility
+  argument"): if the parity word of an orbit starts with `U^t`, `|U| = ℓ`, then
+  `D^t ((N - D) z + qc) = N^t ((N - D) y + qc)` and `D^t ∣ (N - D) y + qc`; if
+  moreover `y ≥ 0` and the base does not return to its starting state, then
   `2^(tℓ) ≤ 3^ℓ (y + q)`.
 * `grammar_height` (the theorem "Arithmetic grammar-height bound", lines
   2686–2719): if the first `n` states of a positive orbit are pairwise distinct
@@ -89,22 +91,19 @@ theorem orbit_height (q x : ℤ) (hq : q % 2 = 1) (hq0 : 0 < q) (hx : 0 ≤ x) (
     mul_le_mul_of_nonneg_left hc hq0.le
   nlinarith
 
-/-- **The repetition bound** (manuscript lines 2666–2674).  Let `y ≥ 0` and
-suppose the parities of the orbit of `y` are periodic with period `ℓ` over the
-first `t` blocks (the orbit "legally follows `U^t`" for the word `U` of its first
-`ℓ` parities).  If the base does not return to its starting state
-(`x_ℓ ≠ y`), then `2^(tℓ) ≤ 3^ℓ (y + q)`.
-
-Proof as in the manuscript: with `N = 3^s`, `D = 2^ℓ`, `c` the carry of the
-block, `D^t ((N - D) z + qc) = N^t ((N - D) y + qc)`, so `D^t` divides the
-nonzero integer `(N - D) y + qc`, whose absolute value is at most
-`3^ℓ (y + q)`. -/
-theorem repetition_bound (q y : ℤ) (hq : q % 2 = 1) (hq0 : 0 < q) (hy : 0 ≤ y)
-    (ℓ t : ℕ)
+/-- **The power identity** (manuscript display after line 2666).  If the parities
+of the orbit of `y` are periodic with period `ℓ` over the first `t` blocks (the
+orbit "legally follows `U^t`" for the word `U` of its first `ℓ` parities), then
+with `N = 3^s`, `D = 2^ℓ` and `c` the carry of the block,
+`D^t ((N - D) z + qc) = N^t ((N - D) y + qc)` for the endpoint `z = x_{tℓ}`.
+No sign condition is needed. -/
+theorem power_identity (q y : ℤ) (hq : q % 2 = 1) (ℓ t : ℕ)
     (hper : ∀ j < t, ∀ i < ℓ,
-      (scalarOrbit q y (j * ℓ + i) % 2 = 1 ↔ scalarOrbit q y i % 2 = 1))
-    (hne : scalarOrbit q y ℓ ≠ y) :
-    (2 : ℤ) ^ (t * ℓ) ≤ 3 ^ ℓ * (y + q) := by
+      (scalarOrbit q y (j * ℓ + i) % 2 = 1 ↔ scalarOrbit q y i % 2 = 1)) :
+    (2 ^ ℓ) ^ t * (((3 : ℤ) ^ scalarOddCount q y ℓ - 2 ^ ℓ) * scalarOrbit q y (t * ℓ) +
+        q * orbitCarry q y ℓ) =
+      (3 ^ scalarOddCount q y ℓ) ^ t *
+        (((3 : ℤ) ^ scalarOddCount q y ℓ - 2 ^ ℓ) * y + q * orbitCarry q y ℓ) := by
   set s := scalarOddCount q y ℓ with hs
   set c := orbitCarry q y ℓ with hc
   -- every block has the affine map of the first one
@@ -134,22 +133,57 @@ theorem repetition_bound (q y : ℤ) (hq : q % 2 = 1) (hq0 : 0 < q) (hy : 0 ≤ 
       have hb := hblock j (by omega)
       rw [pow_succ, pow_succ]
       linear_combination ((2 : ℤ) ^ ℓ) ^ j * ((3 : ℤ) ^ s - 2 ^ ℓ) * hb + (3 : ℤ) ^ s * ih'
-  have hcop : IsCoprime (((2 : ℤ) ^ ℓ) ^ t) (((3 : ℤ) ^ s) ^ t) := by
+  exact htel t le_rfl
+
+/-- **Periodic-shadow divisibility** (manuscript line 2670: "the coprimality of
+`N, D` implies `D^t ∣ (N - D) x + c`"). -/
+theorem power_dvd (q y : ℤ) (hq : q % 2 = 1) (ℓ t : ℕ)
+    (hper : ∀ j < t, ∀ i < ℓ,
+      (scalarOrbit q y (j * ℓ + i) % 2 = 1 ↔ scalarOrbit q y i % 2 = 1)) :
+    ((2 : ℤ) ^ ℓ) ^ t ∣
+      ((3 : ℤ) ^ scalarOddCount q y ℓ - 2 ^ ℓ) * y + q * orbitCarry q y ℓ := by
+  have hcop : IsCoprime (((2 : ℤ) ^ ℓ) ^ t) (((3 : ℤ) ^ scalarOddCount q y ℓ) ^ t) := by
     have h23 : IsCoprime (2 : ℤ) 3 := ⟨-1, 1, by norm_num⟩
     exact (h23.pow).pow
-  have hdvd : ((2 : ℤ) ^ ℓ) ^ t ∣ ((3 : ℤ) ^ s - 2 ^ ℓ) * y + q * c := by
-    apply hcop.dvd_of_dvd_mul_left
-    exact Dvd.intro _ (htel t le_rfl)
-  -- the divided integer is nonzero
+  apply hcop.dvd_of_dvd_mul_left
+  exact Dvd.intro _ (power_identity q y hq ℓ t hper)
+
+/-- The divided integer vanishes exactly when the base returns to its starting
+state (manuscript line 2671). -/
+theorem shadow_eq_zero_iff (q y : ℤ) (hq : q % 2 = 1) (ℓ : ℕ) :
+    ((3 : ℤ) ^ scalarOddCount q y ℓ - 2 ^ ℓ) * y + q * orbitCarry q y ℓ = 0 ↔
+      scalarOrbit q y ℓ = y := by
   have hf0 := carry_formula q y hq ℓ
-  rw [← hs, ← hc] at hf0
-  have hA0 : ((3 : ℤ) ^ s - 2 ^ ℓ) * y + q * c ≠ 0 := by
-    intro h0
-    apply hne
+  have hp : (2 : ℤ) ^ ℓ ≠ 0 := by positivity
+  constructor
+  · intro h0
     have h2 : (2 : ℤ) ^ ℓ * (scalarOrbit q y ℓ - y) = 0 := by linear_combination hf0 + h0
-    have hp : (2 : ℤ) ^ ℓ ≠ 0 := by positivity
     have := (mul_eq_zero.mp h2).resolve_left hp
     omega
+  · intro h
+    rw [h] at hf0
+    linear_combination -hf0
+
+/-- **The repetition bound** (manuscript lines 2666–2674).  Let `y ≥ 0` and
+suppose the parities of the orbit of `y` are periodic with period `ℓ` over the
+first `t` blocks (the orbit "legally follows `U^t`" for the word `U` of its first
+`ℓ` parities).  If the base does not return to its starting state
+(`x_ℓ ≠ y`), then `2^(tℓ) ≤ 3^ℓ (y + q)`.
+
+Proof as in the manuscript: `D^t` divides the integer `(N - D) y + qc`
+(`power_dvd`), which is nonzero (`shadow_eq_zero_iff`) and whose absolute value
+is at most `3^ℓ (y + q)`. -/
+theorem repetition_bound (q y : ℤ) (hq : q % 2 = 1) (hq0 : 0 < q) (hy : 0 ≤ y)
+    (ℓ t : ℕ)
+    (hper : ∀ j < t, ∀ i < ℓ,
+      (scalarOrbit q y (j * ℓ + i) % 2 = 1 ↔ scalarOrbit q y i % 2 = 1))
+    (hne : scalarOrbit q y ℓ ≠ y) :
+    (2 : ℤ) ^ (t * ℓ) ≤ 3 ^ ℓ * (y + q) := by
+  have hdvd := power_dvd q y hq ℓ t hper
+  have hA0' := (shadow_eq_zero_iff q y hq ℓ).not.mpr hne
+  set s := scalarOddCount q y ℓ with hs
+  set c := orbitCarry q y ℓ with hc
+  have hA0 : ((3 : ℤ) ^ s - 2 ^ ℓ) * y + q * c ≠ 0 := hA0'
   -- its absolute value is at most `3^ℓ (y + q)`
   have hc0 : 0 ≤ c := orbitCarry_nonneg q y ℓ
   have hcle : c ≤ 3 ^ ℓ - 2 ^ ℓ := orbitCarry_le q y ℓ
