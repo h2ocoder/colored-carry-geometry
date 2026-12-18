@@ -83,7 +83,7 @@ unconditional Lean theorem by formalizing only the manuscript's own arguments.
 | 65 | thm:gcdlaw — joint cancellation law (3183–3211) | Paper-only | `eq:rankinwindows`, `thm:carrymix` | — | — | `thm:carrymix`; Möbius inversion; `eq:rankinwindows`; suffix uniqueness. |
 | 66 | thm:barriercuts — conditioning on a prefix profile (3227–3266) | Paper-only | `thm:carrymix`, `thm:gcdlaw` | — | — | `thm:carrymix`, `thm:gcdlaw`; Stirling atom bound; Chernoff. |
 | 67 | cor:minbarrier — the minimum-cycle prefix test does not bias residues (3268–3279) | Conditional | `thm:barriercuts` | Baker–Wüstholz / Matveev (linear forms in logarithms) | — | `thm:barriercuts`; cycle lemma; Baker–Wüstholz for the `D < 0` clause. |
-| 68 | unlabeled thm near line 3307 — residence in a factor-three shell, first bound (3307–3331) | Paper-only | — | — | — | preceding balance argument. |
+| 68 | unlabeled thm near line 3307 — residence in a factor-three shell, first bound (3307–3331) | **Verified** | — | — | — | preceding balance argument. |
 | 69 | unlabeled thm near line 3307 — residence, second bound (3314–3345) | Conditional | — | Baker–Wüstholz / Matveev (linear forms in logarithms) | — | Matveev's lower bound for two logarithms. |
 | 70 | unlabeled thm near line 3395 — packing shell windows with few high endpoints (3388–3435) | Paper-only | — | — | — | parity coding. |
 | 71 | unlabeled thm near line 3501 — two-sided shell packing (3477–3516) | Paper-only | — | — | — | one-sided packing proof with `B_e = (1 + 2^e/(3L))^m`. |
@@ -99,7 +99,7 @@ unconditional Lean theorem by formalizing only the manuscript's own arguments.
 | 81 | cor:mixedlate — the abstract's bound `O(H^{α−0.000055})` (4193–4213) | Conditional | `thm:mixedseeds`, `thm:threetargets` | — | Evertse 1984, Theorem 2; p-adic Subspace Theorem | high-path case of `thm:mixedseeds` (`η = 10^{-6}`, `M = 1`); the auxiliary iteration from `thm:threetargets`; `\|D_H(t)\| ≤ (t+1)\|R_H(t)\|`. |
 | 82 | cor:mixedpair — residue-pair restrictions at one lag (4215–4238) | Conditional | `cor:mixedlate`, `thm:mixedseeds` | — | Evertse 1984, Theorem 2; p-adic Subspace Theorem | `thm:mixedseeds` with `η = 10^{-6} + 0.7u`; `cor:mixedlate`. |
 | 83 | thm:mixedlimit — joint limit for start and endpoint (4244–4270) | Conditional | `cor:minbarrier`, `eq:mixedmart`, `lem:mixedseparation` | Evertse 1984, Theorem 2; Baker–Wüstholz / Matveev (linear forms in logarithms) | — | `lem:mixedseparation` (Evertse with a smaller exponent); `eq:mixedmart`; `cor:minbarrier`'s proof (Baker–Wüstholz) for the last sentence. |
-| 84 | unlabeled thm near line 4285 — edit and cut capacity (4285–4300) | Paper-only | — | — | — | parity coding; entropy bound `log_2 P_l(⌊pl⌋)/l ≤ f(p) + o(1)`. |
+| 84 | unlabeled thm near line 4285 — edit and cut capacity (4285–4300) | Partial | — | — | — | parity coding; entropy bound `log_2 P_l(⌊pl⌋)/l ≤ f(p) + o(1)`. |
 | 85 | unlabeled cor near line 4312 — relative extremal minimum under edits (4312–4326) | Conditional | — | Lagarias, Lemma 2.2 | — | `F/D ≥ 1/[6(e^τ − 1)]`; `e^τ − 1 ≤ O/(3s)`; `4O ≤ 3R`; edit capacity with `p = 1/1024`; Lagarias 2009 Lemma 2.2(i). |
 | 86 | thm:shelljoint — quantitative joint law of phase and residue (4347–4462) | Conditional | — | Lagarias, Lemma 2.2 | — | Lagarias 2009 Lemma 2.2 (`q' ≤ 1200·q^{13.3}`); dyadic martingale differences. |
 | 87 | cor:mixedatoms — atoms modulo `2^a3^b` (4464–4495) | Conditional | `thm:shelljoint` | — | Lagarias, Lemma 2.2 | `thm:shelljoint`; rotation code has no `00`. |
