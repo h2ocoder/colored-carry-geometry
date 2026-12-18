@@ -285,4 +285,40 @@ theorem carryTriangle_real_nonneg_iff (r x y : ℝ) (hr : r ≠ 0) :
 #print axioms carryTriangle_real_affine_iff
 #print axioms carryTriangle_real_nonneg_iff
 
+
+/-- Strict barycentric positivity, expressed by strict normalized
+half-plane inequalities. This is a coordinate criterion, not yet
+an identification with the topological interior of a convex hull. -/
+theorem carryTriangle_real_pos_iff (r x y : ℝ) (hr : r ≠ 0) :
+    (∃ a b g : ℝ, a + b + g = 1 ∧ x = (a-g)*r ∧ y = (b-g)*r ∧
+      0 < a ∧ 0 < b ∧ 0 < g) ↔
+      0 < 1 + 2*(x/r) - y/r ∧
+      0 < 1 + 2*(y/r) - x/r ∧
+      0 < 1 - x/r - y/r := by
+  constructor
+  · rintro ⟨a,b,g,ht,hx,hy,ha,hb,hg⟩
+    obtain ⟨ea,eb,eg⟩ := (carryTriangle_real_affine_iff r x y a b g hr).mp
+      ⟨ht,hx,hy⟩
+    exact ⟨by linarith, by linarith, by linarith⟩
+  · rintro ⟨ha,hb,hg⟩
+    obtain ⟨ht,hx,hy⟩ := (carryTriangle_real_affine_iff r x y
+      ((1+2*(x/r)-y/r)/3) ((1+2*(y/r)-x/r)/3)
+      ((1-x/r-y/r)/3) hr).mpr ⟨rfl,rfl,rfl⟩
+    exact ⟨_,_,_,ht,hx,hy,by linarith,by linarith,by linarith⟩
+
+/-- Rational barycentric support is preserved by the real embedding. -/
+theorem colorBarycentric_real_pos_iff (c : CarryColor) (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    0 < (colorBarycentric c w : ℝ) ↔ c ∈ w := by
+  constructor
+  · intro hp
+    apply (colorBarycentric_pos_iff c w hs).mp
+    exact_mod_cast hp
+  · intro hm
+    have hp := (colorBarycentric_pos_iff c w hs).mpr hm
+    exact_mod_cast hp
+
+#print axioms carryTriangle_real_pos_iff
+#print axioms colorBarycentric_real_pos_iff
+
 end ColoredCarry
