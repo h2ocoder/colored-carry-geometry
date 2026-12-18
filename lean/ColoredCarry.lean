@@ -74,3 +74,4 @@ import ColoredCarry.DominantPrime
 import ColoredCarry.FastCounts
 import ColoredCarry.FiberDimension
 import ColoredCarry.ExclusivePrimes
+import ColoredCarry.SparseCarry
