@@ -515,4 +515,81 @@ theorem coloredRationalCandidate_mem_interior_of_colors (w : List CarryColor)
 #print axioms carryTriangle_mem_interior_of_strict
 #print axioms coloredRationalCandidate_mem_interior_of_colors
 
+
+/-- The converse interior condition: an interior point has all three
+normalized half-plane inequalities strict. Perturb both coordinates
+along the signed scale to test the two opposite directions. -/
+theorem carryTriangle_mem_interior_iff (r x y : ℝ) (hr : r ≠ 0) :
+    (x,y) ∈ interior (convexHull ℝ
+      ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))) ↔
+      0 < 1 + 2*(x/r) - y/r ∧
+      0 < 1 + 2*(y/r) - x/r ∧ 0 < 1 - x/r - y/r := by
+  constructor
+  · intro h
+    let T : Set (ℝ × ℝ) := convexHull ℝ
+      ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))
+    have nearby (f : ℝ → ℝ × ℝ) (hf : Continuous f)
+        (hzero : f 0 = (x,y)) : ∃ t : ℝ, 0 < t ∧ f t ∈ T := by
+      have hu : IsOpen (f ⁻¹' interior T) := isOpen_interior.preimage hf
+      have h0 : (0 : ℝ) ∈ f ⁻¹' interior T := by
+        change f 0 ∈ interior T
+        rw [hzero]
+        exact h
+      obtain ⟨ε,hε,hball⟩ := Metric.isOpen_iff.mp hu 0 h0
+      have ht : 0 < ε/2 := by linarith
+      have hm : ε/2 ∈ Metric.ball (0 : ℝ) ε := by
+        rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos ht]
+        linarith
+      have hi : f (ε/2) ∈ interior T := hball hm
+      exact ⟨ε/2,ht,interior_subset hi⟩
+    obtain ⟨t,ht,hm⟩ := nearby (fun u => (x-r*u,y-r*u))
+      ((continuous_const.sub (continuous_const.mul continuous_id)).prodMk
+        (continuous_const.sub (continuous_const.mul continuous_id)))
+      (by simp)
+    obtain ⟨u,hu,hp⟩ := nearby (fun v => (x+r*v,y+r*v))
+      ((continuous_const.add (continuous_const.mul continuous_id)).prodMk
+        (continuous_const.add (continuous_const.mul continuous_id)))
+      (by simp)
+    have hn := (carryTriangle_mem_convexHull_halfplanes_iff
+      r (x-r*t) (y-r*t) hr).mp hm
+    have hp' := (carryTriangle_mem_convexHull_halfplanes_iff
+      r (x+r*u) (y+r*u) hr).mp hp
+    have hxt : (x-r*t)/r = x/r-t := by field_simp [hr] <;> ring
+    have hyt : (y-r*t)/r = y/r-t := by field_simp [hr] <;> ring
+    have hxu : (x+r*u)/r = x/r+u := by field_simp [hr] <;> ring
+    have hyu : (y+r*u)/r = y/r+u := by field_simp [hr] <;> ring
+    rw [hxt,hyt] at hn
+    rw [hxu,hyu] at hp'
+    exact ⟨by linarith [hn.1],by linarith [hn.2.1],by linarith [hp'.2.2]⟩
+  · rintro ⟨ha,hb,hg⟩
+    exact carryTriangle_mem_interior_of_strict r x y hr ha hb hg
+
+/-- The actual real interior is equivalent to occurrence of all three
+nonzero colors, with the manuscript's positive odd-count premise. -/
+theorem coloredRationalCandidate_mem_interior_iff (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      interior (convexHull ℝ
+        ({((colorWeightSum w : ℝ) / (colorDenom w : ℝ), 0),
+          (0, (colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+          (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+           -((colorWeightSum w : ℝ) / (colorDenom w : ℝ)))} : Set (ℝ × ℝ))) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∈ w := by
+  constructor
+  · intro h
+    have hr := colorTriangle_real_scale_ne_zero w hs
+    obtain ⟨ht,hx,hy⟩ := coloredRationalCandidate_real_barycentric w hs
+    obtain ⟨ea,eb,eg⟩ := (carryTriangle_real_affine_iff _ _ _
+      (colorBarycentric .one w : ℝ) (colorBarycentric .omega w : ℝ)
+      (colorBarycentric .omegaSq w : ℝ) hr).mp ⟨ht,hx,hy⟩
+    obtain ⟨ha,hb,hg⟩ := (carryTriangle_mem_interior_iff _ _ _ hr).mp h
+    exact ⟨(colorBarycentric_real_pos_iff .one w hs).mp (by rw [ea]; linarith),
+      (colorBarycentric_real_pos_iff .omega w hs).mp (by rw [eb]; linarith),
+      (colorBarycentric_real_pos_iff .omegaSq w hs).mp (by rw [eg]; linarith)⟩
+  · rintro ⟨ha,hb,hg⟩
+    exact coloredRationalCandidate_mem_interior_of_colors w hs ha hb hg
+
+#print axioms carryTriangle_mem_interior_iff
+#print axioms coloredRationalCandidate_mem_interior_iff
+
 end ColoredCarry
