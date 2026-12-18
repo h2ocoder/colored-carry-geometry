@@ -1,5 +1,29 @@
 # Formalization and proof-audit sprint
 
+### 18 December (second entry) — lem:cert, thm:lifts, thm:periodlock, thm:order, thm:sparse, thm:precision; thm:s4 in rational form
+
+Verified by local `lake build` and `lake env lean Audit.lean` at `3d6b0ad` (3,263 jobs; 3,781 declarations within [propext, Classical.choice, Quot.sound]); per-commit numbers in [INVENTORY.md](INVENTORY.md) §1. New modules since the entry below: `HeightBound`, `Examples`, `LabelPermutations`, `PeriodOrder`, `PeriodicTail`, `WeylOrbits`, `Lifts`. Exact statements, encodings and limits: INVENTORY §3.3, §3.8–§3.13.
+
+| Exact statement (namespace ColoredCarry) | Proof source / dependencies | Status |
+|---|---|---|
+| `(2:ℤ)^w.length ∣ v * colorScale w - 1 → ((∃ y, coloredFollows w x y) ↔ (2:ℤ)^w.length ∣ x.1 + v * (colorCarry w).1 ∧ (2:ℤ)^w.length ∣ x.2 + v * (colorCarry w).2)` | lem:cert, residue sentence; `colored_affine_iff`, coprimality of `2^k` and `3^s` | V: exists_coloredFollows_iff_residue |
+| `colorItinerary k x' = colorItinerary k x ↔ (2:ℤ)^k ∣ x'.1 - x.1 ∧ (2:ℤ)^k ∣ x'.2 - x.2`; `(residueBox k).image (colorItinerary k) = colorWordsOfLength k` | cylinder ↔ residue class modulo `2^k E`; all `4^k` words occur | V: colorItinerary_eq_iff, image_colorItinerary_residueBox |
+| `(2:ℤ)^k ∣ v * 3^s - 1 → ((∀ i < k, colorOf (orbit (a, n - a) i) ≠ .omegaSq) ↔ ∃ S ⊆ range s, (2:ℤ)^k ∣ a + v * ∑ i ∈ S, maskWeight (scalarParityWord k n) i)` with `s = colorMaskCount (scalarParityWord k n)` | thm:lifts; residue form of lem:cert, two-color words ↔ subsets of odd positions | V: split_lifts_iff_residue |
+| `S ≠ S' → ¬ (2:ℤ)^b.length ∣ (∑ i ∈ S, maskWeight b i) - ∑ i ∈ S', maskWeight b i` for `S, S' ⊆ range (colorMaskCount b)`; exactly `2^s` residues in `[0, 2^k)` lift | thm:lifts, distinct residues; uniqueness of the colored coding | V: maskWeight_subsetSum_ne, split_lifts_card |
+| lifting for `k` steps with both coordinates positive for all `i ≤ k` ↔ `1 ≤ a ≤ n - 1` and the residue condition | thm:lifts, last sentence | V: split_positive_lift_iff |
+| of the splits `1 ≤ a ≤ 26` of 27 exactly `13, 14` avoid `ω²` for 24 steps, none for 25; `scalarOrbit 1 27 i ≥ 27` for `i < 59`, `scalarOrbit 1 27 59 = 23` | manuscript line 189; kernel `decide` | V: split27_survivors_24, split27_survivors_25, scalarOrbit27_ge, scalarOrbit27_drop |
+| `0 < p → orbit z p = z → (IsLeast {r \| 0 < r ∧ orbit z r = z} n ↔ IsLeast {r \| 0 < r ∧ ∀ i, code z (i + r) = code z i} n)` | thm:periodlock; strict order preserved along a common binary branch | V: period_lock_isLeast, period_lock_minimalPeriod |
+| `0 < d → integralReturnPoints (List.replicate d b).flatten = integralReturnPoints b` | line 203, first sentence | V: integralReturnPoints_replicate |
+| `OffAxis z → g ≠ h → orbit (weylAct g z) n ≠ orbit (weylAct h z) m`; six pairwise disjoint cycles of equal minimal period for a periodic off-axis point | line 203, second part; sign invariance of `a`, `b`, `a − b` | V: weylAct_orbit_ne, weyl_six_cycles |
+| for `OddDen₂ z`, `q` least with `qz` integral, `z` periodic with binary period `k`: `ratStep^[e * k] z = z ↔ (q:ℤ) ∣ (2^k)^e - (3^s)^e`; if `k` is the least binary period and `u * 2^k = 3^s` in `ZMod q` then the least period is `k * orderOf u` | thm:order; block identity, integer gap argument, lowest terms | V: rat_block_return, rat_least_period_orderOf, rat_ratio_unit_existsUnique |
+| least return time 2 and least binary period 1 for the numerator `(-3, -2)` over denominator 5 | example `−(3+2ω)/5` | V: rationalExample_period_lock_fails |
+| `q % 2 = 1 → q.natAbs ≤ Q → (∀ x ∈ s, ScalarPeriodic q x) → ∑ x ∈ s.filter (fun x => (Q:ℤ) ≤ abs x), 1 / abs (x:ℚ) ≤ 1824` | thm:sparse eq. (tail) for periodic points; iterates are injective on periodic points | V: periodic_reciprocal_bound_abs |
+| under the hypotheses of thm:precision: `(4/3)^(m-1) / (heightB q (m-1) * heightB r (m-1)) ≤ abs (x*y)` and `m - 1 < 60 * max (max (abs x) (abs y)) (max q r)` | thm:precision; signed ranking lemma, binomial bound | V: precision_height_bound |
+| `(∀ z, OddDen₂ z → RationalRealizes (fun n => σ (ratColorCode z n))) ↔ σ .zero = .zero`; `σ .zero ≠ .zero → ∃ P : Point, ¬ RationalRealizes (fun n => σ (colorOf (orbit P n)))`; 18 permutations move zero | thm:s4 without `E₂`; thm:product on an axis, Weyl images of the expanding line | V (rational form): label_perm_preserves_rational_iff, label_perm_moves_integer_point, card_perm_moving_zero |
+| `(cubicPolarity z : ℝ) = 2 * ((toEis z)^3).re`; counts for the words `110` and `11101010`; cells `(1,1)`, `(2,1)`, `(3,2)`, `(5,3)` of tab:counts | manuscript 121–175; kernel `decide` | V: cubicPolarity_eq_two_re_cube, word110_returns, word11101010_returns_eq, tab_counts_5_3 |
+
+Limitations: thm:s4 is stated through rational realizability of relabeled codes; the identification with the manuscript's statement on `E₂` needs the coding bijection `Q`, which is not a Lean theorem. thm:order and thm:periodlock concern purely periodic points; counts are of marked returns. Cells `(8,5)` and `(11,7)` of tab:counts are not kernel-checked. The asymptotic sentence after thm:precision is not formalized.
+
 ### 18 December — local verification; exact counts, carry triangle, critical exponent, rational transport
 
 Verified by local `lake build` and `lake env lean Audit.lean` at `8cdcf89` (3,256 jobs; 2,956 declarations within [propext, Classical.choice, Quot.sound]). This supersedes the "queued" paragraph below; the four candidates of `8f390c1` are V since the baseline build at `1616d4d`. Full record, encodings and limits: [INVENTORY.md](INVENTORY.md). Per-claim audit of the manuscript: [audit/](audit/).

@@ -1,5 +1,16 @@
 # Research status and backlog
 
+### 18 December (second entry) — thirteen manuscript environments matched; thm:s4 in rational form
+
+Verified source state `3d6b0ad`: 3,263 build jobs, 3,781 audited declarations, all within [propext, Classical.choice, Quot.sound]; no `sorry`/`admit`/`axiom`/`native_decide` in source. Details and exact statements: [INVENTORY.md](INVENTORY.md) §1, §3; table of statements in [FORMALIZATION.md](FORMALIZATION.md).
+
+- **Newly matched manuscript environments** (in addition to those of the entry below): `lem:cert` (residue-class sentence, `exists_coloredFollows_iff_residue`), `thm:lifts` (`split_lifts_iff_residue`, `split_lifts_card`, `split_positive_lift_iff`), `thm:periodlock` (`period_lock_isLeast`), `thm:order` (`rat_block_return`, `rat_least_period_orderOf`), `thm:sparse` (periodic-points case `periodic_reciprocal_bound_abs`), `thm:precision` (`precision_height_bound`). Total: 13 of 89 environments (3 at the audit baseline).
+- **`thm:s4`**: proved as a statement about rational realizability of relabeled color codes (`label_perm_preserves_rational_iff`, `label_perm_moves_integer_point`, `card_perm_moving_zero`). Not counted among the 13: the manuscript statement is on `E₂`, and the coding bijection is not constructed in Lean.
+- **Unlabeled claims now Lean theorems**: `n = 27` computation of line 189; "repetition adds no integral points" and "six Weyl-conjugate cycles" of line 203; the example `−(3+2ω)/5`; `P(z) = 2 Re(z³)`; the worked examples `110` and `11101010`; four cells of `tab:counts`.
+- **No manuscript error was found** in the statements formalized in this entry. Hypotheses made explicit: oddness of `q` in `thm:order`; the lowest-terms hypothesis there is necessary (`rational_block_return_needs_reduced`); `thm:lifts` holds for every integer `n` except its last sentence.
+- **In progress, not part of the build**: companion-denominator rank bound without the `hprod` hypothesis; two-sided parity coding for odd `q`; `E₂` with its coding (to state `thm:s4` as in the manuscript); `thm:growthdistortion`; `cor:criticalscarcity`; the limit in `cor:uniform`.
+- **Still open among the core claims**: Hausdorff-dimension statement of `thm:fiberdim`; cells `(8,5)`, `(11,7)` of `tab:counts`; everything Conditional on the external theorems of INVENTORY §6.
+
 ### 18 December — local build baseline; cor:count, thm:triangle, thm:subcritical and thm:product verified; manuscript audit complete
 
 This entry supersedes the "queued" paragraph below. From this date verification is by local build, not by waiting for CI: the commands and the result for each commit are in [INVENTORY.md](INVENTORY.md) §1. Branch `claude/practical-lamport-lrskkm`; `main` (`db7fecd`) was merged into it at `1616d4d` and nothing has been merged back.
