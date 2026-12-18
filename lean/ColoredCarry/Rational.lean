@@ -321,4 +321,40 @@ theorem colorBarycentric_real_pos_iff (c : CarryColor) (w : List CarryColor)
 #print axioms carryTriangle_real_pos_iff
 #print axioms colorBarycentric_real_pos_iff
 
+/-- Transport the manuscript's normalized rational affine representation
+to the real coordinate plane, without changing the signed scale. -/
+theorem coloredRationalCandidate_real_barycentric (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (colorBarycentric .one w : ℝ) + (colorBarycentric .omega w : ℝ) +
+      (colorBarycentric .omegaSq w : ℝ) = 1 ∧
+    ((coloredRationalCandidate w).1 : ℝ) =
+      ((colorBarycentric .one w : ℝ) - (colorBarycentric .omegaSq w : ℝ)) *
+        ((colorWeightSum w : ℝ) / (colorDenom w : ℝ)) ∧
+    ((coloredRationalCandidate w).2 : ℝ) =
+      ((colorBarycentric .omega w : ℝ) - (colorBarycentric .omegaSq w : ℝ)) *
+        ((colorWeightSum w : ℝ) / (colorDenom w : ℝ)) := by
+  obtain ⟨hx,hy⟩ := coloredRationalCandidate_barycentric w hs
+  have ht := colorBarycentric_total w hs
+  refine ⟨?_,?_,?_⟩
+  · exact_mod_cast ht
+  · exact_mod_cast hx
+  · exact_mod_cast hy
+
+/-- Nondegeneracy of the signed real scale for the nonempty odd support. -/
+theorem colorTriangle_real_scale_ne_zero (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (colorWeightSum w : ℝ) / (colorDenom w : ℝ) ≠ 0 := by
+  have hw : w ≠ [] := by
+    intro he
+    subst w
+    simp [colorOddCount] at hs
+  have hH : (0 : ℝ) < (colorWeightSum w : ℝ) := by
+    exact_mod_cast colorWeightSum_pos w hs
+  have hD : (colorDenom w : ℝ) ≠ 0 := by
+    exact_mod_cast colorDenom_ne_zero w hw
+  exact div_ne_zero hH.ne' hD
+
+#print axioms coloredRationalCandidate_real_barycentric
+#print axioms colorTriangle_real_scale_ne_zero
+
 end ColoredCarry
