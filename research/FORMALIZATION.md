@@ -1,5 +1,25 @@
 # Formalization and proof-audit sprint
 
+### 18 December — explicit positional weights verified; ordinal rank realization candidates
+
+Actual [job 155125209912](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50292292972/job/155125209912) raw logs confirm checkout `b01bf64eb273ed838e5ebdf1e03a9e281a85540e`, 1,226 successful build jobs and 2,129 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Explicit prints for edgeMaskCount_at_true, edgeMaskWeights_get_at_true and edgeMaskWeights_get_ordinal_at_true list only those axioms. All three are V at this exact commit, superseding C below. +7 counts generated auxiliaries as well. Lint skipped after lake check-lint failed; nanoda disabled. Starting branch head a5567acd2a5a3abade912ce73d2708ee83e73723 differs only in FORMALIZATION and STATUS.
+
+Candidate source [1a084f22ed0f415c9e658d0bb3d02091b0aa75f1](https://github.com/h2ocoder/colored-carry-geometry/commit/1a084f22ed0f415c9e658d0bb3d02091b0aa75f1) adds 42 Lean lines, no deletions, in Entropy.lean. No push workflow run was returned on first lookup; no build or audit evidence yet. Both declarations remain C; recheck this exact commit before further Lean edits.
+
+```lean
+theorem exists_edgeMask_true_at_rank (b : List Bool) (r : ℕ)
+    (hr : r < colorMaskCount b) :
+    ∃ i : ℕ, b[i]? = some true ∧ colorMaskCount (b.take i) = r
+theorem edgeMaskWeights_get_rank (b : List Bool) (j r : ℕ)
+    (hr : r < colorMaskCount b) :
+    ∃ i : ℕ, b[i]? = some true ∧ colorMaskCount (b.take i) = r ∧
+      (edgeMaskWeights j b)[r]? =
+        some ((2 : ℤ)^(j+i) * (3 : ℤ)^(colorMaskCount b - 1 - r))
+```
+
+Proof source: direct induction on b and rank, splitting the first bit and using List.take/getElem?, colorMaskCount; second uses the first and edgeMaskWeights_get_ordinal_at_true. The bound r < colorMaskCount b is required (e.g. b=[false] has no true position at rank 0). Together with the forward lookup this gives existence for every in-range ordinal weight; no standalone uniqueness/strict ordering theorem is claimed here. Manuscript eq:weights, thm:triangle, cor:count. Arithmetic count is not yet a formal real open-face theorem, and group-ring coefficients remain paper-only. Read STATUS, Backlog, FORMALIZATION, root imports, Entropy and manuscript triangle/count excerpts; screened Period, Valley, ValleyTrace, ResidueOperator, VisitPacking, HeightOperator and WindowCertificate for obvious admission tokens outside comments (none detected; not a semantic audit). Full corpus and analytic audit remain incomplete. Main and manuscript unchanged; discovery paused.
+
+
 ### 18 December — filtered ordinal count verified; positional weight bridge candidates
 
 Actual [job 155095471464](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50283510139/job/155095471464) raw logs confirm checkout `17786c74a4a05468ac8da0c589ca472833d82ccc`, 1,226 successful build jobs and 2,122 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Explicit prints for mem_edgeOrdinalZeroResidueSubsets_iff, edgeOrdinalZeroResidueSubsets_image, edgeOrdinalZeroResidueSubsets_card and integralThreeEdgePoints_card_ordinal all list exactly these three axioms. All four are V at this exact source; +8 includes generated auxiliaries. This supersedes the pending entry below. Lint skipped after lake check-lint failed; nanoda disabled, no independent replay. Starting branch head 70e91f73e2fd7021bde923d9f64276aac2bbfebc differs only in STATUS and FORMALIZATION, with no push run.
