@@ -53,3 +53,4 @@ import ColoredCarry.CriticalRational
 import ColoredCarry.Weyl
 import ColoredCarry.InteriorCount
 import ColoredCarry.TriangleFaces
+import ColoredCarry.FaceCount
