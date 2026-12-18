@@ -2,6 +2,8 @@
 
 ### 18 December — complementary weight identities verified; zero-residue complement candidates
 
+Candidate source [51952549320dbd82bed6e764c06b7251bda8f490](https://github.com/h2ocoder/colored-carry-geometry/commit/51952549320dbd82bed6e764c06b7251bda8f490), exact push [job 154996605596](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50254194085/job/154996605596): in progress when checked; both new declarations remain C. Recheck this exact source job before any further Lean edits. Latest verified source is a89bc749ffee7cce6e79eafa643b1a28cef7086a (2,100 audited declarations).
+
 Actual [job 154969837607](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50246047287/job/154969837607) logs confirm checkout `a89bc749ffee7cce6e79eafa643b1a28cef7086a`, 1,222 successful build jobs, and 2,100 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit prints: edgeMaskWeights_sum [propext, Quot.sound]; edgeSelectedSum_complement [all three permitted axioms]. These two statements below are V at that exact commit, superseding their pending status. Nanoda replay skipped; this is not an independent replay or full semantic audit. Starting head `b436feba4290f0b0076f2dab318f14ad02cee0f9` is a documentation-only child with no push run found.
 
 Candidate finite consequences of manuscript cor:count:
