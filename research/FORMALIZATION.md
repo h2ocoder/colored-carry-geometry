@@ -1,5 +1,27 @@
 # Formalization and proof-audit sprint
 
+### 18 December — local verification; exact counts, carry triangle, critical exponent, rational transport
+
+Verified by local `lake build` and `lake env lean Audit.lean` at `8cdcf89` (3,256 jobs; 2,956 declarations within [propext, Classical.choice, Quot.sound]). This supersedes the "queued" paragraph below; the four candidates of `8f390c1` are V since the baseline build at `1616d4d`. Full record, encodings and limits: [INVENTORY.md](INVENTORY.md). Per-claim audit of the manuscript: [audit/](audit/).
+
+| Exact statement (namespace ColoredCarry) | Proof source / dependencies | Status |
+|---|---|---|
+| `0 < colorMaskCount b → (returnPointsWithSupport b 1).card = if ((maskDenom b).natAbs : ℤ) ∣ maskTotal b then 3 else 0` | cor:count, vertices; monochromatic words, `colorMonoWord_return_iff` | V: integralVertexPoints_card |
+| `0 < colorMaskCount b → (returnPointsWithSupport b 2).card = if ((maskDenom b).natAbs : ℤ) ∣ maskTotal b then 3 * (maskZeroCount b - 2) else 0` | cor:count, open edges; three relabeled edges pairwise disjoint; index-subset count `edgeZeroResidueChoices_card` | V: integralEdgePoints_card |
+| `(integralInteriorPoints b).card = (interiorPartitions b).card` and `6 ∣ (returnPointsWithSupport b 3).card` | cor:count, interior; ordered triples of index sets ↔ three-color words | V: integralInteriorPoints_card_partitions, integralInteriorClass_six_dvd |
+| `b ≠ [] → (x ∈ integralReturnPoints b ↔ orbit x b.length = x ∧ (List.range b.length).map (code x) = b)` | the counted set is the set of k-step returns of the actual map | V: mem_integralReturnPoints_iff_orbit |
+| `0 < colorOddCount w → coloredRealCandidate w ∈ carryTriangle w`, and membership of the candidate in a vertex / open edge / interior ↔ one / two / three colors used | thm:triangle; barycentric coordinates `(A/H, B/H, G/H)`, convex hull in `ℝ × ℝ`, transfer to `ℂ` | V: coloredRealCandidate_mem_carryTriangle, coloredRealCandidate_eq_vertex_iff', coloredRealCandidate_mem_openSegment_iff, coloredRealCandidate_mem_interior_iff |
+| `coloredFollows w x x → (x ∈ frontier (carryTriangle w) → colorDenom w ∣ colorWeightSum w)`; a return on an axis is the corresponding vertex | thm:triangle, last two clauses | V: return_frontier_dvd, return_axis_eq_vertex |
+| `Subcritical w ↔ lowerExponent w < 1` with `lowerExponent w = liminf (oddCount w n / n) * logb 2 3` | manuscript 300–305 | V: subcritical_iff_lowerExponent_lt_one |
+| `OddDen₂ z → lowerExponent (fun n => ratBinaryOdd (ratStep^[n] z)) < 1 → ∃ i j, i < j ∧ ratStep^[i] z = ratStep^[j] z` | thm:subcritical for rational points with odd denominators | V: rational_point_lowerExponent_repeat |
+| `liminf (log (3^(oddCount w n) / 2^n) / n) = (lowerExponent w - 1) * log 2` | thm:fiberdim, growth-rate sentence only | V: liminf_log_multiplier |
+| `OddDen x → OddDen y → (∀ n, ratParity (ratT^[n] x) ≠ ratParity (ratT^[n] y)) → (∃ i j, i < j ∧ ratT^[i] x = ratT^[j] x) ∧ (∃ i j, i < j ∧ ratT^[i] y = ratT^[j] y)` | thm:product over ℚ ∩ ℤ₂ | V: complementary_rational_both_periodic |
+| `step (mulOmega z) = mulOmega (step z)`, `step (conjPoint z) = conjPoint (step z)`, `step (n, 0) = (scalarStep 1 n, 0)` | symmetries and axes of eq:pair | V: step_mulOmega, step_conjPoint, step_axis_one |
+| `coloredFollows w x y ↔ 3^(colorOddCount w) * toEis x + toEis (colorCarry w) = 2^w.length * toEis y` | lem:cert in the complex plane, `toEis (a, b) = a + b·exp(2πi/3)` | V: coloredFollows_iff_toEis |
+
+Limitations: `Point = ℤ × ℤ` and `ℚ × ℚ` encodings; `ℤ[ω]`, `𝔽₄`, `E₂`, the coding `Q`, the fibers `X_w` and Hausdorff dimension are not constructed, so the dimension statement of thm:fiberdim is paper-only. `s > 0` is retained wherever the manuscript needs it and is necessary. Counts are of returning starting points for a fixed binary word, not of primitive cycles. A non-integral rational candidate is only the solution of the closing equation; that it follows the colored itinerary under the extended map is not proved in Lean.
+
+
 Candidate source [8f390c1f81b4437d2fc15059ae8ae49247dff7da](https://github.com/h2ocoder/colored-carry-geometry/commit/8f390c1f81b4437d2fc15059ae8ae49247dff7da), exact push [job 154840670451](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50206656297/job/154840670451): queued; actual raw log request returned 404 BlobNotFound. Four new theorems remain C. Comparison reports 89 added Entropy lines and audit additions only, no deletions. Check exact job before further source edits. Prior V baseline 2,082 audited declarations at e95a7738768a4bf1cde5d931b04b6877c066e5a0.
 
 ### 17 December — edge relabeling verified; distinct relabeled edge points candidate

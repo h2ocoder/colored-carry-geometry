@@ -1,5 +1,17 @@
 # Research status and backlog
 
+### 18 December — local build baseline; cor:count, thm:triangle, thm:subcritical and thm:product verified; manuscript audit complete
+
+This entry supersedes the "queued" paragraph below. From this date verification is by local build, not by waiting for CI: the commands and the result for each commit are in [INVENTORY.md](INVENTORY.md) §1. Branch `claude/practical-lamport-lrskkm`; `main` (`db7fecd`) was merged into it at `1616d4d` and nothing has been merged back.
+
+- **Baseline** at `1616d4d`: `lake build` 1,222 jobs; `lake env lean Audit.lean` 2,088 declarations, all within [propext, Classical.choice, Quot.sound]. This makes the four `integralRelabeledEdgePoints*` theorems of `8f390c1` **V** (they were C below).
+- **Verified source state** `8cdcf89`: 3,256 build jobs, 2,956 audited declarations, same three axioms, no `sorry`/`admit`/`axiom`/`native_decide` in source. Nine new modules: `EdgeCount`, `CriticalDimension`, `RationalTransport`, `CriticalRational`, `Weyl`, `InteriorCount`, `TriangleFaces`, `FaceCount`, `EisensteinComplex`.
+- **Manuscript theorems now matched by Lean statements** (encodings and retained hypotheses in INVENTORY §3): `cor:count` (three vertices, `3(Z_w − 2)` open-edge points, interior = ordered partitions, divisible by six; hypothesis `s > 0`; counts of returning points for a fixed binary word, not primitive cycles), `thm:triangle` (all clauses, real and complex convex geometry), `thm:subcritical` (with `d_w` the liminf formula; rational points = odd-denominator pairs), `thm:product` (rationals with odd denominator), and the equivalence of the Lean predicate `Subcritical` with `d_w < 1`. With `cor:projection`, `thm:pol`, `thm:pairinteger` that is 7 of the manuscript's 89 theorem environments.
+- **Still not formalized among the core claims**: the Hausdorff-dimension statement of `thm:fiberdim` (only its growth-rate sentence is a Lean theorem); `E₂`, the four-symbol coding and its bijectivity; the residue sentence of `lem:cert`; `thm:lifts`; least-period forms of `thm:periodlock`/`thm:order`; `thm:s4`; `thm:precision`. The last five are in progress as uncompiled candidate files (INVENTORY §11).
+- **Audit of the whole manuscript**: four independent readings, 271 claims, in [audit/](audit/). No gap or false statement found. At the audit baseline: Verified 14, Partial 49, Paper-only 123, Conditional 85. The abstract's bound `O(H^{α−0.000055})` (`cor:mixedlate`) is Conditional on Evertse's S-unit theorem with an ineffective constant. Textual issues (stale sentence at line 940, missing hypotheses and citations) are listed in INVENTORY §7.
+- **Not done**: research notes other than those cited by audited claims; external references; JavaScript/C++ experiments; independent kernel replay. The GitHub workflow triggers only on `research/su3-weight-lattice`, so no CI ran for this branch.
+
+
 Candidate source [8f390c1f81b4437d2fc15059ae8ae49247dff7da](https://github.com/h2ocoder/colored-carry-geometry/commit/8f390c1f81b4437d2fc15059ae8ae49247dff7da), exact push [job 154840670451](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50206656297/job/154840670451): queued; actual raw log request returned 404 BlobNotFound. Four new theorems remain C. Comparison reports 89 added Entropy lines and audit additions only, no deletions. Check exact job before further source edits. Prior V baseline 2,082 audited declarations at e95a7738768a4bf1cde5d931b04b6877c066e5a0.
 
 ### 17 December — edge relabeling verified; distinct relabeled edge points candidate
