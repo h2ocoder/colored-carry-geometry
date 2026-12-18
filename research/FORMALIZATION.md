@@ -1,5 +1,30 @@
 # Formalization and proof-audit sprint
 
+### 18 December — filtered ordinal count verified; positional weight bridge candidates
+
+Actual [job 155095471464](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50283510139/job/155095471464) raw logs confirm checkout `17786c74a4a05468ac8da0c589ca472833d82ccc`, 1,226 successful build jobs and 2,122 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Explicit prints for mem_edgeOrdinalZeroResidueSubsets_iff, edgeOrdinalZeroResidueSubsets_image, edgeOrdinalZeroResidueSubsets_card and integralThreeEdgePoints_card_ordinal all list exactly these three axioms. All four are V at this exact source; +8 includes generated auxiliaries. This supersedes the pending entry below. Lint skipped after lake check-lint failed; nanoda disabled, no independent replay. Starting branch head 70e91f73e2fd7021bde923d9f64276aac2bbfebc differs only in STATUS and FORMALIZATION, with no push run.
+
+Next candidates in Entropy.lean (manuscript eq:weights, thm:triangle and cor:count; C until exact push CI):
+
+```lean
+theorem edgeMaskCount_at_true (b : List Bool) (i : ℕ)
+    (hi : b[i]? = some true) :
+    colorMaskCount b = colorMaskCount (b.take i) + 1 +
+      colorMaskCount (b.drop (i+1))
+theorem edgeMaskWeights_get_at_true (b : List Bool) (j i : ℕ)
+    (hi : b[i]? = some true) :
+    (edgeMaskWeights j b)[colorMaskCount (b.take i)]? =
+      some ((2 : ℤ)^(j+i) * (3 : ℤ)^colorMaskCount (b.drop (i+1)))
+theorem edgeMaskWeights_get_ordinal_at_true (b : List Bool) (j i : ℕ)
+    (hi : b[i]? = some true) :
+    (edgeMaskWeights j b)[colorMaskCount (b.take i)]? =
+      some ((2 : ℤ)^(j+i) *
+        (3 : ℤ)^(colorMaskCount b - 1 - colorMaskCount (b.take i)))
+```
+
+Proof source: direct induction on the mask and binary position, using colorMaskCount, edgeMaskWeights, List.take/drop/getElem? and natural arithmetic; last lemma uses the first two. At offset j=0, a true position i of rank r (prefix count) has weight 2^i 3^(s-1-r), precisely the manuscript's positional expression. The premise b[i]? = some true ensures the position exists and is nonzero; for b=[false,true], i=0 is not a weight position (rank zero has weight 2, not 1). No denominator assumptions are needed for these identities. This is a forward lookup at true positions; a standalone surjectivity theorem from each ordinal rank to a true binary position remains to be checked. Arithmetic edge count still requires positive odd count and is not a real open-face theorem or a primitive-cycle count. The manuscript's group-ring coefficient formula remains paper-only. Re-read root imports, Entropy, STATUS, Backlog, FORMALIZATION and manuscript triangle/count. Screened SuccessorCapacity, FiniteHeight, Parity, Rational, Sparsity, Precision and Contraction for obvious admission tokens outside comments (none detected; not semantic audit). Full semantic and analytic audit incomplete. No new research claims; manuscript and main unchanged.
+
+
 ### 18 December — indexed sums verified; filtered ordinal residue count candidates
 
 Actual [job 155061903527](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50273618490/job/155061903527) raw logs confirm checkout `d69a09d424cb22367b5df3eeb87f0d9cb74867f8`, 1,226 successful build jobs and 2,114 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The explicit prints for edgeSelectedSum_ofFn, edgeSelectedSum_ordinal_ofFn and edgeSelectedSum_ordinal all list only these axioms; V at that exact source, superseding the pending entry below. Lint skipped after lake check-lint failed; nanoda disabled (no independent replay). Starting head c8184b4bcdea412525a3ce5d1bb4f9c69b3dbb8f is a documentation-only child with no push workflow run; compare confirms no Lean or manuscript differences.

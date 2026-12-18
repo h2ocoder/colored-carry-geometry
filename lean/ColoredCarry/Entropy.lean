@@ -2739,4 +2739,62 @@ theorem integralThreeEdgePoints_card_ordinal (v : List CarryColor)
 #print axioms edgeOrdinalZeroResidueSubsets_card
 #print axioms integralThreeEdgePoints_card_ordinal
 
+/-! Identify each manuscript weight by its binary position and its rank
+among the nonzero positions. The lookup is optional so the statement does
+not require a dependent cast between the binary and ordinal indices. -/
+
+theorem edgeMaskCount_at_true (b : List Bool) (i : ℕ)
+    (hi : b[i]? = some true) :
+    colorMaskCount b = colorMaskCount (b.take i) + 1 +
+      colorMaskCount (b.drop (i+1)) := by
+  induction b generalizing i with
+  | nil => simp at hi
+  | cons p b ih =>
+    cases i with
+    | zero =>
+      have hp : p = true := by simpa using hi
+      subst p
+      simp [colorMaskCount] <;> omega
+    | succ i =>
+      have hh : b[i]? = some true := by simpa using hi
+      have h := ih i hh
+      change colorMaskCount (p :: b) =
+        colorMaskCount (p :: b.take i) + 1 + colorMaskCount (b.drop (i+1))
+      simp only [colorMaskCount]
+      omega
+
+theorem edgeMaskWeights_get_at_true (b : List Bool) (j i : ℕ)
+    (hi : b[i]? = some true) :
+    (edgeMaskWeights j b)[colorMaskCount (b.take i)]? =
+      some ((2 : ℤ)^(j+i) * (3 : ℤ)^colorMaskCount (b.drop (i+1))) := by
+  induction b generalizing j i with
+  | nil => simp at hi
+  | cons p b ih =>
+    cases i with
+    | zero =>
+      have hp : p = true := by simpa using hi
+      subst p
+      simp [edgeMaskWeights, colorMaskCount]
+    | succ i =>
+      have hh : b[i]? = some true := by simpa using hi
+      have he : j+1+i = j+(i+1) := by omega
+      cases p <;>
+        change (edgeMaskWeights (j+1) b)[colorMaskCount (b.take i)]? =
+          some ((2 : ℤ)^(j+(i+1)) * (3 : ℤ)^colorMaskCount (b.drop (i+1)))
+      all_goals simpa only [he] using ih (j+1) i hh
+
+theorem edgeMaskWeights_get_ordinal_at_true (b : List Bool) (j i : ℕ)
+    (hi : b[i]? = some true) :
+    (edgeMaskWeights j b)[colorMaskCount (b.take i)]? =
+      some ((2 : ℤ)^(j+i) *
+        (3 : ℤ)^(colorMaskCount b - 1 - colorMaskCount (b.take i))) := by
+  have h := edgeMaskCount_at_true b i hi
+  have he : colorMaskCount (b.drop (i+1)) =
+      colorMaskCount b - 1 - colorMaskCount (b.take i) := by omega
+  rw [edgeMaskWeights_get_at_true b j i hi, he]
+
+#print axioms edgeMaskCount_at_true
+#print axioms edgeMaskWeights_get_at_true
+#print axioms edgeMaskWeights_get_ordinal_at_true
+
 end ColoredCarry
