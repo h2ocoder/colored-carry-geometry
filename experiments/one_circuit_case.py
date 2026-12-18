@@ -63,7 +63,9 @@ def v3(n):
 
 def identities(Smax):
     """closed form 12 c = 4 N - 3 D + sum_{i=1}^{r-1} 3^(S - A_i) 2^(A_i + i), A_i = a_1 + ... + a_i;
-    v_2(3^(S-1) - c) = a_1 - 1 and v_3(4 c + D) = a_r - 1 for r >= 2; the two-label formula."""
+    v_2(3^(S-1) - c) = a_1 - 1 and v_3(4 c + D) = a_r - 1 for r >= 2, with the factorizations
+    3^(S-1) - c = 2^(a_1-1) (3^(S-a_1) - 4 c_u) and 4 c + D = 3^(a_r-1) (12 c_u' + 2^(S-a_r+r+1));
+    the two-label formula."""
     n = 0
     for S in range(2, Smax + 1):
         for r in range(1, S // 2 + 1):
@@ -79,6 +81,10 @@ def identities(Smax):
                 if r >= 2:
                     assert v2(3 ** (S - 1) - c) == w[0] - 1
                     assert v3(4 * c + D) == w[-1] - 1
+                # the two factorizations behind these valuations (all r >= 1)
+                a1, ar = w[0], w[-1]
+                assert 3 ** (S - 1) - c == 2 ** (a1 - 1) * (3 ** (S - a1) - 4 * carry(w[1:]))
+                assert 4 * c + D == 3 ** (ar - 1) * (12 * carry(w[:-1]) + 2 ** (S - ar + r + 1))
                 if r == 2:
                     p = w[0]
                     assert c == 3 ** (S - 1) - 2 ** S + 2 ** (p - 1) * 3 ** (S - p - 1)
@@ -92,13 +98,18 @@ def criterion(Smax, lo=2, v_min=1):
 
     For lo = 2 this is the criterion of the note.  For lo = 1 (labels >= 1, v >= 0: a relaxed
     model with contractions inside the words) the test is that 3^v c^2 / F, 3^v c c' / F,
-    3^v c'^2 / F, 4^v c c' / F and 4^v c'^2 / F are integers."""
+    3^v c'^2 / F, 4^v c c' / F and 4^v c'^2 / F are integers.
+
+    For lo = 2 the least value of |F| / gcd(c, c')^2 is reported twice for each S: over all v,
+    and over the two contraction lengths at the sign change of F (the least v with F > 0 and
+    the one before it), which are the only ones at which |F| <= gcd^2 is possible."""
     st = dict(Smax=Smax, min_label=lo, v_min=v_min, ordered_pairs=0, tests=0,
               abs_F_at_most_g_squared=0, hits=[])
     best = None
     big = None
     low = None
     byS = {}
+    byS_change = {}
     for S in range(lo, Smax + 1):
         vs = range(v_min, 3 * S + 6)
         p3 = [3 ** v for v in vs]
@@ -125,12 +136,21 @@ def criterion(Smax, lo=2, v_min=1):
                     if lo == 2 and S >= 6 and (low is None or max(c, c2) // g < low[0]):
                         low = (max(c, c2) // g, g, S, r, ws[i], ws[j], c // g, c2 // g)
                     Dc2 = D * c2
+                    prevF = None
+                    changed = False
                     for t, v in enumerate(vs):
                         F = p4[t] * Dc2 - p3[t] * Nc
                         if F == 0:
                             continue
                         st['tests'] += 1
                         aF = abs(F)
+                        if lo == 2 and not changed and F > 0:
+                            changed = True
+                            m = aF if prevF is None else min(aF, abs(prevF))
+                            bC = byS_change.get(S)
+                            if bC is None or m * bC[1] < bC[0] * gg:
+                                byS_change[S] = (m, gg)
+                        prevF = F
                         if best is None or aF * best[1] < best[0] * gg:
                             best = (aF, gg, S, r, v, ws[i], ws[j])
                         bS = byS.get(S)
@@ -150,6 +170,9 @@ def criterion(Smax, lo=2, v_min=1):
                          w=best[5], w2=best[6])
     st['log10_least_abs_F_over_g_squared_by_S'] = {
         S: round(log10(x[0]) - log10(x[1]), 3) for S, x in sorted(byS.items())}
+    if lo == 2:
+        st['log10_least_abs_F_over_g_squared_at_the_sign_change_by_S'] = {
+            S: round(log10(x[0]) - log10(x[1]), 3) for S, x in sorted(byS_change.items())}
     if big is not None:
         st['largest_gcd'] = dict(g=big[0], c=big[1], S=big[2], r=big[3], w=big[4], w2=big[5],
                                  k=big[6], h=big[7])
@@ -169,7 +192,7 @@ def quotients(a_lo, a_hi):
     (experiments/two_copies_one_circuit.py, same selection of b).
 
     A configuration with exponents (a, b) and contraction length v >= v_lo needs a partial
-    quotient a_{n+1} > 3^v |t0| - 3 >= 3^v_lo - 3 (note, Section 3).  Reported: the largest
+    quotient a_{n+1} > 3^v |t0| - 3 >= 3^v_lo - 3 (note, Sections 2 and 4).  Reported: the largest
     partial quotient a_j, j >= 1; the last fraction (in the order of the scan) that has a
     partial quotient above 3^v_lo - 3; and, for blocks of 500 values of a, the least value of
     bits(3^v_lo - 3) - bits(largest partial quotient of the fraction)."""
@@ -279,7 +302,7 @@ def twolabel(Smax):
 
 
 def weight(Smax):
-    """heuristic weight of level S (note, Section 6):
+    """heuristic weight of level S (note, Section 4):
     W(S) = sum over r and over the two contraction lengths v nearest to log(N/D)/log(4/3) of
     M (M - 1) 3^(-(2S + v)), M = C(S - r - 1, r - 1) the number of words of the class."""
     rows = {}
