@@ -43,7 +43,8 @@ Model as in `PairedContent`: `2b` consecutive fully flanked circuits
   `(3^v k |t₀| - 1) |Δ| < 2^{S+r+2v}`, with `t₀ ≥ 5` for a positive first valley.
 * `carry_sandwich_sub`, `dvd_middle_sub`, `one_circuit_scale_dvd_middle`: the
   scale `Δ t₀` divides the carry difference of the middle parts of the two
-  words; `carry_pair`, `carry_pair_sub`, `two_label_gcd_dvd`: two-label words.
+  words; `carry_pair_sub`, `two_label_gcd_dvd`: two-label words (from
+  `SparseCarry.carry_pair`).
 
 Not formalized: the converse for `b ≥ 2` (it needs the 2-adic descent along the
 window), the passage from the approximation inequality to the size of a partial
@@ -948,8 +949,8 @@ theorem one_circuit_quality {w w' : List ℕ} {v : ℕ} {h k t₀ : ℤ}
 of `one_circuit_two_copies`: `(3^v k |t₀| - 1) |Δ| < 2^β`, where `t₀ ≠ 0` and
 `t₀ ≥ 5` when the first valley is positive.  Since `h/k` is a convergent of
 `3^a / 2^β` (`one_circuit_convergent`), the partial quotient following it is
-larger than `3^v |t₀| - 3` (note `research/One-circuit-case.md`, Section 3; this
-last step is not formalized). -/
+larger than `3^v |t₀| - 3` (note `research/One-circuit-case.md`, Section 2,
+Corollary 4; this last step is not formalized). -/
 theorem one_circuit_quality_of_two_copies (w : ℕ → List ℕ) (v : ℕ → ℕ) (y z : ℕ → ℤ)
     (hC : ∀ i < 2, Circuit (w i) (v i) (y i) (z i) (y (i + 1)))
     (hrec : valleyCoord (w 0) (y 0) = valleyCoord (w 1) (y 1) ∧
@@ -1023,18 +1024,9 @@ theorem one_circuit_scale_dvd_middle {s t m m' : List ℕ} {h k Δ t₀ : ℤ}
   exact dvd_middle_sub hlen hsum g6.of_mul_right_left g6.of_mul_right_right
     ⟨k, by rw [hc]; ring⟩ ⟨h, by rw [hc']; ring⟩
 
-/-- The carry of a two-label word:
-`c_{(p,q)} = 3^{p+q-1} - 2^{p+q} + 2^{p-1} 3^{q-1}`. -/
-theorem carry_pair {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) :
-    carry [p, q] = 3 ^ (p + q - 1) - 2 ^ (p + q) + 2 ^ (p - 1) * 3 ^ (q - 1) := by
-  obtain ⟨p, rfl⟩ : ∃ p', p = p' + 1 := ⟨p - 1, by omega⟩
-  obtain ⟨q, rfl⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by omega⟩
-  have e : p + 1 + (q + 1) - 1 = p + q + 1 := by omega
-  simp only [carry, runCarry, List.sum_cons, List.sum_nil, Nat.add_sub_cancel, add_zero, e]
-  ring
-
 /-- Two-label words of one class: `c_{(p,q+d)} - c_{(p+d,q)} =
-2^{p-1} 3^{q-1} (3^d - 2^d)`. -/
+2^{p-1} 3^{q-1} (3^d - 2^d)`.  The carry of a two-label word is
+`SparseCarry.carry_pair`. -/
 theorem carry_pair_sub {p q : ℕ} (d : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) :
     carry [p, q + d] - carry [p + d, q] = 2 ^ (p - 1) * 3 ^ (q - 1) * (3 ^ d - 2 ^ d) := by
   obtain ⟨p, rfl⟩ : ∃ p', p = p' + 1 := ⟨p - 1, by omega⟩
