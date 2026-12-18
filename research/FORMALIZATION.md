@@ -1,5 +1,24 @@
 # Formalization and proof-audit sprint
 
+### 18 December (seventh entry) — eq:entropycount with an explicit absolute constant
+
+Verified by local `lake build` and `lake env lean Audit.lean` at `a2ea350` (3,607 jobs; 6,975 declarations within [propext, Classical.choice, Quot.sound]); per-commit numbers in [INVENTORY.md](INVENTORY.md) §1. New module since the entry below: `EntropyTail` (121 declarations; it imports Mathlib's Stirling sequence, which accounts for the larger job count). Exact statements, encodings and limits: INVENTORY §3.38. Here `ρ = log₃ 2`, `α = −ρ log₂ ρ − (1−ρ) log₂ (1−ρ)` (`EntropyTail.alpha`), `tail j σ = ∑_{σ<v≤j} C(j,v)` and `threshold j = ⌊ρ(j−2)⌋`.
+
+| Exact statement (namespace ColoredCarry.EntropyTail) | Proof source / dependencies | Status |
+|---|---|---|
+| `n! ≤ e·√n·(n/e)^n` for `n ≥ 1`; `C(k+m,k)·k^k·m^m ≤ (e/(2π))·√((k+m)/(km))·(k+m)^{k+m}` for `k, m ≥ 1` | Mathlib `Stirling.stirlingSeq'_antitone`, `Stirling.le_factorial_stirling` | V: `factorial_le`, `choose_mul_le` |
+| `p^k (1−p)^m (k+m)^{k+m} ≤ k^k m^m` and `C(k+m,k)·p^k·(1−p)^m ≤ (e/(2π))·√((k+m)/(km))` for `0 < p < 1`, `k, m ≥ 1` | Gibbs' inequality from `log x ≤ x − 1` | V: `gibbs_pow`, `choose_pmf_le` |
+| if `s + d = j` and `4d ≤ 3(s+1)` then `∑_{v=s}^{j} C(j,v) ≤ 4·C(j,s)` | "ratios of consecutive terms … bounded above by a fixed number less than one" (603–604) | V: `sum_Icc_choose_le` |
+| `3·threshold j ≤ 2(j−2)`; for `j ≥ 12`: `4j ≤ 7(threshold j + 1) + 3` | integer comparisons `8 ≤ 9`, `3^44 ≤ 2^70` | V: `three_mul_threshold_le`, `four_mul_le_threshold` |
+| `1/2 < ρ ≤ 3/4`; `α·log 2 = binEntropy ρ`; `1/2 < α` | Mathlib `Real.binEntropy` | V: `rho_gt_half`, `rho_le_three_quarters`, `alpha_mul_log_two`, `alpha_gt_half` |
+| `tail j (threshold j) ≤ A·2^{αj}/√j` for every `j ≥ 1`, `A = tailConst` explicit | "Stirling's bounds at the first term … give `O(2^{αj}/√j)`" (605–606) | V: `tail_le` (`tail_le_large` for `j ≥ 12`, `tail_le_two_pow` below) |
+| `f(i) ≤ r·f(i+1)` for `f(i) = 2^{αi}/√i`, `r = √2·2^{−α} < 1`; `∑_{i=1}^{j} f(i) ≤ f(j)/(1−r)` | "the successive majorants grow geometrically" (607–608) | V: `f_step`, `ratio_lt_one`, `sum_f_le` |
+| for odd `q`, `|q| ≤ Q`, `x_0, …, x_{n−1}` pairwise distinct, every `j ≥ 0`: `#{i < n : |x_i| < Q 2^j} ≤ C·Q·2^{αj}/√(j+1)`, `C = entropyConst` | `eq:entropycount` (593–595), distinct segment | V: `entropycount_segment` |
+| for odd `q`, `|q| ≤ Q` and an orbit with no repeated state: the set of times with `|x_i| < Q 2^j` is finite with at most `C·Q·2^{αj}/√(j+1)` elements | `eq:entropycount`, nonrepeating orbit | V: `entropycount_orbit_set` (`entropycount_orbit` for every horizon) |
+| for odd `q`, `|q| ≤ Q`: the set of periodic points of `T_q` of magnitude below `Q 2^j` is finite with at most `C·Q·2^{αj}/√(j+1)` elements | `eq:entropycount`, union of all periodic points | V: `entropycount_periodic` (`entropycount_invariant` for a finite invariant set; `exists_common_period`) |
+
+Limitations: `entropyConst = 4 + 3·tailConst·√2/(1 − r)` with `tailConst = 4(e/(2π))√6·e^κ + 2^12·√12` is explicit and not optimized; neither it nor `α ≃ 0.949956` is evaluated numerically in Lean. Not formalized: `eq:bridge` (610–664), the corollary "Summability at the entropy exponent" (667–685) and the display at 687–691.
+
 ### 18 December (sixth entry) — copy budgets, the upper-fiber theorem, the factor bound and the local bound
 
 Verified by local `lake build` and `lake env lean Audit.lean` at `9c8eeea` (3,485 jobs; 6,854 declarations within [propext, Classical.choice, Quot.sound]); per-commit numbers in [INVENTORY.md](INVENTORY.md) §1. New modules since the entry below: `CopyBudget`, `UpperFiber`, `FactorCount`. Exact statements, encodings and limits: INVENTORY §3.35–§3.37. In this table a grammar is a term (`GrammarHeight.Gram`) with `g` distinct subterms, `a` of them terminals, and `E = g − a + 1`.

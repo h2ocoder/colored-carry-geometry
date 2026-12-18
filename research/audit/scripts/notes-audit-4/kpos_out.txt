@@ -1,0 +1,43 @@
+DP = brute force on 100 small grids
+monotonicity spot checks passed
+d= 0 t>=2        table b>=706: C/K(l)=3.23113441311634  K(l+1)/C=None  true-constant min b=706
+d= 0 t>=3/const  table b>=706: C/K(l)=3.23113441311634  K(l+1)/C=None  true-constant min b=706
+d= 0 t>=8        table b>=706: C/K(l)=3.23113441311634  K(l+1)/C=None  true-constant min b=706
+d= 0 singleton   table b>=706: C/K(l)=3.23113441311634  K(l+1)/C=None  true-constant min b=706
+d= 1 t>=2        table b>=706: C/K(l)=1.0075417276419572  K(l+1)/C=None  true-constant min b=706
+d= 1 t>=3/const  table b>=706: C/K(l)=1.5845292465949037  K(l+1)/C=None  true-constant min b=706
+d= 1 t>=8        table b>=706: C/K(l)=1.9671158700316371  K(l+1)/C=None  true-constant min b=706
+d= 1 singleton   table b>=706: C/K(l)=2.114975435067212  K(l+1)/C=None  true-constant min b=706
+d= 2 t>=2        table b>=680: C/K(l)=1.0009699310754343  K(l+1)/C=1.0436409920937613  true-constant min b=680
+d= 2 t>=3/const  table b>=700: C/K(l)=1.0144301563684919  K(l+1)/C=1.0297454393616243  true-constant min b=700
+d= 2 t>=8        table b>=706: C/K(l)=1.1972800723736157  K(l+1)/C=None  true-constant min b=706
+d= 2 singleton   table b>=706: C/K(l)=1.3841014668281642  K(l+1)/C=None  true-constant min b=706
+d= 5 t>=2        table b>=601: C/K(l)=1.0257065831774523  K(l+1)/C=1.0189080117077074  true-constant min b=601
+d= 5 t>=3/const  table b>=652: C/K(l)=1.0147102675607342  K(l+1)/C=1.0294733157314082  true-constant min b=652
+d= 5 t>=8        table b>=676: C/K(l)=1.0252357555582268  K(l+1)/C=1.0193557405211597  true-constant min b=676
+d= 5 singleton   table b>=684: C/K(l)=1.031281965601616  K(l+1)/C=1.0136372413406196  true-constant min b=684
+d=10 t>=2        table b>=470: C/K(l)=1.0372721016285278  K(l+1)/C=1.0080375180853187  true-constant min b=471
+d=10 t>=3/const  table b>=572: C/K(l)=1.0151772561684242  K(l+1)/C=1.02901997749402  true-constant min b=572
+d=10 t>=8        table b>=620: C/K(l)=1.036322225015725  K(l+1)/C=1.0089211668719487  true-constant min b=621
+d=10 singleton   table b>=637: C/K(l)=1.0023335146483976  K(l+1)/C=1.0422048861335307  true-constant min b=637
+d=15 t>=2        table b>=340: C/K(l)=1.0027026160841062  K(l+1)/C=1.0418173230780663  true-constant min b=340
+d=15 t>=3/const  table b>=492: C/K(l)=1.0156444174937969  K(l+1)/C=1.0285668887045558  true-constant min b=492
+d=15 t>=8        table b>=565: C/K(l)=1.0013804835708588  K(l+1)/C=1.0432081927961907  true-constant min b=565
+d=15 singleton   table b>=589: C/K(l)=1.0186406876766245  K(l+1)/C=1.0256707572702113  true-constant min b=589
+d=20 t>=2        table b>=209: C/K(l)=1.0258123438217317  K(l+1)/C=1.018807496210751  true-constant min b=209
+d=20 t>=3/const  table b>=412: C/K(l)=1.0161119102181309  K(l+1)/C=1.028113895561047  true-constant min b=412
+d=20 t>=8        table b>=509: C/K(l)=1.0116800937704686  K(l+1)/C=1.032465418117209  true-constant min b=509
+d=20 singleton   table b>=541: C/K(l)=1.0357375995617046  K(l+1)/C=1.0094658365086526  true-constant min b=542
+d=30 t>=2        table b>=132: C/K(l)=1.0374484593004656  K(l+1)/C=1.1863978557770403  true-constant min b=132
+d=30 t>=3/const  table b>=252: C/K(l)=1.0181619202292385  K(l+1)/C=1.026132379531966  true-constant min b=252
+d=30 t>=8        table b>=397: C/K(l)=1.033673113241812  K(l+1)/C=1.0113941562481923  true-constant min b=397
+d=30 singleton   table b>=446: C/K(l)=1.0230530694093098  K(l+1)/C=1.0214367276103382  true-constant min b=446
+d=40 t>=2        table b>=128: C/K(l)=1.2374162218762985  K(l+1)/C=1.0127578483968058  true-constant min b=129
+d=40 t>=3/const  table b>=138: C/K(l)=1.0247456132610386  K(l+1)/C=1.153303166285741  true-constant min b=138
+d=40 t>=8        table b>=286: C/K(l)=1.0093848919070432  K(l+1)/C=1.0348495849328379  true-constant min b=286
+d=40 singleton   table b>=351: C/K(l)=1.0105991011724018  K(l+1)/C=1.033582888772529  true-constant min b=351
+all table entries reproduced exactly
+
+real	0m26.577s
+user	0m26.318s
+sys	0m0.063s

@@ -13,7 +13,9 @@ source mentions the note's name. *Experiments*: scripts under `experiments/` nam
 *T/P/O/C*: counts of words in the note matching theorem-like terms / proof terms / open-or-conjecture
 terms / computation terms (a crude indicator of what kind of note it is). *Audit*: where an independent
 reading is recorded: "audit" is a claim-by-claim reading of a note the manuscript cites, "triage" is one
-first reading with a classification (see `research/INVENTORY.md` §10). Neither says that the note is correct.
+first reading with a classification, "line-by-line audit" is a proof audit of the whole note or of the
+sections named in `research/INVENTORY.md` §10.5–§10.6 (the Audit column was edited by hand for these eleven
+notes). None of them says that the note is correct.
 
 ## 1. Notes cited by the manuscript
 
@@ -204,7 +206,7 @@ first reading with a classification (see `research/INVENTORY.md` §10). Neither 
 | [`Drop-determinant-obstruction`](../Drop-determinant-obstruction.md) | 350 | 2026-12-16 | — | 1 | 3/7/0/2 | [`notes-uncited-2`](notes-uncited-2.md) (triage) |
 | [`Drop-distance-law`](../Drop-distance-law.md) | 405 | 2026-12-15 | — | 1 | 4/12/0/0 | [`notes-uncited-2`](notes-uncited-2.md) (triage) |
 | [`Drop-distance-recovery`](../Drop-distance-recovery.md) | 442 | 2026-12-15 | — | 0 | 2/4/0/0 | [`notes-uncited-2`](notes-uncited-2.md) (triage) |
-| [`Drop-elementary-period`](../Drop-elementary-period.md) | 271 | 2026-12-16 | — | 1 | 4/5/1/0 | [`notes-uncited-7`](notes-uncited-7.md) (triage) |
+| [`Drop-elementary-period`](../Drop-elementary-period.md) | 271 | 2026-12-16 | — | 1 | 4/5/1/0 | [`notes-uncited-7`](notes-uncited-7.md) (triage); [`notes-diophantine-2`](notes-diophantine-2.md) (line-by-line audit) |
 | [`Drop-escape-packing`](../Drop-escape-packing.md) | 369 | 2026-12-16 | — | 1 | 1/3/0/0 | [`notes-uncited-7`](notes-uncited-7.md) (triage) |
 | [`Drop-factor-bound`](../Drop-factor-bound.md) | 158 | 2026-12-16 | — | 2 | 1/1/0/1 | [`notes-uncited-7`](notes-uncited-7.md) (triage) |
 | [`Drop-factor-counts`](../Drop-factor-counts.md) | 132 | 2026-12-16 | — | 1 | 4/3/1/1 | [`notes-uncited-7`](notes-uncited-7.md) (triage) |
@@ -235,7 +237,7 @@ first reading with a classification (see `research/INVENTORY.md` §10). Neither 
 | [`Drop-overlap-avoidance`](../Drop-overlap-avoidance.md) | 393 | 2026-12-16 | — | 1 | 6/6/0/0 | [`notes-uncited-3`](notes-uncited-3.md) (triage) |
 | [`Drop-paired-excursions`](../Drop-paired-excursions.md) | 387 | 2026-12-16 | — | 1 | 2/5/0/0 | [`notes-uncited-3`](notes-uncited-3.md) (triage) |
 | [`Drop-phase-dimension`](../Drop-phase-dimension.md) | 285 | 2026-12-15 | — | 0 | 3/4/0/0 | [`notes-uncited-3`](notes-uncited-3.md) (triage) |
-| [`Drop-phase-lock`](../Drop-phase-lock.md) | 331 | 2026-12-16 | — | 1 | 2/6/0/0 | [`notes-uncited-3`](notes-uncited-3.md) (triage) |
+| [`Drop-phase-lock`](../Drop-phase-lock.md) | 331 | 2026-12-16 | — | 1 | 2/6/0/0 | [`notes-uncited-3`](notes-uncited-3.md) (triage); [`notes-audit-6`](notes-audit-6.md) (line-by-line audit) |
 | [`Drop-phase-lookahead`](../Drop-phase-lookahead.md) | 197 | 2026-12-16 | — | 1 | 0/6/0/0 | [`notes-uncited-3`](notes-uncited-3.md) (triage) |
 | [`Drop-phase-moduli`](../Drop-phase-moduli.md) | 264 | 2026-12-16 | — | 1 | 2/10/0/0 | [`notes-uncited-3`](notes-uncited-3.md) (triage) |
 | [`Drop-phase-recovery`](../Drop-phase-recovery.md) | 561 | 2026-12-15 | — | 1 | 4/11/0/0 | [`notes-uncited-3`](notes-uncited-3.md) (triage) |
@@ -256,7 +258,7 @@ first reading with a classification (see `research/INVENTORY.md` §10). Neither 
 | [`Drop-rank-sieve`](../Drop-rank-sieve.md) | 124 | 2026-12-16 | — | 1 | 1/2/1/1 | [`notes-uncited-3`](notes-uncited-3.md) (triage) |
 | [`Drop-rational-cycles`](../Drop-rational-cycles.md) | 329 | 2026-12-16 | — | 1 | 1/6/0/1 | [`notes-uncited-3`](notes-uncited-3.md) (triage) |
 | [`Drop-reset-canonical`](../Drop-reset-canonical.md) | 179 | 2026-12-16 | — | 0 | 2/6/0/0 | [`notes-uncited-3`](notes-uncited-3.md) (triage) |
-| [`Drop-reset-height`](../Drop-reset-height.md) | 353 | 2026-12-16 | — | 1 | 3/4/1/0 | [`notes-uncited-3`](notes-uncited-3.md) (triage) |
+| [`Drop-reset-height`](../Drop-reset-height.md) | 353 | 2026-12-16 | — | 1 | 3/4/1/0 | [`notes-uncited-3`](notes-uncited-3.md) (triage); [`notes-diophantine-3`](notes-diophantine-3.md) (line-by-line audit) |
 | [`Drop-reset-root`](../Drop-reset-root.md) | 362 | 2026-12-16 | — | 1 | 2/4/0/0 | [`notes-uncited-3`](notes-uncited-3.md) (triage) |
 | [`Drop-reset-transfer`](../Drop-reset-transfer.md) | 205 | 2026-12-16 | — | 1 | 3/3/0/1 | [`notes-uncited-3`](notes-uncited-3.md) (triage) |
 | [`Drop-return-cost`](../Drop-return-cost.md) | 423 | 2026-12-16 | — | 1 | 0/6/0/1 | [`notes-uncited-3`](notes-uncited-3.md) (triage) |
@@ -310,7 +312,7 @@ first reading with a classification (see `research/INVENTORY.md` §10). Neither 
 | [`Cycle-prime-closure`](../Cycle-prime-closure.md) | 295 | 2026-12-15 | — | 1 | 1/6/0/0 | [`notes-uncited-1`](notes-uncited-1.md) (triage) |
 | [`Cycle-prime-growth`](../Cycle-prime-growth.md) | 399 | 2026-12-15 | — | 1 | 1/4/0/0 | [`notes-uncited-7`](notes-uncited-7.md) (triage) |
 | [`Cycle-prime-multiscale`](../Cycle-prime-multiscale.md) | 212 | 2026-12-15 | — | 0 | 2/5/0/0 | [`notes-uncited-7`](notes-uncited-7.md) (triage) |
-| [`Cycle-product-band`](../Cycle-product-band.md) | 258 | 2026-12-15 | — | 1 | 2/1/0/0 | [`notes-uncited-7`](notes-uncited-7.md) (triage) |
+| [`Cycle-product-band`](../Cycle-product-band.md) | 258 | 2026-12-15 | — | 1 | 2/1/0/0 | [`notes-uncited-7`](notes-uncited-7.md) (triage); [`notes-diophantine-3`](notes-diophantine-3.md) (line-by-line audit) |
 | [`Cycle-product-transfer`](../Cycle-product-transfer.md) | 161 | 2026-12-15 | — | 1 | 2/1/0/0 | [`notes-uncited-7`](notes-uncited-7.md) (triage) |
 | [`Cycle-rank-obstruction`](../Cycle-rank-obstruction.md) | 157 | 2026-12-15 | — | 1 | 1/2/0/1 | [`notes-uncited-7`](notes-uncited-7.md) (triage) |
 | [`Cycle-rare-band`](../Cycle-rare-band.md) | 83 | 2026-12-15 | — | 2 | 1/0/0/0 | [`notes-uncited-2`](notes-uncited-2.md) (triage) |
@@ -427,7 +429,7 @@ first reading with a classification (see `research/INVENTORY.md` §10). Neither 
 | [`Dilated-sums`](../Dilated-sums.md) | 194 | 2026-12-16 | — | 2 | 1/2/0/0 | [`notes-uncited-2`](notes-uncited-2.md) (triage) |
 | [`Dilated-triples`](../Dilated-triples.md) | 125 | 2026-12-16 | — | 2 | 1/2/0/0 | [`notes-uncited-2`](notes-uncited-2.md) (triage) |
 | [`Return-lifting`](../Return-lifting.md) | 314 | 2026-12-15 | — | 4 | 2/4/0/1 | [`notes-uncited-6`](notes-uncited-6.md) (triage) |
-| [`Trace-injectivity`](../Trace-injectivity.md) | 121 | 2026-12-15 | — | 1 | 1/1/1/5 | [`notes-uncited-6`](notes-uncited-6.md) (triage) |
+| [`Trace-injectivity`](../Trace-injectivity.md) | 121 | 2026-12-15 | — | 1 | 1/1/1/5 | [`notes-uncited-6`](notes-uncited-6.md) (triage); [`notes-audit-5`](notes-audit-5.md) (line-by-line audit) |
 | [`Trace-period-height`](../Trace-period-height.md) | 89 | 2026-12-15 | — | 2 | 1/3/0/1 | [`notes-uncited-9`](notes-uncited-9.md) (triage) |
 | [`Trace-period-lattice`](../Trace-period-lattice.md) | 99 | 2026-12-15 | — | 1 | 4/2/0/3 | [`notes-uncited-9`](notes-uncited-9.md) (triage) |
 | [`Global-peak-novelty`](../Global-peak-novelty.md) | 51 | 2026-12-16 | — | 1 | 2/3/0/0 | [`notes-uncited-4`](notes-uncited-4.md) (triage) |
@@ -458,7 +460,7 @@ first reading with a classification (see `research/INVENTORY.md` §10). Neither 
 | [`Carry-partition-fourier`](../Carry-partition-fourier.md) | 184 | 2026-12-16 | — | 2 | 2/4/0/0 | [`notes-uncited-1`](notes-uncited-1.md) (triage) |
 | [`Growing-peak-overlap`](../Growing-peak-overlap.md) | 183 | 2026-12-16 | `EvenCharge` | 1 | 5/2/0/0 | [`notes-uncited-4`](notes-uncited-4.md) (triage) |
 | [`Period-locking-and-Weyl-twists`](../Period-locking-and-Weyl-twists.md) | 81 | 2026-12-15 | — | 1 | 12/5/2/6 | [`notes-uncited-9`](notes-uncited-9.md) (triage) |
-| [`Period-thinning`](../Period-thinning.md) | 102 | 2026-12-16 | — | 2 | 0/5/0/3 | [`notes-uncited-9`](notes-uncited-9.md) (triage) |
+| [`Period-thinning`](../Period-thinning.md) | 102 | 2026-12-16 | — | 2 | 0/5/0/3 | [`notes-uncited-9`](notes-uncited-9.md) (triage); [`notes-diophantine-1`](notes-diophantine-1.md) (line-by-line audit) |
 | [`Ordered-sums`](../Ordered-sums.md) | 176 | 2026-12-16 | — | 4 | 3/9/0/1 | [`notes-uncited-5`](notes-uncited-5.md) (triage) |
 | [`rec_entropy`](../rec_entropy.md) | 173 | 2026-12-15 | — | 1 | 0/8/1/0 | [`notes-uncited-6`](notes-uncited-6.md) (triage) |
 | [`Affine-closing-clocks`](../Affine-closing-clocks.md) | 165 | 2026-12-16 | — | 1 | 0/3/0/2 | [`notes-uncited-1`](notes-uncited-1.md) (triage) |
@@ -476,13 +478,13 @@ first reading with a classification (see `research/INVENTORY.md` §10). Neither 
 | [`Common-residue-cost`](../Common-residue-cost.md) | 143 | 2026-12-16 | — | 1 | 1/2/0/0 | [`notes-uncited-1`](notes-uncited-1.md) (triage) |
 | [`Collatz-questions`](../Collatz-questions.md) | 142 | 2026-12-16 | — | 1 | 6/7/1/3 | [`notes-uncited-1`](notes-uncited-1.md) (triage) |
 | [`return_complexity`](../return_complexity.md) | 140 | 2026-12-15 | — | 1 | 0/5/0/0 | [`notes-uncited-6`](notes-uncited-6.md) (triage) |
-| [`Signed-pade`](../Signed-pade.md) | 129 | 2026-12-16 | — | 1 | 2/4/0/0 | [`notes-uncited-6`](notes-uncited-6.md) (triage) |
+| [`Signed-pade`](../Signed-pade.md) | 129 | 2026-12-16 | — | 1 | 2/4/0/0 | [`notes-uncited-6`](notes-uncited-6.md) (triage); [`notes-diophantine-1`](notes-diophantine-1.md) (line-by-line audit) |
 | [`Two-clock-cycle-packing`](../Two-clock-cycle-packing.md) | 92 | 2026-12-15 | — | 2 | 1/5/0/5 | [`notes-uncited-9`](notes-uncited-9.md) (triage) |
 | [`Two-sum-barrier`](../Two-sum-barrier.md) | 35 | 2026-12-16 | — | 1 | 0/1/0/0 | [`notes-uncited-6`](notes-uncited-6.md) (triage) |
 | [`Near-prime`](../Near-prime.md) | 123 | 2026-12-15 | — | 1 | 1/6/0/1 | [`notes-uncited-5`](notes-uncited-5.md) (triage) |
 | [`Shell-residue-law`](../Shell-residue-law.md) | 123 | 2026-12-15 | — | 1 | 3/5/0/1 | [`notes-uncited-6`](notes-uncited-6.md) (triage) |
-| [`Multi-conflict`](../Multi-conflict.md) | 119 | 2026-12-15 | — | 1 | 2/3/0/1 | [`notes-uncited-5`](notes-uncited-5.md) (triage) |
-| [`Pade-height-cap`](../Pade-height-cap.md) | 114 | 2026-12-16 | — | 1 | 3/1/0/0 | [`notes-uncited-5`](notes-uncited-5.md) (triage) |
+| [`Multi-conflict`](../Multi-conflict.md) | 119 | 2026-12-15 | — | 1 | 2/3/0/1 | [`notes-uncited-5`](notes-uncited-5.md) (triage); [`notes-audit-5`](notes-audit-5.md) (line-by-line audit) |
+| [`Pade-height-cap`](../Pade-height-cap.md) | 114 | 2026-12-16 | — | 1 | 3/1/0/0 | [`notes-uncited-5`](notes-uncited-5.md) (triage); [`notes-audit-6`](notes-audit-6.md) (line-by-line audit) |
 | [`Reverse-addresses`](../Reverse-addresses.md) | 56 | 2026-12-15 | — | 2 | 1/1/0/0 | [`notes-uncited-6`](notes-uncited-6.md) (triage) |
 | [`Reverse-anchor`](../Reverse-anchor.md) | 56 | 2026-12-15 | — | 1 | 2/1/0/0 | [`notes-uncited-6`](notes-uncited-6.md) (triage) |
 | [`Ranked-valleys`](../Ranked-valleys.md) | 107 | 2026-12-15 | — | 2 | 13/4/0/6 | [`notes-uncited-6`](notes-uncited-6.md) (triage) |
@@ -495,7 +497,7 @@ first reading with a classification (see `research/INVENTORY.md` §10). Neither 
 | [`Endpoint-suffix-extension`](../Endpoint-suffix-extension.md) | 94 | 2026-12-16 | — | 1 | 2/2/0/2 | [`notes-uncited-4`](notes-uncited-4.md) (triage) |
 | [`Overlapping-mismatches`](../Overlapping-mismatches.md) | 93 | 2026-12-15 | — | 6 | 7/2/0/3 | [`notes-uncited-5`](notes-uncited-5.md) (triage) |
 | [`Minimum-anchored-inverse-compatibility`](../Minimum-anchored-inverse-compatibility.md) | 91 | 2026-12-15 | — | 1 | 4/2/0/4 | [`notes-uncited-5`](notes-uncited-5.md) (triage) |
-| [`Heterogeneous-motif-position-bounds`](../Heterogeneous-motif-position-bounds.md) | 90 | 2026-12-15 | — | 1 | 1/9/1/3 | [`notes-uncited-4`](notes-uncited-4.md) (triage) |
+| [`Heterogeneous-motif-position-bounds`](../Heterogeneous-motif-position-bounds.md) | 90 | 2026-12-15 | — | 1 | 1/9/1/3 | [`notes-uncited-4`](notes-uncited-4.md) (triage); [`notes-audit-4`](notes-audit-4.md) (line-by-line audit) |
 | [`Geometric-crossing-codes`](../Geometric-crossing-codes.md) | 88 | 2026-12-15 | — | 1 | 4/1/0/0 | [`notes-uncited-4`](notes-uncited-4.md) (triage) |
 | [`Mechanical-extremum-stability`](../Mechanical-extremum-stability.md) | 87 | 2026-12-15 | — | 2 | 2/2/0/2 | [`notes-uncited-5`](notes-uncited-5.md) (triage) |
 | [`Band-capacity`](../Band-capacity.md) | 86 | 2026-12-15 | — | 1 | 0/2/0/0 | [`notes-uncited-1`](notes-uncited-1.md) (triage) |
@@ -509,7 +511,7 @@ first reading with a classification (see `research/INVENTORY.md` §10). Neither 
 | [`Escape-time`](../Escape-time.md) | 73 | 2026-12-16 | — | 1 | 0/3/0/1 | [`notes-uncited-4`](notes-uncited-4.md) (triage) |
 | [`First-drop-counts`](../First-drop-counts.md) | 73 | 2026-12-16 | — | 1 | 3/7/2/1 | [`notes-uncited-4`](notes-uncited-4.md) (triage) |
 | [`One-branch`](../One-branch.md) | 73 | 2026-12-15 | — | 1 | 3/1/0/0 | [`notes-uncited-5`](notes-uncited-5.md) (triage) |
-| [`Projective-window-rigidity`](../Projective-window-rigidity.md) | 72 | 2026-12-15 | — | 2 | 0/0/0/0 | [`notes-uncited-6`](notes-uncited-6.md) (triage) |
+| [`Projective-window-rigidity`](../Projective-window-rigidity.md) | 72 | 2026-12-15 | — | 2 | 0/0/0/0 | [`notes-uncited-6`](notes-uncited-6.md) (triage); [`notes-audit-4`](notes-audit-4.md) (line-by-line audit) |
 | [`Weighted-pair-entropy`](../Weighted-pair-entropy.md) | 70 | 2026-12-16 | — | 1 | 3/7/0/2 | [`notes-uncited-9`](notes-uncited-9.md) (triage) |
 | [`Asymptotic-phase-transfer`](../Asymptotic-phase-transfer.md) | 68 | 2026-12-16 | — | 1 | 2/2/0/1 | [`notes-uncited-1`](notes-uncited-1.md) (triage) |
 | [`Grammar-height`](../Grammar-height.md) | 68 | 2026-12-15 | — | 2 | 8/7/0/2 | [`notes-uncited-4`](notes-uncited-4.md) (triage) |
