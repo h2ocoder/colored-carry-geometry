@@ -1,5 +1,32 @@
 # Research status and backlog
 
+### 18 December — real barycentric transport verified; actual convex hull membership candidates
+
+Actual [job 155311786331](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50346335859/job/155311786331) logs confirm exact checkout `c3d087eb6a31ed5e9c684638e95187cfaa4fc5af`, 1,233 successful build jobs, and 2,145 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both coloredRationalCandidate_real_barycentric and colorTriangle_real_scale_ne_zero explicitly print only those axioms; V at that exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled. Starting head 300221d79e2c79cfb8d76fd4ce62e54e9497d0b3 differs from the verified source only in STATUS and FORMALIZATION (two commits).
+
+New [candidate a9cb75e715d85db403253c8abda68fb7e3e70710](https://github.com/h2ocoder/colored-carry-geometry/commit/a9cb75e715d85db403253c8abda68fb7e3e70710) adds 44 Lean lines without deletions in lean/ColoredCarry/Rational.lean. Exact [push job 155351773738](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50357837866/job/155351773738) in progress; raw logs returned 404 BlobNotFound at check. Both new declarations C until exact build and axiom audit:
+
+```lean
+theorem carryTriangle_mem_convexHull (r x y a b g : ℝ)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hg : 0 ≤ g) :
+    (x,y) ∈ convexHull ℝ ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))
+
+theorem coloredRationalCandidate_mem_real_convexHull (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      convexHull ℝ
+        ({((colorWeightSum w : ℝ) / (colorDenom w : ℝ), 0),
+          (0, (colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+          (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+           -((colorWeightSum w : ℝ) / (colorDenom w : ℝ)))} : Set (ℝ × ℝ))
+```
+
+Proof source manuscript thm:triangle (eq:triangle), actual convex hull inclusion. Generic lemma uses Mathlib.Analysis.Convex.Combination's mem_convexHull_of_exists_fintype on Fin 3, finite-sum expansion, and coordinate polynomial arithmetic. Specialization uses coloredRationalCandidate_real_barycentric and colorBarycentric_nonneg with exact_mod_cast. Generic inclusion works even at r=0 (no uniqueness or nondegeneracy asserted); specialization retains s>0. Negative scale permitted. This formalizes only inclusion, not the reverse half-plane characterization, interior, relative interior, or topological face theorem. At r=0 all vertices coincide, so a naive strict-positivity/interior equivalence is false. Group-ring counting, analytic claims and semantic corpus auditing remain outstanding.
+
+Fetched STATUS, Backlog, FORMALIZATION, all 48 root import lines, Rational, Entropy and Symbolic, and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (reviewed triangle theorem and exact edge count). Initial wrong root-relative Lean/manuscript paths returned 404; recovered source via lean/ paths and manuscript via recorded blob SHA. Focused review, not exhaustive semantic audit. Mathlib public Combination and VecNotation documentation consulted for API; exact pinned version must still build in CI. No local replay or manuscript compilation performed. Main, manuscript, critical dimension and complementary product unchanged. Discovery paused.
+
+
 ### 18 December — strict real positivity verified; real barycentric transport candidates
 
 Actual [job 155270790075](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50334549284/job/155270790075) logs confirm checkout `fe395b7f7b1f25cb0186c9607c12c3261bca5a00`, 1,233 successful build jobs and 2,143 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both `carryTriangle_real_pos_iff` and `colorBarycentric_real_pos_iff` explicitly print those axioms; V at that exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled (no independent replay). Starting head `fdb04d18d2fce4a52b540f9a3f937666155fad10` differs from the verified source only in STATUS and FORMALIZATION.
