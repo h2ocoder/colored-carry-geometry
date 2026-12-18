@@ -592,4 +592,89 @@ theorem coloredRationalCandidate_mem_interior_iff (w : List CarryColor)
 #print axioms carryTriangle_mem_interior_iff
 #print axioms coloredRationalCandidate_mem_interior_iff
 
+
+/-- The open segment between the indicated vertices is exactly the
+corresponding two-positive, one-zero normalized barycentric support. -/
+theorem carryTriangle_mem_openSegment_one_omega_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) ∈ openSegment ℝ ((r,0) : ℝ × ℝ) (0,r) ↔
+      0 < a ∧ 0 < b ∧ g = 0 := by
+  constructor
+  · rintro ⟨u,v,hu,hv,huv,he⟩
+    have ex : x = (u-0)*r := by
+      have h := congrArg Prod.fst he
+      change u*r + v*0 = x at h
+      linarith only [h]
+    have ey : y = (v-0)*r := by
+      have h := congrArg Prod.snd he
+      change u*0 + v*r = y at h
+      linarith only [h]
+    obtain ⟨ea,eb,eg⟩ := (carryTriangle_real_affine_iff r x y a b g hr).mp
+      ⟨ht,hx,hy⟩
+    obtain ⟨eu,ev,ez⟩ := (carryTriangle_real_affine_iff r x y u v 0 hr).mp
+      ⟨by linarith,ex,ey⟩
+    exact ⟨by linarith,by linarith,by linarith⟩
+  · rintro ⟨hp,hq,hz⟩
+    refine ⟨a,b,hp,hq,by linarith,?_⟩
+    apply Prod.ext <;> simp [smul_eq_mul,hx,hy,hz] <;> ring
+
+#print axioms carryTriangle_mem_openSegment_one_omega_iff
+
+/-- The open segment between the indicated vertices is exactly the
+corresponding two-positive, one-zero normalized barycentric support. -/
+theorem carryTriangle_mem_openSegment_one_omegaSq_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) ∈ openSegment ℝ ((r,0) : ℝ × ℝ) (-r,-r) ↔
+      0 < a ∧ 0 < g ∧ b = 0 := by
+  constructor
+  · rintro ⟨u,v,hu,hv,huv,he⟩
+    have ex : x = (u-v)*r := by
+      have h := congrArg Prod.fst he
+      change u*r + v*(-r) = x at h
+      linarith only [h]
+    have ey : y = (0-v)*r := by
+      have h := congrArg Prod.snd he
+      change u*0 + v*(-r) = y at h
+      linarith only [h]
+    obtain ⟨ea,eb,eg⟩ := (carryTriangle_real_affine_iff r x y a b g hr).mp
+      ⟨ht,hx,hy⟩
+    obtain ⟨eu,ev,ez⟩ := (carryTriangle_real_affine_iff r x y u 0 v hr).mp
+      ⟨by linarith,ex,ey⟩
+    exact ⟨by linarith,by linarith,by linarith⟩
+  · rintro ⟨hp,hq,hz⟩
+    refine ⟨a,g,hp,hq,by linarith,?_⟩
+    apply Prod.ext <;> simp [smul_eq_mul,hx,hy,hz] <;> ring
+
+#print axioms carryTriangle_mem_openSegment_one_omegaSq_iff
+
+/-- The open segment between the indicated vertices is exactly the
+corresponding two-positive, one-zero normalized barycentric support. -/
+theorem carryTriangle_mem_openSegment_omega_omegaSq_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) ∈ openSegment ℝ ((0,r) : ℝ × ℝ) (-r,-r) ↔
+      0 < b ∧ 0 < g ∧ a = 0 := by
+  constructor
+  · rintro ⟨u,v,hu,hv,huv,he⟩
+    have ex : x = (0-v)*r := by
+      have h := congrArg Prod.fst he
+      change u*0 + v*(-r) = x at h
+      linarith only [h]
+    have ey : y = (u-v)*r := by
+      have h := congrArg Prod.snd he
+      change u*r + v*(-r) = y at h
+      linarith only [h]
+    obtain ⟨ea,eb,eg⟩ := (carryTriangle_real_affine_iff r x y a b g hr).mp
+      ⟨ht,hx,hy⟩
+    obtain ⟨eu,ev,ez⟩ := (carryTriangle_real_affine_iff r x y 0 u v hr).mp
+      ⟨by linarith,ex,ey⟩
+    exact ⟨by linarith,by linarith,by linarith⟩
+  · rintro ⟨hp,hq,hz⟩
+    refine ⟨b,g,hp,hq,by linarith,?_⟩
+    apply Prod.ext <;> simp [smul_eq_mul,hx,hy,hz] <;> ring
+
+#print axioms carryTriangle_mem_openSegment_omega_omegaSq_iff
+
 end ColoredCarry
