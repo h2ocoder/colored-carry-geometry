@@ -3793,4 +3793,79 @@ theorem integralVertexPoints_eq_empty_of_not_dvd (v : List CarryColor)
 #print axioms colorMonochrome_vertex
 #print axioms integralVertexPoints_eq_empty_of_not_dvd
 
+/-! Enumerate the vertex family by the three nonzero labels. -/
+
+theorem colorMonochrome_mem_of_pos (c : CarryColor) (b : List Bool)
+    (h : 0 < colorMaskCount b) : c ∈ colorMonochrome c b := by
+  induction b with
+  | nil => simp [colorMaskCount] at h
+  | cons p b ih =>
+    cases p
+    · have hb : 0 < colorMaskCount b := by
+        simpa [colorMaskCount] using h
+      exact List.mem_cons_of_mem _ (ih hb)
+    · simp [colorMonochrome]
+
+noncomputable def colorVertexCandidates (v : List CarryColor) : Finset Point :=
+  ({CarryColor.one, CarryColor.omega, CarryColor.omegaSq} : Finset CarryColor).image
+    (fun c => colorReturnPoint (colorMonochrome c (colorBinaryMask v)))
+
+theorem integralVertexPoints_eq_candidates_of_dvd (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v))
+    (hd : colorDenom v ∣ colorWeightSum v) :
+    integralVertexPoints v = colorVertexCandidates v := by
+  classical
+  ext x
+  constructor
+  · intro hx
+    obtain ⟨w, hm, hr, hz⟩ := (mem_integralVertexPoints_iff v hs x).mp hx
+    have hn : w ≠ [] := by
+      intro hnil
+      rw [← hm, hnil] at hs
+      exact (Nat.lt_irrefl 0) hs
+    have hmono (c : CarryColor)
+        (hc : c ∈ ({CarryColor.one, CarryColor.omega, CarryColor.omegaSq} :
+          Finset CarryColor)) (h : ∀ d ∈ w, d = .zero ∨ d = c) :
+        x ∈ colorVertexCandidates v := by
+      have hw := colorMonochrome_eq_of_support c w h
+      rw [hm] at hw
+      have hp : colorReturnPoint (colorMonochrome c (colorBinaryMask v)) = x := by
+        rw [hw]
+        exact colored_return_unique w _ x hn (colorReturnPoint_follows w ⟨x, hr⟩) hr
+      unfold colorVertexCandidates
+      exact Finset.mem_image.mpr ⟨c, hc, hp⟩
+    rcases hz with h | h | h
+    · apply hmono .omegaSq (by simp)
+      intro d he
+      cases d with
+      | zero => exact Or.inl rfl
+      | one => exact (h.1 he).elim
+      | omega => exact (h.2 he).elim
+      | omegaSq => exact Or.inr rfl
+    · apply hmono .omega (by simp)
+      intro d he
+      cases d with
+      | zero => exact Or.inl rfl
+      | one => exact (h.1 he).elim
+      | omega => exact Or.inr rfl
+      | omegaSq => exact (h.2 he).elim
+    · apply hmono .one (by simp)
+      intro d he
+      cases d with
+      | zero => exact Or.inl rfl
+      | one => exact Or.inr rfl
+      | omega => exact (h.1 he).elim
+      | omegaSq => exact (h.2 he).elim
+  · intro hx
+    unfold colorVertexCandidates at hx
+    obtain ⟨c, hc, rfl⟩ := Finset.mem_image.mp hx
+    have hc0 : c ≠ .zero := by
+      intro he
+      subst c
+      simp at hc
+    exact colorMonochrome_vertex v hs hd c hc0
+
+#print axioms colorMonochrome_mem_of_pos
+#print axioms integralVertexPoints_eq_candidates_of_dvd
+
 end ColoredCarry
