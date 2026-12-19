@@ -1,5 +1,30 @@
 # Research status and backlog
 
+### 19 December — vertex image verified; exact vertex cardinality candidates
+
+Actual [job 155944135366](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50539582649/job/155944135366) checked out `13f32e1866156aa8006b1b6cae297de0c0e74875`. Raw logs show 1,784 main build jobs, six auxiliary audit-build jobs and **2,320 declarations** (+3 since 50373a0; not a theorem count), all within [propext, Classical.choice, Quot.sound]. Audit completed at 21:08:06 UTC. Entropy.lean:3868 prints [propext] for `colorMonochrome_mem_of_pos`; line 3869 prints the standard three for `integralVertexPoints_eq_candidates_of_dvd`. Both exact statements and the accompanying definition in the preceding entry are V at that commit. No unauthorized axioms. Nanoda skipped; lake check-lint failed, so lint did not run. Starting branch head ddce586727c145a0fa810066f11951c503befaf7 differs from that audited SHA only in the two documentation files (compare confirmed; no push workflow at that head).
+
+New C (not V) statements in [13fd2c95](https://github.com/h2ocoder/colored-carry-geometry/commit/13fd2c953ce90e2a242ae3e3af51130051212b5e), 88 additions, no deletions, solely Entropy.lean:
+
+```lean
+theorem colorMonochrome_follows_of_dvd (v : List CarryColor)
+    (hd : colorDenom v ∣ colorWeightSum v) (c : CarryColor) (hc : c ≠ .zero) :
+    coloredFollows (colorMonochrome c (colorBinaryMask v))
+      (colorReturnPoint (colorMonochrome c (colorBinaryMask v)))
+      (colorReturnPoint (colorMonochrome c (colorBinaryMask v)))
+theorem integralVertexPoints_card_of_dvd (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v))
+    (hd : colorDenom v ∣ colorWeightSum v) :
+    (integralVertexPoints v).card = 3
+theorem integralVertexPoints_card (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralVertexPoints v).card = if colorDenom v ∣ colorWeightSum v then 3 else 0
+```
+
+Proof sources: manuscript thm:triangle and cor:count (monochromatic vertex congruence and distinctness). Dependencies for follows: colorMonochrome_mask, colorMonochrome_support, colorMass_zero_iff, colored_vertex_return_iff, colorDenom_eq_of_mask_eq, colorWeightSum_eq_of_mask_eq, colorReturnPoint_follows. The explicit follows lemma only establishes a return, not uniqueness, and retains the nonzero color premise; its empty-word case is valid (every point follows the empty word). Dependencies for three-cardinality: integralVertexPoints_eq_candidates_of_dvd, Finset.card_image_iff, colorMonochrome_follows_of_dvd, colorScale_eq_of_mask_eq, colored_return_word_unique, colorMonochrome_mem_of_pos and colorMonochrome_support. Equal return points force equal words of the same length and scale; positive mask count ensures the first label occurs, and the second monochromatic word has no other nonzero label, so the labels coincide. The last statement combines this with integralVertexPoints_eq_empty_of_not_dvd. D|H is equivalent to |D||H by absolute-value divisibility (not a new hypothesis). All-false mask gives identical monochromatic words for all three colors; no unconditional three-point count. Empty itinerary has infinitely many actual returns; marked finite sets are not a count of these. Marked starting points are not primitive cycles.
+
+Candidate [job 155965298962](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50546358496/job/155965298962) queued; raw log request 404 BlobNotFound at 22:12:49 UTC. No verification claimed. Check this job before further edits; if green, combine exact vertex cardinality with the audited partition, then revisit the existing quotient-polynomial and intrinsic-interior obligations. The current pass reviewed the manuscript triangle and count arguments, backlog and inventory, root imports and relevant Entropy declarations, and screened Entropy, Parity, Symbolic, IntegralComplement, CompanionBound and ParityCoding for obvious source-level admissions (none found; not an exhaustive semantic audit). Local lean/lake unavailable. Independent kernel replay, lint, analytic bridges and claim-by-claim semantic audit remain open. No manuscript change, no discovery work, no main modification.
+
 ### 19 December — monochromatic reconstruction verified; finite vertex image candidates
 
 Actual [job 155926665937](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50534002640/job/155926665937) checked out `50373a010c44f0a079cd7c2abb19dcce8b0a0d79`. Raw logs: 1,784 main build jobs and six auxiliary audit-build jobs, **2,317 declarations** (+14 since 53444a1, not a count of new theorems) under ColoredCarry, all within [propext, Classical.choice, Quot.sound]; audit completed at 20:12:08 UTC. All five exact statements in the earlier candidate entry are V at this exact SHA. Entropy.lean:3790–3792 print [propext] for colorMonochrome_mask, colorMonochrome_support and colorMonochrome_eq_of_support; lines 3793–3794 print the standard three for colorMonochrome_vertex and integralVertexPoints_eq_empty_of_not_dvd. No unauthorized axiom. Nanoda skipped; lake check-lint failed and lint skipped. Starting head 082d0b9e8ec35417c65323e9d4561d1b4ddbabb5 differs from the audited SHA only in STATUS and FORMALIZATION (compare confirmed; no push runs at that docs-only head).
