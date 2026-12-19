@@ -1,5 +1,35 @@
 # Research status and backlog
 
+### 18 December — repaired group-ring coefficient verified; geometric count bridge candidates
+
+Actual [job 155620344977](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50435899171/job/155620344977) raw logs confirm checkout `fd8d184408935d1a4b8dc645a00f982bd24fb3bf`: successful main build (1,784 jobs), auxiliary audit build (6 jobs), and 2,196 declarations under ColoredCarry all within [propext, Classical.choice, Quot.sound]. Build and axiom-audit actions both succeeded. All three prior candidates edgeResidueChoices_card_nil, edgeResidueProduct_coeff and edgeResidueProduct_zero_coeff explicitly printed only these axioms and are V at this exact commit, superseding the failed/pending records below. Increase of 13 counts declarations, not theorem statements. Nanoda skipped; lake check-lint failed, lint skipped; no independent local replay. Starting branch head c7bfdd2a20b9184de1c74f4455b29da517a987c8 was two commits ahead of fd8d184, only these two documentation files changed.
+
+New [candidate 778e4bd](https://github.com/h2ocoder/colored-carry-geometry/commit/778e4bdc5d27e37f3b6173ce89d15158d5f8186f) adds 34 Lean lines without deletion in Entropy.lean, connecting the now verified group-ring identity to the manuscript cor:count. Exact statements (C, not V):
+
+```lean
+theorem edgeResidueProduct_modulus_pos (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    0 < (colorDenom v).natAbs
+
+theorem edgeResidueProduct_zero_coeff_ordinal (v : List CarryColor) :
+    (edgeResidueProduct (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0 =
+      ((edgeOrdinalZeroResidueSubsets v).card : ℤ)
+
+theorem integralThreeEdgePoints_card_groupRing (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralThreeEdgePoints v).card =
+      if |colorDenom v| ∣ colorWeightSum v then
+        3 * (((edgeResidueProduct (colorDenom v).natAbs
+          (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0).toNat - 2)
+      else 0
+```
+
+Proof sources/dependencies: cor:count and its computational paragraph, Entropy.lean; respectively colorDenom_ne_zero and Int.natAbs_pos (positive odd count forces nonempty word); edgeResidueProduct_zero_coeff and edgeOrdinalZeroResidueSubsets_card; edgeResidueProduct_zero_coeff, integer-to-natural simplification and integralThreeEdgePoints_card_abs. Empty word has D=0 (not finite cyclic modulus), hence positive odd count retained for the modulus and geometric cardinality; generic coefficient identity still valid for ZMod 0. Coefficient is nonnegative by equality to a cardinality; toNat is not an unjustified truncation. Empty and full subsets must be distinct for subtracting two; divisibility of H retained, and counts marked points not necessarily primitive cycles. Quotient polynomial isomorphism and two-dimensional group ring still not formalized. No prior theorem weakened; no new admissions or axioms.
+
+[Candidate run 50441143148 job 155637453372](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50441143148/job/155637453372) queued, no conclusion; raw logs 404 BlobNotFound. Check exact candidate CI before more proof work. Re-fetched STATUS, Backlog, FORMALIZATION, 48 root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (cor:count and computational paragraph), and twelve modules Entropy, Symbolic, CompanionBound, ParityCoding, IntegralComplement, DenominatorClock, GlobalClock, TotientBound, SuccessorCapacity, FiniteHeight, Parity, Rational. No obvious line-leading sorry/admit/axiom in these twelve, not exhaustive semantic review. Public Int.natAbs_pos API checked. Main and manuscript unchanged, critical dimension and complementary product preserved. Remaining gaps include actual two-dimensional generating-function correspondence, quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges and exhaustive semantic corpus audit. Discovery paused.
+
+
 ### 18 December — repair failed integer group-ring build (no new claims)
 
 Retrieved actual [failed job 155599014119](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50429465536/job/155599014119) for candidate `9968ff631161d409d36fe85d115427e562a28661`. The build fails at Entropy.lean:3003:10: "Function expected at eq_comm"; Lean's equality symmetry is an equivalence with implicit arguments. The base-cardinality lemma printed only the allowlist, but the failed coefficient proof and its zero specialization printed sorryAx (Lean error recovery, not an explicit source admission). The required build failed, axiom-audit and independent checks were skipped, so none of the three candidates are V at that commit. No successful audited-declaration count exists for that run.
