@@ -3183,4 +3183,60 @@ theorem threeColorResidueProduct_coeff_words (m : ℕ) (a : List ℤ)
 #print axioms threeColorResidueWords_card_cons
 #print axioms threeColorResidueProduct_coeff_words
 
+/-! Membership in the rank-two residue enumeration is an actual weighted
+vector-sum condition on nonzero color words of exactly the given length.
+This is independent of the coefficient recurrence. -/
+
+noncomputable def threeColorResidueVector (m : ℕ) (x : ℤ) :
+    CarryColor → ZMod m × ZMod m
+  | .zero => 0
+  | .one => ((x : ZMod m), 0)
+  | .omega => (0, (x : ZMod m))
+  | .omegaSq => (-(x : ZMod m), -(x : ZMod m))
+
+noncomputable def threeColorWeightedResidue (m : ℕ) :
+    List ℤ → List CarryColor → ZMod m × ZMod m
+  | x :: a, p :: w =>
+    threeColorResidueVector m x p + threeColorWeightedResidue m a w
+  | _, _ => 0
+
+theorem mem_threeColorResidueWords_iff (m : ℕ) (a : List ℤ)
+    (r : ZMod m × ZMod m) (w : List CarryColor) :
+    w ∈ threeColorResidueWords m a r ↔
+      w.length = a.length ∧ CarryColor.zero ∉ w ∧
+        threeColorWeightedResidue m a w = r := by
+  classical
+  have hp (s : Finset (List CarryColor)) (p q : CarryColor)
+      (u : List CarryColor) :
+      p :: u ∈ s.image (List.cons q) ↔ q = p ∧ u ∈ s := by
+    constructor
+    · intro h
+      obtain ⟨v, hv, he⟩ := Finset.mem_image.mp h
+      obtain ⟨hq, hu⟩ := List.cons.inj he
+      exact ⟨hq, hu ▸ hv⟩
+    · rintro ⟨rfl, hu⟩
+      exact Finset.mem_image.mpr ⟨u, hu, rfl⟩
+  have hshift (t r u : ZMod m × ZMod m) :
+      t = r + -u ↔ u + t = r := by
+    constructor
+    · intro h
+      rw [h]
+      abel
+    · intro h
+      calc
+        t = (u + t) + -u := by abel
+        _ = r + -u := by rw [h]
+  induction a generalizing r w with
+  | nil =>
+    cases w <;> by_cases h : (0 : ZMod m × ZMod m) = r <;>
+      simp [threeColorResidueWords, threeColorWeightedResidue, h]
+  | cons x a ih =>
+    cases w with
+    | nil => simp [threeColorResidueWords, Finset.mem_image]
+    | cons p w =>
+      simp only [threeColorResidueWords, Finset.mem_union, hp, ih, hshift]
+      cases p <;> simp [threeColorWeightedResidue, threeColorResidueVector, and_assoc]
+
+#print axioms mem_threeColorResidueWords_iff
+
 end ColoredCarry
