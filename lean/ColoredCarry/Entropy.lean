@@ -3312,4 +3312,55 @@ theorem threeColorCompress_expand (b : List Bool) (w : List CarryColor)
 #print axioms threeColorExpand_compress
 #print axioms threeColorCompress_expand
 
+
+/-! The fixed-mask reconstruction is a bijection on valid marked words.
+The exact-length and nonzero-color domain agrees with cor:count. -/
+
+theorem threeColorExpand_mask (b : List Bool) (w : List CarryColor)
+    (hl : w.length = colorMaskCount b) (hn : CarryColor.zero ∉ w) :
+    colorBinaryMask (threeColorExpand b w) = b := by
+  induction b generalizing w with
+  | nil => rfl
+  | cons p b ih =>
+    cases p with
+    | false =>
+      have ht : w.length = colorMaskCount b := by
+        simpa [colorMaskCount] using hl
+      change false :: colorBinaryMask (threeColorExpand b w) = false :: b
+      rw [ih w ht hn]
+    | true =>
+      cases w with
+      | nil => simp [colorMaskCount] at hl
+      | cons c w =>
+        have ht : w.length = colorMaskCount b := by
+          simpa [colorMaskCount] using hl
+        have hz : CarryColor.zero ∉ w := fun h => hn (List.mem_cons_of_mem c h)
+        cases c with
+        | zero => exact (hn (by simp)).elim
+        | one =>
+          change true :: colorBinaryMask (threeColorExpand b w) = true :: b
+          rw [ih w ht hz]
+        | omega =>
+          change true :: colorBinaryMask (threeColorExpand b w) = true :: b
+          rw [ih w ht hz]
+        | omegaSq =>
+          change true :: colorBinaryMask (threeColorExpand b w) = true :: b
+          rw [ih w ht hz]
+
+theorem threeColorCompress_eq_iff_of_mask_eq (u v : List CarryColor)
+    (hm : colorBinaryMask u = colorBinaryMask v) :
+    threeColorCompress u = threeColorCompress v ↔ u = v := by
+  constructor
+  · intro h
+    calc
+      u = threeColorExpand (colorBinaryMask u) (threeColorCompress u) :=
+        (threeColorExpand_compress u).symm
+      _ = threeColorExpand (colorBinaryMask v) (threeColorCompress v) := by rw [hm, h]
+      _ = v := threeColorExpand_compress v
+  · intro h
+    exact congrArg threeColorCompress h
+
+#print axioms threeColorExpand_mask
+#print axioms threeColorCompress_eq_iff_of_mask_eq
+
 end ColoredCarry

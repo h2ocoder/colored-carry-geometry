@@ -1,5 +1,25 @@
 # Research status and backlog
 
+### 19 December — compression/reconstruction audit passed; fixed-mask bijection candidates
+
+Actual [job 155725696295](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50469062061/job/155725696295) checked out `1a2b5eb692b61ff220e711c79365291d7a23d796`. Main build 1,784 jobs; auxiliary audit build 6 jobs; **2,270** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The four exact statements in the preceding entry (threeColorCompress_length, threeColorCompress_no_zero, threeColorExpand_compress, threeColorCompress_expand) printed only the allowed axioms (first three propext alone); status V at that exact commit. Increase of 29 is declarations, not theorems. Nanoda and lint skipped (lake check-lint failed). Starting head `53e2bb58afcc76820b9b747cec819f47ac33b6ad` differs only in STATUS and FORMALIZATION (compare confirmed); no push workflow run at that documentation-only SHA.
+
+Two new candidates (C, not V) finish the elementary fixed-mask inverse argument from manuscript cor:count, but do not yet prove the weighted residue/carry or geometric cardinality correspondence.
+
+```lean
+theorem threeColorExpand_mask (b : List Bool) (w : List CarryColor)
+    (hl : w.length = colorMaskCount b) (hn : CarryColor.zero ∉ w) :
+    colorBinaryMask (threeColorExpand b w) = b
+
+theorem threeColorCompress_eq_iff_of_mask_eq (u v : List CarryColor)
+    (hm : colorBinaryMask u = colorBinaryMask v) :
+    threeColorCompress u = threeColorCompress v ↔ u = v
+```
+
+Proof sources/dependencies: marked-word interpretation in cor:count; induction on mask with colorMaskCount, colorBinaryMask, threeColorExpand and List.mem_cons_of_mem for mask preservation; the verified threeColorExpand_compress and congrArg for fixed-mask injectivity. Retain exact-length and nonzero-color assumptions of the inverse domain (no claim of wider coverage). A true bit expanded with [zero] violates mask preservation even at matching length. Compression alone cannot be globally injective: [one,zero] and [zero,one] have the same compression but different masks. Together with the four prior verified lemmas these candidates give the bijection on the intended domains once CI passes. No primitive-cycle claim.
+
+Fetched STATUS, Backlog, FORMALIZATION, 48 root imports, workflow, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (focused cor:count review), Entropy, Period, Parity, ParityCoding and Symbolic. No line-leading admissions found in the last three modules; not an exhaustive semantic audit. No independent local kernel replay. Outstanding: weighted-residue-to-carry congruence, distinct integral candidate cardinality, quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges and full corpus audit. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery paused. Candidate SHA/job to be recorded after push; check actual CI before further proof edits.
+
 ### 19 December — weighted-residue repair verified; ordered mask compression candidates
 
 Actual [job 155708447462](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50463571143/job/155708447462) checked out `9e5239ac84b0bdcc63e09a3e8f463cf3e4334e77`. Main build 1,784 jobs; auxiliary audit build 6 jobs; **2,241** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The explicit print for `ColoredCarry.mem_threeColorResidueWords_iff` at Entropy.lean:3241 confirms exactly that allowlist; V at that exact commit. Increase of 21 is declarations, not theorems. Nanoda skipped and check-lint failed, so lint skipped. Starting head `9d28a58f25d734593f75d7536708ae57971c66f0` is two commits ahead of the verified repair with only STATUS and FORMALIZATION changes (compare verified); no separate workflow run for that documentation head.
