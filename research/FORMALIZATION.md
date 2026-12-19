@@ -1,5 +1,36 @@
 # Formalization and proof-audit sprint
 
+### 19 December — total marked-point count verified; disjoint face subfamilies candidates
+
+Actual [job 155812787178](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50497333372/job/155812787178) checked out `5dc2ade862c789a643cb7dfac1a5cadc9e6c0d48`. Raw logs show 1,784 main build jobs, six auxiliary audit build jobs, and **2,289 declarations** under ColoredCarry within [propext, Classical.choice, Quot.sound]; axiom audit completed successfully at 14:14:48 UTC. The four exact statements in the preceding candidate entry (mem_threeColorResidueWords_compress_iff, threeColorExpand_return_of_mem, mem_integralMarkedPoints_iff, integralMarkedPoints_card_groupRing) individually printed precisely that allowlist (Entropy.lean:3538–3541). Mark all four V at this exact SHA. The increment of six counts declarations, not theorems. Nanoda was skipped and lake check-lint failed, so lint skipped. Starting head e18f477f7a558025295ee49318692d144928ed8a differs only in STATUS and FORMALIZATION (compare confirmed). The paired membership and cardinality statements now prove the manuscript's rank-two group-ring total marked-point count for s>0, using the existing positive modulus lemma; this is not primitive-cycle enumeration or the separate rank-one quotient-polynomial isomorphism.
+
+New candidates C (not V), [b89022bf](https://github.com/h2ocoder/colored-carry-geometry/commit/b89022bf6ef099decbe8cd6b61b53fb258d13521), +51/-0 lines in lean/ColoredCarry/Entropy.lean only, for the finite face partition implicit in cor:count:
+
+```lean
+theorem integralInteriorPoints_subset_marked (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    integralInteriorPoints (colorBinaryMask v) ⊆ integralMarkedPoints v
+
+theorem integralThreeEdgePoints_subset_marked (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    integralThreeEdgePoints v ⊆ integralMarkedPoints v
+
+theorem integralInteriorPoints_disjoint_threeEdge (v : List CarryColor) :
+    Disjoint (integralInteriorPoints (colorBinaryMask v)) (integralThreeEdgePoints v)
+
+theorem integralInterior_edge_card_le_marked (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralInteriorPoints (colorBinaryMask v)).card +
+      (integralThreeEdgePoints v).card ≤ (integralMarkedPoints v).card
+```
+
+Proof sources: cor:count and thm:triangle's unique colored candidate for a fixed itinerary. The subset lemmas use mem_integralMarkedPoints_iff with its positive marked count and the existing mem_integralInteriorPoints_iff or mem_integralThreeEdgePoints_iff. Disjointness uses the equal mask to derive equal lengths and scale (colorScale_eq_of_mask_eq), then colored_return_word_unique to show the same point has the same word; the missing edge color contradicts full interior support. The cardinality inequality uses Finset.card_union_of_disjoint, Finset.card_le_card and the two subset lemmas. This only proves inclusion/disjointness and the resulting inequality, not the complete vertex-edge-interior partition or vertex count. The positive odd count matches the nondegenerate manuscript domain; without it the empty itinerary returns at every lattice point while integralMarkedPoints [] is a singleton. The disjointness statement itself is valid without that premise. No new discovery or primitive-cycle claim.
+
+Candidate [run 50503440926 job 155831615618](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50503440926/job/155831615618) in progress, raw log fetch 404 BlobNotFound at 15:13:24 UTC; no candidate verification. Inspect exact build/audit before further proofs.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, 48 root imports, Entropy, Rational, Period, Symbolic, ParityCoding, IntegralComplement, DenominatorClock and manuscript (unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused review of cor:count and projection). Five supporting modules screened for line-leading sorry/admit/axiom; none found; attempted lean/ColoredCarry/Audit.lean returned 404 (not among root imports). This is not a full semantic audit. Local lean/lake absent; no independent replay or manuscript compilation. Remaining: candidate CI; exact vertex family and complete disjoint partition; rank-one quotient-polynomial isomorphism; intrinsicInterior API equivalence; analytic bridges and exhaustive semantic audit. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery remains paused.
+
+
 
 ### 19 December — modular carry bridge verified; total marked-point counting candidates
 
