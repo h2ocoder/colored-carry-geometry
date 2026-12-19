@@ -3000,8 +3000,10 @@ theorem edgeResidueProduct_coeff (m : ℕ) (a : List ℤ) (r : ℤ) :
   induction a generalizing r with
   | nil =>
     have he : (0 : ZMod m) = (r : ZMod m) ↔ (m : ℤ) ∣ -r := by
-      rw [eq_comm (0 : ZMod m) (r : ZMod m)]
-      simpa using ZMod.intCast_eq_intCast_iff_dvd_sub r 0 m
+      calc
+        (0 : ZMod m) = (r : ZMod m) ↔ (r : ZMod m) = 0 := eq_comm
+        _ ↔ (m : ℤ) ∣ -r := by
+          simpa only [Int.cast_zero, zero_sub] using ZMod.intCast_eq_intCast_iff_dvd_sub r 0 m
     rw [edgeResidueProduct, edgeResidueChoices_card_nil,
       AddMonoidAlgebra.one_def, AddMonoidAlgebra.coeff_single_apply]
     by_cases hd : (m : ℤ) ∣ -r <;> simp [he, hd]
