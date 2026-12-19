@@ -7,6 +7,8 @@ import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+import Mathlib.Algebra.MonoidAlgebra.Defs
+import Mathlib.Data.ZMod.Basic
 
 /-!
 # The discrete core of the critical-dimension theorem
@@ -2975,5 +2977,55 @@ theorem edgeResidueChoices_zero_eq (v : List CarryColor) :
 #print axioms edgeResidueChoices_cons
 #print axioms edgeResidueChoices_card_cons
 #print axioms edgeResidueChoices_zero_eq
+
+
+/-! Group-ring coefficient of the subset product in manuscript cor:count.
+The group algebra is over the integers, and each exponent is reduced in ZMod. -/
+
+theorem edgeResidueChoices_card_nil (d r : ℤ) :
+    (edgeResidueChoices [] d r).card = if d ∣ -r then 1 else 0 := by
+  classical
+  by_cases h : d ∣ -r <;>
+    simp [edgeResidueChoices, edgeBoolWordsOfLength, edgeSelectedSum, h]
+
+noncomputable def edgeResidueProduct (m : ℕ) :
+    List ℤ → AddMonoidAlgebra ℤ (ZMod m)
+  | [] => 1
+  | x :: a => edgeResidueProduct m a * (1 + AddMonoidAlgebra.single (x : ZMod m) 1)
+
+theorem edgeResidueProduct_coeff (m : ℕ) (a : List ℤ) (r : ℤ) :
+    (edgeResidueProduct m a).coeff (r : ZMod m) =
+      ((edgeResidueChoices a (m : ℤ) r).card : ℤ) := by
+  classical
+  induction a generalizing r with
+  | nil =>
+    have he : (0 : ZMod m) = (r : ZMod m) ↔ (m : ℤ) ∣ -r := by
+      rw [eq_comm (0 : ZMod m) (r : ZMod m)]
+      simpa using ZMod.intCast_eq_intCast_iff_dvd_sub r 0 m
+    rw [edgeResidueProduct, edgeResidueChoices_card_nil,
+      AddMonoidAlgebra.one_def, AddMonoidAlgebra.coeff_single_apply]
+    by_cases hd : (m : ℤ) ∣ -r <;> simp [he, hd]
+  | cons x a ih =>
+    rw [edgeResidueProduct, mul_add, mul_one]
+    change (edgeResidueProduct m a).coeff (r : ZMod m) +
+      (edgeResidueProduct m a * AddMonoidAlgebra.single (x : ZMod m) 1).coeff
+        (r : ZMod m) = _
+    rw [AddMonoidAlgebra.coeff_mul_single_apply, mul_one]
+    have hx : (r : ZMod m) + -(x : ZMod m) = ((r-x : ℤ) : ZMod m) := by
+      simp [sub_eq_add_neg]
+    rw [hx, ih r, ih (r-x), edgeResidueChoices_card_cons, Nat.cast_add]
+
+theorem edgeResidueProduct_zero_coeff (v : List CarryColor) :
+    (edgeResidueProduct (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0 =
+      ((edgeZeroResidueChoices v).card : ℤ) := by
+  have h := edgeResidueProduct_coeff (colorDenom v).natAbs
+    (edgeMaskWeights 0 (colorBinaryMask v)) 0
+  rw [Int.natCast_natAbs, edgeResidueChoices_zero_eq] at h
+  simpa using h
+
+#print axioms edgeResidueChoices_card_nil
+#print axioms edgeResidueProduct_coeff
+#print axioms edgeResidueProduct_zero_coeff
 
 end ColoredCarry
