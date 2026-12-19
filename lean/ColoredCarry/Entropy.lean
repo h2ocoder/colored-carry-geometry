@@ -3591,4 +3591,81 @@ theorem integralInterior_edge_card_le_marked (v : List CarryColor)
 #print axioms integralInteriorPoints_disjoint_threeEdge
 #print axioms integralInterior_edge_card_le_marked
 
+
+/-! The residual family is exactly the monochromatic returning points
+in the positive marked-count domain of cor:count. Its cardinality
+(three or zero) is a separate obligation. -/
+
+noncomputable def integralVertexPoints (v : List CarryColor) : Finset Point :=
+  integralMarkedPoints v \ (integralInteriorPoints (colorBinaryMask v) ∪
+    integralThreeEdgePoints v)
+
+theorem colorFullSupport_iff (w : List CarryColor) :
+    (∀ c : CarryColor, c ≠ .zero → c ∈ w) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∈ w := by
+  constructor
+  · intro h
+    exact ⟨h .one (by decide), h .omega (by decide), h .omegaSq (by decide)⟩
+  · rintro ⟨ha, hb, hg⟩ c hc
+    cases c with
+    | zero => exact (hc rfl).elim
+    | one => exact ha
+    | omega => exact hb
+    | omegaSq => exact hg
+
+theorem colorVertexSupport_iff (w : List CarryColor) :
+    ((CarryColor.one ∉ w ∧ CarryColor.omega ∉ w) ∨
+     (CarryColor.one ∉ w ∧ CarryColor.omegaSq ∉ w) ∨
+     (CarryColor.omega ∉ w ∧ CarryColor.omegaSq ∉ w)) ↔
+    ¬ (∀ c : CarryColor, c ≠ .zero → c ∈ w) ∧
+    ¬ ((CarryColor.omegaSq ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omega ∈ w) ∨
+       (CarryColor.omega ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omegaSq ∈ w) ∨
+       (CarryColor.one ∉ w ∧ CarryColor.omegaSq ∈ w ∧ CarryColor.omega ∈ w)) := by
+  rw [colorFullSupport_iff]
+  by_cases ha : CarryColor.one ∈ w <;>
+    by_cases hb : CarryColor.omega ∈ w <;>
+    by_cases hg : CarryColor.omegaSq ∈ w <;> simp [ha, hb, hg]
+
+theorem mem_integralVertexPoints_iff (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) (x : Point) :
+    x ∈ integralVertexPoints v ↔
+      ∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        coloredFollows w x x ∧
+        ((CarryColor.one ∉ w ∧ CarryColor.omega ∉ w) ∨
+         (CarryColor.one ∉ w ∧ CarryColor.omegaSq ∉ w) ∨
+         (CarryColor.omega ∉ w ∧ CarryColor.omegaSq ∉ w)) := by
+  classical
+  have hu (w t : List CarryColor)
+      (hm : colorBinaryMask w = colorBinaryMask v)
+      (hn : colorBinaryMask t = colorBinaryMask v)
+      (hw : coloredFollows w x x) (ht : coloredFollows t x x) : w = t := by
+    have he := hm.trans hn.symm
+    have hl : w.length = t.length := by
+      simpa [colorBinaryMask] using congrArg List.length he
+    exact colored_return_word_unique w t x hl (colorScale_eq_of_mask_eq w t he) hw ht
+  simp only [integralVertexPoints, Finset.mem_sdiff, Finset.mem_union]
+  constructor
+  · rintro ⟨hm, hn⟩
+    obtain ⟨w, hw, hr⟩ := (mem_integralMarkedPoints_iff v hs x).mp hm
+    refine ⟨w, hw, hr, (colorVertexSupport_iff w).mpr ⟨?_, ?_⟩⟩
+    · intro hf
+      exact hn (Or.inl ((mem_integralInteriorPoints_iff _ _).mpr ⟨w, hw, hf, hr⟩))
+    · intro he
+      exact hn (Or.inr ((mem_integralThreeEdgePoints_iff v x).mpr ⟨w, hw, hr, he⟩))
+  · rintro ⟨w, hw, hr, hv⟩
+    obtain ⟨hf, he⟩ := (colorVertexSupport_iff w).mp hv
+    refine ⟨(mem_integralMarkedPoints_iff v hs x).mpr ⟨w, hw, hr⟩, ?_⟩
+    intro h
+    rcases h with h | h
+    · obtain ⟨t, ht, hsupp, hret⟩ := (mem_integralInteriorPoints_iff _ _).mp h
+      rw [← hu w t hw ht hr hret] at hsupp
+      exact hf hsupp
+    · obtain ⟨t, ht, hret, hsupp⟩ := (mem_integralThreeEdgePoints_iff v x).mp h
+      rw [← hu w t hw ht hr hret] at hsupp
+      exact he hsupp
+
+#print axioms colorFullSupport_iff
+#print axioms colorVertexSupport_iff
+#print axioms mem_integralVertexPoints_iff
+
 end ColoredCarry
