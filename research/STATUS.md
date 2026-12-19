@@ -1,5 +1,31 @@
 # Research status and backlog
 
+### 18 December — exact edge-count bridge verified; rank-two coefficient recurrence candidates
+
+Actual [job 155637453372](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50441143148/job/155637453372) raw logs confirm checkout `778e4bdc5d27e37f3b6173ce89d15158d5f8186f`, successful main build (1,784 jobs), auxiliary audit build (6 jobs), and **2,199** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both build and axiom audit succeeded. The three statements immediately below, edgeResidueProduct_modulus_pos, edgeResidueProduct_zero_coeff_ordinal and integralThreeEdgePoints_card_groupRing, are V at that exact commit; each explicitly printed only allowlisted axioms. The starting head c47cfecd85887e76e593c47482d086bc8b87ba8c differed only in STATUS and FORMALIZATION. Nanoda skipped, check-lint failed so lint skipped; independent local replay not performed.
+
+New [candidate ff548104](https://github.com/h2ocoder/colored-carry-geometry/commit/ff548104a1617ab8cf37d3cfd2c863d3857b988d) introduces the actual Mathlib group algebra on two cyclic coordinates, and its empty-product and three-term coefficient recurrence. Exact new statements (C, not V):
+
+```lean
+theorem threeColorResidueProduct_coeff_nil (m : ℕ)
+    (r : ZMod m × ZMod m) :
+    (threeColorResidueProduct m []).coeff r =
+      if 0 = r then 1 else 0
+
+theorem threeColorResidueProduct_coeff_cons (m : ℕ) (x : ℤ)
+    (a : List ℤ) (r : ZMod m × ZMod m) :
+    (threeColorResidueProduct m (x :: a)).coeff r =
+      (threeColorResidueProduct m a).coeff (r + -((x : ZMod m), 0)) +
+      (threeColorResidueProduct m a).coeff (r + -(0, (x : ZMod m))) +
+      (threeColorResidueProduct m a).coeff
+        (r + -(-(x : ZMod m), -(x : ZMod m)))
+```
+
+Proof source: manuscript cor:count computational paragraph, total-count coefficient of the product of X^h + Y^h + X^(-h)Y^(-h). Definition uses integer coefficients and single monomials at (x,0),(0,x),(-x,-x), recursively multiplied. Dependencies: Mathlib AddMonoidAlgebra.one_def, coeff_single_apply, distributivity, coeff_mul_single_apply and mul_one; modeled on verified edgeResidueProduct_coeff. No color choices are deduplicated: for m=1 a one-weight factor has zero coefficient 3, not 1 (here zero coefficient means coefficient at the zero group element). Modulus zero is allowed generically but not finite; the manuscript's nonempty odd itinerary supplies m>0 via the newly verified edgeResidueProduct_modulus_pos. These are algebraic recurrences, not yet the counting theorem: still need a three-choice enumeration recurrence and its identification with the manuscript's color-word congruence filter and distinct integral candidates. No new assumptions in the existing theorems.
+
+[Candidate run 50446878485 job 155655846400](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50446878485/job/155655846400) queued, no conclusion; raw logs returned 404 BlobNotFound. Check exact CI before further proof edits. Re-read STATUS, Backlog, FORMALIZATION, root 48 imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (especially cor:count), and twelve supporting modules Entropy, Symbolic, CompanionBound, ParityCoding, IntegralComplement, DenominatorClock, GlobalClock, TotientBound, SuccessorCapacity, FiniteHeight, Parity, Rational. No obvious line-leading admission in those modules; attempted broader module fetch hit tool-call limit, not an exhaustive audit. Main and manuscript untouched; critical dimension and complementary product preserved. Remaining gaps also include quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges and complete semantic corpus audit. Discovery remains paused.
+
+
 ### 18 December — repaired group-ring coefficient verified; geometric count bridge candidates
 
 Actual [job 155620344977](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50435899171/job/155620344977) raw logs confirm checkout `fd8d184408935d1a4b8dc645a00f982bd24fb3bf`: successful main build (1,784 jobs), auxiliary audit build (6 jobs), and 2,196 declarations under ColoredCarry all within [propext, Classical.choice, Quot.sound]. Build and axiom-audit actions both succeeded. All three prior candidates edgeResidueChoices_card_nil, edgeResidueProduct_coeff and edgeResidueProduct_zero_coeff explicitly printed only these axioms and are V at this exact commit, superseding the failed/pending records below. Increase of 13 counts declarations, not theorem statements. Nanoda skipped; lake check-lint failed, lint skipped; no independent local replay. Starting branch head c7bfdd2a20b9184de1c74f4455b29da517a987c8 was two commits ahead of fd8d184, only these two documentation files changed.
