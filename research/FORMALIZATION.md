@@ -1,5 +1,37 @@
 # Formalization and proof-audit sprint
 
+
+### 18 December — vertex classification verified; finite subset coefficient recursion candidates
+
+Actual [job 155555164645](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50416327122/job/155555164645) raw logs (19 December UTC) confirm checkout `24cc5d31ec533f029b26d9e99d2e0d462124706e`, successful build (1,783 jobs; audit executable 6 jobs), and 2,175 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The six `carryTriangle_eq_vertex_{one,omega,omegaSq}_iff` and `coloredRationalCandidate_eq_vertex_{one,omega,omegaSq}_iff` declarations explicitly print only those axioms; V at that exact commit, superseding the C status and retaining exact statements/dependencies in the earlier entry. Starting head 62a96c25698f3afc80588499b50e1a55ebf429cc was four commits ahead, differing only in STATUS and FORMALIZATION. No push workflow for that docs-only head. Nanoda skipped and lake check-lint failed, so lint skipped; no independent replay.
+
+New [candidate 4cbb38a](https://github.com/h2ocoder/colored-carry-geometry/commit/4cbb38a43468ac0506882611a54598b3e857f747) adds 93 lines, zero deletions, to lean/ColoredCarry/Entropy.lean. [Run 50423674800, job 155579884423](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50423674800/job/155579884423) is in_progress; raw logs returned 404 BlobNotFound while running. All four following declarations are C, not V; check actual exact build and audit before editing further.
+
+```lean
+theorem mem_edgeResidueChoices_iff (a : List ℤ) (d r : ℤ) (t : List Bool) :
+    t ∈ edgeResidueChoices a d r ↔
+      t.length = a.length ∧ d ∣ edgeSelectedSum a t - r
+
+theorem edgeResidueChoices_cons (x : ℤ) (a : List ℤ) (d r : ℤ) :
+    edgeResidueChoices (x :: a) d r =
+      ((edgeResidueChoices a d r).image (List.cons false)) ∪
+      ((edgeResidueChoices a d (r-x)).image (List.cons true))
+
+theorem edgeResidueChoices_card_cons (x : ℤ) (a : List ℤ) (d r : ℤ) :
+    (edgeResidueChoices (x :: a) d r).card =
+      (edgeResidueChoices a d r).card +
+      (edgeResidueChoices a d (r-x)).card
+
+theorem edgeResidueChoices_zero_eq (v : List CarryColor) :
+    edgeResidueChoices (edgeMaskWeights 0 (colorBinaryMask v)) |colorDenom v| 0 =
+      edgeZeroResidueChoices v
+```
+
+Proof source: manuscript cor:count immediately following the corollary, coefficient of X^0 in the product of (1+X^h). New definition filters edgeBoolWordsOfLength a.length by d dividing selected sum minus r; membership uses mem_edgeBoolWordsOfLength_iff; cons decomposition uses Boolean cases, edgeSelectedSum, Finset.mem_image/mem_union and integer arithmetic; card recurrence uses disjoint images (different first bits), injective List.cons and Finset.card_union_of_disjoint/card_image_iff. Specialization uses mem_edgeZeroResidueChoices_iff_abs_weighted, edgeMaskWeights_length and sub_zero. This is a finite arithmetic recurrence, not yet an identity involving a Mathlib group ring or quotient polynomial coefficient. Need base case and coefficient transport, then the three-color two-dimensional analogue. Multiplicities matter: a=[1,1], d=3, r=1 has two choices with the same sum, not one. Recurrence is valid even at d=0 as an exact equality filter, but the manuscript finite cyclic group ring uses M>0, justified by nonempty itinerary and colorDenom_ne_zero; s>0 remains required in the original triangle/edge-count formula. No assumption D>0. Counts are marked words, not primitive cycles. IntrinsicInterior API equivalence, full p-adic/analytic bridges and complete semantic audit remain separate gaps.
+
+Fetched STATUS, Backlog, FORMALIZATION, all 48 root import lines, Rational, Entropy, Parity, Symbolic and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused review of thm:triangle and cor:count. Obvious line-leading admission scan of the four modules returned none; not exhaustive or semantic. Local replay not performed. Main and manuscript untouched; critical dimension and complementary product statements preserved. Discovery paused.
+
+
 ### 18 December — open-edge color support verified; vertex specialization candidates
 
 Actual [job 155525250510](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50407479653/job/155525250510) raw logs confirm checkout `8acf69ecb32141ac3cbc301132689e9edb9a7c38`, successful build (1,783 jobs; auxiliary audit executable 6 jobs), and 2,169 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The four declarations `colorBarycentric_real_zero_iff`, `coloredRationalCandidate_mem_openSegment_one_omega_iff`, `coloredRationalCandidate_mem_openSegment_one_omegaSq_iff`, and `coloredRationalCandidate_mem_openSegment_omega_omegaSq_iff` are V at that exact commit, superseding C in the following entry (which records their statements and proof dependencies). Starting branch head `6770b1c76141dfbebda11e7d3178f3415186e12f` is two commits ahead with only additions to STATUS and FORMALIZATION. No push workflow returned for that docs-only head. Nanoda was disabled/skipped; lake check-lint failed so lint was skipped. No local replay.
