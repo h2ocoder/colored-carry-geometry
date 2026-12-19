@@ -1,5 +1,36 @@
 # Research status and backlog
 
+### 19 December — rank-two coefficient recurrence verified; finite color-word counting candidates
+
+Actual [job 155655846400](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50446878485/job/155655846400) raw logs confirm checkout `ff548104a1617ab8cf37d3cfd2c863d3857b988d`, 1,784 successful main build jobs, six auxiliary audit build jobs, and **2,207** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Build and axiom audit succeeded; both threeColorResidueProduct_coeff_nil and threeColorResidueProduct_coeff_cons individually printed the allowlist and are V at that exact commit. Increase of eight is a declaration count, not a theorem count. Nanoda and lint skipped (lake check-lint failed); no independent local replay. Starting head 23bbf7ee2a018d2fa7e2b8c7796633e49fda9354 differed from the verified commit only in these two documents.
+
+New [candidate 037a374](https://github.com/h2ocoder/colored-carry-geometry/commit/037a374ee25a67587035e7c659cc6777f21c54c2) adds 78 lines in Entropy.lean, no deletions. Exact candidate statements (C, not V):
+
+```lean
+theorem threeColorResidueWords_card_nil (m : ℕ) (r : ZMod m × ZMod m) :
+    (threeColorResidueWords m [] r).card = if 0 = r then 1 else 0
+
+theorem threeColorResidueWords_card_cons (m : ℕ) (x : ℤ) (a : List ℤ)
+    (r : ZMod m × ZMod m) :
+    (threeColorResidueWords m (x :: a) r).card =
+      (threeColorResidueWords m a (r + -((x : ZMod m), 0))).card +
+      (threeColorResidueWords m a (r + -(0, (x : ZMod m)))).card +
+      (threeColorResidueWords m a
+        (r + -(-(x : ZMod m), -(x : ZMod m)))).card
+
+theorem threeColorResidueProduct_coeff_words (m : ℕ) (a : List ℤ)
+    (r : ZMod m × ZMod m) :
+    (threeColorResidueProduct m a).coeff r =
+      ((threeColorResidueWords m a r).card : ℤ)
+```
+
+Proof source: manuscript cor:count computational paragraph (total count of marked words), with the new enumeration taking the empty word only at residue zero and prefixing one, omega, omegaSq at their corresponding shifted targets. Dependencies: Finset.mem_image, List.cons.inj, Finset.disjoint_left, Finset.card_image_iff, Finset.card_union_of_disjoint, Nat.cast_add, and the two verified rank-two coefficient recurrences. Distinct prefixes are disjoint even for identical shifts; modulus one with one weight contributes three distinct words, not one. The generic identity holds for m=0 but finite cyclic interpretation requires positive modulus. Still need independent membership characterization as a weighted vector sum and correspondence with mask-constrained full itineraries and distinct integral candidates; no claim of that bridge or primitive cycle enumeration. No theorem statement weakened, no admissions or new axioms introduced.
+
+Candidate CI: [run 50452716243](undefined) in_progress, conclusion none. Check actual logs for exact candidate commit before further proof edits.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, all 48 root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (focused review of cor:count), Entropy and 16 supporting modules (Symbolic, CompanionBound, ParityCoding, IntegralComplement, DenominatorClock, GlobalClock, TotientBound, SuccessorCapacity, FiniteHeight, Parity, Rational, Sparsity, Precision, Contraction, Period, Valley). No obvious line-leading admissions in the 16 supporting modules; screening is not a full semantic audit. Local lean unavailable and direct git network resolution failed; connector remains functional. Outstanding: total count geometric bridge, quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges, exhaustive semantic corpus audit. Main and manuscript untouched, critical dimension and complementary product preserved. Discovery paused.
+
+
 ### 18 December — exact edge-count bridge verified; rank-two coefficient recurrence candidates
 
 Actual [job 155637453372](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50441143148/job/155637453372) raw logs confirm checkout `778e4bdc5d27e37f3b6173ce89d15158d5f8186f`, successful main build (1,784 jobs), auxiliary audit build (6 jobs), and **2,199** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both build and axiom audit succeeded. The three statements immediately below, edgeResidueProduct_modulus_pos, edgeResidueProduct_zero_coeff_ordinal and integralThreeEdgePoints_card_groupRing, are V at that exact commit; each explicitly printed only allowlisted axioms. The starting head c47cfecd85887e76e593c47482d086bc8b87ba8c differed only in STATUS and FORMALIZATION. Nanoda skipped, check-lint failed so lint skipped; independent local replay not performed.
