@@ -3220,11 +3220,12 @@ theorem mem_threeColorResidueWords_iff (m : ℕ) (a : List ℤ)
       t = r + -u ↔ u + t = r := by
     constructor
     · intro h
-      rw [h]
-      abel
+      rw [h, ← add_assoc, add_comm u r, add_assoc, add_neg_cancel, add_zero]
     · intro h
       calc
-        t = (u + t) + -u := by abel
+        t = t + 0 := (add_zero t).symm
+        _ = t + (u + -u) := by rw [add_neg_cancel]
+        _ = (u + t) + -u := by rw [← add_assoc, add_comm t u]
         _ = r + -u := by rw [h]
   induction a generalizing r w with
   | nil =>
