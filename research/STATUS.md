@@ -1,5 +1,32 @@
 # Research status and backlog
 
+### 19 December — weighted-residue repair verified; ordered mask compression candidates
+
+Actual [job 155708447462](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50463571143/job/155708447462) checked out `9e5239ac84b0bdcc63e09a3e8f463cf3e4334e77`. Main build 1,784 jobs; auxiliary audit build 6 jobs; **2,241** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The explicit print for `ColoredCarry.mem_threeColorResidueWords_iff` at Entropy.lean:3241 confirms exactly that allowlist; V at that exact commit. Increase of 21 is declarations, not theorems. Nanoda skipped and check-lint failed, so lint skipped. Starting head `9d28a58f25d734593f75d7536708ae57971c66f0` is two commits ahead of the verified repair with only STATUS and FORMALIZATION changes (compare verified); no separate workflow run for that documentation head.
+
+Next candidate (C, not V): ordered compression and reconstruction of the nonzero letters for the fixed-mask total-count bridge in manuscript cor:count. Exact statements:
+
+```lean
+theorem threeColorCompress_length (w : List CarryColor) :
+    (threeColorCompress w).length = colorOddCount w
+
+theorem threeColorCompress_no_zero (w : List CarryColor) :
+    CarryColor.zero ∉ threeColorCompress w
+
+theorem threeColorExpand_compress (w : List CarryColor) :
+    threeColorExpand (colorBinaryMask w) (threeColorCompress w) = w
+
+theorem threeColorCompress_expand (b : List Bool) (w : List CarryColor)
+    (hl : w.length = colorMaskCount b) (hn : CarryColor.zero ∉ w) :
+    threeColorCompress (threeColorExpand b w) = w
+```
+
+Proof source: manuscript cor:count, marked-word interpretation; induction on full word or mask, using the new recursive threeColorCompress/threeColorExpand, colorBinaryMask, colorOddCount, colorMaskCount, List.mem_cons_of_mem. Exact-length and nonzero hypotheses are required: with empty mask and word [one], compression after expansion is []; with mask [true] and word [zero], it is also [], despite equal lengths. Reconstruction defaults to one if a true mask position has no remaining letter; that default is outside the inverse theorem's domain. No claim yet that expansion preserves a valid mask (next lemma), or that its weighted residue agrees with the cleared carry. No primitive-cycle count, new discovery, or changed manuscript claim. Candidate code is in this commit; CI must be checked at its exact SHA before assigning V.
+
+Fetched STATUS, Backlog, FORMALIZATION, 48 root imports, manuscript (focused cor:count), Entropy, Period and seven supporting modules EvenCharge, DropSum, DualSum, QuarterShift, OrderedSums, EndpointDefect, InverseLift; no line-leading admissions in those seven. This is not exhaustive semantic review. No local Lean replay. Outstanding: expansion mask preservation, weighted-residue-to-carry congruence, distinct integral candidate cardinality, quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges and full corpus audit. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery paused.
+
+
+
 ### 19 December — weighted-residue membership CI failure and cancellation repair
 
 Actual [failed job 155691589910](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50458237277/job/155691589910) for candidate `561b2285d9fc25cf41b2e366f8b23d1cb223bdbc`: Entropy.lean:3224:7 unknown tactic (abel not imported); unsolved goals at 3222:4, 3220:32, 3207:47. The printed axiom set for mem_threeColorResidueWords_iff includes sorryAx from elaboration failure; lake build failed and the separate axiom-audit action was skipped. Status: failed candidate, not V; this is a proof-script failure, not a counterexample to the statement. No explicit admission added. Compare to starting head `220211daea4406241c34d71078c38d9ecf7e9171` showed only STATUS and FORMALIZATION changes. Re-read actual [last successful job 155674297137](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50452716243/job/155674297137) at `037a374ee25a67587035e7c659cc6777f21c54c2`: 1,784 main build jobs, 6 auxiliary audit jobs, 2,220 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. No increase in verified count this pass.

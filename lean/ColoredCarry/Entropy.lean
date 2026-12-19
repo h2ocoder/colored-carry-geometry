@@ -3240,4 +3240,76 @@ theorem mem_threeColorResidueWords_iff (m : ℕ) (a : List ℤ)
 
 #print axioms mem_threeColorResidueWords_iff
 
+/-! Compress the marked itinerary to its ordered nonzero colors and
+reinsert zeros at the prescribed mask positions. The defaults outside
+the valid domain are not part of the counting bijection. -/
+
+def threeColorCompress : List CarryColor → List CarryColor
+  | [] => []
+  | .zero :: w => threeColorCompress w
+  | .one :: w => .one :: threeColorCompress w
+  | .omega :: w => .omega :: threeColorCompress w
+  | .omegaSq :: w => .omegaSq :: threeColorCompress w
+
+def threeColorExpand : List Bool → List CarryColor → List CarryColor
+  | [], _ => []
+  | false :: b, w => .zero :: threeColorExpand b w
+  | true :: b, [] => .one :: threeColorExpand b []
+  | true :: b, c :: w => c :: threeColorExpand b w
+
+theorem threeColorCompress_length (w : List CarryColor) :
+    (threeColorCompress w).length = colorOddCount w := by
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    cases c <;> simp [threeColorCompress, colorOddCount, ih]
+
+theorem threeColorCompress_no_zero (w : List CarryColor) :
+    CarryColor.zero ∉ threeColorCompress w := by
+  induction w with
+  | nil => simp [threeColorCompress]
+  | cons c w ih =>
+    cases c <;> simp [threeColorCompress, ih]
+
+theorem threeColorExpand_compress (w : List CarryColor) :
+    threeColorExpand (colorBinaryMask w) (threeColorCompress w) = w := by
+  induction w with
+  | nil => rfl
+  | cons c w ih =>
+    change threeColorExpand (decide (c ≠ CarryColor.zero) :: colorBinaryMask w)
+      (threeColorCompress (c :: w)) = c :: w
+    cases c <;> simp [threeColorCompress, threeColorExpand, ih]
+
+theorem threeColorCompress_expand (b : List Bool) (w : List CarryColor)
+    (hl : w.length = colorMaskCount b) (hn : CarryColor.zero ∉ w) :
+    threeColorCompress (threeColorExpand b w) = w := by
+  induction b generalizing w with
+  | nil =>
+    cases w with
+    | nil => rfl
+    | cons c w => simp [colorMaskCount] at hl
+  | cons p b ih =>
+    cases p with
+    | false =>
+      have ht : w.length = colorMaskCount b := by
+        simpa [colorMaskCount] using hl
+      simpa [threeColorExpand, threeColorCompress] using ih w ht hn
+    | true =>
+      cases w with
+      | nil => simp [colorMaskCount] at hl
+      | cons c w =>
+        have ht : w.length = colorMaskCount b := by
+          simpa [colorMaskCount] using hl
+        have hz : CarryColor.zero ∉ w := fun h => hn (List.mem_cons_of_mem c h)
+        cases c with
+        | zero => exact (hn (by simp)).elim
+        | one => simp [threeColorExpand, threeColorCompress, ih w ht hz]
+        | omega => simp [threeColorExpand, threeColorCompress, ih w ht hz]
+        | omegaSq => simp [threeColorExpand, threeColorCompress, ih w ht hz]
+
+#print axioms threeColorCompress_length
+#print axioms threeColorCompress_no_zero
+#print axioms threeColorExpand_compress
+#print axioms threeColorCompress_expand
+
 end ColoredCarry
