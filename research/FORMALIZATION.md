@@ -1,5 +1,23 @@
 # Formalization and proof-audit sprint
 
+### 19 December — fixed-mask bijection verified; integer mass bridge candidate
+
+Actual [job 155743866774](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50474857792/job/155743866774) checked out `326eeab6eabc625e44a726897687a1419cfad434`. Raw logs confirm 1,784 main build jobs, six auxiliary audit build jobs, **2,272** declarations under ColoredCarry within [propext, Classical.choice, Quot.sound]. The exact statements in the preceding entry, threeColorExpand_mask and threeColorCompress_eq_iff_of_mask_eq, individually printed [propext, Classical.choice, Quot.sound] and [propext], respectively: V at that exact commit. Nanoda skipped; lake check-lint failed and lint skipped. Starting head `972127fb983352a2c72b08d06c7ad7baffde8576` differs only in STATUS and FORMALIZATION (compare confirmed).
+
+New candidate C (not V), integer positional mass bridge for manuscript thm:triangle and cor:count:
+
+```lean
+theorem threeColorSelectedMass_weights (c : CarryColor) (w : List CarryColor)
+    (hc : c ≠ CarryColor.zero) (j : ℕ) :
+    threeColorSelectedMass c (edgeMaskWeights j (colorBinaryMask w))
+      (threeColorCompress w) = (2 : ℤ)^j * colorMass c w
+```
+
+Proof source: manuscript h_i weights and A,B,G partition sums; induction on the full word using colorMass, colorScale_eq, colorMaskCount_binary, edgeMaskWeights, threeColorCompress and integer ring identities. The new recursive sum truncates mismatched input lengths; the stated inputs match by prior verified length lemmas. Nonzero-color premise is essential: w=[zero], c=zero, j=0 gives left 0, right 1. This establishes only the integer mass correspondence if CI passes; no modular or total cardinality claim yet. No new discovery.
+
+Re-read STATUS, Backlog, FORMALIZATION, root imports, Entropy, Period, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (focused triangle/count proof). No independent kernel replay or exhaustive semantic audit in this pass. Remaining: modular carry equivalence, distinct integral candidate count, quotient-polynomial isomorphism, intrinsicInterior equivalence, analytic bridges and complete semantic audit. Manuscript and main untouched, critical dimension and complementary product preserved. Candidate CI must pass before assigning V.
+
+
 ### 19 December — compression/reconstruction audit passed; fixed-mask bijection candidates
 
 Actual [job 155725696295](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50469062061/job/155725696295) checked out `1a2b5eb692b61ff220e711c79365291d7a23d796`. Main build 1,784 jobs; auxiliary audit build 6 jobs; **2,270** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The four exact statements in the preceding entry (threeColorCompress_length, threeColorCompress_no_zero, threeColorExpand_compress, threeColorCompress_expand) printed only the allowed axioms (first three propext alone); status V at that exact commit. Increase of 29 is declarations, not theorems. Nanoda and lint skipped (lake check-lint failed). Starting head `53e2bb58afcc76820b9b747cec819f47ac33b6ad` differs only in STATUS and FORMALIZATION (compare confirmed); no push workflow run at that documentation-only SHA.

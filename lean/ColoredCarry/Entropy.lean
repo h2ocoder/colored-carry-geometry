@@ -3363,4 +3363,35 @@ theorem threeColorCompress_eq_iff_of_mask_eq (u v : List CarryColor)
 #print axioms threeColorExpand_mask
 #print axioms threeColorCompress_eq_iff_of_mask_eq
 
+
+/-! The marked positional weights recover each of the three nonzero
+color masses. This integer identity precedes reduction modulo the
+closing denominator. -/
+
+def threeColorSelectedMass (c : CarryColor) : List ℤ → List CarryColor → ℤ
+  | x :: a, p :: w =>
+    (if p = c then x else 0) + threeColorSelectedMass c a w
+  | _, _ => 0
+
+theorem threeColorSelectedMass_weights (c : CarryColor) (w : List CarryColor)
+    (hc : c ≠ CarryColor.zero) (j : ℕ) :
+    threeColorSelectedMass c (edgeMaskWeights j (colorBinaryMask w))
+      (threeColorCompress w) = (2 : ℤ)^j * colorMass c w := by
+  have hcz : CarryColor.zero ≠ c := Ne.symm hc
+  induction w generalizing j with
+  | nil => simp [colorBinaryMask, edgeMaskWeights, threeColorCompress,
+      threeColorSelectedMass, colorMass]
+  | cons d w ih =>
+    have hm : colorBinaryMask (d :: w) =
+        decide (d ≠ CarryColor.zero) :: colorBinaryMask w := rfl
+    rw [hm]
+    have hs : colorScale w = (3 : ℤ)^colorMaskCount (colorBinaryMask w) := by
+      rw [colorScale_eq, colorMaskCount_binary]
+    cases d <;>
+      simp [edgeMaskWeights, threeColorCompress, threeColorSelectedMass,
+        colorMass, hcz, hs, ih (j+1), pow_succ] <;>
+      (try split) <;> ring
+
+#print axioms threeColorSelectedMass_weights
+
 end ColoredCarry
