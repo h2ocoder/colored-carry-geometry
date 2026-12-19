@@ -3702,4 +3702,94 @@ theorem integralVertexPoints_dvd_of_mem (v : List CarryColor)
 #print axioms integralMarkedPoints_card_partition
 #print axioms integralVertexPoints_dvd_of_mem
 
+
+/-! Monochromatic words with prescribed mask, for the three-vertex count
+in cor:count. The zero color is excluded from the mask-preservation claim. -/
+
+def colorMonochrome (c : CarryColor) : List Bool → List CarryColor
+  | [] => []
+  | p :: b => (if p then c else .zero) :: colorMonochrome c b
+
+theorem colorMonochrome_mask (c : CarryColor) (hc : c ≠ .zero) (b : List Bool) :
+    colorBinaryMask (colorMonochrome c b) = b := by
+  induction b with
+  | nil => rfl
+  | cons p b ih =>
+    change decide ((if p then c else CarryColor.zero) ≠ CarryColor.zero) ::
+      colorBinaryMask (colorMonochrome c b) = p :: b
+    cases p <;> simp [hc, ih]
+
+theorem colorMonochrome_support (c d : CarryColor) (b : List Bool)
+    (hd : d ∈ colorMonochrome c b) : d = .zero ∨ d = c := by
+  induction b with
+  | nil => simp [colorMonochrome] at hd
+  | cons p b ih =>
+    simp only [colorMonochrome, List.mem_cons] at hd
+    rcases hd with he | he
+    · cases p <;> simp_all
+    · exact ih he
+
+theorem colorMonochrome_eq_of_support (c : CarryColor) (w : List CarryColor)
+    (h : ∀ d ∈ w, d = .zero ∨ d = c) :
+    colorMonochrome c (colorBinaryMask w) = w := by
+  induction w with
+  | nil => rfl
+  | cons d w ih =>
+    have hd := h d (by simp)
+    have ht := ih (fun e he => h e (List.mem_cons_of_mem d he))
+    change (if decide (d ≠ CarryColor.zero) then c else CarryColor.zero) ::
+      colorMonochrome c (colorBinaryMask w) = d :: w
+    rcases hd with rfl | rfl
+    · simp [ht]
+    · by_cases hc : c = .zero <;> simp [hc, ht]
+
+theorem colorMonochrome_vertex (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v))
+    (hd : colorDenom v ∣ colorWeightSum v) (c : CarryColor) (hc : c ≠ .zero) :
+    colorReturnPoint (colorMonochrome c (colorBinaryMask v)) ∈ integralVertexPoints v := by
+  let w := colorMonochrome c (colorBinaryMask v)
+  have hm : colorBinaryMask w = colorBinaryMask v :=
+    colorMonochrome_mask c hc _
+  have hn (d : CarryColor) (h0 : d ≠ .zero) (h1 : d ≠ c) : d ∉ w := by
+    intro h
+    rcases colorMonochrome_support c d (colorBinaryMask v) h with h | h
+    · exact h0 h
+    · exact h1 h
+  have hz : (CarryColor.one ∉ w ∧ CarryColor.omega ∉ w) ∨
+      (CarryColor.one ∉ w ∧ CarryColor.omegaSq ∉ w) ∨
+      (CarryColor.omega ∉ w ∧ CarryColor.omegaSq ∉ w) := by
+    cases c with
+    | zero => exact (hc rfl).elim
+    | one => exact Or.inr (Or.inr ⟨hn .omega (by decide) (by decide),
+        hn .omegaSq (by decide) (by decide)⟩)
+    | omega => exact Or.inr (Or.inl ⟨hn .one (by decide) (by decide),
+        hn .omegaSq (by decide) (by decide)⟩)
+    | omegaSq => exact Or.inl ⟨hn .one (by decide) (by decide),
+        hn .omega (by decide) (by decide)⟩
+  have hz' : (colorMass .one w = 0 ∧ colorMass .omega w = 0) ∨
+      (colorMass .one w = 0 ∧ colorMass .omegaSq w = 0) ∨
+      (colorMass .omega w = 0 ∧ colorMass .omegaSq w = 0) := by
+    simpa only [colorMass_zero_iff] using hz
+  have hr : ∃ x : Point, coloredFollows w x x := by
+    apply (colored_vertex_return_iff w hz').mpr
+    rwa [colorDenom_eq_of_mask_eq w v hm, colorWeightSum_eq_of_mask_eq w v hm]
+  exact (mem_integralVertexPoints_iff v hs _).mpr
+    ⟨w, hm, colorReturnPoint_follows w hr, hz⟩
+
+theorem integralVertexPoints_eq_empty_of_not_dvd (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v))
+    (hd : ¬ colorDenom v ∣ colorWeightSum v) :
+    integralVertexPoints v = ∅ := by
+  ext x
+  constructor
+  · intro hx
+    exact (hd (integralVertexPoints_dvd_of_mem v hs x hx)).elim
+  · simp
+
+#print axioms colorMonochrome_mask
+#print axioms colorMonochrome_support
+#print axioms colorMonochrome_eq_of_support
+#print axioms colorMonochrome_vertex
+#print axioms integralVertexPoints_eq_empty_of_not_dvd
+
 end ColoredCarry
