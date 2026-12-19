@@ -1,6 +1,36 @@
 # Research status and backlog
 
 
+### 19 December — finite partition verified; monochromatic vertex construction candidates
+
+Actual [job 155867817495](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50515133174/job/155867817495) checked out `53444a1f39afffe28543877289d53061eff81712`. Raw logs show main build 1,784 jobs, auxiliary audit build six jobs, and **2,303 declarations** (+3) under ColoredCarry within [propext, Classical.choice, Quot.sound]. Axiom audit succeeded at 17:09:46 UTC. Both exact statements in the preceding entry, `integralMarkedPoints_card_partition` and `integralVertexPoints_dvd_of_mem`, are V at that exact SHA (Entropy.lean:3702–3703, standard three axioms). Nanoda skipped; lake check-lint failed and lint skipped. Compare to the starting head `ead793dcae638eeddd0e9e1ca5ecec4b7ce3c788` showed only STATUS and FORMALIZATION changes, and no push workflow for that documentation commit. 
+
+Five new C (not V) statements in [36764f1](https://github.com/h2ocoder/colored-carry-geometry/commit/36764f18253808c6588832a1c404e1475ae7c414):
+
+```lean
+theorem colorMonochrome_mask (c : CarryColor) (hc : c ≠ .zero) (b : List Bool) :
+    colorBinaryMask (colorMonochrome c b) = b
+theorem colorMonochrome_support (c d : CarryColor) (b : List Bool)
+    (hd : d ∈ colorMonochrome c b) : d = .zero ∨ d = c
+theorem colorMonochrome_eq_of_support (c : CarryColor) (w : List CarryColor)
+    (h : ∀ d ∈ w, d = .zero ∨ d = c) :
+    colorMonochrome c (colorBinaryMask w) = w
+theorem colorMonochrome_vertex (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v))
+    (hd : colorDenom v ∣ colorWeightSum v) (c : CarryColor) (hc : c ≠ .zero) :
+    colorReturnPoint (colorMonochrome c (colorBinaryMask v)) ∈ integralVertexPoints v
+theorem integralVertexPoints_eq_empty_of_not_dvd (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v))
+    (hd : ¬ colorDenom v ∣ colorWeightSum v) :
+    integralVertexPoints v = ∅
+```
+
+Proof source: manuscript thm:triangle and cor:count. Recursive colorMonochrome writes c at true mask positions, zero otherwise. Mask preservation, support and reconstruction are elementary list inductions. Vertex membership uses colorMonochrome_mask/support, colorMass_zero_iff, colored_vertex_return_iff, colorDenom_eq_of_mask_eq, colorWeightSum_eq_of_mask_eq, colorReturnPoint_follows, and mem_integralVertexPoints_iff. The empty-set case uses integralVertexPoints_dvd_of_mem and Finset extensionality. Limitations: c=zero and mask [true] refute unconditional mask preservation; a zero-only mask produces the same monochromatic word for all labels, so positive mask count is essential to the forthcoming three-distinct-points claim. Empty itinerary returns at every lattice point; the finite image does not enumerate these. Divisibility does not assert a primitive cycle. The exact three-vertex cardinality and conversion to the complete count formula remain open Lean obligations; no analytic claims upgraded.
+
+[Candidate CI run 50522099994, job 155889531268](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50522099994/job/155889531268) was in progress when checked. Candidate has 90 added lines, no prior proofs removed. Local lean/lake absent; do not mark C declarations V before reading actual logs. Root imports and manuscript triangle/corollary reread. Supporting modules OrbitFingerprint, MergedEndpoint, RuleQueries, EvenCharge, DropSum, DualSum, QuarterShift, OrderedSums, EndpointDefect and InverseLift screened for obvious standalone proof-admission syntax; no matches, not a semantic audit. Discovery paused; main and manuscript not edited.
+
+
+
 ### 19 December — vertex support verified; finite partition candidates
 
 Actual [job 155848290891](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50508821793/job/155848290891) checked out `0c1bf38fcb2d38cd5db017323769697af9552ced`. Raw logs: main build completed with 1,784 jobs; auxiliary audit build six jobs; **2,300 declarations** (+7) under ColoredCarry, all within [propext, Classical.choice, Quot.sound]; audit completed at 16:09:02 UTC. The three exact statements in the preceding entry are V at that exact SHA: colorFullSupport_iff no axioms, colorVertexSupport_iff [propext], mem_integralVertexPoints_iff the standard three (Entropy.lean:3667–3669). Nanoda skipped and lake check-lint failed, so lint skipped. The starting branch head e6b790329b83357382c7848991a8732ad73f9992 differed from the audited commit only in STATUS and FORMALIZATION (compare verified).
