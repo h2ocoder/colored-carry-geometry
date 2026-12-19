@@ -1,5 +1,24 @@
 # Formalization and proof-audit sprint
 
+### 19 December — weighted-residue membership CI failure and cancellation repair
+
+Actual [failed job 155691589910](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50458237277/job/155691589910) for candidate `561b2285d9fc25cf41b2e366f8b23d1cb223bdbc`: Entropy.lean:3224:7 unknown tactic (abel not imported); unsolved goals at 3222:4, 3220:32, 3207:47. The printed axiom set for mem_threeColorResidueWords_iff includes sorryAx from elaboration failure; lake build failed and the separate axiom-audit action was skipped. Status: failed candidate, not V; this is a proof-script failure, not a counterexample to the statement. No explicit admission added. Compare to starting head `220211daea4406241c34d71078c38d9ecf7e9171` showed only STATUS and FORMALIZATION changes. Re-read actual [last successful job 155674297137](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50452716243/job/155674297137) at `037a374ee25a67587035e7c659cc6777f21c54c2`: 1,784 main build jobs, 6 auxiliary audit jobs, 2,220 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. No increase in verified count this pass.
+
+[Repair 9e5239a](https://github.com/h2ocoder/colored-carry-geometry/commit/9e5239ac84b0bdcc63e09a3e8f463cf3e4334e77) replaces the two abel invocations with explicit add_assoc, add_comm, add_neg_cancel and add_zero rewrites in the local shift equivalence. Diff: Entropy.lean only, +4/-3. No statement or hypothesis changes.
+
+```lean
+theorem mem_threeColorResidueWords_iff (m : ℕ) (a : List ℤ)
+    (r : ZMod m × ZMod m) (w : List CarryColor) :
+    w ∈ threeColorResidueWords m a r ↔
+      w.length = a.length ∧ CarryColor.zero ∉ w ∧
+        threeColorWeightedResidue m a w = r
+```
+
+Proof source: manuscript cor:count and thm:triangle congruence; dependencies: threeColorResidueWords, threeColorWeightedResidue, Finset.mem_image, List.cons.inj, Finset.mem_union, additive group laws, induction on weights. Status C at repair commit, awaiting [run 50463571143 job 155708447462](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50463571143/job/155708447462), in progress; raw logs returned 404 BlobNotFound. The rest of the proof may expose additional errors once cancellation elaborates. Length matching prevents truncation (nonempty zero-weight word vs empty weight list), zero colors must be excluded even if their residue coincides with an allowed color. No new theorem, discovery, or claims about primitive cycles.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, root 48 imports, Entropy, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (focused review of cor:count), and twelve supporting modules WindowDivisors, MixedDigits, ShellCrossing, TraceRecovery, Transition, ResonantClosure, PrefixGap, TraceRatio, RotationGap, OrbitFingerprint, MergedEndpoint, RuleQueries; no line-leading admissions found in these twelve, not exhaustive semantic review. Local lean/lake absent; git DNS resolution failed. No independent local replay. Mask compression/expansion bijection, weighted-residue-to-carry congruence, integral candidate cardinality, quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges and full semantic audit remain outstanding. Main and manuscript untouched; critical dimension and complementary product preserved. Check exact repair CI before further edits; discovery paused.
+
+
 ### 19 December — rank-two word-count audit passed; weighted-residue membership candidate
 
 Actual [job 155674297137](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50452716243/job/155674297137) logs confirm checkout `037a374ee25a67587035e7c659cc6777f21c54c2`, main build 1,784 jobs (also replayed), auxiliary audit build 6 jobs, and **2,220** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both build and axiom-audit succeeded. The exact three statements in the preceding rank-two word-count entry (threeColorResidueWords_card_nil, threeColorResidueWords_card_cons, threeColorResidueProduct_coeff_words) individually printed only that allowlist: V at that exact commit. Increase of 13 is declarations, not 13 theorems. Nanoda skipped; lake check-lint failed and lint skipped; no independent local replay. Starting branch head `1217cfd1ede32b46c4f3c4ebff558c6bd5d1393c` differed only in STATUS and FORMALIZATION (verified via compare).
