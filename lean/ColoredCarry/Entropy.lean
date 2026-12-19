@@ -3540,4 +3540,55 @@ theorem integralMarkedPoints_card_groupRing (v : List CarryColor) :
 #print axioms mem_integralMarkedPoints_iff
 #print axioms integralMarkedPoints_card_groupRing
 
+/-! The two- and three-color families in cor:count are disjoint
+subfamilies of the exact marked-point enumeration. This is not yet
+the full partition including the three vertices. -/
+
+theorem integralInteriorPoints_subset_marked (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    integralInteriorPoints (colorBinaryMask v) ⊆ integralMarkedPoints v := by
+  intro x hx
+  obtain ⟨w, hm, _, hr⟩ := (mem_integralInteriorPoints_iff _ _).mp hx
+  exact (mem_integralMarkedPoints_iff v hs x).mpr ⟨w, hm, hr⟩
+
+theorem integralThreeEdgePoints_subset_marked (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    integralThreeEdgePoints v ⊆ integralMarkedPoints v := by
+  intro x hx
+  obtain ⟨w, hm, hr, _⟩ := (mem_integralThreeEdgePoints_iff v x).mp hx
+  exact (mem_integralMarkedPoints_iff v hs x).mpr ⟨w, hm, hr⟩
+
+theorem integralInteriorPoints_disjoint_threeEdge (v : List CarryColor) :
+    Disjoint (integralInteriorPoints (colorBinaryMask v)) (integralThreeEdgePoints v) := by
+  apply Finset.disjoint_left.mpr
+  intro x hx hy
+  obtain ⟨u, hu, hfull, hru⟩ := (mem_integralInteriorPoints_iff _ _).mp hx
+  obtain ⟨w, hw, hrw, hedge⟩ := (mem_integralThreeEdgePoints_iff v x).mp hy
+  have hm := hu.trans hw.symm
+  have hl : u.length = w.length := by
+    simpa [colorBinaryMask] using congrArg List.length hm
+  have he := colored_return_word_unique u w x hl (colorScale_eq_of_mask_eq u w hm) hru hrw
+  subst w
+  rcases hedge with h | h | h
+  · exact h.1 (hfull .omegaSq (by decide))
+  · exact h.1 (hfull .omega (by decide))
+  · exact h.1 (hfull .one (by decide))
+
+theorem integralInterior_edge_card_le_marked (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralInteriorPoints (colorBinaryMask v)).card +
+      (integralThreeEdgePoints v).card ≤ (integralMarkedPoints v).card := by
+  classical
+  rw [← Finset.card_union_of_disjoint (integralInteriorPoints_disjoint_threeEdge v)]
+  apply Finset.card_le_card
+  intro x hx
+  rcases Finset.mem_union.mp hx with h | h
+  · exact integralInteriorPoints_subset_marked v hs h
+  · exact integralThreeEdgePoints_subset_marked v hs h
+
+#print axioms integralInteriorPoints_subset_marked
+#print axioms integralThreeEdgePoints_subset_marked
+#print axioms integralInteriorPoints_disjoint_threeEdge
+#print axioms integralInterior_edge_card_le_marked
+
 end ColoredCarry
