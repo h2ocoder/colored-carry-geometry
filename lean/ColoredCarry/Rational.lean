@@ -749,4 +749,143 @@ theorem coloredRationalCandidate_mem_openSegment_omega_omegaSq_iff
 
 #print axioms coloredRationalCandidate_mem_openSegment_omega_omegaSq_iff
 
+
+/-- Exact vertex criterion for the nondegenerate real carry triangle. -/
+theorem carryTriangle_eq_vertex_one_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) = ((r,0) : ℝ × ℝ) ↔ b = 0 ∧ g = 0 := by
+  constructor
+  · intro h
+    have ex := congrArg Prod.fst h
+    have ey := congrArg Prod.snd h
+    change x = r at ex
+    change y = 0 at ey
+    have ux : x/r = 1 := (div_eq_iff hr).mpr (by rw [ex]; ring)
+    have uy : y/r = 0 := (div_eq_iff hr).mpr (by rw [ey]; ring)
+    obtain ⟨ea,eb,eg⟩ := (carryTriangle_real_affine_iff r x y a b g hr).mp
+      ⟨ht,hx,hy⟩
+    rw [ux,uy] at ea eb eg
+    exact ⟨by linarith,by linarith⟩
+  · rintro ⟨hb,hg⟩
+    have ha : a = 1 := by linarith
+    apply Prod.ext <;> simp [hx,hy,ha,hb,hg] <;> ring
+
+#print axioms carryTriangle_eq_vertex_one_iff
+
+/-- Exact vertex criterion for the nondegenerate real carry triangle. -/
+theorem carryTriangle_eq_vertex_omega_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) = ((0,r) : ℝ × ℝ) ↔ a = 0 ∧ g = 0 := by
+  constructor
+  · intro h
+    have ex := congrArg Prod.fst h
+    have ey := congrArg Prod.snd h
+    change x = 0 at ex
+    change y = r at ey
+    have ux : x/r = 0 := (div_eq_iff hr).mpr (by rw [ex]; ring)
+    have uy : y/r = 1 := (div_eq_iff hr).mpr (by rw [ey]; ring)
+    obtain ⟨ea,eb,eg⟩ := (carryTriangle_real_affine_iff r x y a b g hr).mp
+      ⟨ht,hx,hy⟩
+    rw [ux,uy] at ea eb eg
+    exact ⟨by linarith,by linarith⟩
+  · rintro ⟨ha,hg⟩
+    have hb : b = 1 := by linarith
+    apply Prod.ext <;> simp [hx,hy,ha,hb,hg] <;> ring
+
+#print axioms carryTriangle_eq_vertex_omega_iff
+
+/-- Exact vertex criterion for the nondegenerate real carry triangle. -/
+theorem carryTriangle_eq_vertex_omegaSq_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) = ((-r,-r) : ℝ × ℝ) ↔ a = 0 ∧ b = 0 := by
+  constructor
+  · intro h
+    have ex := congrArg Prod.fst h
+    have ey := congrArg Prod.snd h
+    change x = -r at ex
+    change y = -r at ey
+    have ux : x/r = -1 := (div_eq_iff hr).mpr (by rw [ex]; ring)
+    have uy : y/r = -1 := (div_eq_iff hr).mpr (by rw [ey]; ring)
+    obtain ⟨ea,eb,eg⟩ := (carryTriangle_real_affine_iff r x y a b g hr).mp
+      ⟨ht,hx,hy⟩
+    rw [ux,uy] at ea eb eg
+    exact ⟨by linarith,by linarith⟩
+  · rintro ⟨ha,hb⟩
+    have hg : g = 1 := by linarith
+    apply Prod.ext <;> simp [hx,hy,ha,hb,hg] <;> ring
+
+#print axioms carryTriangle_eq_vertex_omegaSq_iff
+
+/-- The indicated real vertex is attained exactly by the corresponding
+monochromatic nonzero support. Even positions remain unrestricted. -/
+theorem coloredRationalCandidate_eq_vertex_one_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) =
+      ((((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),0) : ℝ × ℝ) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∉ w ∧ CarryColor.omegaSq ∉ w := by
+  obtain ⟨ht,hx,hy⟩ := coloredRationalCandidate_real_barycentric w hs
+  have hr := colorTriangle_real_scale_ne_zero w hs
+  rw [carryTriangle_eq_vertex_one_iff _ _ _
+    (colorBarycentric .one w : ℝ) (colorBarycentric .omega w : ℝ)
+    (colorBarycentric .omegaSq w : ℝ) hr ht hx hy]
+  constructor
+  · rintro ⟨hv,hw⟩
+    exact ⟨(colorBarycentric_real_pos_iff .one w hs).mp (by linarith),
+      (colorBarycentric_real_zero_iff .omega w hs).mp hv,
+      (colorBarycentric_real_zero_iff .omegaSq w hs).mp hw⟩
+  · rintro ⟨_,hv,hw⟩
+    exact ⟨(colorBarycentric_real_zero_iff .omega w hs).mpr hv,
+      (colorBarycentric_real_zero_iff .omegaSq w hs).mpr hw⟩
+
+#print axioms coloredRationalCandidate_eq_vertex_one_iff
+
+/-- The indicated real vertex is attained exactly by the corresponding
+monochromatic nonzero support. Even positions remain unrestricted. -/
+theorem coloredRationalCandidate_eq_vertex_omega_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) =
+      ((0,((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) : ℝ × ℝ) ↔
+      CarryColor.omega ∈ w ∧ CarryColor.one ∉ w ∧ CarryColor.omegaSq ∉ w := by
+  obtain ⟨ht,hx,hy⟩ := coloredRationalCandidate_real_barycentric w hs
+  have hr := colorTriangle_real_scale_ne_zero w hs
+  rw [carryTriangle_eq_vertex_omega_iff _ _ _
+    (colorBarycentric .one w : ℝ) (colorBarycentric .omega w : ℝ)
+    (colorBarycentric .omegaSq w : ℝ) hr ht hx hy]
+  constructor
+  · rintro ⟨hv,hw⟩
+    exact ⟨(colorBarycentric_real_pos_iff .omega w hs).mp (by linarith),
+      (colorBarycentric_real_zero_iff .one w hs).mp hv,
+      (colorBarycentric_real_zero_iff .omegaSq w hs).mp hw⟩
+  · rintro ⟨_,hv,hw⟩
+    exact ⟨(colorBarycentric_real_zero_iff .one w hs).mpr hv,
+      (colorBarycentric_real_zero_iff .omegaSq w hs).mpr hw⟩
+
+#print axioms coloredRationalCandidate_eq_vertex_omega_iff
+
+/-- The indicated real vertex is attained exactly by the corresponding
+monochromatic nonzero support. Even positions remain unrestricted. -/
+theorem coloredRationalCandidate_eq_vertex_omegaSq_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) =
+      ((-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),-((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) : ℝ × ℝ) ↔
+      CarryColor.omegaSq ∈ w ∧ CarryColor.one ∉ w ∧ CarryColor.omega ∉ w := by
+  obtain ⟨ht,hx,hy⟩ := coloredRationalCandidate_real_barycentric w hs
+  have hr := colorTriangle_real_scale_ne_zero w hs
+  rw [carryTriangle_eq_vertex_omegaSq_iff _ _ _
+    (colorBarycentric .one w : ℝ) (colorBarycentric .omega w : ℝ)
+    (colorBarycentric .omegaSq w : ℝ) hr ht hx hy]
+  constructor
+  · rintro ⟨hv,hw⟩
+    exact ⟨(colorBarycentric_real_pos_iff .omegaSq w hs).mp (by linarith),
+      (colorBarycentric_real_zero_iff .one w hs).mp hv,
+      (colorBarycentric_real_zero_iff .omega w hs).mp hw⟩
+  · rintro ⟨_,hv,hw⟩
+    exact ⟨(colorBarycentric_real_zero_iff .one w hs).mpr hv,
+      (colorBarycentric_real_zero_iff .omega w hs).mpr hw⟩
+
+#print axioms coloredRationalCandidate_eq_vertex_omegaSq_iff
+
 end ColoredCarry
