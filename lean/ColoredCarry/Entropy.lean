@@ -3739,9 +3739,11 @@ theorem colorMonochrome_eq_of_support (c : CarryColor) (w : List CarryColor)
     have ht := ih (fun e he => h e (List.mem_cons_of_mem d he))
     change (if decide (d ≠ CarryColor.zero) then c else CarryColor.zero) ::
       colorMonochrome c (colorBinaryMask w) = d :: w
-    rcases hd with rfl | rfl
-    · simp [ht]
-    · by_cases hc : c = .zero <;> simp [hc, ht]
+    rcases hd with hd | hd
+    · rw [hd]
+      simp [ht]
+    · rw [hd]
+      by_cases hc : c = CarryColor.zero <;> simp [hc, ht]
 
 theorem colorMonochrome_vertex (v : List CarryColor)
     (hs : 0 < colorMaskCount (colorBinaryMask v))
