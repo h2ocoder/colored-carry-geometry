@@ -1,5 +1,36 @@
 # Research status and backlog
 
+### 19 December — positional mass audit passed; modular carry bridge candidates
+
+Actual [job 155759321203](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50479849909/job/155759321203) checked out `da509cc8289c1e10cd7164d2256592f4208335ad`. Raw logs confirm 1,784 main build jobs, six auxiliary audit build jobs, **2,280** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The exact statement of threeColorSelectedMass_weights in the previous entry individually printed [propext, Quot.sound] (Entropy.lean:3395), V at that exact commit. Increase of eight is declarations, not theorems. Nanoda skipped and lake check-lint failed, so lint skipped. Starting head `2922e14210565bc109324a65131f7693caf17c10` differs only in these two documentation files (compare confirmed).
+
+New candidates C, not V, in [80c55c0](https://github.com/h2ocoder/colored-carry-geometry/commit/80c55c0e015fa898b2b6b35f55f30b96a09aa7e7), +53/-0 Lean lines:
+
+```lean
+theorem threeColorWeightedResidue_selectedMass (m : ℕ)
+    (a : List ℤ) (w : List CarryColor) :
+    threeColorWeightedResidue m a w =
+      (((threeColorSelectedMass .one a w - threeColorSelectedMass .omegaSq a w : ℤ) : ZMod m),
+       ((threeColorSelectedMass .omega a w - threeColorSelectedMass .omegaSq a w : ℤ) : ZMod m))
+
+theorem threeColorWeightedResidue_carry (m : ℕ) (w : List CarryColor) :
+    threeColorWeightedResidue m (edgeMaskWeights 0 (colorBinaryMask w))
+      (threeColorCompress w) =
+        (((colorCarry w).1 : ZMod m), ((colorCarry w).2 : ZMod m))
+
+theorem threeColorWeightedResidue_zero_iff_return (w : List CarryColor) :
+    threeColorWeightedResidue (colorDenom w).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask w)) (threeColorCompress w) = 0 ↔
+      ∃ x : Point, coloredFollows w x x
+```
+
+Proof sources: manuscript thm:triangle congruence and cor:count computational form. First use simultaneous list recursion and coordinate ring identities (zero letter contributes zero and mismatched lengths truncate both sides); second use threeColorSelectedMass_weights at j=0 and colorCarry_partition; third use ZMod.intCast_eq_intCast_iff_dvd_sub, Int.natCast_natAbs, colorDenom_abs_dvd_iff and colored_integral_return_iff. The generic equality is a statement about the defined recursive sums, not about enumeration of arbitrary mismatched lists. The specialized equality preserves the exact binary mask and the nonzero-color mass conditions. Empty word gives D=0 and a return at every point, so the zero-residue equivalence itself does not imply a finite or injective geometric count; the manuscript's s>0 premise is essential for the finite cyclic group and unique return point. The return need not have least period equal to the word length. No total cardinality result yet.
+
+Candidate [run 50485169472 job 155775519542](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50485169472/job/155775519542) queued at lookup; actual logs returned 404 BlobNotFound. No candidate theorem verified until exact SHA build and axiom audit pass. 
+
+Fetched STATUS, Backlog, FORMALIZATION, 48 root imports, Entropy, Period and manuscript (focused triangle and count review, 396869 characters). Local lean/lake unavailable and direct GitHub DNS failed; connector works. No independent replay, exhaustive semantic audit or manuscript compilation this pass. Outstanding: count of distinct integral points (bijection of fixed-mask words to zero residues, then injective return point image), quotient-polynomial isomorphism, intrinsicInterior equivalence, analytic bridges and complete semantic audit. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery remains paused.
+
+
 ### 19 December — fixed-mask bijection verified; integer mass bridge candidate
 
 Actual [job 155743866774](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50474857792/job/155743866774) checked out `326eeab6eabc625e44a726897687a1419cfad434`. Raw logs confirm 1,784 main build jobs, six auxiliary audit build jobs, **2,272** declarations under ColoredCarry within [propext, Classical.choice, Quot.sound]. The exact statements in the preceding entry, threeColorExpand_mask and threeColorCompress_eq_iff_of_mask_eq, individually printed [propext, Classical.choice, Quot.sound] and [propext], respectively: V at that exact commit. Nanoda skipped; lake check-lint failed and lint skipped. Starting head `972127fb983352a2c72b08d06c7ad7baffde8576` differs only in STATUS and FORMALIZATION (compare confirmed).
