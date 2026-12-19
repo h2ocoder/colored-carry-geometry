@@ -3668,4 +3668,38 @@ theorem mem_integralVertexPoints_iff (v : List CarryColor)
 #print axioms colorVertexSupport_iff
 #print axioms mem_integralVertexPoints_iff
 
+
+/-! Exact cardinality partition, with the vertex count still to be evaluated. -/
+
+theorem integralMarkedPoints_card_partition (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralVertexPoints v).card +
+      ((integralInteriorPoints (colorBinaryMask v)).card +
+        (integralThreeEdgePoints v).card) = (integralMarkedPoints v).card := by
+  classical
+  have hsub : integralInteriorPoints (colorBinaryMask v) ∪
+      integralThreeEdgePoints v ⊆ integralMarkedPoints v := by
+    intro x hx
+    rcases Finset.mem_union.mp hx with hi | he
+    · exact integralInteriorPoints_subset_marked v hs hi
+    · exact integralThreeEdgePoints_subset_marked v hs he
+  unfold integralVertexPoints
+  rw [← Finset.card_union_of_disjoint (integralInteriorPoints_disjoint_threeEdge v)]
+  exact Finset.card_sdiff_add_card_eq_card hsub
+
+theorem integralVertexPoints_dvd_of_mem (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) (x : Point)
+    (hx : x ∈ integralVertexPoints v) :
+    colorDenom v ∣ colorWeightSum v := by
+  obtain ⟨w, hm, hr, hz⟩ := (mem_integralVertexPoints_iff v hs x).mp hx
+  have hz' : (colorMass .one w = 0 ∧ colorMass .omega w = 0) ∨
+      (colorMass .one w = 0 ∧ colorMass .omegaSq w = 0) ∨
+      (colorMass .omega w = 0 ∧ colorMass .omegaSq w = 0) := by
+    simpa only [colorMass_zero_iff] using hz
+  have hd := (colored_vertex_return_iff w hz').mp ⟨x, hr⟩
+  rwa [colorDenom_eq_of_mask_eq w v hm, colorWeightSum_eq_of_mask_eq w v hm] at hd
+
+#print axioms integralMarkedPoints_card_partition
+#print axioms integralVertexPoints_dvd_of_mem
+
 end ColoredCarry
