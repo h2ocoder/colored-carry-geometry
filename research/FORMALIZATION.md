@@ -1,5 +1,51 @@
 # Formalization and proof-audit sprint
 
+### 18 December — open-edge color support verified; vertex specialization candidates
+
+Actual [job 155525250510](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50407479653/job/155525250510) raw logs confirm checkout `8acf69ecb32141ac3cbc301132689e9edb9a7c38`, successful build (1,783 jobs; auxiliary audit executable 6 jobs), and 2,169 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The four declarations `colorBarycentric_real_zero_iff`, `coloredRationalCandidate_mem_openSegment_one_omega_iff`, `coloredRationalCandidate_mem_openSegment_one_omegaSq_iff`, and `coloredRationalCandidate_mem_openSegment_omega_omegaSq_iff` are V at that exact commit, superseding C in the following entry (which records their statements and proof dependencies). Starting branch head `6770b1c76141dfbebda11e7d3178f3415186e12f` is two commits ahead with only additions to STATUS and FORMALIZATION. No push workflow returned for that docs-only head. Nanoda was disabled/skipped; lake check-lint failed so lint was skipped. No local replay.
+
+New [candidate 24cc5d3](https://github.com/h2ocoder/colored-carry-geometry/commit/24cc5d31ec533f029b26d9e99d2e0d462124706e) adds 139 lines without deletions to lean/ColoredCarry/Rational.lean. [Run 50416327122](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50416327122) was in_progress (no conclusion) when queried; no successful raw build and axiom-audit evidence for this commit has been established. The six following declarations are C, not V.
+
+```lean
+theorem carryTriangle_eq_vertex_one_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) = ((r,0) : ℝ × ℝ) ↔ b = 0 ∧ g = 0
+
+theorem carryTriangle_eq_vertex_omega_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) = ((0,r) : ℝ × ℝ) ↔ a = 0 ∧ g = 0
+
+theorem carryTriangle_eq_vertex_omegaSq_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) = ((-r,-r) : ℝ × ℝ) ↔ a = 0 ∧ b = 0
+
+theorem coloredRationalCandidate_eq_vertex_one_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) =
+      ((((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),0) : ℝ × ℝ) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∉ w ∧ CarryColor.omegaSq ∉ w
+
+theorem coloredRationalCandidate_eq_vertex_omega_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) =
+      ((0,((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) : ℝ × ℝ) ↔
+      CarryColor.omega ∈ w ∧ CarryColor.one ∉ w ∧ CarryColor.omegaSq ∉ w
+
+theorem coloredRationalCandidate_eq_vertex_omegaSq_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) =
+      ((-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),-((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) : ℝ × ℝ) ↔
+      CarryColor.omegaSq ∈ w ∧ CarryColor.one ∉ w ∧ CarryColor.omega ∉ w
+```
+
+Proof source: manuscript thm:triangle (vertices use one color). Generic dependencies: carryTriangle_real_affine_iff, nonzero signed scale, normalized affine coordinates; evaluate the inverse affine formulas at each vertex and recover the two vanishing coefficients. Specialized dependencies: coloredRationalCandidate_real_barycentric, colorTriangle_real_scale_ne_zero, colorBarycentric_real_pos_iff, colorBarycentric_real_zero_iff, corresponding generic vertex criterion. Normalization forces the surviving coefficient to equal one when the other two vanish. Limitations: at r=0 all three vertices coincide; choosing (a,b,g)=(0,1,0) gives (x,y)=(0,0) but falsifies the one-vertex criterion without hr. All-even words likewise degenerate; hs retained. No restriction D>0. Even positions allowed; this is a geometric classification of rational candidates, not integrality or an existence assertion. The previously audited openSegment equivalences do not separately establish the intrinsicInterior API correspondence. Group-ring counting formula, analytic bridges, independent replay and complete semantic audit remain outstanding.
+
+Fetched STATUS, Backlog, FORMALIZATION, all 48 root imports (import list), Rational, Parity, Entropy, Symbolic and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused review of thm:triangle and cor:count, not exhaustive review of every proof. Screened Parity, Entropy, Symbolic for line-leading admissions; none found, not a semantic audit. Main and manuscript untouched; critical-dimension and complementary-product statements preserved. Discovery paused. Check exact candidate CI before further proof edits; fix failures first.
+
+
 ### 18 December — generic open edges verified; color-support specializations
 
 Actual [job 155495980739](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50398918479/job/155495980739) raw logs confirm checkout `4a50b7de1e95032ee1ac1526403ebf16928e69e2`, successful build (1,783 jobs; auxiliary audit executable build 6 jobs), and 2,165 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The three carryTriangle_mem_openSegment_*_iff statements listed below are V at this exact commit, superseding their earlier C status. The starting head 65cdf63cc6bd9d768274f892970ccbb276d427ef was two commits ahead, differing only in STATUS and FORMALIZATION. Nanoda disabled/skipped; lake check-lint failed so lint was skipped. No independent local kernel replay.
