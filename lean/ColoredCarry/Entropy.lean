@@ -3105,4 +3105,82 @@ theorem threeColorResidueProduct_coeff_cons (m : ℕ) (x : ℤ)
 #print axioms threeColorResidueProduct_coeff_nil
 #print axioms threeColorResidueProduct_coeff_cons
 
+
+/-! A finite enumeration of nonzero color words for the rank-two residue
+product. Prefixes distinguish choices even when their residues coincide.
+The recursion uses only the three colors appearing in cor:count. -/
+
+noncomputable def threeColorResidueWords (m : ℕ) :
+    List ℤ → (ZMod m × ZMod m) → Finset (List CarryColor)
+  | [], r => if 0 = r then {[]} else ∅
+  | x :: a, r =>
+    ((threeColorResidueWords m a (r + -((x : ZMod m), 0))).image
+      (List.cons CarryColor.one) ∪
+     (threeColorResidueWords m a (r + -(0, (x : ZMod m)))).image
+      (List.cons CarryColor.omega)) ∪
+    (threeColorResidueWords m a (r + -(-(x : ZMod m), -(x : ZMod m)))).image
+      (List.cons CarryColor.omegaSq)
+
+theorem threeColorResidueWords_card_nil (m : ℕ) (r : ZMod m × ZMod m) :
+    (threeColorResidueWords m [] r).card = if 0 = r then 1 else 0 := by
+  classical
+  by_cases h : 0 = r <;> simp [threeColorResidueWords, h]
+
+theorem threeColorResidueWords_card_cons (m : ℕ) (x : ℤ) (a : List ℤ)
+    (r : ZMod m × ZMod m) :
+    (threeColorResidueWords m (x :: a) r).card =
+      (threeColorResidueWords m a (r + -((x : ZMod m), 0))).card +
+      (threeColorResidueWords m a (r + -(0, (x : ZMod m)))).card +
+      (threeColorResidueWords m a
+        (r + -(-(x : ZMod m), -(x : ZMod m)))).card := by
+  classical
+  have hp (s t : Finset (List CarryColor)) (p q : CarryColor) (hne : p ≠ q) :
+      Disjoint (s.image (List.cons p)) (t.image (List.cons q)) := by
+    apply Finset.disjoint_left.mpr
+    intro w hw hv
+    obtain ⟨u, _, rfl⟩ := Finset.mem_image.mp hw
+    obtain ⟨v, _, he⟩ := Finset.mem_image.mp hv
+    exact hne ((List.cons.inj he).1.symm)
+  have hc (s : Finset (List CarryColor)) (p : CarryColor) :
+      (s.image (List.cons p)).card = s.card := by
+    apply Finset.card_image_iff.mpr
+    intro u hu v hv h
+    exact (List.cons.inj h).2
+  let A := threeColorResidueWords m a (r + -((x : ZMod m), 0))
+  let B := threeColorResidueWords m a (r + -(0, (x : ZMod m)))
+  let C := threeColorResidueWords m a (r + -(-(x : ZMod m), -(x : ZMod m)))
+  have hab := hp A B .one .omega (by decide)
+  have hac := hp A C .one .omegaSq (by decide)
+  have hbc := hp B C .omega .omegaSq (by decide)
+  have hd : Disjoint
+      (A.image (List.cons CarryColor.one) ∪ B.image (List.cons CarryColor.omega))
+      (C.image (List.cons CarryColor.omegaSq)) := by
+    apply Finset.disjoint_left.mpr
+    intro w hw hz
+    rcases Finset.mem_union.mp hw with hw | hw
+    · exact Finset.disjoint_left.mp hac hw hz
+    · exact Finset.disjoint_left.mp hbc hw hz
+  change ((A.image (List.cons CarryColor.one) ∪
+    B.image (List.cons CarryColor.omega)) ∪
+    C.image (List.cons CarryColor.omegaSq)).card = A.card + B.card + C.card
+  rw [Finset.card_union_of_disjoint hd, Finset.card_union_of_disjoint hab]
+  simp only [hc]
+
+theorem threeColorResidueProduct_coeff_words (m : ℕ) (a : List ℤ)
+    (r : ZMod m × ZMod m) :
+    (threeColorResidueProduct m a).coeff r =
+      ((threeColorResidueWords m a r).card : ℤ) := by
+  classical
+  induction a generalizing r with
+  | nil =>
+    by_cases h : 0 = r <;>
+      simp [threeColorResidueProduct_coeff_nil, threeColorResidueWords_card_nil, h]
+  | cons x a ih =>
+    simp only [threeColorResidueProduct_coeff_cons, threeColorResidueWords_card_cons,
+      Nat.cast_add, ih]
+
+#print axioms threeColorResidueWords_card_nil
+#print axioms threeColorResidueWords_card_cons
+#print axioms threeColorResidueProduct_coeff_words
+
 end ColoredCarry
