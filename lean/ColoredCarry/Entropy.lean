@@ -3956,4 +3956,38 @@ theorem integralVertexPoints_card (v : List CarryColor)
 #print axioms integralVertexPoints_card
 
 
+/-! Combine the finite counts of cor:count without identifying marked
+points with primitive cycles. The positive mask count excludes the
+degenerate empty itinerary. -/
+
+theorem integralMarkedPoints_card_explicit (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralMarkedPoints v).card =
+      (if |colorDenom v| ∣ colorWeightSum v then 3 else 0) +
+      ((integralInteriorPoints (colorBinaryMask v)).card +
+        (if |colorDenom v| ∣ colorWeightSum v then
+          3 * (((edgeResidueProduct (colorDenom v).natAbs
+            (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0).toNat - 2)
+        else 0)) := by
+  have hv : (integralVertexPoints v).card =
+      if |colorDenom v| ∣ colorWeightSum v then 3 else 0 := by
+    rw [colorDenom_abs_dvd_iff]
+    exact integralVertexPoints_card v hs
+  have h := integralMarkedPoints_card_partition v hs
+  rw [hv, integralThreeEdgePoints_card_groupRing v hs] at h
+  exact h.symm
+
+theorem threeColorResidueProduct_zero_coeff_partition (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (threeColorResidueProduct (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0 =
+      ((integralVertexPoints v).card : ℤ) +
+        ((integralInteriorPoints (colorBinaryMask v)).card +
+          (integralThreeEdgePoints v).card : ℤ) := by
+  rw [← integralMarkedPoints_card_groupRing]
+  exact_mod_cast (integralMarkedPoints_card_partition v hs).symm
+
+#print axioms integralMarkedPoints_card_explicit
+#print axioms threeColorResidueProduct_zero_coeff_partition
+
 end ColoredCarry
