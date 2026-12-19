@@ -1,5 +1,47 @@
 # Formalization and proof-audit sprint
 
+
+### 19 December — modular carry bridge verified; total marked-point counting candidates
+
+Actual [job 155794792710](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50491460092/job/155794792710) checked out `9d55670dd451e7d2185591327fbb001ffdf569ef`. Raw logs confirm 1,784 successful main build jobs, six auxiliary audit build jobs and **2,283 declarations** under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Axiom audit completed successfully at 13:13:51 UTC. The exact statements recorded below of threeColorWeightedResidue_selectedMass and threeColorWeightedResidue_carry printed [propext, Quot.sound], and threeColorWeightedResidue_zero_iff_return printed [propext, Classical.choice, Quot.sound] (Entropy.lean:3447–3449): V at that exact commit. Nanoda skipped and lake check-lint failed, so lint skipped. Starting head `3815f34c56e74606578b94ead07caba19599df59` differs from the verified repair only in STATUS and FORMALIZATION, as confirmed by compare.
+
+New candidates C, not V, for manuscript thm:triangle and cor:count's total-count computational form:
+
+```lean
+theorem mem_threeColorResidueWords_compress_iff (v w : List CarryColor)
+    (hm : colorBinaryMask w = colorBinaryMask v) :
+    threeColorCompress w ∈ threeColorResidueWords (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v)) 0 ↔
+      ∃ x : Point, coloredFollows w x x
+
+theorem threeColorExpand_return_of_mem (v u : List CarryColor)
+    (hu : u ∈ threeColorResidueWords (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v)) 0) :
+    colorBinaryMask (threeColorExpand (colorBinaryMask v) u) = colorBinaryMask v ∧
+      ∃ x : Point, coloredFollows (threeColorExpand (colorBinaryMask v) u) x x
+
+noncomputable def integralMarkedPoints (v : List CarryColor) : Finset Point :=
+  (threeColorResidueWords (colorDenom v).natAbs
+    (edgeMaskWeights 0 (colorBinaryMask v)) 0).image
+    (fun u => colorReturnPoint (threeColorExpand (colorBinaryMask v) u))
+
+theorem mem_integralMarkedPoints_iff (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) (x : Point) :
+    x ∈ integralMarkedPoints v ↔
+      ∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        coloredFollows w x x
+
+theorem integralMarkedPoints_card_groupRing (v : List CarryColor) :
+    ((integralMarkedPoints v).card : ℤ) =
+      (threeColorResidueProduct (colorDenom v).natAbs
+        (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0
+```
+
+Dependencies: the first bridge combines mem_threeColorResidueWords_iff, threeColorCompress_length/no_zero, edgeMaskWeights_length, colorMaskCount_binary, colorDenom_eq_of_mask_eq and verified threeColorWeightedResidue_zero_iff_return. The second uses threeColorExpand_mask and threeColorCompress_expand. Point membership uses both bridges, threeColorExpand_compress, colorReturnPoint_follows and colored_return_unique; the positive marked count implies nonempty word. Cardinality uses threeColorResidueProduct_coeff_words, Finset.card_image_iff, colored_return_word_unique and the fixed-mask scale and length identities, then compresses the equal expanded words. The cardinality identity concerns the defined finite image even for the empty word, not all possible returns there: every lattice point follows the empty word, whereas the selected finite image is a singleton. Only the paired membership theorem with its retained positive odd-count premise interprets this as the manuscript's total geometric count. No primitive-cycle count is asserted.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, all 48 root imports, Entropy, Period, Symbolic, ParityCoding, Rational, Audit and manuscript (focused cor:count proof). No line-leading sorry/admit/axiom in the four additionally screened modules; source screening is not a complete semantic audit. Local lean/lake absent; no independent replay or manuscript compilation. Remaining: candidate CI, quotient-polynomial isomorphism, intrinsicInterior equivalence, analytic bridges and exhaustive semantic audit. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery remains paused.
+
+
 ### 19 December — modular carry bridge failed CI; targeted repair
 
 Actual [failed job 155775519542](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50485169472/job/155775519542) for `80c55c0e015fa898b2b6b35f55f30b96a09aa7e7`: Entropy.lean:3407:8 and 3410:10 unsolved base-case goals `0 = (0, 0)` in the product ZMod type; 3434:8 cast-divisibility equivalence has reversed equality orientation. Lake build failed; individual prints for all three modular candidates included sorryAx from elaboration failure, and separate axiom audit was skipped. Status failed C, not V, for threeColorWeightedResidue_selectedMass, threeColorWeightedResidue_carry (dependency), threeColorWeightedResidue_zero_iff_return. This is a proof-script failure, not a counterexample to the mathematical claims. Starting head c12a3a9d1d7a10ed579b16c2151811b2bbb73d6c differs from failed candidate only by STATUS and FORMALIZATION (compare confirmed).

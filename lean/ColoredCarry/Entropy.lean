@@ -3448,4 +3448,96 @@ theorem threeColorWeightedResidue_zero_iff_return (w : List CarryColor) :
 #print axioms threeColorWeightedResidue_carry
 #print axioms threeColorWeightedResidue_zero_iff_return
 
+
+/-! Fixed-mask residue words and distinct integral starting points.
+The positive marked count in cor:count excludes the empty itinerary. -/
+
+theorem mem_threeColorResidueWords_compress_iff (v w : List CarryColor)
+    (hm : colorBinaryMask w = colorBinaryMask v) :
+    threeColorCompress w ∈ threeColorResidueWords (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v)) 0 ↔
+      ∃ x : Point, coloredFollows w x x := by
+  rw [mem_threeColorResidueWords_iff]
+  have hl : (threeColorCompress w).length =
+      (edgeMaskWeights 0 (colorBinaryMask v)).length := by
+    rw [threeColorCompress_length, edgeMaskWeights_length, ← hm, colorMaskCount_binary]
+  have hr := threeColorWeightedResidue_zero_iff_return w
+  rw [hm, colorDenom_eq_of_mask_eq w v hm] at hr
+  exact ⟨fun h => hr.mp h.2.2,
+    fun h => ⟨hl, threeColorCompress_no_zero w, hr.mpr h⟩⟩
+
+theorem threeColorExpand_return_of_mem (v u : List CarryColor)
+    (hu : u ∈ threeColorResidueWords (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v)) 0) :
+    colorBinaryMask (threeColorExpand (colorBinaryMask v) u) = colorBinaryMask v ∧
+      ∃ x : Point, coloredFollows (threeColorExpand (colorBinaryMask v) u) x x := by
+  obtain ⟨hl, hn, _⟩ := (mem_threeColorResidueWords_iff _ _ _ _).mp hu
+  rw [edgeMaskWeights_length] at hl
+  have hm := threeColorExpand_mask (colorBinaryMask v) u hl hn
+  have hc := threeColorCompress_expand (colorBinaryMask v) u hl hn
+  refine ⟨hm, (mem_threeColorResidueWords_compress_iff v _ hm).mp ?_⟩
+  rw [hc]
+  exact hu
+
+noncomputable def integralMarkedPoints (v : List CarryColor) : Finset Point :=
+  (threeColorResidueWords (colorDenom v).natAbs
+    (edgeMaskWeights 0 (colorBinaryMask v)) 0).image
+    (fun u => colorReturnPoint (threeColorExpand (colorBinaryMask v) u))
+
+theorem mem_integralMarkedPoints_iff (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) (x : Point) :
+    x ∈ integralMarkedPoints v ↔
+      ∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        coloredFollows w x x := by
+  classical
+  rw [integralMarkedPoints, Finset.mem_image]
+  constructor
+  · rintro ⟨u, hu, rfl⟩
+    obtain ⟨hm, hr⟩ := threeColorExpand_return_of_mem v u hu
+    exact ⟨_, hm, colorReturnPoint_follows _ hr⟩
+  · rintro ⟨w, hm, hr⟩
+    have he : ∃ y : Point, coloredFollows w y y := ⟨x, hr⟩
+    have hn : w ≠ [] := by
+      intro hnil
+      rw [← hm, hnil] at hs
+      exact (Nat.lt_irrefl 0) hs
+    refine ⟨threeColorCompress w,
+      (mem_threeColorResidueWords_compress_iff v w hm).mpr he, ?_⟩
+    rw [← hm, threeColorExpand_compress]
+    exact colored_return_unique w _ x hn (colorReturnPoint_follows w he) hr
+
+theorem integralMarkedPoints_card_groupRing (v : List CarryColor) :
+    ((integralMarkedPoints v).card : ℤ) =
+      (threeColorResidueProduct (colorDenom v).natAbs
+        (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0 := by
+  classical
+  rw [threeColorResidueProduct_coeff_words]
+  congr 1
+  unfold integralMarkedPoints
+  apply Finset.card_image_iff.mpr
+  intro u hu t ht he
+  obtain ⟨hmu, hru⟩ := threeColorExpand_return_of_mem v u hu
+  obtain ⟨hmt, hrt⟩ := threeColorExpand_return_of_mem v t ht
+  have hm := hmu.trans hmt.symm
+  have hl : (threeColorExpand (colorBinaryMask v) u).length =
+      (threeColorExpand (colorBinaryMask v) t).length := by
+    simpa [colorBinaryMask] using congrArg List.length hm
+  have hf := colorReturnPoint_follows _ hrt
+  change colorReturnPoint (threeColorExpand (colorBinaryMask v) u) =
+    colorReturnPoint (threeColorExpand (colorBinaryMask v) t) at he
+  rw [← he] at hf
+  have hw := colored_return_word_unique _ _ _ hl (colorScale_eq_of_mask_eq _ _ hm)
+    (colorReturnPoint_follows _ hru) hf
+  obtain ⟨hlu, hnu, _⟩ := (mem_threeColorResidueWords_iff _ _ _ _).mp hu
+  obtain ⟨hlt, hnt, _⟩ := (mem_threeColorResidueWords_iff _ _ _ _).mp ht
+  rw [edgeMaskWeights_length] at hlu hlt
+  have hc := congrArg threeColorCompress hw
+  rwa [threeColorCompress_expand _ _ hlu hnu,
+    threeColorCompress_expand _ _ hlt hnt] at hc
+
+#print axioms mem_threeColorResidueWords_compress_iff
+#print axioms threeColorExpand_return_of_mem
+#print axioms mem_integralMarkedPoints_iff
+#print axioms integralMarkedPoints_card_groupRing
+
 end ColoredCarry
