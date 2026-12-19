@@ -3030,4 +3030,38 @@ theorem edgeResidueProduct_zero_coeff (v : List CarryColor) :
 #print axioms edgeResidueProduct_coeff
 #print axioms edgeResidueProduct_zero_coeff
 
+
+/-! Connect the verified group-ring coefficient to the actual ordinal
+subset count and the open-edge point cardinality in manuscript cor:count.
+The positive odd-count premise rules out the empty-word degeneracy. -/
+
+theorem edgeResidueProduct_modulus_pos (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    0 < (colorDenom v).natAbs := by
+  apply Int.natAbs_pos.mpr
+  apply colorDenom_ne_zero
+  intro he
+  subst v
+  simp [colorBinaryMask, colorMaskCount] at hs
+
+theorem edgeResidueProduct_zero_coeff_ordinal (v : List CarryColor) :
+    (edgeResidueProduct (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0 =
+      ((edgeOrdinalZeroResidueSubsets v).card : ℤ) := by
+  rw [edgeResidueProduct_zero_coeff, edgeOrdinalZeroResidueSubsets_card]
+
+theorem integralThreeEdgePoints_card_groupRing (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralThreeEdgePoints v).card =
+      if |colorDenom v| ∣ colorWeightSum v then
+        3 * (((edgeResidueProduct (colorDenom v).natAbs
+          (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0).toNat - 2)
+      else 0 := by
+  rw [edgeResidueProduct_zero_coeff]
+  simpa using integralThreeEdgePoints_card_abs v hs
+
+#print axioms edgeResidueProduct_modulus_pos
+#print axioms edgeResidueProduct_zero_coeff_ordinal
+#print axioms integralThreeEdgePoints_card_groupRing
+
 end ColoredCarry
