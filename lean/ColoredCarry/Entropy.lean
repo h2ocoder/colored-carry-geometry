@@ -2883,4 +2883,97 @@ theorem edgeMaskRank_injective (b : List Bool) (i k : ℕ)
 #print axioms edgeMaskRank_strictMono
 #print axioms edgeMaskRank_injective
 
+
+/-! Finite coefficient recursion for the subset product in cor:count.
+Keep the Boolean choices themselves, not a set of distinct numerical
+sums: different subsets at the same residue contribute separately. -/
+
+noncomputable def edgeResidueChoices (a : List ℤ) (d r : ℤ) :
+    Finset (List Bool) := by
+  classical
+  exact (edgeBoolWordsOfLength a.length).filter
+    (fun t => d ∣ edgeSelectedSum a t - r)
+
+theorem mem_edgeResidueChoices_iff (a : List ℤ) (d r : ℤ) (t : List Bool) :
+    t ∈ edgeResidueChoices a d r ↔
+      t.length = a.length ∧ d ∣ edgeSelectedSum a t - r := by
+  classical
+  simp only [edgeResidueChoices, Finset.mem_filter, mem_edgeBoolWordsOfLength_iff]
+
+theorem edgeResidueChoices_cons (x : ℤ) (a : List ℤ) (d r : ℤ) :
+    edgeResidueChoices (x :: a) d r =
+      ((edgeResidueChoices a d r).image (List.cons false)) ∪
+      ((edgeResidueChoices a d (r-x)).image (List.cons true)) := by
+  classical
+  ext t
+  constructor
+  · intro ht
+    obtain ⟨hl, hd⟩ := (mem_edgeResidueChoices_iff _ _ _ _).mp ht
+    cases t with
+    | nil => simp at hl
+    | cons q u =>
+      have hu : u.length = a.length := by simpa using hl
+      cases q with
+      | false =>
+        apply Finset.mem_union.mpr
+        left
+        refine Finset.mem_image.mpr ⟨u, ?_, rfl⟩
+        exact (mem_edgeResidueChoices_iff _ _ _ _).mpr
+          ⟨hu, by simpa [edgeSelectedSum] using hd⟩
+      | true =>
+        apply Finset.mem_union.mpr
+        right
+        refine Finset.mem_image.mpr ⟨u, ?_, rfl⟩
+        have he : edgeSelectedSum (x :: a) (true :: u) - r =
+            edgeSelectedSum a u - (r-x) := by
+          simp [edgeSelectedSum] <;> ring
+        exact (mem_edgeResidueChoices_iff _ _ _ _).mpr
+          ⟨hu, by rw [he] at hd; exact hd⟩
+  · intro ht
+    rcases Finset.mem_union.mp ht with ht | ht
+    · obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp ht
+      obtain ⟨hl, hd⟩ := (mem_edgeResidueChoices_iff _ _ _ _).mp hu
+      exact (mem_edgeResidueChoices_iff _ _ _ _).mpr
+        ⟨by simp [hl], by simpa [edgeSelectedSum] using hd⟩
+    · obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp ht
+      obtain ⟨hl, hd⟩ := (mem_edgeResidueChoices_iff _ _ _ _).mp hu
+      have he : edgeSelectedSum (x :: a) (true :: u) - r =
+          edgeSelectedSum a u - (r-x) := by
+        simp [edgeSelectedSum] <;> ring
+      exact (mem_edgeResidueChoices_iff _ _ _ _).mpr
+        ⟨by simp [hl], by rw [he]; exact hd⟩
+
+theorem edgeResidueChoices_card_cons (x : ℤ) (a : List ℤ) (d r : ℤ) :
+    (edgeResidueChoices (x :: a) d r).card =
+      (edgeResidueChoices a d r).card +
+      (edgeResidueChoices a d (r-x)).card := by
+  classical
+  have hdis : Disjoint
+      ((edgeResidueChoices a d r).image (List.cons false))
+      ((edgeResidueChoices a d (r-x)).image (List.cons true)) := by
+    apply Finset.disjoint_left.mpr
+    intro t ht hu
+    obtain ⟨u, _, rfl⟩ := Finset.mem_image.mp ht
+    obtain ⟨v, _, hv⟩ := Finset.mem_image.mp hu
+    simp at hv
+  have hc (s : Finset (List Bool)) (q : Bool) :
+      (s.image (List.cons q)).card = s.card := by
+    apply Finset.card_image_iff.mpr
+    intro u hu v hv h
+    exact (List.cons.inj h).2
+  rw [edgeResidueChoices_cons, Finset.card_union_of_disjoint hdis, hc, hc]
+
+theorem edgeResidueChoices_zero_eq (v : List CarryColor) :
+    edgeResidueChoices (edgeMaskWeights 0 (colorBinaryMask v)) |colorDenom v| 0 =
+      edgeZeroResidueChoices v := by
+  classical
+  ext t
+  rw [mem_edgeResidueChoices_iff, mem_edgeZeroResidueChoices_iff_abs_weighted,
+    edgeMaskWeights_length, sub_zero]
+
+#print axioms mem_edgeResidueChoices_iff
+#print axioms edgeResidueChoices_cons
+#print axioms edgeResidueChoices_card_cons
+#print axioms edgeResidueChoices_zero_eq
+
 end ColoredCarry
