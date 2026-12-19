@@ -1,5 +1,18 @@
 # Research status and backlog
 
+### 18 December — repair failed integer group-ring build (no new claims)
+
+Retrieved actual [failed job 155599014119](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50429465536/job/155599014119) for candidate `9968ff631161d409d36fe85d115427e562a28661`. The build fails at Entropy.lean:3003:10: "Function expected at eq_comm"; Lean's equality symmetry is an equivalence with implicit arguments. The base-cardinality lemma printed only the allowlist, but the failed coefficient proof and its zero specialization printed sorryAx (Lean error recovery, not an explicit source admission). The required build failed, axiom-audit and independent checks were skipped, so none of the three candidates are V at that commit. No successful audited-declaration count exists for that run.
+
+Re-fetched actual [successful job 155579884423](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50423674800/job/155579884423): exact checkout `4cbb38a43468ac0506882611a54598b3e857f747`, 1,783 build jobs and 6 auxiliary audit build jobs, 2,183 declarations under ColoredCarry within [propext, Classical.choice, Quot.sound]. This remains the last confirmed V checkpoint.
+
+Starting branch head `a3a10df0cda4641ccf082dfb56aefff742cb37b9` differed from the failed candidate only by the two inventory/status edits. Repair [fd8d184](https://github.com/h2ocoder/colored-carry-geometry/commit/fd8d184408935d1a4b8dc645a00f982bd24fb3bf) changes only Entropy.lean (+4/-2). Use a typed calc equivalence via eq_comm, followed by ZMod.intCast_eq_intCast_iff_dvd_sub r 0 m and explicit Int.cast_zero/zero_sub simplifications. The orientation matters: Mathlib's divisibility is b-a, so r then 0 gives -r. No theorem statement, hypothesis, definition or prior result changed. The three exact candidate statements, proof sources, dependencies and limitations in the next entry remain applicable. Public Mathlib ZMod Basic API documentation consulted. No new axiom or proof admission introduced.
+
+[Repair job 155620344977](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50435899171/job/155620344977) is in progress; raw log request returned 404 BlobNotFound. All three candidate declarations remain C (failed at prior commit, repair pending). Check exact repair CI before any further proof edits. No new discovery.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, 48 root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (cor:count and its computational form), Entropy, Parity, Rational, Symbolic, CompanionBound, ParityCoding, IntegralComplement, DenominatorClock, GlobalClock, TotientBound, SuccessorCapacity and FiniteHeight. Twelve modules screened for obvious line-leading admission tokens, none found; not an exhaustive semantic audit or local replay. Remaining gaps include the two-dimensional group-ring identity, quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges and full semantic corpus audit. Main and manuscript unchanged, critical dimension and complementary product preserved.
+
+
 
 ### 18 December — finite residue recursion verified; integer group-ring coefficient candidates
 
