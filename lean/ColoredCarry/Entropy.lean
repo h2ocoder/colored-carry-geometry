@@ -3394,4 +3394,57 @@ theorem threeColorSelectedMass_weights (c : CarryColor) (w : List CarryColor)
 
 #print axioms threeColorSelectedMass_weights
 
+
+/-! Relate the rank-two weighted residue to the integer carry, then to
+the actual integral-return criterion. No least-period assertion. -/
+
+theorem threeColorWeightedResidue_selectedMass (m : ℕ)
+    (a : List ℤ) (w : List CarryColor) :
+    threeColorWeightedResidue m a w =
+      (((threeColorSelectedMass .one a w - threeColorSelectedMass .omegaSq a w : ℤ) : ZMod m),
+       ((threeColorSelectedMass .omega a w - threeColorSelectedMass .omegaSq a w : ℤ) : ZMod m)) := by
+  induction a generalizing w with
+  | nil => cases w <;> simp [threeColorWeightedResidue, threeColorSelectedMass]
+  | cons x a ih =>
+    cases w with
+    | nil => simp [threeColorWeightedResidue, threeColorSelectedMass]
+    | cons c w =>
+      cases c <;> apply Prod.ext <;>
+        simp [threeColorWeightedResidue, threeColorResidueVector,
+          threeColorSelectedMass, ih w, Int.cast_add, Int.cast_sub] <;> ring
+
+theorem threeColorWeightedResidue_carry (m : ℕ) (w : List CarryColor) :
+    threeColorWeightedResidue m (edgeMaskWeights 0 (colorBinaryMask w))
+      (threeColorCompress w) =
+        (((colorCarry w).1 : ZMod m), ((colorCarry w).2 : ZMod m)) := by
+  rw [threeColorWeightedResidue_selectedMass]
+  simp only [threeColorSelectedMass_weights .one w (by decide) 0,
+    threeColorSelectedMass_weights .omega w (by decide) 0,
+    threeColorSelectedMass_weights .omegaSq w (by decide) 0,
+    pow_zero, one_mul, ← (colorCarry_partition w).1, ← (colorCarry_partition w).2]
+
+theorem threeColorWeightedResidue_zero_iff_return (w : List CarryColor) :
+    threeColorWeightedResidue (colorDenom w).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask w)) (threeColorCompress w) = 0 ↔
+      ∃ x : Point, coloredFollows w x x := by
+  let m := (colorDenom w).natAbs
+  have hz (r : ℤ) : (r : ZMod m) = 0 ↔ colorDenom w ∣ r := by
+    calc
+      (r : ZMod m) = 0 ↔ (m : ℤ) ∣ r := by
+        simpa only [Int.cast_zero, sub_zero] using
+          ZMod.intCast_eq_intCast_iff_dvd_sub 0 r m
+      _ ↔ colorDenom w ∣ r := by
+        change ((colorDenom w).natAbs : ℤ) ∣ r ↔ colorDenom w ∣ r
+        rw [Int.natCast_natAbs, colorDenom_abs_dvd_iff]
+  rw [threeColorWeightedResidue_carry, colored_integral_return_iff]
+  constructor
+  · intro h
+    exact ⟨(hz _).mp (congrArg Prod.fst h), (hz _).mp (congrArg Prod.snd h)⟩
+  · rintro ⟨h₁, h₂⟩
+    exact Prod.ext ((hz _).mpr h₁) ((hz _).mpr h₂)
+
+#print axioms threeColorWeightedResidue_selectedMass
+#print axioms threeColorWeightedResidue_carry
+#print axioms threeColorWeightedResidue_zero_iff_return
+
 end ColoredCarry
