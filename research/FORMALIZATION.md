@@ -1,5 +1,16 @@
 # Formalization and proof-audit sprint
 
+### 19 December — repair monochromatic reconstruction compilation failure
+
+Actual [failed job 155889531268](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50522099994/job/155889531268) checked out `36764f18253808c6588832a1c404e1475ae7c414`. Raw logs at 18:15:19 UTC: Entropy.lean:3744:20 unknown identifier c; 3744:24 invalid dotted identifier .zero; lake build exited 1, full axiom audit did not run. Error recovery printed [propext, sorryAx] for colorMonochrome_eq_of_support; no explicit admission was added. The other four candidates printed allowed dependencies but the failed build is not a verified checkpoint. All five statements in the preceding entry remain C (candidate). 
+
+[Repair df01cc6](https://github.com/h2ocoder/colored-carry-geometry/commit/df01cc6e31390cbdb7f345a6300e53750d29f46f) preserves all statements and hypotheses, changing only the induction proof of colorMonochrome_eq_of_support: name both equality cases and rewrite the head d explicitly, rather than rcases with rfl substituting away c; use qualified CarryColor.zero in the case split. Compare shows only Entropy.lean changed (+5/-3), no manuscript or workflow changes. [Repair job 155906993134](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50527713845/job/155906993134) in progress; raw logs returned 404 BlobNotFound. Recheck actual checkout, build and complete axiom audit before upgrading any candidates or starting new work.
+
+Last successful full checkpoint independently reconfirmed from raw [job 155867817495](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50515133174/job/155867817495): exact SHA 53444a1f39afffe28543877289d53061eff81712, 1784 build jobs, 6 audit-build jobs, 2303 declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound], at 17:09:46 UTC. Nanoda and lint skipped. No change to verified count. Starting branch head 5f1b4cc6f3c7ecf86bce81d538337880ac3a3bf4 differed from failed SHA only in the two audit documents.
+
+Focused reread of status, backlog, inventory, root imports, relevant Entropy code, Rational, Symbolic, Parity and recorded manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (thm:triangle, cor:count). Positive odd count remains essential to distinct monochromatic vertices; D divisibility does not imply primitive period. No new theorem or research claim added. Remaining obligations: exact three-vertex cardinality, explicit combined count, quotient-polynomial isomorphism, analytic bridges with verified hypotheses, exhaustive semantic audit, independent replay and lint. Local lean/lake absent. Source screening is not semantic verification. Main and manuscript (including critical dimension and complementary product) unchanged. Discovery paused.
+
+
 
 ### 19 December — finite partition verified; monochromatic vertex construction candidates
 
