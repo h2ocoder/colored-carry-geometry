@@ -1,5 +1,26 @@
 # Research status and backlog
 
+### 19 December — rank-two word-count audit passed; weighted-residue membership candidate
+
+Actual [job 155674297137](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50452716243/job/155674297137) logs confirm checkout `037a374ee25a67587035e7c659cc6777f21c54c2`, main build 1,784 jobs (also replayed), auxiliary audit build 6 jobs, and **2,220** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both build and axiom-audit succeeded. The exact three statements in the preceding rank-two word-count entry (threeColorResidueWords_card_nil, threeColorResidueWords_card_cons, threeColorResidueProduct_coeff_words) individually printed only that allowlist: V at that exact commit. Increase of 13 is declarations, not 13 theorems. Nanoda skipped; lake check-lint failed and lint skipped; no independent local replay. Starting branch head `1217cfd1ede32b46c4f3c4ebff558c6bd5d1393c` differed only in STATUS and FORMALIZATION (verified via compare).
+
+New [candidate 561b228](https://github.com/h2ocoder/colored-carry-geometry/commit/561b2285d9fc25cf41b2e366f8b23d1cb223bdbc) adds 56 Lean lines, no deletions, in Entropy.lean. Exact statement (C, not V):
+
+```lean
+theorem mem_threeColorResidueWords_iff (m : ℕ) (a : List ℤ)
+    (r : ZMod m × ZMod m) (w : List CarryColor) :
+    w ∈ threeColorResidueWords m a r ↔
+      w.length = a.length ∧ CarryColor.zero ∉ w ∧
+        threeColorWeightedResidue m a w = r
+```
+
+Proof source: manuscript cor:count computational paragraph and thm:triangle congruence. The weighted residue is the recursive sum of vectors (x,0), (0,x), (-x,-x) for one, omega, omegaSq; zero maps to zero but is excluded in the theorem. Mismatched list lengths truncate the sum, hence the explicit length premise on the membership side is essential: a nonempty zero-weight word cannot belong to the empty-weight enumeration, even with sum zero. Zero color is not an allowed fourth choice, even if its residue equals an allowed color. Dependencies: existing threeColorResidueWords definition, Finset.mem_image, List.cons.inj, Finset.mem_union, additive group cancellation (abel) and induction on weights. No weakened hypotheses or new axioms/admissions. Still need the mask compression/expansion bijection and weighted-residue-to-colorCarry congruence, followed by integral point cardinality via the existing uniqueness and return lemmas; no claim of that bridge, primitive cycle enumeration or analytic result.
+
+Candidate [job 155691589910](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50458237277/job/155691589910), queued, no conclusion; raw log request returned 404 BlobNotFound. Check actual logs for this exact candidate before further proof edits.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, 48 root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (focused cor:count and thm:triangle review), Entropy, and twelve additional supporting modules (ValleyTrace, ResidueOperator, VisitPacking, HeightOperator, PairedWindows, ThreeWindows, WindowCertificate, AgreementBudget, Overlap, Shear, PrimeCuts, CarryFrequency). No obvious line-leading proof admission in those twelve; not exhaustive semantic auditing. Local Lean/lake absent and direct GitHub DNS resolution failed; connector operational. Outstanding total count geometric bridge, quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges and exhaustive semantic corpus audit. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery remains paused.
+
+
 ### 19 December — rank-two coefficient recurrence verified; finite color-word counting candidates
 
 Actual [job 155655846400](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50446878485/job/155655846400) raw logs confirm checkout `ff548104a1617ab8cf37d3cfd2c863d3857b988d`, 1,784 successful main build jobs, six auxiliary audit build jobs, and **2,207** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Build and axiom audit succeeded; both threeColorResidueProduct_coeff_nil and threeColorResidueProduct_coeff_cons individually printed the allowlist and are V at that exact commit. Increase of eight is a declaration count, not a theorem count. Nanoda and lint skipped (lake check-lint failed); no independent local replay. Starting head 23bbf7ee2a018d2fa7e2b8c7796633e49fda9354 differed from the verified commit only in these two documents.
