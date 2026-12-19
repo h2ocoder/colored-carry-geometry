@@ -3868,4 +3868,92 @@ theorem integralVertexPoints_eq_candidates_of_dvd (v : List CarryColor)
 #print axioms colorMonochrome_mem_of_pos
 #print axioms integralVertexPoints_eq_candidates_of_dvd
 
+
+/-! Evaluate the vertex image in cor:count, retaining positive mask count
+for injectivity of the three nonzero monochromatic labels. -/
+
+theorem colorMonochrome_follows_of_dvd (v : List CarryColor)
+    (hd : colorDenom v ∣ colorWeightSum v) (c : CarryColor) (hc : c ≠ .zero) :
+    coloredFollows (colorMonochrome c (colorBinaryMask v))
+      (colorReturnPoint (colorMonochrome c (colorBinaryMask v)))
+      (colorReturnPoint (colorMonochrome c (colorBinaryMask v))) := by
+  let w := colorMonochrome c (colorBinaryMask v)
+  have hm : colorBinaryMask w = colorBinaryMask v :=
+    colorMonochrome_mask c hc _
+  have hn (d : CarryColor) (h0 : d ≠ .zero) (h1 : d ≠ c) : colorMass d w = 0 := by
+    apply (colorMass_zero_iff d w).mpr
+    intro h
+    rcases colorMonochrome_support c d (colorBinaryMask v) h with h | h
+    · exact h0 h
+    · exact h1 h
+  have hz : (colorMass .one w = 0 ∧ colorMass .omega w = 0) ∨
+      (colorMass .one w = 0 ∧ colorMass .omegaSq w = 0) ∨
+      (colorMass .omega w = 0 ∧ colorMass .omegaSq w = 0) := by
+    cases c with
+    | zero => exact (hc rfl).elim
+    | one => exact Or.inr (Or.inr ⟨hn .omega (by decide) (by decide),
+        hn .omegaSq (by decide) (by decide)⟩)
+    | omega => exact Or.inr (Or.inl ⟨hn .one (by decide) (by decide),
+        hn .omegaSq (by decide) (by decide)⟩)
+    | omegaSq => exact Or.inl ⟨hn .one (by decide) (by decide),
+        hn .omega (by decide) (by decide)⟩
+  apply colorReturnPoint_follows w
+  apply (colored_vertex_return_iff w hz).mpr
+  rwa [colorDenom_eq_of_mask_eq w v hm, colorWeightSum_eq_of_mask_eq w v hm]
+
+theorem integralVertexPoints_card_of_dvd (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v))
+    (hd : colorDenom v ∣ colorWeightSum v) :
+    (integralVertexPoints v).card = 3 := by
+  have hthree : ({CarryColor.one, CarryColor.omega, CarryColor.omegaSq} :
+      Finset CarryColor).card = 3 := by decide
+  classical
+  rw [integralVertexPoints_eq_candidates_of_dvd v hs hd]
+  unfold colorVertexCandidates
+  suffices he : (({CarryColor.one, CarryColor.omega, CarryColor.omegaSq} :
+      Finset CarryColor).image
+        (fun c => colorReturnPoint (colorMonochrome c (colorBinaryMask v)))).card =
+      ({CarryColor.one, CarryColor.omega, CarryColor.omegaSq} : Finset CarryColor).card by
+    exact he.trans hthree
+  apply Finset.card_image_iff.mpr
+  intro c hc d hdmem he
+  have hn (e : CarryColor) (hm : e ∈
+      ({CarryColor.one, CarryColor.omega, CarryColor.omegaSq} : Finset CarryColor)) :
+      e ≠ .zero := by
+    intro hz
+    subst e
+    simp at hm
+  have hc0 := hn c hc
+  have hd0 := hn d hdmem
+  have hm := (colorMonochrome_mask c hc0 (colorBinaryMask v)).trans
+    (colorMonochrome_mask d hd0 (colorBinaryMask v)).symm
+  have hl : (colorMonochrome c (colorBinaryMask v)).length =
+      (colorMonochrome d (colorBinaryMask v)).length := by
+    simpa [colorBinaryMask] using congrArg List.length hm
+  have hf := colorMonochrome_follows_of_dvd v hd d hd0
+  change colorReturnPoint (colorMonochrome c (colorBinaryMask v)) =
+    colorReturnPoint (colorMonochrome d (colorBinaryMask v)) at he
+  rw [← he] at hf
+  have hw := colored_return_word_unique _ _ _ hl (colorScale_eq_of_mask_eq _ _ hm)
+    (colorMonochrome_follows_of_dvd v hd c hc0) hf
+  have hmem := colorMonochrome_mem_of_pos c (colorBinaryMask v) hs
+  rw [hw] at hmem
+  rcases colorMonochrome_support d c (colorBinaryMask v) hmem with h | h
+  · exact (hc0 h).elim
+  · exact h
+
+theorem integralVertexPoints_card (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralVertexPoints v).card = if colorDenom v ∣ colorWeightSum v then 3 else 0 := by
+  by_cases hd : colorDenom v ∣ colorWeightSum v
+  · rw [if_pos hd]
+    exact integralVertexPoints_card_of_dvd v hs hd
+  · rw [if_neg hd, integralVertexPoints_eq_empty_of_not_dvd v hs hd]
+    simp
+
+#print axioms colorMonochrome_follows_of_dvd
+#print axioms integralVertexPoints_card_of_dvd
+#print axioms integralVertexPoints_card
+
+
 end ColoredCarry
