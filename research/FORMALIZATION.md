@@ -1,5 +1,34 @@
 # Formalization and proof-audit sprint
 
+### 19 December — exact vertex cardinality verified; combined counting candidates
+
+Actual [job 155965298962](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50546358496/job/155965298962) checked out `13fd2c953ce90e2a242ae3e3af51130051212b5e`. Raw logs show 1,784 main build jobs, six auxiliary audit-build jobs and **2,323 declarations** (+3 since 13f32e1; declaration count, not theorem count), all within [propext, Classical.choice, Quot.sound]. Audit completed 22:15:29 UTC. Entropy.lean:3954–3956 prints the standard three for colorMonochrome_follows_of_dvd, integralVertexPoints_card_of_dvd and integralVertexPoints_card. All three exact statements in the previous entry are V at that SHA. Nanoda skipped; lake check-lint failed, so lint did not run. Starting head b1d80849da41852338530860856fe0907f648d47 differs only in STATUS and FORMALIZATION (compare confirmed; no push workflow at docs head).
+
+New C (not V) statements in [6b913cf](https://github.com/h2ocoder/colored-carry-geometry/commit/6b913cfbff4a18466880147d7d9c06507ecf5917):
+
+```lean
+theorem integralMarkedPoints_card_explicit (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralMarkedPoints v).card =
+      (if |colorDenom v| ∣ colorWeightSum v then 3 else 0) +
+      ((integralInteriorPoints (colorBinaryMask v)).card +
+        (if |colorDenom v| ∣ colorWeightSum v then
+          3 * (((edgeResidueProduct (colorDenom v).natAbs
+            (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0).toNat - 2)
+        else 0))
+theorem threeColorResidueProduct_zero_coeff_partition (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (threeColorResidueProduct (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0 =
+      ((integralVertexPoints v).card : ℤ) +
+        ((integralInteriorPoints (colorBinaryMask v)).card +
+          (integralThreeEdgePoints v).card : ℤ)
+```
+
+Proof source: manuscript cor:count and the following coefficient formulas, combined with the triangle theorem. The first proof rewrites the exact cardinality partition using integralVertexPoints_card, colorDenom_abs_dvd_iff and integralThreeEdgePoints_card_groupRing. The second uses integralMarkedPoints_card_groupRing, integralMarkedPoints_card_partition and cast normalization. No new hypotheses beyond the manuscript's positive odd count, no new arithmetic assumption. Natural subtraction by two is valid in the divisible case because empty/full subsets are distinct zero-residue choices (prior audited finite count). Coefficient multiplicities remain intact even when residues coincide. For zero odd count three monochromatic words coincide; the empty itinerary returns at every lattice point. Marked points are not primitive cycles. Intrinsic geometric interior identification and polynomial quotient isomorphism are separate outstanding obligations.
+
+Candidate [job 155983041957](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50552023341/job/155983041957) queued, raw logs 404 BlobNotFound at 23:09:56 UTC. Recheck actual build and full axiom audit before any further edits. Reread current status, backlog, inventory, recorded manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (cor:count), 48 root imports, Entropy, Symbolic, Parity, Rational, IntegralComplement; limited source admission screen of the four supporting modules returned no line-leading admission/axiom matches, not a semantic audit. Independent replay, lint, analytic bridges and exhaustive claim inventory remain open. Manuscript, critical dimension and complementary product statements unchanged; no main edits, discovery paused.
+
 ### 19 December — vertex image verified; exact vertex cardinality candidates
 
 Actual [job 155944135366](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50539582649/job/155944135366) checked out `13f32e1866156aa8006b1b6cae297de0c0e74875`. Raw logs show 1,784 main build jobs, six auxiliary audit-build jobs and **2,320 declarations** (+3 since 50373a0; not a theorem count), all within [propext, Classical.choice, Quot.sound]. Audit completed at 21:08:06 UTC. Entropy.lean:3868 prints [propext] for `colorMonochrome_mem_of_pos`; line 3869 prints the standard three for `integralVertexPoints_eq_candidates_of_dvd`. Both exact statements and the accompanying definition in the preceding entry are V at that commit. No unauthorized axioms. Nanoda skipped; lake check-lint failed, so lint did not run. Starting branch head ddce586727c145a0fa810066f11951c503befaf7 differs from that audited SHA only in the two documentation files (compare confirmed; no push workflow at that head).
