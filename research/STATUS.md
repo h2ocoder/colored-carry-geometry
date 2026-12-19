@@ -1,5 +1,33 @@
 # Research status and backlog
 
+
+### 19 December — vertex support verified; finite partition candidates
+
+Actual [job 155848290891](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50508821793/job/155848290891) checked out `0c1bf38fcb2d38cd5db017323769697af9552ced`. Raw logs: main build completed with 1,784 jobs; auxiliary audit build six jobs; **2,300 declarations** (+7) under ColoredCarry, all within [propext, Classical.choice, Quot.sound]; audit completed at 16:09:02 UTC. The three exact statements in the preceding entry are V at that exact SHA: colorFullSupport_iff no axioms, colorVertexSupport_iff [propext], mem_integralVertexPoints_iff the standard three (Entropy.lean:3667–3669). Nanoda skipped and lake check-lint failed, so lint skipped. The starting branch head e6b790329b83357382c7848991a8732ad73f9992 differed from the audited commit only in STATUS and FORMALIZATION (compare verified).
+
+Two new C (not V) statements in [53444a1](https://github.com/h2ocoder/colored-carry-geometry/commit/53444a1f39afffe28543877289d53061eff81712):
+
+```lean
+theorem integralMarkedPoints_card_partition (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralVertexPoints v).card +
+      ((integralInteriorPoints (colorBinaryMask v)).card +
+        (integralThreeEdgePoints v).card) = (integralMarkedPoints v).card
+
+theorem integralVertexPoints_dvd_of_mem (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) (x : Point)
+    (hx : x ∈ integralVertexPoints v) :
+    colorDenom v ∣ colorWeightSum v
+```
+
+Proof source: manuscript thm:triangle/cor:count and residual vertex definition. Partition uses integralInteriorPoints_subset_marked, integralThreeEdgePoints_subset_marked, integralInteriorPoints_disjoint_threeEdge, Finset.card_union_of_disjoint, Finset.card_sdiff_add_card_eq_card. Divisibility uses mem_integralVertexPoints_iff, colorMass_zero_iff, colored_vertex_return_iff, colorDenom_eq_of_mask_eq and colorWeightSum_eq_of_mask_eq. Signed D divisibility is equivalent to |D| divisibility by existing colorDenom_abs_dvd_iff. Retain positive mask count for geometric interpretation; empty itinerary returns every point and does not have a finite exhaustive marked-point set. The cardinality partition does not yet evaluate the vertex term; divisibility is necessary, not an existence/count theorem. Still need exactly three distinct monochromatic assignments/points when D divides H and none otherwise. These are marked starting points, not primitive cycles.
+
+Candidate [run 50515133174, job 155867817495](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50515133174/job/155867817495) queued at lookup; raw logs returned 404 BlobNotFound. No verification claim until actual logs are available.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, root imports (48), Entropy and five supporting modules (SuccessorCapacity, FiniteHeight, Parity, Rational, Precision); source-level screening of these five found no line-leading proof admissions or axioms. Reviewed unchanged manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 at thm:triangle and cor:count. Not an exhaustive semantic audit. Local replay and manuscript compilation not performed. Remaining: exact vertex enumeration, rank-one quotient-polynomial isomorphism, intrinsic-interior equivalence, analytic bridges and full semantic inventory. No manuscript or main changes; critical dimension and complementary product statements preserved. Discovery paused.
+
+
+
 ### 19 December — face subfamilies verified; residual vertex support candidates
 
 Actual [job 155831615618](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50503440926/job/155831615618) checked out `b89022bf6ef099decbe8cd6b61b53fb258d13521`. Raw logs confirm **2,293 declarations** (+4) under ColoredCarry within [propext, Classical.choice, Quot.sound], 1,784 main build jobs and six auxiliary build jobs. Axiom audit completed at 15:15:38 UTC. All four exact statements in the previous entry (integralInteriorPoints_subset_marked, integralThreeEdgePoints_subset_marked, integralInteriorPoints_disjoint_threeEdge, integralInterior_edge_card_le_marked) individually printed the allowlist (Entropy.lean:3589–3592). Mark all four V at that exact SHA. Nanoda skipped, lake check-lint failed and lint skipped. Compared starting head 3a0270748c9686792895ae418f8954514d815bdd against b89022bf; only STATUS and FORMALIZATION changed.
