@@ -3404,10 +3404,10 @@ theorem threeColorWeightedResidue_selectedMass (m : ℕ)
       (((threeColorSelectedMass .one a w - threeColorSelectedMass .omegaSq a w : ℤ) : ZMod m),
        ((threeColorSelectedMass .omega a w - threeColorSelectedMass .omegaSq a w : ℤ) : ZMod m)) := by
   induction a generalizing w with
-  | nil => cases w <;> simp [threeColorWeightedResidue, threeColorSelectedMass]
+  | nil => cases w <;> simp [threeColorWeightedResidue, threeColorSelectedMass] <;> rfl
   | cons x a ih =>
     cases w with
-    | nil => simp [threeColorWeightedResidue, threeColorSelectedMass]
+    | nil => simp [threeColorWeightedResidue, threeColorSelectedMass] <;> rfl
     | cons c w =>
       cases c <;> apply Prod.ext <;>
         simp [threeColorWeightedResidue, threeColorResidueVector,
@@ -3430,7 +3430,8 @@ theorem threeColorWeightedResidue_zero_iff_return (w : List CarryColor) :
   let m := (colorDenom w).natAbs
   have hz (r : ℤ) : (r : ZMod m) = 0 ↔ colorDenom w ∣ r := by
     calc
-      (r : ZMod m) = 0 ↔ (m : ℤ) ∣ r := by
+      (r : ZMod m) = 0 ↔ (0 : ZMod m) = (r : ZMod m) := eq_comm
+      _ ↔ (m : ℤ) ∣ r := by
         simpa only [Int.cast_zero, sub_zero] using
           ZMod.intCast_eq_intCast_iff_dvd_sub 0 r m
       _ ↔ colorDenom w ∣ r := by
