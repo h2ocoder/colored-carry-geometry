@@ -1,5 +1,46 @@
 # Research status and backlog
 
+### 19 December — face subfamilies verified; residual vertex support candidates
+
+Actual [job 155831615618](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50503440926/job/155831615618) checked out `b89022bf6ef099decbe8cd6b61b53fb258d13521`. Raw logs confirm **2,293 declarations** (+4) under ColoredCarry within [propext, Classical.choice, Quot.sound], 1,784 main build jobs and six auxiliary build jobs. Axiom audit completed at 15:15:38 UTC. All four exact statements in the previous entry (integralInteriorPoints_subset_marked, integralThreeEdgePoints_subset_marked, integralInteriorPoints_disjoint_threeEdge, integralInterior_edge_card_le_marked) individually printed the allowlist (Entropy.lean:3589–3592). Mark all four V at that exact SHA. Nanoda skipped, lake check-lint failed and lint skipped. Compared starting head 3a0270748c9686792895ae418f8954514d815bdd against b89022bf; only STATUS and FORMALIZATION changed.
+
+New candidate C (not V), [0c1bf38](https://github.com/h2ocoder/colored-carry-geometry/commit/0c1bf38fcb2d38cd5db017323769697af9552ced), residual finite vertex family and three support lemmas:
+
+```lean
+noncomputable def integralVertexPoints (v : List CarryColor) : Finset Point :=
+  integralMarkedPoints v \ (integralInteriorPoints (colorBinaryMask v) ∪
+    integralThreeEdgePoints v)
+
+theorem colorFullSupport_iff (w : List CarryColor) :
+    (∀ c : CarryColor, c ≠ .zero → c ∈ w) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∈ w
+
+theorem colorVertexSupport_iff (w : List CarryColor) :
+    ((CarryColor.one ∉ w ∧ CarryColor.omega ∉ w) ∨
+     (CarryColor.one ∉ w ∧ CarryColor.omegaSq ∉ w) ∨
+     (CarryColor.omega ∉ w ∧ CarryColor.omegaSq ∉ w)) ↔
+    ¬ (∀ c : CarryColor, c ≠ .zero → c ∈ w) ∧
+    ¬ ((CarryColor.omegaSq ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omega ∈ w) ∨
+       (CarryColor.omega ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omegaSq ∈ w) ∨
+       (CarryColor.one ∉ w ∧ CarryColor.omegaSq ∈ w ∧ CarryColor.omega ∈ w))
+
+theorem mem_integralVertexPoints_iff (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) (x : Point) :
+    x ∈ integralVertexPoints v ↔
+      ∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        coloredFollows w x x ∧
+        ((CarryColor.one ∉ w ∧ CarryColor.omega ∉ w) ∨
+         (CarryColor.one ∉ w ∧ CarryColor.omegaSq ∉ w) ∨
+         (CarryColor.omega ∉ w ∧ CarryColor.omegaSq ∉ w))
+```
+
+Proof source: thm:triangle and cor:count, classify the three nonzero letters by presence/absence. Dependencies: the full-support equivalence enumerates CarryColor; vertex-support equivalence uses the eight possible presence combinations. Residual membership uses Finset.mem_sdiff/mem_union, mem_integralMarkedPoints_iff (positive count), mem_integralInteriorPoints_iff, mem_integralThreeEdgePoints_iff and colored_return_word_unique with same-mask length and colorScale_eq_of_mask_eq. The zero-support case satisfies the standalone two-absent predicate (e.g. []); it is excluded in the vertex point membership interpretation by positive mask count, which implies positive odd count (colorMaskCount_binary), hence positive H (colorWeightSum_pos), incompatible with all three masses zero (colorMass_total and colorMass_zero_iff). This is at-most-one support before that domain restriction. The candidate is a support characterization, not yet proof that the vertex family has cardinality 3 if M divides H and 0 otherwise, nor a formal cardinality partition equation. No new conjecture or primitive-cycle assertion.
+
+Candidate [run 50508821793 job 155848290891](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50508821793/job/155848290891) in progress at lookup; raw logs not yet verified. Check exact build and audit before additional Lean edits.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, root imports (48), Entropy, Period, Rational, Symbolic, ParityCoding, IntegralComplement, DenominatorClock, GlobalClock, TotientBound and manuscript (unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused review thm:triangle/cor:count). Six supporting modules screened for line-leading sorry/admit/axiom; none found. This is not an exhaustive semantic audit. Local kernel replay and manuscript compilation not performed; lint skipped. Remaining: candidate CI, exact vertex enumeration and partition cardinality, rank-one quotient-polynomial isomorphism, intrinsic-interior equivalence, analytic bridges and complete semantic inventory. Main and manuscript untouched. Critical dimension and complementary product statements preserved. Discovery remains paused.
+
+
 ### 19 December — total marked-point count verified; disjoint face subfamilies candidates
 
 Actual [job 155812787178](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50497333372/job/155812787178) checked out `5dc2ade862c789a643cb7dfac1a5cadc9e6c0d48`. Raw logs show 1,784 main build jobs, six auxiliary audit build jobs, and **2,289 declarations** under ColoredCarry within [propext, Classical.choice, Quot.sound]; axiom audit completed successfully at 14:14:48 UTC. The four exact statements in the preceding candidate entry (mem_threeColorResidueWords_compress_iff, threeColorExpand_return_of_mem, mem_integralMarkedPoints_iff, integralMarkedPoints_card_groupRing) individually printed precisely that allowlist (Entropy.lean:3538–3541). Mark all four V at this exact SHA. The increment of six counts declarations, not theorems. Nanoda was skipped and lake check-lint failed, so lint skipped. Starting head e18f477f7a558025295ee49318692d144928ed8a differs only in STATUS and FORMALIZATION (compare confirmed). The paired membership and cardinality statements now prove the manuscript's rank-two group-ring total marked-point count for s>0, using the existing positive modulus lemma; this is not primitive-cycle enumeration or the separate rank-one quotient-polynomial isomorphism.
