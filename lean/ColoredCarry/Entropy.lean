@@ -3064,4 +3064,45 @@ theorem integralThreeEdgePoints_card_groupRing (v : List CarryColor)
 #print axioms edgeResidueProduct_zero_coeff_ordinal
 #print axioms integralThreeEdgePoints_card_groupRing
 
+/-! Two-dimensional group-ring factor of cor:count. The three
+monomials encode the three nonzero color vectors; coincident residues
+are added, not deduplicated. -/
+
+noncomputable def threeColorResidueProduct (m : ℕ) :
+    List ℤ → AddMonoidAlgebra ℤ (ZMod m × ZMod m)
+  | [] => 1
+  | x :: a => threeColorResidueProduct m a *
+      (AddMonoidAlgebra.single ((x : ZMod m), 0) 1 +
+       AddMonoidAlgebra.single (0, (x : ZMod m)) 1 +
+       AddMonoidAlgebra.single (-(x : ZMod m), -(x : ZMod m)) 1)
+
+theorem threeColorResidueProduct_coeff_nil (m : ℕ)
+    (r : ZMod m × ZMod m) :
+    (threeColorResidueProduct m []).coeff r =
+      if 0 = r then 1 else 0 := by
+  classical
+  rw [threeColorResidueProduct, AddMonoidAlgebra.one_def,
+    AddMonoidAlgebra.coeff_single_apply]
+
+theorem threeColorResidueProduct_coeff_cons (m : ℕ) (x : ℤ)
+    (a : List ℤ) (r : ZMod m × ZMod m) :
+    (threeColorResidueProduct m (x :: a)).coeff r =
+      (threeColorResidueProduct m a).coeff (r + -((x : ZMod m), 0)) +
+      (threeColorResidueProduct m a).coeff (r + -(0, (x : ZMod m))) +
+      (threeColorResidueProduct m a).coeff
+        (r + -(-(x : ZMod m), -(x : ZMod m))) := by
+  classical
+  rw [threeColorResidueProduct, mul_add, mul_add]
+  change
+    (threeColorResidueProduct m a *
+      AddMonoidAlgebra.single ((x : ZMod m), 0) 1).coeff r +
+    (threeColorResidueProduct m a *
+      AddMonoidAlgebra.single (0, (x : ZMod m)) 1).coeff r +
+    (threeColorResidueProduct m a *
+      AddMonoidAlgebra.single (-(x : ZMod m), -(x : ZMod m)) 1).coeff r = _
+  simp only [AddMonoidAlgebra.coeff_mul_single_apply, mul_one]
+
+#print axioms threeColorResidueProduct_coeff_nil
+#print axioms threeColorResidueProduct_coeff_cons
+
 end ColoredCarry
