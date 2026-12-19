@@ -1,5 +1,27 @@
 # Formalization and proof-audit sprint
 
+### 19 December — monochromatic reconstruction verified; finite vertex image candidates
+
+Actual [job 155926665937](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50534002640/job/155926665937) checked out `50373a010c44f0a079cd7c2abb19dcce8b0a0d79`. Raw logs: 1,784 main build jobs and six auxiliary audit-build jobs, **2,317 declarations** (+14 since 53444a1, not a count of new theorems) under ColoredCarry, all within [propext, Classical.choice, Quot.sound]; audit completed at 20:12:08 UTC. All five exact statements in the earlier candidate entry are V at this exact SHA. Entropy.lean:3790–3792 print [propext] for colorMonochrome_mask, colorMonochrome_support and colorMonochrome_eq_of_support; lines 3793–3794 print the standard three for colorMonochrome_vertex and integralVertexPoints_eq_empty_of_not_dvd. No unauthorized axiom. Nanoda skipped; lake check-lint failed and lint skipped. Starting head 082d0b9e8ec35417c65323e9d4561d1b4ddbabb5 differs from the audited SHA only in STATUS and FORMALIZATION (compare confirmed; no push runs at that docs-only head).
+
+New C (not V) declarations in [13f32e1](https://github.com/h2ocoder/colored-carry-geometry/commit/13f32e1866156aa8006b1b6cae297de0c0e74875), 75 added Lean lines, no deletions:
+
+```lean
+theorem colorMonochrome_mem_of_pos (c : CarryColor) (b : List Bool)
+    (h : 0 < colorMaskCount b) : c ∈ colorMonochrome c b
+noncomputable def colorVertexCandidates (v : List CarryColor) : Finset Point :=
+  ({CarryColor.one, CarryColor.omega, CarryColor.omegaSq} : Finset CarryColor).image
+    (fun c => colorReturnPoint (colorMonochrome c (colorBinaryMask v)))
+theorem integralVertexPoints_eq_candidates_of_dvd (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v))
+    (hd : colorDenom v ∣ colorWeightSum v) :
+    integralVertexPoints v = colorVertexCandidates v
+```
+
+Proof source: manuscript thm:triangle, cor:count. The positive-mask membership lemma is a list induction. The image equality uses mem_integralVertexPoints_iff, colorMonochrome_eq_of_support, colored_return_unique for nonempty words, colorReturnPoint_follows, Finset.mem_image and colorMonochrome_vertex. Each of the three two-absent support cases reconstructs the corresponding monochrome word; the reverse inclusion uses the divisibility assumption. This identifies the finite vertex set but does NOT yet establish three distinct images: next prove injectivity on the three nonzero labels (positive-mask membership plus return-word uniqueness and existence), then count the image and combine with the verified empty case. For b=[] or an all-false mask the positive membership claim fails for nonzero c and the images need not be distinct. The image definition by itself is not an integral-return certificate in the absence of divisibility. Empty itinerary returns at every point; these counts are marked points, not primitive cycles.
+
+Candidate [run 50539582649, job 155944135366](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50539582649/job/155944135366) queued at initial lookup. No verification claimed before exact logs. Reread current STATUS, Backlog, FORMALIZATION, 48 root imports, relevant Entropy and supporting Symbolic, Rational, Parity modules; fetched recorded manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 and reviewed cor:count. No local lean/lake; no complete manuscript review or independent replay. Remaining: exact three-vertex cardinality, combined count, quotient-polynomial isomorphism, intrinsic-interior equivalence, analytic bridges, independent replay, lint and exhaustive semantic audit. Main and manuscript unchanged, including critical dimension and complementary product. Discovery paused.
+
 ### 19 December — second monochromatic reconstruction repair
 
 Actual [failed job 155906993134](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50527713845/job/155906993134) checked out `df01cc6e31390cbdb7f345a6300e53750d29f46f`. Raw logs at 19:08:39 UTC report Entropy.lean:3745:4 unsolved goal in the positive case: with hc : c = CarryColor.zero and ht : colorMonochrome c (colorBinaryMask w) = w, the remaining goal is colorMonochrome CarryColor.zero (colorBinaryMask w) = w. The simplifier rewrote c in the goal before using the induction hypothesis. Lake build exited 1; full axiom audit, lint and nanoda were skipped. The reconstruction declaration printed [propext, sorryAx] via failed elaboration; the other four printed allowed dependencies but none of the five candidates is promoted to V.
