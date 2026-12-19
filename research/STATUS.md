@@ -1,6 +1,37 @@
 # Research status and backlog
 
 
+### 18 December — finite residue recursion verified; integer group-ring coefficient candidates
+
+Actual [job 155579884423](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50423674800/job/155579884423) raw logs confirm checkout `4cbb38a43468ac0506882611a54598b3e857f747`, successful build (1,783 jobs; audit executable 6 jobs), and 2,183 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The four declarations mem_edgeResidueChoices_iff, edgeResidueChoices_cons, edgeResidueChoices_card_cons and edgeResidueChoices_zero_eq explicitly print only those axioms; V at that exact commit, superseding C below. The increase is eight audited declarations, not eight new theorems. Starting head b7721669179e5f63b2eaf4282255b3ec1d3bd4c3 differed only in STATUS and FORMALIZATION (two commits). Nanoda disabled/skipped; lake check-lint failed and lint skipped; no independent local replay.
+
+New [candidate 9968ff6](https://github.com/h2ocoder/colored-carry-geometry/commit/9968ff631161d409d36fe85d115427e562a28661) adds 52 lines, no deletions, in lean/ColoredCarry/Entropy.lean, including the Mathlib AddMonoidAlgebra and ZMod imports. [Run 50429465536, job 155599014119](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50429465536/job/155599014119) was queued, without conclusion. The following statements are C, not V:
+
+```lean
+theorem edgeResidueChoices_card_nil (d r : ℤ) :
+    (edgeResidueChoices [] d r).card = if d ∣ -r then 1 else 0
+
+noncomputable def edgeResidueProduct (m : ℕ) :
+    List ℤ → AddMonoidAlgebra ℤ (ZMod m)
+  | [] => 1
+  | x :: a => edgeResidueProduct m a * (1 + AddMonoidAlgebra.single (x : ZMod m) 1)
+
+theorem edgeResidueProduct_coeff (m : ℕ) (a : List ℤ) (r : ℤ) :
+    (edgeResidueProduct m a).coeff (r : ZMod m) =
+      ((edgeResidueChoices a (m : ℤ) r).card : ℤ)
+
+theorem edgeResidueProduct_zero_coeff (v : List CarryColor) :
+    (edgeResidueProduct (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0 =
+      ((edgeZeroResidueChoices v).card : ℤ)
+```
+
+Proof source: manuscript cor:count, computational form after the proof. Base case: the only length-zero Boolean word is empty, with selected sum zero. Coefficient induction uses multiplication by 1 + single x 1, distributivity, the Mathlib coefficient of a product by a singleton, ZMod integer cast/subtraction and divisibility equivalences, and verified edgeResidueChoices_card_cons. Specialization uses edgeResidueChoices_zero_eq and Int.natCast_natAbs. The reversed factor order is immaterial in this commutative cyclic group ring. Multiplicities are preserved (e.g. weights [1,1], modulus 3, residue 1 contribute twice). For the manuscript's finite cyclic group ring require M>0, justified by nonempty itinerary and colorDenom_ne_zero; the generic arithmetic statement also permits m=0, for which ZMod 0 represents integers rather than a finite group. Positive odd count remains necessary for the manuscript's nondegenerate triangle and open-edge count. This is the group-algebra formulation of the coefficient, not a separate formal isomorphism to the quotient polynomial ring. The two-dimensional three-color generating function, intrinsicInterior API correspondence, analytic bridges, and exhaustive semantic claim audit remain outstanding.
+
+Fetched STATUS, Backlog, FORMALIZATION, root imports (48), Entropy, Rational, Parity, Symbolic, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused review of cor:count and related finite definitions, not an exhaustive audit or manuscript recompilation. Obvious line-leading admission scan of four modules found none. Public Mathlib API documentation consulted; compatibility with pinned v4.35.0-rc3 remains to be checked by CI. Main and manuscript unchanged; critical-dimension and complementary-product statements preserved. Discovery paused. Check actual candidate CI before any further edits to proofs; fix failures first.
+
+
+
 ### 18 December — vertex classification verified; finite subset coefficient recursion candidates
 
 Actual [job 155555164645](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50416327122/job/155555164645) raw logs (19 December UTC) confirm checkout `24cc5d31ec533f029b26d9e99d2e0d462124706e`, successful build (1,783 jobs; audit executable 6 jobs), and 2,175 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The six `carryTriangle_eq_vertex_{one,omega,omegaSq}_iff` and `coloredRationalCandidate_eq_vertex_{one,omega,omegaSq}_iff` declarations explicitly print only those axioms; V at that exact commit, superseding the C status and retaining exact statements/dependencies in the earlier entry. Starting head 62a96c25698f3afc80588499b50e1a55ebf429cc was four commits ahead, differing only in STATUS and FORMALIZATION. No push workflow for that docs-only head. Nanoda skipped and lake check-lint failed, so lint skipped; no independent replay.
