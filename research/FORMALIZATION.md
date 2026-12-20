@@ -1,6 +1,53 @@
 # Formalization and proof-audit sprint
 
 
+### 20 December UTC / 20 December local — ambient branch transport verified; rational orbit and binary itinerary candidates
+
+Actual [job 156364315363](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50674011911/job/156364315363) raw logs confirm checkout of exact SHA `1fed4e9cd3cf5a0b5ead34fc0a6ce18650b337c5`, **2468 main build jobs**, six auxiliary audit jobs, **2433 declarations audited** (+16 generated-inclusive, not theorem count). Audit succeeded at 20:12:18 UTC on 20 December; all dependencies within [propext, Classical.choice, Quot.sound]. The two definitions padicNumeratorCoordinates and padicCoordinateStep, private lemma padic_cleared_coordinate and theorem padicCoordinateStep_numerator are **V at that exact SHA** (full namespace audit; individual print for the public transport theorem), superseding the C entry below. Initial head bf34c8788be47d2fba1d842c76f0e814e38fc634 differed only in the two audit documents (compare confirmed). Independent nanoda replay disabled/skipped, lake check-lint failed and lint skipped; no local replay.
+
+New [candidate c050f2c](https://github.com/h2ocoder/colored-carry-geometry/commit/c050f2cab25ccb2a20a5653f8a3df3a127d4a4d0), +66/-0 in lean/ColoredCarry/Rational.lean only (compare confirmed). Six declarations **C, not V**:
+```lean
+noncomputable def padicCoordinateOrbit (z : ℚ_[2] × ℚ_[2]) :
+    ℕ → ℚ_[2] × ℚ_[2]
+  | 0 => z
+  | n+1 => padicCoordinateStep (padicCoordinateOrbit z n)
+
+theorem padicCoordinateOrbit_numerator {q : ℤ} (hq : q % 2 = 1)
+    (z : Point) (n : ℕ) :
+    padicCoordinateOrbit (padicNumeratorCoordinates q z) n =
+      padicNumeratorCoordinates q (numeratorOrbit q z n)
+
+theorem padicCoordinateOrbit_numerator_unitBall {q : ℤ} (hq : q % 2 = 1)
+    (z : Point) (n : ℕ) :
+    ‖(padicCoordinateOrbit (padicNumeratorCoordinates q z) n).1‖ ≤ 1 ∧
+    ‖(padicCoordinateOrbit (padicNumeratorCoordinates q z) n).2‖ ≤ 1
+
+noncomputable def padicCoordinateCode (z : ℚ_[2] × ℚ_[2]) (n : ℕ) : Bool :=
+  decide (¬ (‖(padicCoordinateOrbit z n).1‖ < 1 ∧
+    ‖(padicCoordinateOrbit z n).2‖ < 1))
+
+theorem padicCoordinateCode_numerator {q : ℤ} (hq : q % 2 = 1)
+    (z : Point) (n : ℕ) :
+    padicCoordinateCode (padicNumeratorCoordinates q z) n =
+      binaryOdd (numeratorOrbit q z n)
+
+theorem padicNumerator_negative_liminf_eventuallyPeriodic {q : ℤ}
+    (hq : q % 2 = 1) (z : Point)
+    (h : Filter.liminf
+      (normalizedLogRate (padicCoordinateCode (padicNumeratorCoordinates q z)))
+      Filter.atTop < 0) :
+    ∃ i j : ℕ, i < j ∧ ∀ t : ℕ,
+      padicCoordinateOrbit (padicNumeratorCoordinates q z) (i+t) =
+      padicCoordinateOrbit (padicNumeratorCoordinates q z) (j+t)
+```
+Proof source: manuscript eq:pair, thm:subcritical (fixed odd denominator and periodicity from negative lower growth). Dependencies: padicCoordinateStep_numerator by induction on time, odd_denominator_padic_norm_le_one for rational-orbit closure, odd_denominator_padic_even_iff and binaryOdd for itinerary equality, rational_negative_liminf_eventuallyPeriodic and function extensionality for the final implication. No dimension identification is asserted. Oddness is essential (q=2, z=(2,0) already breaks one-step transport; q=2, z=(1,0) is outside the unit ball); arbitrary ambient field points are not assumed to have a residue itinerary. The unit-ball result is only for fixed odd-denominator representations; no general unit-ball closure or infinite coding theorem follows from it alone. The lower growth premise remains strict; rate zero is not covered. All six declarations are individually printed for audit. No new axioms or weakened premises; not locally elaborated.
+
+[Candidate job 156383316552](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50680052040/job/156383316552) queued; raw log retrieval returned 404 BlobNotFound at 21:07:27 UTC. Recheck exact candidate CI before further Lean edits.
+
+Focused review: retrieved STATUS, FORMALIZATION, Backlog, Lean root imports, Rational, Entropy, Symbolic, ParityCoding and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (eq:pair, thm:fiberdim, thm:subcritical, thm:product). Full manuscript/backlog and every imported module have not been exhaustively audited. Remaining: arbitrary unit-ball closure, representation of all rational 2-adic pairs in the actual orbit API, scalar transport, infinite coding and cylinder geometry, Hausdorff dimension and measure lower bound, comprehensive semantic audit, independent replay and lint. No discovery or conjecture attacks; main and manuscript unchanged.
+
+
+
 ### 20 December UTC / 20 December local — 2-adic parity verified; ambient branch transport candidate
 
 Actual [job 156344520829](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50667721873/job/156344520829) raw logs confirm checkout of exact SHA `37f6784ded6acd59b449cc54db95537156493f17`, **2468 main build jobs**, six auxiliary audit jobs, **2417 declarations audited** (+5 generated-inclusive, not theorem count). Full audit succeeded 19:12:32 UTC, 20 December, allowlist [propext, Classical.choice, Quot.sound]. All three individually printed declarations odd_denominator_padic_norm, odd_denominator_padic_norm_le_one, odd_denominator_padic_even_iff are **V at that exact SHA**, superseding C below. Starting head e64d3511c7fbae6e04a6144ef1e06f61de641c49 differs only in the two audit documents (compare confirmed). Independent nanoda replay skipped; lake check-lint failed and lint skipped; no local replay.
