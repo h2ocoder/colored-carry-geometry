@@ -161,6 +161,93 @@ theorem numeratorOrbit_cross {q r : ℤ} (hq : q % 2 = 1)
 #print axioms numeratorOrbit_scale
 #print axioms numeratorOrbit_cross
 
+/-- The rational coordinates represented by a numerator pair and a common
+denominator. Nonzero denominators are required by the equality lemma below. -/
+def numeratorCoordinates (q : ℤ) (z : Point) : ℚ × ℚ :=
+  ((z.1 : ℚ) / (q : ℚ), (z.2 : ℚ) / (q : ℚ))
+
+/-- Equality of represented rational coordinates is exactly cross multiplication. -/
+theorem numeratorCoordinates_eq_iff {q r : ℤ} (hq : q ≠ 0)
+    (hr : r ≠ 0) (z w : Point) :
+    numeratorCoordinates q z = numeratorCoordinates r w ↔
+      (r*z.1,r*z.2) = (q*w.1,q*w.2) := by
+  have hq' : (q : ℚ) ≠ 0 := by exact_mod_cast hq
+  have hr' : (r : ℚ) ≠ 0 := by exact_mod_cast hr
+  constructor
+  · intro h
+    have h₁ := congrArg Prod.fst h
+    have h₂ := congrArg Prod.snd h
+    change (z.1 : ℚ) / (q : ℚ) = (w.1 : ℚ) / (r : ℚ) at h₁
+    change (z.2 : ℚ) / (q : ℚ) = (w.2 : ℚ) / (r : ℚ) at h₂
+    have e₁ := (div_eq_div_iff hq' hr').mp h₁
+    have e₂ := (div_eq_div_iff hq' hr').mp h₂
+    apply Prod.ext
+    · change r*z.1 = q*w.1
+      rw [mul_comm r z.1, mul_comm q w.1]
+      exact_mod_cast e₁
+    · change r*z.2 = q*w.2
+      rw [mul_comm r z.2, mul_comm q w.2]
+      exact_mod_cast e₂
+  · intro h
+    have e₁ := congrArg Prod.fst h
+    have e₂ := congrArg Prod.snd h
+    change r*z.1 = q*w.1 at e₁
+    change r*z.2 = q*w.2 at e₂
+    rw [mul_comm r z.1, mul_comm q w.1] at e₁
+    rw [mul_comm r z.2, mul_comm q w.2] at e₂
+    apply Prod.ext
+    · change (z.1 : ℚ) / (q : ℚ) = (w.1 : ℚ) / (r : ℚ)
+      apply (div_eq_div_iff hq' hr').mpr
+      exact_mod_cast e₁
+    · change (z.2 : ℚ) / (q : ℚ) = (w.2 : ℚ) / (r : ℚ)
+      apply (div_eq_div_iff hq' hr').mpr
+      exact_mod_cast e₂
+
+/-- The rational-coordinate trajectory is independent of the chosen
+common odd-denominator representation. -/
+theorem numeratorCoordinates_orbit_eq {q r : ℤ} (hq : q % 2 = 1)
+    (hr : r % 2 = 1) (z w : Point)
+    (h : numeratorCoordinates q z = numeratorCoordinates r w) (n : ℕ) :
+    numeratorCoordinates q (numeratorOrbit q z n) =
+      numeratorCoordinates r (numeratorOrbit r w n) := by
+  have hq0 : q ≠ 0 := by omega
+  have hr0 : r ≠ 0 := by omega
+  exact (numeratorCoordinates_eq_iff hq0 hr0 _ _).mpr
+    (numeratorOrbit_cross hq hr z w
+      ((numeratorCoordinates_eq_iff hq0 hr0 z w).mp h) n)
+
+/-- Both coordinate parity residues are independent of the chosen odd
+denominator; this identifies the selected affine branch. -/
+theorem numeratorCoordinates_parity_eq {q r : ℤ} (hq : q % 2 = 1)
+    (hr : r % 2 = 1) (z w : Point)
+    (h : numeratorCoordinates q z = numeratorCoordinates r w) :
+    z.1 % 2 = w.1 % 2 ∧ z.2 % 2 = w.2 % 2 := by
+  have hq0 : q ≠ 0 := by omega
+  have hr0 : r ≠ 0 := by omega
+  have e := (numeratorCoordinates_eq_iff hq0 hr0 z w).mp h
+  have e₁ := congrArg (fun v : Point => v.1 % 2) e
+  have e₂ := congrArg (fun v : Point => v.2 % 2) e
+  change (r*z.1) % 2 = (q*w.1) % 2 at e₁
+  change (r*z.2) % 2 = (q*w.2) % 2 at e₂
+  rw [odd_scale_emod_two r z.1 hr, odd_scale_emod_two q w.1 hq] at e₁
+  rw [odd_scale_emod_two r z.2 hr, odd_scale_emod_two q w.2 hq] at e₂
+  exact ⟨e₁,e₂⟩
+
+/-- The entire binary itinerary is independent of the chosen common
+odd-denominator representation. -/
+theorem numeratorCoordinates_code_eq {q r : ℤ} (hq : q % 2 = 1)
+    (hr : r % 2 = 1) (z w : Point)
+    (h : numeratorCoordinates q z = numeratorCoordinates r w) (n : ℕ) :
+    binaryOdd (numeratorOrbit q z n) = binaryOdd (numeratorOrbit r w n) := by
+  obtain ⟨ha,hb⟩ := numeratorCoordinates_parity_eq hq hr _ _
+    (numeratorCoordinates_orbit_eq hq hr z w h n)
+  simp only [binaryOdd,ha,hb]
+
+#print axioms numeratorCoordinates_eq_iff
+#print axioms numeratorCoordinates_orbit_eq
+#print axioms numeratorCoordinates_parity_eq
+#print axioms numeratorCoordinates_code_eq
+
 /-! Rational coordinate closing candidates (manuscript thm:triangle).
 These are affine candidates, not a claim about all rational points under
 a separately defined 2-adic dynamical map. -/
