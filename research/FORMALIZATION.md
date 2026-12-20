@@ -1,6 +1,38 @@
 # Formalization and proof-audit sprint
 
 
+### 20 December UTC / 20 December local — 2-adic parity verified; ambient branch transport candidate
+
+Actual [job 156344520829](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50667721873/job/156344520829) raw logs confirm checkout of exact SHA `37f6784ded6acd59b449cc54db95537156493f17`, **2468 main build jobs**, six auxiliary audit jobs, **2417 declarations audited** (+5 generated-inclusive, not theorem count). Full audit succeeded 19:12:32 UTC, 20 December, allowlist [propext, Classical.choice, Quot.sound]. All three individually printed declarations odd_denominator_padic_norm, odd_denominator_padic_norm_le_one, odd_denominator_padic_even_iff are **V at that exact SHA**, superseding C below. Starting head e64d3511c7fbae6e04a6144ef1e06f61de641c49 differs only in the two audit documents (compare confirmed). Independent nanoda replay skipped; lake check-lint failed and lint skipped; no local replay.
+
+New [candidate 1fed4e9](https://github.com/h2ocoder/colored-carry-geometry/commit/1fed4e9cd3cf5a0b5ead34fc0a6ce18650b337c5), +62/-0 in lean/ColoredCarry/Rational.lean only (compare confirmed). All new declarations **C, not V**:
+```lean
+noncomputable def padicNumeratorCoordinates (q : ℤ) (z : Point) : ℚ_[2] × ℚ_[2] :=
+  ((z.1 : ℚ_[2]) / (q : ℚ_[2]), (z.2 : ℚ_[2]) / (q : ℚ_[2]))
+noncomputable def padicCoordinateStep (z : ℚ_[2] × ℚ_[2]) : ℚ_[2] × ℚ_[2] :=
+  if ‖z.1‖ < 1 then
+    if ‖z.2‖ < 1 then (z.1 / 2, z.2 / 2)
+    else (3*z.1 / 2, (3*z.2+1) / 2)
+  else
+    if ‖z.2‖ < 1 then ((3*z.1+1) / 2, 3*z.2 / 2)
+    else ((3*z.1-1) / 2, (3*z.2-1) / 2)
+private theorem padic_cleared_coordinate {q a b m c : ℤ}
+    (hq : q ≠ 0) (h : 2*b = m*a+q*c) :
+    ((m : ℚ_[2]) * ((a : ℚ_[2]) / (q : ℚ_[2])) + (c : ℚ_[2])) / 2 =
+      (b : ℚ_[2]) / (q : ℚ_[2])
+theorem padicCoordinateStep_numerator {q : ℤ} (hq : q % 2 = 1)
+    (z : Point) :
+    padicCoordinateStep (padicNumeratorCoordinates q z) =
+      padicNumeratorCoordinates q (numeratorStep q z)
+```
+Proof source: manuscript eq:pair, thm:subcritical, prerequisite to thm:product. Dependency order: ambient field arithmetic and casts, cleared coordinate identity by field_simp, prior numerator_equations and odd_denominator_padic_even_iff, four parity cases. The definition on the whole field is only an ambient extension; do not identify it with a self-map of all of the 2-adic unit ball until closure is proved. Outside the unit ball the norm test is not a residue parity test (e.g. 1/2 has norm 2). Oddness is essential for transport: q=2, z=(2,0) represents (1,0), whose ambient step is (2,0), while the numerator step represents (1/2,0). Zero denominators cannot be cancelled. No new axioms or weakened premises. Not locally elaborated.
+
+[Candidate job 156364315363](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50674011911/job/156364315363) in progress, raw logs returned 404 BlobNotFound at 20:10:17 UTC. Recheck exact candidate CI before further Lean changes.
+
+Focused review of STATUS, FORMALIZATION, Backlog, Lean root imports, Rational, Entropy, Symbolic, ParityCoding and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (eq:pair, thm:fiberdim, thm:subcritical, thm:product). Remaining: arbitrary unit-ball closure, orbit/coding transport, scalar transport, infinite coding and cylinder geometry, Hausdorff dimension and measure lower bound, comprehensive semantic audit, independent replay and lint. Full manuscript/backlog and all imported modules have not been exhaustively audited in this pass. No discovery, no conjecture attacks, no main or manuscript changes.
+
+
+
 ### 20 December UTC / 20 December local — common odd denominator verified; 2-adic parity candidates
 
 Actual [job 156323795548](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50661088424/job/156323795548) raw logs confirm checkout of exact SHA `988edc9b5c81a5f442d90183d9c88181aa5452c0`, **2468 main build jobs**, six auxiliary audit jobs, **2412 declarations audited** (12 more than the previous raw-log count of 2400, generated-inclusive, not theorem count). Full audit succeeded at 18:10:31 UTC on 20 December, all within [propext, Classical.choice, Quot.sound]. Both rational_padic_norm_le_one_iff and exists_common_odd_denominator are **V at that exact SHA**, superseding the candidate entry below; individual prints confirm the same allowlist. Initial head ac2e956333a8d70e679aeed4ef43f1ff05c6bdf4 differed only in the two audit documents (compare confirmed). Independent nanoda replay was skipped; lake check-lint failed and lint skipped. No local replay.
