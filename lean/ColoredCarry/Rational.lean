@@ -437,8 +437,10 @@ theorem padicCoordinateCode_numerator {q : ℤ} (hq : q % 2 = 1)
     (z : Point) (n : ℕ) :
     padicCoordinateCode (padicNumeratorCoordinates q z) n =
       binaryOdd (numeratorOrbit q z n) := by
-  simp [padicCoordinateCode, padicCoordinateOrbit_numerator hq,
-    padicNumeratorCoordinates, binaryOdd, odd_denominator_padic_even_iff hq]
+  unfold padicCoordinateCode
+  rw [padicCoordinateOrbit_numerator hq]
+  simp only [padicNumeratorCoordinates, Prod.fst, Prod.snd, binaryOdd,
+    odd_denominator_padic_even_iff hq]
 
 /-- The negative lower logarithmic growth criterion implies eventual
 periodicity for the transported rational point. This is not yet a
