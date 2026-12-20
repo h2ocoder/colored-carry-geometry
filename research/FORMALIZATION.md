@@ -1,6 +1,37 @@
 # Formalization and proof-audit sprint
 
 
+### 20 December UTC / 20 December local — periodicity implication verified; odd-denominator representation candidates
+
+Actual [job 156263318789](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50641765209/job/156263318789) raw logs verify checkout of exact SHA `2c57173ed20d6c1ef1c5e6e38226f841c2137604`: **2417 main build jobs**, six auxiliary audit jobs, **2381 declarations audited** (+3, declaration count rather than theorem count). Full audit succeeded at 15:10:34 UTC; allowlist [propext, Classical.choice, Quot.sound]. Individual prints confirm numerator_repeat_persists (propext only), rational_negative_liminf_eventuallyPeriodic and integer_nonperiodic_liminf_nonneg (standard allowlist). Mark all three **V at that exact SHA**, superseding C. Exact statements, proof sources, dependencies and limitations remain in the preceding entry. Compare confirms initial head c774b466d991a273d6fde071719e5f7edb75c2d2 differs from audited SHA only in STATUS and FORMALIZATION. No push CI run on the documentation-only head. Nonfatal warnings remain; independent nanoda replay disabled; lake check-lint failed and lint skipped.
+
+New [candidate 4f35943](https://github.com/h2ocoder/colored-carry-geometry/commit/4f3594365ad2189663186239839833bcaa686161), +63/-0 only in lean/ColoredCarry/Rational.lean (compare confirmed). All four are **C, not V**. Exact statements:
+```lean
+theorem odd_scale_emod_two (k a : ℤ) (hk : k % 2 = 1) :
+    (k*a) % 2 = a % 2
+theorem numeratorStep_scale {q k : ℤ} (hq : q % 2 = 1)
+    (hk : k % 2 = 1) (z : Point) :
+    numeratorStep (k*q) (k*z.1,k*z.2) =
+      (k*(numeratorStep q z).1,k*(numeratorStep q z).2)
+theorem numeratorOrbit_scale {q k : ℤ} (hq : q % 2 = 1)
+    (hk : k % 2 = 1) (z : Point) (n : ℕ) :
+    numeratorOrbit (k*q) (k*z.1,k*z.2) n =
+      (k*(numeratorOrbit q z n).1,k*(numeratorOrbit q z n).2)
+theorem numeratorOrbit_cross {q r : ℤ} (hq : q % 2 = 1)
+    (hr : r % 2 = 1) (z w : Point)
+    (h : (r*z.1,r*z.2) = (q*w.1,q*w.2)) (n : ℕ) :
+    (r*(numeratorOrbit q z n).1,r*(numeratorOrbit q z n).2) =
+      (q*(numeratorOrbit r w n).1,q*(numeratorOrbit r w n).2)
+```
+Proof source: manuscript thm:subcritical rational-lattice representation (also relevant to thm:product, though scalar transport remains separate). Dependencies: Int.mul_emod, Int.emod_emod, numerator_equations, binaryOdd, multiplier, integer congrArg, Prod.ext, nlinarith, numeratorOrbit recursion, mul_comm. Odd multiplication preserves residues mod 2, so the same affine branch is selected; compare cleared equations after multiplying by k; induct on time; use common odd denominator qr for the cross-product statement. No new mathematical assumption; no local elaboration. Both original denominator and rescaling must be odd; e.g. q=1, k=2, z=(1,0) gives numeratorStep 2 (2,0)=(1,0) but twice numeratorStep 1 (1,0)=(4,0). Odd q and r are nonzero, so cross multiplication characterizes equality of rational coordinate representations, but this characterization as a map on rational or p-adic coordinates and the corresponding parity itinerary still need explicit formal transport. No claim about all of Q∩Z₂ yet, or actual Hausdorff dimension.
+
+[Candidate job 156282532388](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50647891293/job/156282532388) in_progress; actual raw log fetch returned 404 BlobNotFound at 16:05:25 UTC. Recheck exact-commit build and full audit before additional source edits.
+
+Focused review of STATUS, FORMALIZATION, Backlog, root imports, Rational, Entropy, Symbolic, ParityCoding, IntegralComplement, CompanionBound and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (thm:fiberdim, thm:subcritical, thm:product). The dimension identity is still paper-only, requiring full prefix coding onto the fiber, ambient cylinder diameters, exact counts and consistent probability measure lower bound. Public Mathlib PadicIntegers documentation confirms the norm-bounded subtype representation, but not a pinned API proof or the odd-denominator characterization. Complementary product theorem still has a verified fixed odd-denominator scalar numerator formulation; no new existence or no-cycle assertion. Remaining: candidate CI, rational/p-adic and scalar representation transport, Hausdorff dimension, independent replay, lint and comprehensive semantic audit. Main and manuscript unchanged by this run; discovery paused.
+
+
+
+
 ### 20 December UTC / 20 December local — normalized lower exponent verified; periodicity bridge candidates
 
 Actual [job 156244746281](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50635838218/job/156244746281) raw logs verify checkout of exact SHA `7de2191bec2365bd78f67b458ca8cb18fab00cb7`: **2417 main build jobs**, six auxiliary audit jobs, **2378 declarations audited** (+9 including generated declarations, not a theorem count). Full audit succeeded at 14:15:50 UTC; allowlist [propext, Classical.choice, Quot.sound]. Individual prints for oddCount_le_index, normalizedLogRate_bounds and subcritical_iff_liminf_normalizedLogRate agree. Mark these and the normalizedLogRate definition **V at that exact SHA**, superseding C. Exact statements, dependencies and limitations remain in preceding entry. Starting head 675652eb1edc865a2dbe88b3e0008cc79793cc14 differs only in STATUS and FORMALIZATION (compare confirmed). Nonfatal warnings, nanoda skipped, lake check-lint failed and lint skipped.
