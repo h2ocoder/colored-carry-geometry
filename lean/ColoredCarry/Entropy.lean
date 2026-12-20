@@ -9,14 +9,16 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Algebra.MonoidAlgebra.Defs
 import Mathlib.Data.ZMod.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.Linarith
 
 /-!
 # The discrete core of the critical-dimension theorem
 
-No logarithms or Hausdorff measure occur in this file. The subcritical
-hypothesis is the exact integer-power form of a negative lower homogeneous
-growth exponent. The manuscript proves its equivalence to the dimension
-condition using elementary real analysis and the prefix-tree dimension formula.
+The subcritical hypothesis uses an exact integer-power deficit test.
+The finite logarithmic identities below are the first analytic bridge;
+the lower-exponent equivalence and the Hausdorff dimension formula are
+separate obligations. The discrete core does not depend on those bridges.
 
 -/
 
@@ -115,6 +117,42 @@ theorem adjusted_pos (K : ℕ) (w : ℕ → Bool) (n : ℕ) :
     0 < adjusted K w n := by
   rw [adjusted_eq]
   positivity
+
+
+/-- Exact logarithm of the adjusted homogeneous numerator. This is a
+finite identity, independent of any dimension or limiting hypothesis. -/
+theorem adjusted_log (K : ℕ) (w : ℕ → Bool) (n : ℕ) :
+    Real.log (adjusted K w n : ℝ) =
+      (n : ℝ) * Real.log ((K : ℝ) + 1) +
+        (oddCount w n : ℝ) * Real.log 3 := by
+  rw [adjusted_eq]
+  push_cast
+  rw [Real.log_mul (by positivity) (by positivity),
+    Real.log_pow, Real.log_pow]
+
+/-- A positive integer deficit test is exactly a tilted logarithmic
+inequality. The zero threshold is treated separately in Subcritical. -/
+theorem adjusted_power_lt_iff_log (K C n : ℕ) (w : ℕ → Bool)
+    (hK : 0 < K) (hC : 0 < C) :
+    C * adjusted K w n < (2*K)^n ↔
+      Real.log (C : ℝ) +
+        ((oddCount w n : ℝ) * Real.log 3 - (n : ℝ) * Real.log 2) +
+        (n : ℝ) * (Real.log ((K : ℝ) + 1) - Real.log (K : ℝ)) < 0 := by
+  have hk : 0 < (K : ℝ) := by exact_mod_cast hK
+  have hc : 0 < (C : ℝ) := by exact_mod_cast hC
+  have ha : 0 < (adjusted K w n : ℝ) := by
+    exact_mod_cast adjusted_pos K w n
+  have hcast : C * adjusted K w n < (2*K)^n ↔
+      (C : ℝ) * (adjusted K w n : ℝ) < (2 * (K : ℝ))^n := by
+    norm_cast
+  rw [hcast, ← Real.log_lt_log_iff (mul_pos hc ha)
+    (by positivity : 0 < (2 * (K : ℝ))^n)]
+  rw [Real.log_mul (ne_of_gt hc) (ne_of_gt ha), adjusted_log,
+    Real.log_pow, Real.log_mul (by norm_num : (2 : ℝ) ≠ 0) (ne_of_gt hk)]
+  constructor <;> intro h <;> linarith
+
+#print axioms adjusted_log
+#print axioms adjusted_power_lt_iff_log
 
 /-- A single large-height step: absorb the bounded correction by a relative factor (K+1)/K. -/
 theorem step_large {K x y m B : ℕ} (hm : 1 ≤ m) (hK : K*B ≤ x)
