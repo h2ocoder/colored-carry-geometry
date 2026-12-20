@@ -27,7 +27,7 @@ theorem edgePolynomialEval_period (m : ℕ) :
   rw [map_sub, map_one, edgePolynomialEval_X_pow, ZMod.natCast_self,
     ← AddMonoidAlgebra.one_def, sub_self]
 
-/-- Factorization through the period ideal; not yet an isomorphism. -/
+/-- Factorization through the period ideal. -/
 noncomputable def edgePolynomialQuotientEval (m : ℕ) :
     (Polynomial ℤ ⧸ Ideal.span {((Polynomial.X : Polynomial ℤ) ^ m - (1 : Polynomial ℤ))}) →+*
       AddMonoidAlgebra ℤ (ZMod m) :=
@@ -216,5 +216,59 @@ noncomputable def edgePolynomialQuotientEquiv (m : ℕ) (hm : 0 < m) :
 #print axioms edgePolynomialEval_ker_le_period
 #print axioms edgePolynomialQuotientEval_injective
 #print axioms edgePolynomialQuotientEquiv
+
+/-- Ordinary subset-product polynomial. Integer weights are converted to
+natural exponents; correspondence with the residue product requires nonnegativity. -/
+noncomputable def edgePolynomialProduct : List ℤ → Polynomial ℤ
+  | [] => 1
+  | x :: a => edgePolynomialProduct a * (1 + Polynomial.X ^ x.toNat)
+
+theorem edgePolynomialEval_product (m : ℕ) (a : List ℤ)
+    (ha : ∀ x ∈ a, 0 ≤ x) :
+    edgePolynomialEval m (edgePolynomialProduct a) = edgeResidueProduct m a := by
+  induction a with
+  | nil => simp [edgePolynomialProduct, edgeResidueProduct]
+  | cons x a ih =>
+    have hx : 0 ≤ x := ha x (by simp)
+    have ht : ∀ y ∈ a, 0 ≤ y := by
+      intro y hy
+      exact ha y (List.mem_cons_of_mem x hy)
+    have hc : (x.toNat : ZMod m) = (x : ZMod m) := by
+      simpa only [Int.cast_natCast] using
+        congrArg (fun z : ℤ => (z : ZMod m)) (Int.toNat_of_nonneg hx)
+    simp only [edgePolynomialProduct, edgeResidueProduct, map_mul, map_add,
+      map_one, edgePolynomialEval_X_pow, ih ht, hc]
+
+theorem edgeMaskWeights_nonneg (b : List Bool) (j : ℕ) :
+    ∀ x ∈ edgeMaskWeights j b, 0 ≤ x := by
+  induction b generalizing j with
+  | nil => simp [edgeMaskWeights]
+  | cons p b ih =>
+    cases p with
+    | false => exact ih (j+1)
+    | true =>
+      intro x hx
+      rw [edgeMaskWeights] at hx
+      rcases List.mem_cons.mp hx with h | h
+      · rw [h]
+        positivity
+      · exact ih (j+1) x h
+
+/-- The reduced constant coefficient of the manuscript's subset-product
+counts indexed zero-residue subsets, including the empty subset. -/
+theorem edgePolynomialProduct_reduced_constant_ordinal (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (Polynomial.modByMonic
+      (edgePolynomialProduct (edgeMaskWeights 0 (colorBinaryMask v)))
+      ((Polynomial.X : Polynomial ℤ) ^ (colorDenom v).natAbs - 1)).coeff 0 =
+      ((edgeOrdinalZeroResidueSubsets v).card : ℤ) := by
+  rw [← edgePolynomialEval_reduced_constant _ (edgeResidueProduct_modulus_pos v hs)]
+  rw [edgePolynomialEval_product _ _ (edgeMaskWeights_nonneg _ _)]
+  exact edgeResidueProduct_zero_coeff_ordinal v
+
+#print axioms edgePolynomialProduct
+#print axioms edgePolynomialEval_product
+#print axioms edgeMaskWeights_nonneg
+#print axioms edgePolynomialProduct_reduced_constant_ordinal
 
 end ColoredCarry
