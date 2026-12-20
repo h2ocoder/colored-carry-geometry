@@ -78,4 +78,52 @@ theorem edgePolynomialQuotientEval_surjective (m : ℕ) (hm : 0 < m) :
 #print axioms edgePolynomialEval_surjective
 #print axioms edgePolynomialQuotientEval_surjective
 
+
+/-- Evaluation of each monomial preserves its coefficient and reduces its exponent. -/
+theorem edgePolynomialEval_monomial (m n : ℕ) (c : ℤ) :
+    edgePolynomialEval m (Polynomial.monomial n c) =
+      AddMonoidAlgebra.single (n : ZMod m) c := by
+  rw [← Polynomial.C_mul_X_pow_eq_monomial, Polynomial.C_eq_intCast,
+    map_mul, map_intCast, edgePolynomialEval_X_pow,
+    AddMonoidAlgebra.intCast_def, AddMonoidAlgebra.single_mul_single]
+  simp
+
+/-- Finite expansion of polynomial evaluation in the residue basis. -/
+theorem edgePolynomialEval_sum (m : ℕ) (p : Polynomial ℤ) :
+    edgePolynomialEval m p =
+      ∑ n ∈ p.support, AddMonoidAlgebra.single (n : ZMod m) (p.coeff n) := by
+  calc
+    edgePolynomialEval m p =
+        edgePolynomialEval m (∑ n ∈ p.support, Polynomial.monomial n (p.coeff n)) := by
+      congr 1
+      exact (Polynomial.sum_monomial_eq p).symm
+    _ = _ := by rw [map_sum]; simp only [edgePolynomialEval_monomial]
+
+/-- For a polynomial supported below the modulus, distinct exponents remain
+distinct residues, so every coefficient is recovered without aliasing. -/
+theorem edgePolynomialEval_coeff_of_support_lt (m : ℕ) (p : Polynomial ℤ)
+    (hp : ∀ n ∈ p.support, n < m) (k : ℕ) (hk : k < m) :
+    (edgePolynomialEval m p).coeff (k : ZMod m) = p.coeff k := by
+  classical
+  rw [edgePolynomialEval_sum, AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  simp only [AddMonoidAlgebra.coeff_single_apply]
+  rw [Finset.sum_eq_single k]
+  · simp
+  · intro n hn hnk
+    have hne : (n : ZMod m) ≠ (k : ZMod m) := by
+      intro he
+      apply hnk
+      simpa [ZMod.val_natCast_of_lt (hp n hn), ZMod.val_natCast_of_lt hk] using
+        congrArg ZMod.val he
+    simp [hne]
+  · intro hks
+    have hz : p.coeff k = 0 := by
+      by_contra hne
+      exact hks (Polynomial.mem_support_iff.mpr hne)
+    simp [hz]
+
+#print axioms edgePolynomialEval_monomial
+#print axioms edgePolynomialEval_sum
+#print axioms edgePolynomialEval_coeff_of_support_lt
+
 end ColoredCarry
