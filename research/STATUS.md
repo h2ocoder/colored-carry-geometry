@@ -1,5 +1,28 @@
 # Research status and backlog
 
+### 20 December UTC / 19 December local — intrinsic interior verified; polynomial forward-map candidates
+
+Actual [job 156034382449](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50568394232/job/156034382449) for exact SHA `a8607ed33fc9708a77bbdbdaac6ab26b8bb38894` passed: **2397** main build jobs, six auxiliary audit jobs, **2328 declarations** (+3, not a theorem count), all within [propext, Classical.choice, Quot.sound]. Audit completed 02:07:26 UTC. The three Rational.lean prints at lines 953–955 agree with the allowlist. Mark carryTriangle_affineSpan_eq_top, carryTriangle_intrinsicInterior_eq_interior and coloredRationalCandidate_mem_intrinsicInterior_iff **V at that SHA**, with unchanged exact statements, dependencies and zero-scale counterexample in the preceding entry. Starting head `720a5ca06d98bb0a0e8cac2f7f72317fb69dd394` differs only in STATUS and FORMALIZATION (compare confirmed). Lint skipped after lake check-lint failed; Nanoda disabled. Manuscript blob unchanged: 6a5dda3983e111a7a380df35ef5b1765ce3db3e9.
+
+New **C, not V** rank-one forward-map candidates in lean/ColoredCarry/PolynomialResidue.lean, imported by the root. Exact definitions and theorem statements:
+
+```lean
+noncomputable def edgePolynomialEval (m : ℕ) :
+    Polynomial ℤ →+* AddMonoidAlgebra ℤ (ZMod m)
+theorem edgePolynomialEval_X_pow (m n : ℕ) :
+    edgePolynomialEval m (Polynomial.X ^ n) =
+      AddMonoidAlgebra.single (n : ZMod m) 1
+theorem edgePolynomialEval_period (m : ℕ) :
+    edgePolynomialEval m (Polynomial.X ^ m - 1) = 0
+noncomputable def edgePolynomialQuotientEval (m : ℕ) :
+    (Polynomial ℤ ⧸ Ideal.span {Polynomial.X ^ m - 1}) →+*
+      AddMonoidAlgebra ℤ (ZMod m)
+```
+
+Proof source: computational form after manuscript cor:count; evaluate X at residue-one basis vector. Dependencies: Polynomial.eval₂RingHom, map_pow, AddMonoidAlgebra.single_pow, nsmul_eq_mul, ZMod.natCast_self, Ideal.span_le and Ideal.Quotient.lift. Pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e source checked for evaluation, singleton powers and quotient APIs. Factorization alone does NOT prove the ring isomorphism, surjectivity, kernel equality or reduced constant coefficient identification. Target finite representation requires M>0 (existing edgeResidueProduct_modulus_pos); m=0 gives infinite residue group, so do not apply finite basis argument there. M=3, 1+X³ reduces to constant 2, not original constant 1. No dynamics claim, no new axioms or admissions. Pending exact-commit CI: do not promote until actual logs show build and full audit.
+
+Read STATUS, Backlog, FORMALIZATION, manuscript (focused triangle/count), 48 root imports, Rational, Entropy, Symbolic, pinned manifest and toolchain. Not exhaustive semantic review. Independent replay, lint, quotient-map bijectivity and coefficient bridge, analytic bridges and comprehensive claim audit remain open. Main and manuscript unchanged, discovery paused.
+
 ### 20 December UTC / 19 December local — intrinsic-interior bridge candidates
 
 Reconfirmed raw [job 156000261473](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50557536649/job/156000261473) for exact audited SHA `b5eef72d00dcce05ba433330a0f3ddade229549a`: 1784 main build jobs, 2325 declarations within [propext, Classical.choice, Quot.sound], at 00:10:33 UTC. No increase in verified declarations this pass. Starting head `42704d2ba1bd6081a479902f88c4d525569e5468` compared to audited source differs only in STATUS and FORMALIZATION. No later pending workflow before source edits.
