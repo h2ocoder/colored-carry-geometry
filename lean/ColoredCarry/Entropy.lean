@@ -3971,8 +3971,15 @@ theorem integralMarkedPoints_card_explicit (v : List CarryColor)
         else 0)) := by
   have hv : (integralVertexPoints v).card =
       if |colorDenom v| ∣ colorWeightSum v then 3 else 0 := by
-    rw [colorDenom_abs_dvd_iff]
-    exact integralVertexPoints_card v hs
+    by_cases hd : colorDenom v ∣ colorWeightSum v
+    · have ha : |colorDenom v| ∣ colorWeightSum v :=
+        (colorDenom_abs_dvd_iff v _).mpr hd
+      rw [if_pos ha]
+      exact integralVertexPoints_card_of_dvd v hs hd
+    · have ha : ¬ |colorDenom v| ∣ colorWeightSum v :=
+        fun h => hd ((colorDenom_abs_dvd_iff v _).mp h)
+      rw [if_neg ha, integralVertexPoints_eq_empty_of_not_dvd v hs hd]
+      simp
   have h := integralMarkedPoints_card_partition v hs
   rw [hv, integralThreeEdgePoints_card_groupRing v hs] at h
   exact h.symm
