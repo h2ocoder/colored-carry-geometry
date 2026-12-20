@@ -60,6 +60,43 @@ theorem rational_subcritical_repeat {q : ℤ} (hq : q % 2 = 1) (z : Point)
 #print axioms numerator_equations
 #print axioms rational_subcritical_repeat
 
+/-- Repeat equality for a fixed odd-denominator numerator orbit propagates
+through every subsequent step. The propagation itself needs no parity premise. -/
+theorem numerator_repeat_persists {q : ℤ} {z : Point} {i j : ℕ}
+    (h : numeratorOrbit q z i = numeratorOrbit q z j) (t : ℕ) :
+    numeratorOrbit q z (i+t) = numeratorOrbit q z (j+t) := by
+  induction t with
+  | zero => simpa using h
+  | succ t ih => exact congrArg (numeratorStep q) ih
+
+/-- The negative lower homogeneous logarithmic rate implies eventual
+periodicity on the fixed odd-denominator numerator lattice. This is not
+yet an identification with the Hausdorff dimension of a 2-adic fiber. -/
+theorem rational_negative_liminf_eventuallyPeriodic {q : ℤ}
+    (hq : q % 2 = 1) (z : Point)
+    (h : Filter.liminf
+      (normalizedLogRate (fun i => binaryOdd (numeratorOrbit q z i)))
+      Filter.atTop < 0) :
+    ∃ i j : ℕ, i < j ∧
+      ∀ t : ℕ, numeratorOrbit q z (i+t) = numeratorOrbit q z (j+t) := by
+  have hs := (subcritical_iff_liminf_normalizedLogRate
+    (fun i => binaryOdd (numeratorOrbit q z i))).mpr h
+  obtain ⟨i, j, hij, he⟩ := rational_subcritical_repeat hq z hs
+  exact ⟨i, j, hij, fun t => numerator_repeat_persists he t⟩
+
+/-- The manuscript's growth obstruction for a nonperiodic integral
+trajectory, independently of any unproved dimension identification. -/
+theorem integer_nonperiodic_liminf_nonneg (z : Point)
+    (h : ¬ EventuallyPeriodic z) :
+    0 ≤ Filter.liminf (normalizedLogRate (code z)) Filter.atTop := by
+  by_contra! hn
+  exact h (subcritical_eventuallyPeriodic z
+    ((subcritical_iff_liminf_normalizedLogRate (code z)).mpr hn))
+
+#print axioms numerator_repeat_persists
+#print axioms rational_negative_liminf_eventuallyPeriodic
+#print axioms integer_nonperiodic_liminf_nonneg
+
 
 /-! Rational coordinate closing candidates (manuscript thm:triangle).
 These are affine candidates, not a claim about all rational points under
