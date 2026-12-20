@@ -1,5 +1,26 @@
 # Formalization and proof-audit sprint
 
+### 20 December UTC / 20 December local — monic remainder verified; quotient ring equivalence candidates
+
+Actual [job 156132456281](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50599977391/job/156132456281) checked out exact source SHA `cad6c1b010e8168f56cfbc15b076af18619bc77a` and passed: **2398 main build jobs**, six auxiliary audit jobs, **2344 declarations** (+4, not a theorem count), all within [propext, Classical.choice, Quot.sound]; full audit completed at 08:09:15 UTC. The three individual axiom prints agree. Mark edgePolynomialRemainder_support_lt, edgePolynomialEval_remainder, edgePolynomialEval_reduced_constant **V at that exact SHA**, superseding pending status; exact statements, dependencies and limitations in preceding entry remain. Nonfatal warnings include deprecated coeff_single_apply and tactic suggestions. Starting head c2b4a2f7f2b699dd2c705e5e3c8158544c2c40d8 differed from audited source only in STATUS and FORMALIZATION (compare confirmed).
+
+New [candidate source 065a512](https://github.com/h2ocoder/colored-carry-geometry/commit/065a512bfc8883280040da8a91ef1167567ee62f) adds 45 lines without deletions, only PolynomialResidue.lean. **C, not V**, exact statements:
+```lean
+theorem edgePolynomialEval_ker_le_period (m : ℕ) (hm : 0 < m) :
+    RingHom.ker (edgePolynomialEval m) ≤
+      Ideal.span {((Polynomial.X : Polynomial ℤ) ^ m - (1 : Polynomial ℤ))}
+theorem edgePolynomialQuotientEval_injective (m : ℕ) (hm : 0 < m) :
+    Function.Injective (edgePolynomialQuotientEval m)
+noncomputable def edgePolynomialQuotientEquiv (m : ℕ) (hm : 0 < m) :
+    (Polynomial ℤ ⧸ Ideal.span {((Polynomial.X : Polynomial ℤ) ^ m - (1 : Polynomial ℤ))}) ≃+*
+      AddMonoidAlgebra ℤ (ZMod m)
+```
+Proof source: manuscript computational form after cor:count and its polynomial/residue interpretation. If evaluation vanishes then the monic remainder evaluates to zero. For k<m, coefficient recovery forces its kth coefficient to vanish; for k≥m the verified support bound gives the same result. Polynomial extensionality gives remainder zero and monic division implies divisibility by the period polynomial. Kernel inclusion yields quotient injectivity; previously verified surjectivity gives a ring equivalence via RingEquiv.ofBijective on the actual evaluation map. Dependencies: edgePolynomialRemainder_support_lt, edgePolynomialEval_remainder, edgePolynomialEval_coeff_of_support_lt, RingHom.mem_ker, Polynomial.ext, Polynomial.mem_support_iff, Ideal.mem_span_singleton, Polynomial.modByMonic_eq_zero_iff_dvd, Polynomial.monic_X_pow_sub_one, Ideal.Quotient.lift_injective_of_ker_le_ideal, edgePolynomialQuotientEval_surjective, RingEquiv.ofBijective. The positive modulus is retained throughout; at m=0 evaluation cannot hit the negative-exponent basis elements, so the claimed natural evaluation equivalence is not valid there. No primitive-cycle claim. Explicit evaluation of the subset-product polynomial and identification of its reduced constant coefficient with Z_w remain separate obligations; the ring equivalence is not yet V.
+
+Pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e Div, Ideal/Quotient/Defs, Basic, Operations, Polynomial/Quotient and Ring/Equiv sources checked; public API documentation also consulted. No local elaboration. [Candidate job 156149822558](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50605512605/job/156149822558) in progress; actual raw log retrieval returned 404 BlobNotFound at 09:06:42 UTC. Recheck exact commit build and full audit before further edits.
+
+Focused reread of STATUS, Backlog, FORMALIZATION, root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 around cor:count, PolynomialResidue, Entropy, Rational, Symbolic and pinned manifest. No explicit line-leading admissions in those Lean modules; this is not an exhaustive semantic audit. Main and manuscript untouched; critical dimension and complementary product preserved. Independent kernel replay, lint, analytic bridges and full corpus audit outstanding. Discovery paused.
+
 ### 20 December UTC / 20 December local — coefficient recovery verified; monic remainder candidates
 
 Actual [job 156117353807](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50595124323/job/156117353807) for exact source SHA `4a9d4ea1d93406a65218db84265e788dad4ecfe1` succeeded: **2398 main build jobs**, six auxiliary audit jobs, **2340 declarations** (+3, not a theorem count), all within [propext, Classical.choice, Quot.sound]; full audit success at 07:14:36 UTC. The three individual axiom prints agree. Mark edgePolynomialEval_monomial, edgePolynomialEval_sum and edgePolynomialEval_coeff_of_support_lt **V at that exact SHA**, superseding earlier failure/pending entries; statements, limitations and corrected dependencies in preceding entries remain. Nonfatal warnings include deprecated coeff_single_apply and a tactic suggestion; lint not completed. Starting head c9fc2cc1bb505b744ef1b60368e0d79a0dc2db06 differed from audited source only by the two audit documents (compare confirmed).
