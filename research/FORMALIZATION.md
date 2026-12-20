@@ -1,6 +1,34 @@
 # Formalization and proof-audit sprint
 
 
+### 20 December UTC / 20 December local — normalized lower exponent verified; periodicity bridge candidates
+
+Actual [job 156244746281](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50635838218/job/156244746281) raw logs verify checkout of exact SHA `7de2191bec2365bd78f67b458ca8cb18fab00cb7`: **2417 main build jobs**, six auxiliary audit jobs, **2378 declarations audited** (+9 including generated declarations, not a theorem count). Full audit succeeded at 14:15:50 UTC; allowlist [propext, Classical.choice, Quot.sound]. Individual prints for oddCount_le_index, normalizedLogRate_bounds and subcritical_iff_liminf_normalizedLogRate agree. Mark these and the normalizedLogRate definition **V at that exact SHA**, superseding C. Exact statements, dependencies and limitations remain in preceding entry. Starting head 675652eb1edc865a2dbe88b3e0008cc79793cc14 differs only in STATUS and FORMALIZATION (compare confirmed). Nonfatal warnings, nanoda skipped, lake check-lint failed and lint skipped.
+
+New [candidate 2c57173](https://github.com/h2ocoder/colored-carry-geometry/commit/2c57173ed20d6c1ef1c5e6e38226f841c2137604), +37/-0 only in lean/ColoredCarry/Rational.lean. **C, not V**, exact statements:
+```lean
+theorem numerator_repeat_persists {q : ℤ} {z : Point} {i j : ℕ}
+    (h : numeratorOrbit q z i = numeratorOrbit q z j) (t : ℕ) :
+    numeratorOrbit q z (i+t) = numeratorOrbit q z (j+t)
+theorem rational_negative_liminf_eventuallyPeriodic {q : ℤ}
+    (hq : q % 2 = 1) (z : Point)
+    (h : Filter.liminf
+      (normalizedLogRate (fun i => binaryOdd (numeratorOrbit q z i)))
+      Filter.atTop < 0) :
+    ∃ i j : ℕ, i < j ∧
+      ∀ t : ℕ, numeratorOrbit q z (i+t) = numeratorOrbit q z (j+t)
+theorem integer_nonperiodic_liminf_nonneg (z : Point)
+    (h : ¬ EventuallyPeriodic z) :
+    0 ≤ Filter.liminf (normalizedLogRate (code z)) Filter.atTop
+```
+Proof source: manuscript thm:subcritical and thm:fiberdim growth identity. Deterministic repeat propagation by induction and congrArg numeratorStep; negative liminf implies existing Subcritical by the newly audited equivalence; apply rational_subcritical_repeat and propagate; integral conclusion is contrapositive of subcritical_eventuallyPeriodic. Dependencies: numeratorOrbit, numeratorStep, congrArg, rational_subcritical_repeat, subcritical_iff_liminf_normalizedLogRate, EventuallyPeriodic, code, subcritical_eventuallyPeriodic, linear real order. No new mathematical hypothesis, no local elaboration. Repeat propagation itself requires no parity premise, but the rational implication retains q odd (nonzero and exact branch division). Strict negative rate required; at zero, these results give no periodicity. The numerator representation is not yet a formal definition/transport for every point in Q∩Z_2. No assertion of actual Hausdorff dimension, no existence of rational complement, no divergence or cycle exclusion. The existing dimension theorem remains paper-only; no analytic hypothesis introduced as axiom.
+
+[Candidate job 156263318789](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50641765209/job/156263318789) in_progress, actual raw log fetch returned 404 BlobNotFound at 15:08:49 UTC. Recheck exact-commit build and full axiom audit before further source edits.
+
+Focused review of STATUS, Backlog, FORMALIZATION, root imports, Entropy, Rational, Symbolic, ParityCoding, IntegralComplement, CompanionBound, PolynomialResidue and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (thm:fiberdim, thm:subcritical, thm:product). The dimension proof still requires full prefix coding, ambient ultrametric cylinders, exact counts, cover upper bound and probability mass lower bound; current public Mathlib HausdorffDimension docs identify dimH and the Hausdorff-measure characterization, not a verified proof for these fibers or a pinned API check. Complementary product relies on fixed positive odd denominator lattices, strict descent of positive integer products and parity injectivity; manuscript preserved. Remaining: actual candidate CI, rational-coordinate transport, Hausdorff dimension theorem, independent kernel replay, lint and comprehensive semantic audit. No discovery, no manuscript edits, main unchanged by this run.
+
+
+
 ### 20 December UTC / 20 December local — quantified deficit verified; normalized lower exponent candidate
 
 Actual [job 156225344632](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50629662568/job/156225344632) raw logs verified checkout of exact SHA `37347fdf8c98af5acb31648d6c902ec27e3f7b96`: **2417 main build jobs**, six auxiliary audit jobs, **2369 declarations audited** (+5 including generated declarations, not a theorem count). All within [propext, Classical.choice, Quot.sound]; full audit succeeded at 13:15:32 UTC. Individual axiom prints agree. Mark adjusted_tilt_pos, exists_adjusted_tilt_lt and subcritical_iff_linear_log_deficit **V at that exact SHA**, superseding earlier C status. Exact statements, dependencies and limitations remain in the preceding entry. Starting head 54ee3e2ce34acca3ce91c4f1aaacb4c3b16d4114 differs from that audited SHA only in the two audit documents (compare confirmed). Nonfatal linter/deprecation warnings; nanoda skipped; lake check-lint failed and lint was skipped.
