@@ -1,6 +1,40 @@
 # Formalization and proof-audit sprint
 
 
+### 20 December UTC / 20 December local — odd-denominator compatibility verified; rational-coordinate transport candidates
+
+Actual [job 156282532388](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50647891293/job/156282532388) raw logs confirm checkout of exact SHA `4f3594365ad2189663186239839833bcaa686161`, **2417 main build jobs**, six auxiliary audit jobs and **2391 declarations audited** (+10 including generated declarations, not theorem count), all within [propext, Classical.choice, Quot.sound]. Full audit succeeded at 16:07:20 UTC. Individual prints: odd_scale_emod_two (propext), numeratorStep_scale, numeratorOrbit_scale and numeratorOrbit_cross (standard allowlist). Mark all four **V at that exact SHA**, superseding C below; exact statements, dependencies and counterexample remain in preceding entry. Initial branch head a990254380090e184d5ab0a49f5717e141e95128 differs from built SHA only in the two audit documents (compare confirmed). Nonfatal warnings; nanoda skipped; lake check-lint failed, lint skipped.
+
+New [candidate 7b898f2](https://github.com/h2ocoder/colored-carry-geometry/commit/7b898f2f18af8e4f69a97282fea54a01bf48f2e7), +87/-0 in lean/ColoredCarry/Rational.lean only (compare confirmed). All following are **C, not V**:
+```lean
+def numeratorCoordinates (q : ℤ) (z : Point) : ℚ × ℚ :=
+  ((z.1 : ℚ) / (q : ℚ), (z.2 : ℚ) / (q : ℚ))
+theorem numeratorCoordinates_eq_iff {q r : ℤ} (hq : q ≠ 0)
+    (hr : r ≠ 0) (z w : Point) :
+    numeratorCoordinates q z = numeratorCoordinates r w ↔
+      (r*z.1,r*z.2) = (q*w.1,q*w.2)
+theorem numeratorCoordinates_orbit_eq {q r : ℤ} (hq : q % 2 = 1)
+    (hr : r % 2 = 1) (z w : Point)
+    (h : numeratorCoordinates q z = numeratorCoordinates r w) (n : ℕ) :
+    numeratorCoordinates q (numeratorOrbit q z n) =
+      numeratorCoordinates r (numeratorOrbit r w n)
+theorem numeratorCoordinates_parity_eq {q r : ℤ} (hq : q % 2 = 1)
+    (hr : r % 2 = 1) (z w : Point)
+    (h : numeratorCoordinates q z = numeratorCoordinates r w) :
+    z.1 % 2 = w.1 % 2 ∧ z.2 % 2 = w.2 % 2
+theorem numeratorCoordinates_code_eq {q r : ℤ} (hq : q % 2 = 1)
+    (hr : r % 2 = 1) (z w : Point)
+    (h : numeratorCoordinates q z = numeratorCoordinates r w) (n : ℕ) :
+    binaryOdd (numeratorOrbit q z n) = binaryOdd (numeratorOrbit r w n)
+```
+Proof source: manuscript thm:subcritical common odd-denominator representation; relevant to thm:product but scalar transport separate. Dependencies: div_eq_div_iff, exact_mod_cast, Prod.ext, congrArg, mul_comm, omega, audited numeratorOrbit_cross, odd_scale_emod_two, binaryOdd. Nonzero denominators permit cross multiplication; odd denominators then permit coordinate parity comparison via the common denominator, and orbit transport follows by applying the audited cross theorem. Equality lemma genuinely needs nonzero denominators: q=0, r=1, z=(1,0), w=(0,0) has equal totalized rational coordinates (0,0), but unequal cross products. Oddness is required for branch transport; previous even-scaling counterexample applies. This proves representation independence only for explicitly given odd denominators, not yet an identification with the actual p-adic map F or that all rational 2-adic integers have such representations. No local elaboration performed.
+
+[Candidate job 156302365153](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50654225237/job/156302365153) queued on exact candidate SHA; raw log request returned 404 BlobNotFound at 17:04:30 UTC. Recheck exact commit before further Lean edits.
+
+Reviewed STATUS, FORMALIZATION, Backlog (focused sections), root imports, Rational and relevant portions of Entropy, Symbolic, ParityCoding, IntegralComplement, CompanionBound, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (thm:fiberdim, thm:subcritical, thm:product). Public Mathlib PadicIntegers and PadicNorm documentation consulted; no pinned proof of p-adic transport yet. Fiber dimension remains paper-only: full infinite coding, ultrametric cylinder diameters, uniform cylinder probability and measure bounds must be formalized. Complementary product remains verified on fixed odd-denominator scalar numerator lattices; no universal rational complement existence assertion. Remaining: candidate CI, actual rational/p-adic map transport, Hausdorff dimension, comprehensive semantic audit, independent replay and lint. Main and manuscript unchanged by this run; discovery paused.
+
+
+
 ### 20 December UTC / 20 December local — periodicity implication verified; odd-denominator representation candidates
 
 Actual [job 156263318789](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50641765209/job/156263318789) raw logs verify checkout of exact SHA `2c57173ed20d6c1ef1c5e6e38226f841c2137604`: **2417 main build jobs**, six auxiliary audit jobs, **2381 declarations audited** (+3, declaration count rather than theorem count). Full audit succeeded at 15:10:34 UTC; allowlist [propext, Classical.choice, Quot.sound]. Individual prints confirm numerator_repeat_persists (propext only), rational_negative_liminf_eventuallyPeriodic and integer_nonperiodic_liminf_nonneg (standard allowlist). Mark all three **V at that exact SHA**, superseding C. Exact statements, proof sources, dependencies and limitations remain in the preceding entry. Compare confirms initial head c774b466d991a273d6fde071719e5f7edb75c2d2 differs from audited SHA only in STATUS and FORMALIZATION. No push CI run on the documentation-only head. Nonfatal warnings remain; independent nanoda replay disabled; lake check-lint failed and lint skipped.
