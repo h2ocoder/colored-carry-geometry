@@ -47,4 +47,35 @@ noncomputable def edgePolynomialQuotientEval (m : ℕ) :
 #print axioms edgePolynomialEval_period
 #print axioms edgePolynomialQuotientEval
 
+/-- Each basis vector with an arbitrary integer coefficient has a polynomial
+preimage, using the least nonnegative residue representative. -/
+theorem edgePolynomialEval_surjective (m : ℕ) (hm : 0 < m) :
+    Function.Surjective (edgePolynomialEval m) := by
+  letI : NeZero m := ⟨Nat.ne_of_gt hm⟩
+  intro y
+  refine AddMonoidAlgebra.induction_linear
+    (motive := fun y => ∃ p : Polynomial ℤ, edgePolynomialEval m p = y)
+    y ?_ ?_ ?_
+  · exact ⟨0, map_zero _⟩
+  · intro a b ha hb
+    obtain ⟨p, hp⟩ := ha
+    obtain ⟨q, hq⟩ := hb
+    exact ⟨p + q, by rw [map_add, hp, hq]⟩
+  · intro a c
+    refine ⟨c • ((Polynomial.X : Polynomial ℤ) ^ a.val), ?_⟩
+    rw [map_zsmul, edgePolynomialEval_X_pow, AddMonoidAlgebra.smul_single,
+      ZMod.natCast_zmod_val]
+    simp
+
+theorem edgePolynomialQuotientEval_surjective (m : ℕ) (hm : 0 < m) :
+    Function.Surjective (edgePolynomialQuotientEval m) := by
+  intro y
+  obtain ⟨p, hp⟩ := edgePolynomialEval_surjective m hm y
+  refine ⟨Ideal.Quotient.mk _ p, ?_⟩
+  change edgePolynomialEval m p = y
+  exact hp
+
+#print axioms edgePolynomialEval_surjective
+#print axioms edgePolynomialQuotientEval_surjective
+
 end ColoredCarry
