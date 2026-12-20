@@ -1,6 +1,27 @@
 # Formalization and proof-audit sprint
 
 
+### 20 December UTC / 20 December local — rational-coordinate transport verified; common 2-adic denominator candidates
+
+Actual [job 156302365153](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50654225237/job/156302365153) raw logs confirm checkout of exact SHA `7b898f2f18af8e4f69a97282fea54a01bf48f2e7`, **2417 main build jobs**, six auxiliary audit jobs, **2400 declarations audited** (+9 generated-inclusive declarations, not theorem count). Full audit succeeded at 17:06:43 UTC, allowlist [propext, Classical.choice, Quot.sound]. Mark numeratorCoordinates, numeratorCoordinates_eq_iff, numeratorCoordinates_orbit_eq, numeratorCoordinates_parity_eq and numeratorCoordinates_code_eq **V at that exact SHA**, superseding C below; the four theorem-specific axiom prints are all within the same allowlist. Initial branch head bd8c0b409030b72618c51cc74e5aaa1d8de4a93e differs only in the two audit documents (compare confirmed). Nonfatal warnings; nanoda disabled/skipped; lake check-lint failed and lint skipped.
+
+New [candidate 988edc9](https://github.com/h2ocoder/colored-carry-geometry/commit/988edc9b5c81a5f442d90183d9c88181aa5452c0), +61/-0 only in lean/ColoredCarry/Rational.lean (compare confirmed), adds PadicIntegers import and a local proof of primality of 2, not an axiom. Both declarations **C, not V**:
+```lean
+theorem rational_padic_norm_le_one_iff (x : ℚ) :
+    ‖(x : ℚ_[2])‖ ≤ 1 ↔ ¬ (2 : ℕ) ∣ x.den
+theorem exists_common_odd_denominator (x y : ℚ)
+    (hx : ‖(x : ℚ_[2])‖ ≤ 1) (hy : ‖(y : ℚ_[2])‖ ≤ 1) :
+    ∃ (q : ℤ) (z : Point), 0 < q ∧ q % 2 = 1 ∧
+      numeratorCoordinates q z = (x,y)
+```
+Proof source: manuscript thm:subcritical common odd-denominator premise, also relevant to scalar thm:product. Pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e source inspected for PadicInt.isUnit_den, PadicInt.isUnit_iff, PadicInt.norm_natCast_lt_one_iff and Padic.norm_rat_le_one; the first equivalence follows from unit denominator vs norm strictly below one and the converse theorem. Common q is the product of reduced denominators, z consists of cross-multiplied numerators. Dependencies: preceding norm equivalence, Rat.pos, Rat.den_ne_zero, Rat.num_div_den, integer parity arithmetic, mul_pos, field_simp, ring. No minimality assumption on q; zero coordinates are allowed. Without the norm premise, x=1/2 is a counterexample to existence of an odd denominator, since 2a=q contradicts q odd. The denominator theorem refers to the reduced denominator, not arbitrary unreduced representations (1=2/2). It does not yet identify the branch map on PadicInt coordinates, prove coding onto the fiber, or establish the Hausdorff dimension. No local elaboration performed.
+
+[Candidate job 156323795548](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50661088424/job/156323795548) queued for exact candidate SHA; raw log retrieval returned 404 BlobNotFound at 18:08:35 UTC. Recheck exact candidate CI before any further Lean edits.
+
+Reviewed STATUS, FORMALIZATION, Backlog (focused sections), root imports, Rational and relevant declaration inventories of Entropy, Symbolic, ParityCoding, IntegralComplement, CompanionBound; manuscript thm:fiberdim, thm:subcritical and thm:product. Full manuscript semantic audit remains incomplete. Fiber dimension remains paper-only; full coding, cylinder sizes, measure lower bound and scalar/2-adic map transport remain gaps. Complementary product statement remains unchanged and its fixed odd-denominator scalar counterpart verified at prior checkpoints. No main changes or manuscript edits; discovery paused.
+
+
+
 ### 20 December UTC / 20 December local — odd-denominator compatibility verified; rational-coordinate transport candidates
 
 Actual [job 156282532388](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50647891293/job/156282532388) raw logs confirm checkout of exact SHA `4f3594365ad2189663186239839833bcaa686161`, **2417 main build jobs**, six auxiliary audit jobs and **2391 declarations audited** (+10 including generated declarations, not theorem count), all within [propext, Classical.choice, Quot.sound]. Full audit succeeded at 16:07:20 UTC. Individual prints: odd_scale_emod_two (propext), numeratorStep_scale, numeratorOrbit_scale and numeratorOrbit_cross (standard allowlist). Mark all four **V at that exact SHA**, superseding C below; exact statements, dependencies and counterexample remain in preceding entry. Initial branch head a990254380090e184d5ab0a49f5717e141e95128 differs from built SHA only in the two audit documents (compare confirmed). Nonfatal warnings; nanoda skipped; lake check-lint failed, lint skipped.
