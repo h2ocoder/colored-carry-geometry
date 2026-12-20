@@ -172,4 +172,49 @@ theorem edgePolynomialEval_reduced_constant (m : ℕ) (hm : 0 < m)
 #print axioms edgePolynomialEval_remainder
 #print axioms edgePolynomialEval_reduced_constant
 
+
+/-- A polynomial with zero residue evaluation has zero monic remainder,
+so it belongs to the period ideal. -/
+theorem edgePolynomialEval_ker_le_period (m : ℕ) (hm : 0 < m) :
+    RingHom.ker (edgePolynomialEval m) ≤
+      Ideal.span {((Polynomial.X : Polynomial ℤ) ^ m - (1 : Polynomial ℤ))} := by
+  intro p hp
+  let r := Polynomial.modByMonic p ((Polynomial.X : Polynomial ℤ) ^ m - 1)
+  have hs : ∀ k ∈ r.support, k < m :=
+    edgePolynomialRemainder_support_lt m hm p
+  have he : edgePolynomialEval m r = 0 :=
+    (edgePolynomialEval_remainder m p).trans (RingHom.mem_ker.mp hp)
+  have hr : r = 0 := by
+    apply Polynomial.ext
+    intro k
+    by_cases hk : k < m
+    · simpa [he] using (edgePolynomialEval_coeff_of_support_lt m r hs k hk).symm
+    · have hz : r.coeff k = 0 := by
+        by_contra hn
+        exact hk (hs k (Polynomial.mem_support_iff.mpr hn))
+      simpa using hz
+  exact Ideal.mem_span_singleton.mpr
+    ((Polynomial.modByMonic_eq_zero_iff_dvd
+      (Polynomial.monic_X_pow_sub_one (R := ℤ) (Nat.ne_of_gt hm))).mp hr)
+
+/-- Evaluation on the polynomial quotient is injective at positive modulus. -/
+theorem edgePolynomialQuotientEval_injective (m : ℕ) (hm : 0 < m) :
+    Function.Injective (edgePolynomialQuotientEval m) := by
+  unfold edgePolynomialQuotientEval
+  exact Ideal.Quotient.lift_injective_of_ker_le_ideal _ _
+    (edgePolynomialEval_ker_le_period m hm)
+
+/-- The polynomial quotient and the cyclic residue group ring are equivalent
+as rings, via the previously constructed evaluation homomorphism. -/
+noncomputable def edgePolynomialQuotientEquiv (m : ℕ) (hm : 0 < m) :
+    (Polynomial ℤ ⧸ Ideal.span {((Polynomial.X : Polynomial ℤ) ^ m - (1 : Polynomial ℤ))}) ≃+*
+      AddMonoidAlgebra ℤ (ZMod m) :=
+  RingEquiv.ofBijective (edgePolynomialQuotientEval m)
+    ⟨edgePolynomialQuotientEval_injective m hm,
+      edgePolynomialQuotientEval_surjective m hm⟩
+
+#print axioms edgePolynomialEval_ker_le_period
+#print axioms edgePolynomialQuotientEval_injective
+#print axioms edgePolynomialQuotientEquiv
+
 end ColoredCarry
