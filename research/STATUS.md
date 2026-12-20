@@ -1,5 +1,14 @@
 # Research status and backlog
 
+### 20 December UTC / 20 December local — failed rational itinerary build; proof-order repair candidate
+
+Actual [job 156383316552](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50680052040/job/156383316552) raw logs confirm checkout of exact SHA `c050f2cab25ccb2a20a5653f8a3df3a127d4a4d0`. Build FAILED at 21:08:44 UTC: ColoredCarry/Rational.lean:439:42, unsolved goals in padicCoordinateCode_numerator. The original unrestricted simp unfolded padicNumeratorCoordinates before the orbit transport lemma matched (Lean reports padicCoordinateOrbit_numerator hq as unused). Individual #print axioms reports the standard allowlist for padicCoordinateOrbit, padicCoordinateOrbit_numerator, padicCoordinateOrbit_numerator_unitBall and padicCoordinateCode, but reports sorryAx for padicCoordinateCode_numerator and its dependent padicNumerator_negative_liminf_eventuallyPeriodic due to failed elaboration, not an explicit source admission. Full axiom audit, lint and independent replay were skipped. All six remain C (failed build, not V); no new successful audited count. Last successful full audit remains 2433 declarations, 2468 main build jobs, exact SHA 1fed4e9cd3cf5a0b5ead34fc0a6ce18650b337c5.
+
+Repair [4e8db24](https://github.com/h2ocoder/colored-carry-geometry/commit/4e8db245fa5ef8a0692635843fba95abe50c3002) changes only the proof script (+4/-2 lines; comparison confirmed). Unfold padicCoordinateCode, explicitly rewrite padicCoordinateOrbit_numerator hq BEFORE unfolding the numerator coordinates, then simp only with the two projection reductions, binaryOdd and odd_denominator_padic_even_iff hq. All six exact statements, dependencies and limitations in the immediately preceding entry are unchanged. No sorry/admit/new axioms added; no hypothesis changes. [Repair job 156404748246](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50686837394/job/156404748246) in progress at first check. C only until actual successful build and full audit logs are retrieved. Prioritize this CI before any further Lean edits.
+
+Fetched status, inventory, backlog, root imports, Rational, Entropy, Symbolic, Parity, ParityCoding, and manuscript (thm:fiberdim, thm:subcritical and thm:product inspected). No exhaustive semantic audit of all modules or manuscript claims this pass. General unit-ball closure, representation of all rational pairs, scalar transport, infinite coding, Hausdorff measure/dimension, independent replay and lint remain open. No discovery or conjecture attacks; no edits to main or manuscript.
+
+
 
 ### 20 December UTC / 20 December local — ambient branch transport verified; rational orbit and binary itinerary candidates
 
