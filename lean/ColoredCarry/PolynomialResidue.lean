@@ -1,5 +1,7 @@
 import ColoredCarry.Entropy
 import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.Algebra.Polynomial.Div
+import Mathlib.Algebra.Polynomial.Degree.Support
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 namespace ColoredCarry
@@ -128,5 +130,46 @@ theorem edgePolynomialEval_coeff_of_support_lt (m : ℕ) (p : Polynomial ℤ)
 #print axioms edgePolynomialEval_monomial
 #print axioms edgePolynomialEval_sum
 #print axioms edgePolynomialEval_coeff_of_support_lt
+
+/-- Monic division by the period polynomial gives a representative with
+every exponent strictly below the positive modulus. -/
+theorem edgePolynomialRemainder_support_lt (m : ℕ) (hm : 0 < m)
+    (p : Polynomial ℤ) :
+    ∀ n ∈ (Polynomial.modByMonic p ((Polynomial.X : Polynomial ℤ) ^ m - 1)).support,
+      n < m := by
+  have hd : ((Polynomial.X : Polynomial ℤ) ^ m - 1).natDegree = m := by
+    simpa using (Polynomial.natDegree_X_pow_sub_C (R := ℤ) (n := m) (r := 1))
+  have hn1 : (Polynomial.X : Polynomial ℤ) ^ m - 1 ≠ 1 := by
+    intro he
+    rw [he, Polynomial.natDegree_one] at hd
+    omega
+  have hr := Polynomial.natDegree_modByMonic_lt p
+    (Polynomial.monic_X_pow_sub_one (R := ℤ) (Nat.ne_of_gt hm)) hn1
+  rw [hd] at hr
+  intro n hn
+  exact lt_of_le_of_lt (Polynomial.le_natDegree_of_mem_supp n hn) hr
+
+/-- Reduction by the period polynomial does not change residue evaluation. -/
+theorem edgePolynomialEval_remainder (m : ℕ) (p : Polynomial ℤ) :
+    edgePolynomialEval m (Polynomial.modByMonic p ((Polynomial.X : Polynomial ℤ) ^ m - 1)) =
+      edgePolynomialEval m p := by
+  have h := congrArg (edgePolynomialEval m)
+    (Polynomial.modByMonic_add_div p ((Polynomial.X : Polynomial ℤ) ^ m - 1))
+  rw [map_add, map_mul, edgePolynomialEval_period, zero_mul, add_zero] at h
+  exact h
+
+/-- The reduced constant coefficient is the zero-residue coefficient. -/
+theorem edgePolynomialEval_reduced_constant (m : ℕ) (hm : 0 < m)
+    (p : Polynomial ℤ) :
+    (edgePolynomialEval m p).coeff 0 =
+      (Polynomial.modByMonic p ((Polynomial.X : Polynomial ℤ) ^ m - 1)).coeff 0 := by
+  rw [← edgePolynomialEval_remainder m p]
+  simpa using edgePolynomialEval_coeff_of_support_lt m
+    (Polynomial.modByMonic p ((Polynomial.X : Polynomial ℤ) ^ m - 1))
+    (edgePolynomialRemainder_support_lt m hm p) 0 hm
+
+#print axioms edgePolynomialRemainder_support_lt
+#print axioms edgePolynomialEval_remainder
+#print axioms edgePolynomialEval_reduced_constant
 
 end ColoredCarry
