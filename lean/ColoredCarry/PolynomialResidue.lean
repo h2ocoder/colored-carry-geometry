@@ -83,9 +83,12 @@ theorem edgePolynomialQuotientEval_surjective (m : ℕ) (hm : 0 < m) :
 theorem edgePolynomialEval_monomial (m n : ℕ) (c : ℤ) :
     edgePolynomialEval m (Polynomial.monomial n c) =
       AddMonoidAlgebra.single (n : ZMod m) c := by
-  rw [← Polynomial.C_mul_X_pow_eq_monomial, Polynomial.C_eq_intCast,
-    map_mul, map_intCast, edgePolynomialEval_X_pow,
-    AddMonoidAlgebra.intCast_def, AddMonoidAlgebra.single_mul_single]
+  have hC : edgePolynomialEval m (Polynomial.C c) =
+      (c : AddMonoidAlgebra ℤ (ZMod m)) := by
+    simp [edgePolynomialEval]
+  rw [← Polynomial.C_mul_X_pow_eq_monomial, map_mul, hC,
+    edgePolynomialEval_X_pow, AddMonoidAlgebra.intCast_def,
+    AddMonoidAlgebra.single_mul_single]
   simp
 
 /-- Finite expansion of polynomial evaluation in the residue basis. -/
