@@ -1,5 +1,6 @@
 import ColoredCarry.Entropy
 import Mathlib.Data.Rat.Cast.Order
+import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Analysis.Convex.Intrinsic
@@ -247,6 +248,66 @@ theorem numeratorCoordinates_code_eq {q r : ℤ} (hq : q % 2 = 1)
 #print axioms numeratorCoordinates_orbit_eq
 #print axioms numeratorCoordinates_parity_eq
 #print axioms numeratorCoordinates_code_eq
+
+/-! The rational points of the 2-adic coordinate plane have common
+positive odd denominators. This is the arithmetic representation premise
+of manuscript thm:subcritical, not yet a conjugacy with the 2-adic map. -/
+section PadicRepresentation
+
+local instance : Fact (Nat.Prime 2) := ⟨by decide⟩
+
+/-- A rational lies in the 2-adic unit ball exactly when its reduced
+denominator is odd. -/
+theorem rational_padic_norm_le_one_iff (x : ℚ) :
+    ‖(x : ℚ_[2])‖ ≤ 1 ↔ ¬ (2 : ℕ) ∣ x.den := by
+  constructor
+  · intro hx hd
+    have hu : IsUnit (x.den : ℤ_[2]) := PadicInt.isUnit_den x hx
+    have he : ‖(x.den : ℤ_[2])‖ = 1 := PadicInt.isUnit_iff.mp hu
+    have hl : ‖(x.den : ℤ_[2])‖ < 1 :=
+      PadicInt.norm_natCast_lt_one_iff.mpr hd
+    exact (not_lt_of_ge he.ge) hl
+  · exact Padic.norm_rat_le_one
+
+/-- Two rational 2-adic integral coordinates admit a common positive odd
+denominator, without assuming that the coordinates are nonzero. -/
+theorem exists_common_odd_denominator (x y : ℚ)
+    (hx : ‖(x : ℚ_[2])‖ ≤ 1) (hy : ‖(y : ℚ_[2])‖ ≤ 1) :
+    ∃ (q : ℤ) (z : Point), 0 < q ∧ q % 2 = 1 ∧
+      numeratorCoordinates q z = (x,y) := by
+  have hxd := (rational_padic_norm_le_one_iff x).mp hx
+  have hyd := (rational_padic_norm_le_one_iff y).mp hy
+  have hxodd : (x.den : ℤ) % 2 = 1 := by omega
+  have hyodd : (y.den : ℤ) % 2 = 1 := by omega
+  have hxpos : 0 < (x.den : ℤ) := by exact_mod_cast x.pos
+  have hypos : 0 < (y.den : ℤ) := by exact_mod_cast y.pos
+  have hxr : (x.den : ℚ) ≠ 0 := by exact_mod_cast x.den_ne_zero
+  have hyr : (y.den : ℚ) ≠ 0 := by exact_mod_cast y.den_ne_zero
+  refine ⟨(x.den : ℤ) * (y.den : ℤ),
+    (x.num * (y.den : ℤ), y.num * (x.den : ℤ)),
+    mul_pos hxpos hypos, ?_, ?_⟩
+  · rw [Int.mul_emod, hxodd, hyodd]
+    decide
+  · apply Prod.ext
+    · change ((x.num * (y.den : ℤ) : ℤ) : ℚ) /
+          (((x.den : ℤ) * (y.den : ℤ) : ℤ) : ℚ) = x
+      push_cast
+      calc
+        (x.num : ℚ) * (y.den : ℚ) / ((x.den : ℚ) * (y.den : ℚ)) =
+            (x.num : ℚ) / (x.den : ℚ) := by field_simp [hxr, hyr]
+        _ = x := x.num_div_den
+    · change ((y.num * (x.den : ℤ) : ℤ) : ℚ) /
+          (((x.den : ℤ) * (y.den : ℤ) : ℤ) : ℚ) = y
+      push_cast
+      calc
+        (y.num : ℚ) * (x.den : ℚ) / ((x.den : ℚ) * (y.den : ℚ)) =
+            (y.num : ℚ) / (y.den : ℚ) := by field_simp [hxr, hyr] <;> ring
+        _ = y := y.num_div_den
+
+#print axioms rational_padic_norm_le_one_iff
+#print axioms exists_common_odd_denominator
+
+end PadicRepresentation
 
 /-! Rational coordinate closing candidates (manuscript thm:triangle).
 These are affine candidates, not a claim about all rational points under
