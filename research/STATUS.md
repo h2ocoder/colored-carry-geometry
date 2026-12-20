@@ -1,5 +1,30 @@
 # Research status and backlog
 
+### 20 December UTC / 20 December local — quotient equivalence verified; explicit subset-product bridge candidate
+
+Actual [job 156170081501](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50611953846/job/156170081501) raw logs checked out exact SHA `0b5490f2a9287f626b2a597aa027fc1d2d21b77e` and passed: **2398 main build jobs**, six auxiliary audit jobs, **2349 declarations** (+5, not a theorem count), all within [propext, Classical.choice, Quot.sound]; audit success 10:14:52 UTC. The three individual axiom prints agree. Mark edgePolynomialEval_ker_le_period, edgePolynomialQuotientEval_injective and edgePolynomialQuotientEquiv **V at that exact SHA**, superseding failed/pending status. Exact statements and proof sources are in preceding entries; correct dependency is RingHom.lift_injective_of_ker_le_ideal. Positive modulus remains essential. Starting head 251d94e2844525c00bf80706e6ecd3c9df71c44a differs only in STATUS and FORMALIZATION (compare confirmed). Warnings: letI style, deprecated coeff_single_apply, Node 20 action runtime.
+
+New [candidate source a3fb7c7](https://github.com/h2ocoder/colored-carry-geometry/commit/a3fb7c75602e26d9962eda89ee3a3ca759a19763), +55/-1 only in PolynomialResidue.lean (one stale comment updated). **C, not V** exact statements:
+```lean
+noncomputable def edgePolynomialProduct : List ℤ → Polynomial ℤ
+  | [] => 1
+  | x :: a => edgePolynomialProduct a * (1 + Polynomial.X ^ x.toNat)
+theorem edgePolynomialEval_product (m : ℕ) (a : List ℤ)
+    (ha : ∀ x ∈ a, 0 ≤ x) :
+    edgePolynomialEval m (edgePolynomialProduct a) = edgeResidueProduct m a
+theorem edgeMaskWeights_nonneg (b : List Bool) (j : ℕ) :
+    ∀ x ∈ edgeMaskWeights j b, 0 ≤ x
+theorem edgePolynomialProduct_reduced_constant_ordinal (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (Polynomial.modByMonic
+      (edgePolynomialProduct (edgeMaskWeights 0 (colorBinaryMask v)))
+      ((Polynomial.X : Polynomial ℤ) ^ (colorDenom v).natAbs - 1)).coeff 0 =
+      ((edgeOrdinalZeroResidueSubsets v).card : ℤ)
+```
+Proof source: computational form immediately after manuscript cor:count. Induction on the list and ring homomorphism laws send each 1+X^h to one plus the corresponding residue basis vector. The nonnegative premise is discharged for the actual carry weights by induction and positivity. Monic reduction and the already audited ordinal-subset coefficient theorem identify the exact reduced constant with Z_w. Dependencies: edgePolynomialEval_X_pow, map_mul, map_add, map_one, Int.toNat_of_nonneg, Int.cast_natCast, edgeMaskWeights, List.mem_cons, edgePolynomialEval_reduced_constant, edgeResidueProduct_modulus_pos, edgeResidueProduct_zero_coeff_ordinal. For negative arbitrary weights toNat truncates: m=3, a=[-1] gives polynomial 2 but residue product 1+e_2; no assertion for negative weights. At m=0 monic reduction does not give a finite cyclic representative; the actual positive odd-count premise ensures modulus positive. Indexed subsets count multiplicities, not primitive cycles. No local elaboration; proof candidate only. [Candidate job 156187152802](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50617392964/job/156187152802) in progress; actual raw logs returned 404 BlobNotFound at 11:09:45 UTC. Recheck exact commit build and full audit before any new work.
+
+Focused reread of STATUS, Backlog, FORMALIZATION, root imports, pinned manifest, PolynomialResidue, Entropy, Rational, Symbolic and manuscript cor:count (blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9). Not exhaustive corpus semantic audit. Remaining: subset-product CI, analytic formalization with verified assumptions only, comprehensive semantic audit, independent kernel replay and lint. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery paused.
+
 ### 20 December UTC / 20 December local — quotient equivalence CI namespace repair
 
 Actual [failed job 156149822558](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50605512605/job/156149822558) checked out exact source SHA `065a512bfc8883280040da8a91ef1167567ee62f`. At 09:07:33 UTC, PolynomialResidue.lean:204:8 failed with unknown constant Ideal.Quotient.lift_injective_of_ker_le_ideal; lake build failed and the full audit did not execute. The individual print for edgePolynomialEval_ker_le_period reports only propext, Classical.choice, Quot.sound, but the prints for edgePolynomialQuotientEval_injective and edgePolynomialQuotientEquiv include sorryAx from failed elaboration and downstream dependency (not an explicit admission). All three remain C (failed build), not V. Last successful [job 156132456281](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50599977391/job/156132456281) raw logs rechecked: exact audited source cad6c1b010e8168f56cfbc15b076af18619bc77a, 2398 main build jobs, 2344 audited declarations (not a theorem count), all within [propext, Classical.choice, Quot.sound] at 08:09:15 UTC.
