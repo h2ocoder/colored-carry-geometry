@@ -1,5 +1,28 @@
 # Research status and backlog
 
+### 20 December UTC / 20 December local — subset-product verified; finite logarithmic bridge candidates
+
+Actual [job 156187152802](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50617392964/job/156187152802) raw logs checked out exact SHA `a3fb7c75602e26d9962eda89ee3a3ca759a19763` and passed: **2398 main build jobs**, six auxiliary audit jobs, **2362 audited declarations** (+13, including generated declarations; not a theorem count). All within [propext, Classical.choice, Quot.sound]; audit completed 11:11:34 UTC. Individual axiom prints agree. Mark edgePolynomialProduct, edgePolynomialEval_product, edgeMaskWeights_nonneg and edgePolynomialProduct_reduced_constant_ordinal **V at that exact SHA**; exact statements, dependencies, proof sources and limitations in preceding entry remain. Starting head 303d1929895c8e521e61fb7bc924caea9673ffd8 differed only in STATUS and FORMALIZATION (compare confirmed). The explicit polynomial counting correspondence is now audited; it counts indexed subsets, not primitive cycles.
+
+New [candidate source a64345f](https://github.com/h2ocoder/colored-carry-geometry/commit/a64345fbc999217d595ee8ce90fab59ee643c13a), +42/-4 only in lean/ColoredCarry/Entropy.lean, including updated introductory comment and explicit Mathlib imports. **C, not V**, exact statements:
+```lean
+theorem adjusted_log (K : ℕ) (w : ℕ → Bool) (n : ℕ) :
+    Real.log (adjusted K w n : ℝ) =
+      (n : ℝ) * Real.log ((K : ℝ) + 1) +
+        (oddCount w n : ℝ) * Real.log 3
+theorem adjusted_power_lt_iff_log (K C n : ℕ) (w : ℕ → Bool)
+    (hK : 0 < K) (hC : 0 < C) :
+    C * adjusted K w n < (2*K)^n ↔
+      Real.log (C : ℝ) +
+        ((oddCount w n : ℝ) * Real.log 3 - (n : ℝ) * Real.log 2) +
+        (n : ℝ) * (Real.log ((K : ℝ) + 1) - Real.log (K : ℝ)) < 0
+```
+Proof source: integer formulation paragraph after manuscript thm:subcritical in sec:entropy, with S_n = s_n log 3 - n log 2. Expand adjusted_eq, use real log multiplication/power identities, transfer positive natural inequalities by casts and strict monotonicity of log, then rearrange. Dependencies: adjusted_eq, adjusted_pos, Real.log_mul, Real.log_pow, Real.log_lt_log_iff, positivity, norm_cast, linarith; log signatures checked in pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e. The positive threshold C is required for the log inequality: C=0,K=1,n=1,w(0)=true makes the natural inequality true but the displayed log inequality false because Lean log 0 = 0. C=0 in Subcritical is trivial with K>0, to be discharged separately. K=0 is excluded by the existing Subcritical definition. These statements are finite identities, not yet an equivalence to a negative liminf or Hausdorff dimension; neither equality at critical dimension nor divergence is addressed. Next dependency: prove the positive tilt can be chosen arbitrarily small, then prove both directions of the strict negative lower growth exponent equivalence with explicit quantifiers and a separate dimension proof. No new assumptions or source admissions.
+
+[Candidate job 156205603577](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50623309161/job/156205603577) in progress; actual raw logs returned 404 BlobNotFound at 12:10:50 UTC. Recheck actual exact-commit build and axiom audit before further proof edits.
+
+Reread current STATUS, Backlog, FORMALIZATION, root imports, Entropy, PolynomialResidue, Rational, Symbolic, IntegralComplement, CompanionBound and ParityCoding, and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 focused on thm:fiberdim, thm:subcritical and thm:product. Five supporting modules had no line-leading proof-admission/axiom matches; this is not exhaustive semantic audit. Complementary product paper proof relies on fixed odd denominators, escape from local finiteness for nonrepeating rational orbits, and parity-code uniqueness (existing complementary_both_periodic in ParityCoding); unchanged. Dimension upper bound uses cylinders, lower bound requires a probability measure and mass distribution, not yet formalized. No local elaboration, independent kernel replay, lint or complete corpus audit. Main and manuscript unchanged; discovery paused.
+
 ### 20 December UTC / 20 December local — quotient equivalence verified; explicit subset-product bridge candidate
 
 Actual [job 156170081501](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50611953846/job/156170081501) raw logs checked out exact SHA `0b5490f2a9287f626b2a597aa027fc1d2d21b77e` and passed: **2398 main build jobs**, six auxiliary audit jobs, **2349 declarations** (+5, not a theorem count), all within [propext, Classical.choice, Quot.sound]; audit success 10:14:52 UTC. The three individual axiom prints agree. Mark edgePolynomialEval_ker_le_period, edgePolynomialQuotientEval_injective and edgePolynomialQuotientEquiv **V at that exact SHA**, superseding failed/pending status. Exact statements and proof sources are in preceding entries; correct dependency is RingHom.lift_injective_of_ker_le_ideal. Positive modulus remains essential. Starting head 251d94e2844525c00bf80706e6ecd3c9df71c44a differs only in STATUS and FORMALIZATION (compare confirmed). Warnings: letI style, deprecated coeff_single_apply, Node 20 action runtime.
