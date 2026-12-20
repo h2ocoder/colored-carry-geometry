@@ -27,14 +27,17 @@ theorem edgePolynomialEval_period (m : ℕ) :
 
 /-- Factorization through the period ideal; not yet an isomorphism. -/
 noncomputable def edgePolynomialQuotientEval (m : ℕ) :
-    (Polynomial ℤ ⧸ Ideal.span {Polynomial.X ^ m - 1}) →+*
+    (Polynomial ℤ ⧸ Ideal.span {((Polynomial.X : Polynomial ℤ) ^ m - (1 : Polynomial ℤ))}) →+*
       AddMonoidAlgebra ℤ (ZMod m) :=
-  Ideal.Quotient.lift _ (edgePolynomialEval m) (by
-    have h : Ideal.span ({Polynomial.X ^ m - 1} : Set (Polynomial ℤ)) ≤
+  Ideal.Quotient.lift
+    (Ideal.span {((Polynomial.X : Polynomial ℤ) ^ m - (1 : Polynomial ℤ))})
+    (edgePolynomialEval m) (by
+    have h : Ideal.span {((Polynomial.X : Polynomial ℤ) ^ m - (1 : Polynomial ℤ))} ≤
         RingHom.ker (edgePolynomialEval m) := by
       apply Ideal.span_le.mpr
       intro p hp
-      have he : p = Polynomial.X ^ m - 1 := Set.mem_singleton_iff.mp hp
+      have he : p = (Polynomial.X : Polynomial ℤ) ^ m - (1 : Polynomial ℤ) :=
+        Set.mem_singleton_iff.mp hp
       subst p
       exact RingHom.mem_ker.mpr (edgePolynomialEval_period m)
     intro p hp
