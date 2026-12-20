@@ -201,7 +201,7 @@ theorem edgePolynomialEval_ker_le_period (m : ℕ) (hm : 0 < m) :
 theorem edgePolynomialQuotientEval_injective (m : ℕ) (hm : 0 < m) :
     Function.Injective (edgePolynomialQuotientEval m) := by
   unfold edgePolynomialQuotientEval
-  exact Ideal.Quotient.lift_injective_of_ker_le_ideal _ _
+  exact RingHom.lift_injective_of_ker_le_ideal _ _
     (edgePolynomialEval_ker_le_period m hm)
 
 /-- The polynomial quotient and the cyclic residue group ring are equivalent
