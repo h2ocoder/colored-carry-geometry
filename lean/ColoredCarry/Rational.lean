@@ -307,6 +307,38 @@ theorem exists_common_odd_denominator (x y : ℚ)
 #print axioms rational_padic_norm_le_one_iff
 #print axioms exists_common_odd_denominator
 
+/-- Odd integer denominators have 2-adic norm one. -/
+theorem odd_denominator_padic_norm {q : ℤ} (hq : q % 2 = 1) :
+    ‖(q : ℚ_[2])‖ = 1 := by
+  have hb : ‖(q : ℚ_[2])‖ ≤ 1 := by
+    rw [← PadicInt.norm_intCast_eq_padic_norm]
+    exact PadicInt.norm_le_one _
+  have hn : ¬ ‖(q : ℚ_[2])‖ < 1 := by
+    intro h
+    have hd : (2 : ℤ) ∣ q := Padic.norm_intCast_lt_one_iff.mp h
+    omega
+  exact le_antisymm hb (le_of_not_gt hn)
+
+/-- Every odd-denominator integer fraction belongs to the 2-adic unit
+ball. This is the converse to existence of a common odd denominator. -/
+theorem odd_denominator_padic_norm_le_one {q : ℤ} (hq : q % 2 = 1)
+    (a : ℤ) : ‖(a : ℚ_[2]) / (q : ℚ_[2])‖ ≤ 1 := by
+  rw [norm_div, odd_denominator_padic_norm hq, div_one,
+    ← PadicInt.norm_intCast_eq_padic_norm]
+  exact PadicInt.norm_le_one _
+
+/-- Norm below one detects exactly the even numerator in any odd
+denominator representation, independently of cancellation. -/
+theorem odd_denominator_padic_even_iff {q : ℤ} (hq : q % 2 = 1)
+    (a : ℤ) : ‖(a : ℚ_[2]) / (q : ℚ_[2])‖ < 1 ↔ a % 2 = 0 := by
+  rw [norm_div, odd_denominator_padic_norm hq, div_one,
+    Padic.norm_intCast_lt_one_iff]
+  omega
+
+#print axioms odd_denominator_padic_norm
+#print axioms odd_denominator_padic_norm_le_one
+#print axioms odd_denominator_padic_even_iff
+
 end PadicRepresentation
 
 /-! Rational coordinate closing candidates (manuscript thm:triangle).
