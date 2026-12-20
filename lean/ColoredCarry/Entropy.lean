@@ -12,6 +12,9 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Order.LiminfLimsup
+
+open scoped Filter
 
 /-!
 # The discrete core of the critical-dimension theorem
@@ -270,6 +273,86 @@ theorem subcritical_iff_linear_log_deficit (w : ℕ → Bool) :
 #print axioms adjusted_tilt_pos
 #print axioms exists_adjusted_tilt_lt
 #print axioms subcritical_iff_linear_log_deficit
+
+/-- A prefix contains at most its length many ones. -/
+theorem oddCount_le_index (w : ℕ → Bool) (n : ℕ) : oddCount w n ≤ n := by
+  induction n with
+  | zero => simp [oddCount]
+  | succ n ih =>
+    cases h : w n <;> simp [oddCount, h] <;> omega
+
+/-- Normalized homogeneous logarithmic growth. At n=0 Lean division
+sets this to zero; that isolated term does not affect the lower limit. -/
+noncomputable def normalizedLogRate (w : ℕ → Bool) (n : ℕ) : ℝ :=
+  ((oddCount w n : ℝ) * Real.log 3 - (n : ℝ) * Real.log 2) / (n : ℝ)
+
+/-- Uniform two-sided bounds needed for real-valued filter lower limits. -/
+theorem normalizedLogRate_bounds (w : ℕ → Bool) (n : ℕ) :
+    -Real.log 2 ≤ normalizedLogRate w n ∧ normalizedLogRate w n ≤ Real.log 3 := by
+  have h2 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have h3 : 0 ≤ Real.log 3 := Real.log_nonneg (by norm_num)
+  by_cases hn : n = 0
+  · subst n
+    simp [normalizedLogRate, h3, h2]
+  · have hp : 0 < (n : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hn
+    have hs : (oddCount w n : ℝ) ≤ (n : ℝ) := by
+      exact_mod_cast oddCount_le_index w n
+    have hnon : 0 ≤ (oddCount w n : ℝ) * Real.log 3 :=
+      mul_nonneg (Nat.cast_nonneg _) h3
+    have hmul := mul_le_mul_of_nonneg_right hs h3
+    have hn2 := mul_nonneg hp.le h2
+    unfold normalizedLogRate
+    constructor
+    · apply (le_div_iff₀ hp).2
+      linarith [show -Real.log 2 * (n : ℝ) = -(n : ℝ) * Real.log 2 by ring]
+    · apply (div_le_iff₀ hp).2
+      linarith [mul_comm (Real.log 3) (n : ℝ)]
+
+/-- The existing integer deficit criterion is exactly negativity of the
+real lower homogeneous logarithmic growth exponent. No fiber dimension
+formula is assumed here. -/
+theorem subcritical_iff_liminf_normalizedLogRate (w : ℕ → Bool) :
+    Subcritical w ↔ Filter.liminf (normalizedLogRate w) Filter.atTop < 0 := by
+  have hb : Filter.IsBoundedUnder (· ≥ ·) Filter.atTop (normalizedLogRate w) :=
+    Filter.isBoundedUnder_of_eventually_ge
+      (Filter.Eventually.of_forall fun n => (normalizedLogRate_bounds w n).1)
+  have hc : Filter.IsCoboundedUnder (· ≥ ·) Filter.atTop (normalizedLogRate w) :=
+    Filter.isCoboundedUnder_ge_of_eventually_le Filter.atTop
+      (Filter.Eventually.of_forall fun n => (normalizedLogRate_bounds w n).2)
+  rw [subcritical_iff_linear_log_deficit]
+  constructor
+  · rintro ⟨ε, hε, hdef⟩
+    have hf : ∃ᶠ n in Filter.atTop, normalizedLogRate w n ≤ -ε := by
+      apply Filter.frequently_atTop.mpr
+      intro N
+      obtain ⟨n, hn, hd⟩ := hdef (max N 1)
+      have hn1 : 1 ≤ n := (le_max_right N 1).trans hn
+      have hp : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
+      refine ⟨n, (le_max_left N 1).trans hn, ?_⟩
+      unfold normalizedLogRate
+      apply (div_le_iff₀ hp).2
+      linarith [show -ε * (n : ℝ) = -(n : ℝ) * ε by ring]
+    exact (Filter.liminf_le_of_frequently_le hf hb).trans_lt (by linarith)
+  · intro hl
+    let ε : ℝ := -Filter.liminf (normalizedLogRate w) Filter.atTop / 2
+    have hε : 0 < ε := by dsimp [ε]; linarith
+    have hlt : Filter.liminf (normalizedLogRate w) Filter.atTop < -ε := by
+      dsimp [ε]
+      linarith
+    have hf := Filter.frequently_lt_of_liminf_lt hc hlt
+    refine ⟨ε, hε, ?_⟩
+    intro N
+    obtain ⟨n, hn, hd⟩ := Filter.frequently_atTop.mp hf (max N 1)
+    have hn1 : 1 ≤ n := (le_max_right N 1).trans hn
+    have hp : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
+    unfold normalizedLogRate at hd
+    have he := (div_lt_iff₀ hp).mp hd
+    exact ⟨n, (le_max_left N 1).trans hn,
+      by linarith [show -ε * (n : ℝ) = -(n : ℝ) * ε by ring]⟩
+
+#print axioms oddCount_le_index
+#print axioms normalizedLogRate_bounds
+#print axioms subcritical_iff_liminf_normalizedLogRate
 
 theorem bounded_error_returns (B : ℕ) (hB : 0 < B) (w : ℕ → Bool) (h : ℕ → ℕ)
     (hstep : ∀ i, 2*h (i+1) ≤ multiplier (w i)*h i+B)
