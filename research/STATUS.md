@@ -1,5 +1,27 @@
 # Research status and backlog
 
+### 20 December UTC / 20 December local — coefficient recovery verified; monic remainder candidates
+
+Actual [job 156117353807](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50595124323/job/156117353807) for exact source SHA `4a9d4ea1d93406a65218db84265e788dad4ecfe1` succeeded: **2398 main build jobs**, six auxiliary audit jobs, **2340 declarations** (+3, not a theorem count), all within [propext, Classical.choice, Quot.sound]; full audit success at 07:14:36 UTC. The three individual axiom prints agree. Mark edgePolynomialEval_monomial, edgePolynomialEval_sum and edgePolynomialEval_coeff_of_support_lt **V at that exact SHA**, superseding earlier failure/pending entries; statements, limitations and corrected dependencies in preceding entries remain. Nonfatal warnings include deprecated coeff_single_apply and a tactic suggestion; lint not completed. Starting head c9fc2cc1bb505b744ef1b60368e0d79a0dc2db06 differed from audited source only by the two audit documents (compare confirmed).
+
+New [candidate source cad6c1b](https://github.com/h2ocoder/colored-carry-geometry/commit/cad6c1b010e8168f56cfbc15b076af18619bc77a) adds three declarations in PolynomialResidue.lean and explicit Mathlib division/support imports. **C, not V** exact statements:
+```lean
+theorem edgePolynomialRemainder_support_lt (m : ℕ) (hm : 0 < m)
+    (p : Polynomial ℤ) :
+    ∀ n ∈ (Polynomial.modByMonic p ((Polynomial.X : Polynomial ℤ) ^ m - 1)).support,
+      n < m
+theorem edgePolynomialEval_remainder (m : ℕ) (p : Polynomial ℤ) :
+    edgePolynomialEval m (Polynomial.modByMonic p ((Polynomial.X : Polynomial ℤ) ^ m - 1)) =
+      edgePolynomialEval m p
+theorem edgePolynomialEval_reduced_constant (m : ℕ) (hm : 0 < m)
+    (p : Polynomial ℤ) :
+    (edgePolynomialEval m p).coeff 0 =
+      (Polynomial.modByMonic p ((Polynomial.X : Polynomial ℤ) ^ m - 1)).coeff 0
+```
+Proof source: computational form after manuscript cor:count. The period polynomial has degree m and is monic for m>0. Monic remainder has smaller degree, hence all support indices <m; the division identity and edgePolynomialEval_period give evaluation invariance (even at m=0, where the remainder is unchanged). Previously verified coefficient recovery then gives the reduced constant. Dependencies: Polynomial.natDegree_X_pow_sub_C, natDegree_one, monic_X_pow_sub_one, natDegree_modByMonic_lt, le_natDegree_of_mem_supp, modByMonic_add_div, map_add, map_mul, edgePolynomialEval_period, edgePolynomialEval_coeff_of_support_lt. Positive modulus is necessary for the support bound (m=0, p=1 gives support {0}); raw constant is not invariant under reduction (m=3, p=1+X^3). No claim of primitive cycles or scalar descent. Quotient injectivity, ring equivalence and explicit polynomial subset-product correspondence remain open as formalization tasks. Mathlib Div, Monic and Degree/Operations checked at pinned c55e6e786f49471c72fbddbec5415808896aec1e; support lemma also checked in public API docs, no local elaboration.
+
+[Candidate job 156132456281](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50599977391/job/156132456281) queued; actual log retrieval returned 404 BlobNotFound at 08:07:23 UTC. Recheck exact commit build and full audit before new work. Focused reread of STATUS, Backlog, FORMALIZATION, root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 around cor:count, PolynomialResidue, Entropy, Rational, Symbolic and pinned manifest. No explicit line-leading proof admissions in these modules; not exhaustive semantic audit. Main and manuscript untouched; critical dimension and complementary product preserved. Independent kernel replay, lint, analytic bridges and full corpus audit outstanding. Discovery paused.
+
 ### 20 December UTC / 20 December local — reduced coefficient CI repair
 
 Actual [failed job 156101433282](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50589931343/job/156101433282) checked out exact source SHA `d43a9ce02cf3b01e1acd0bc81e78e099d8bd43ce`. At 06:15:02 UTC, PolynomialResidue.lean:86:44 failed to rewrite `Polynomial.C ↑?n` against `Polynomial.C c` (c : ℤ); lake build failed and full axiom audit did not run. The individual prints for edgePolynomialEval_monomial, edgePolynomialEval_sum and edgePolynomialEval_coeff_of_support_lt reported sorryAx from failed elaboration and downstream dependency, **not** an explicit source admission. All three remain C (failed build), not V. No new axioms allowed. Last successful [job 156083994790](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50584282743/job/156083994790) raw logs rechecked: exact audited source c200af1946713d1a81d28ab6195368ce79ea9334, 2398 main build jobs, six audit jobs, 2337 declarations within [propext, Classical.choice, Quot.sound] at 05:09:25 UTC.
