@@ -98,6 +98,69 @@ theorem integer_nonperiodic_liminf_nonneg (z : Point)
 #print axioms integer_nonperiodic_liminf_nonneg
 
 
+
+/-- Odd rescaling preserves the parity class of an integer numerator. -/
+theorem odd_scale_emod_two (k a : ℤ) (hk : k % 2 = 1) :
+    (k*a) % 2 = a % 2 := by
+  rw [Int.mul_emod, hk, one_mul, Int.emod_emod]
+
+/-- The cleared numerator map is compatible with odd rescaling of its
+common denominator. This is an arithmetic representation lemma, not
+yet a construction of the map on all 2-adic integer points. -/
+theorem numeratorStep_scale {q k : ℤ} (hq : q % 2 = 1)
+    (hk : k % 2 = 1) (z : Point) :
+    numeratorStep (k*q) (k*z.1,k*z.2) =
+      (k*(numeratorStep q z).1,k*(numeratorStep q z).2) := by
+  let y : Point := (k*z.1,k*z.2)
+  have hkq : (k*q) % 2 = 1 := (odd_scale_emod_two k q hk).trans hq
+  have ha : y.1 % 2 = z.1 % 2 := odd_scale_emod_two k z.1 hk
+  have hb : y.2 % 2 = z.2 % 2 := odd_scale_emod_two k z.2 hk
+  obtain ⟨h₁,h₂⟩ := numerator_equations hq z
+  obtain ⟨g₁,g₂⟩ := numerator_equations hkq y
+  change numeratorStep (k*q) y =
+    (k*(numeratorStep q z).1,k*(numeratorStep q z).2)
+  by_cases hza : z.1 % 2 = 0 <;> by_cases hzb : z.2 % 2 = 0
+  all_goals
+    simp [binaryOdd,multiplier,ha,hb,hza,hzb] at h₁ h₂ g₁ g₂
+    have e₁ := congrArg (fun v : ℤ => k*v) h₁
+    have e₂ := congrArg (fun v : ℤ => k*v) h₂
+    change _ = _ at e₁
+    change _ = _ at e₂
+    dsimp only [y,Prod.fst,Prod.snd] at g₁ g₂
+    apply Prod.ext
+    · change (numeratorStep (k*q) y).1 = k*(numeratorStep q z).1
+      dsimp only [y]
+      nlinarith only [e₁,g₁]
+    · change (numeratorStep (k*q) y).2 = k*(numeratorStep q z).2
+      dsimp only [y]
+      nlinarith only [e₂,g₂]
+
+/-- Odd rescaling commutes with the entire numerator trajectory. -/
+theorem numeratorOrbit_scale {q k : ℤ} (hq : q % 2 = 1)
+    (hk : k % 2 = 1) (z : Point) (n : ℕ) :
+    numeratorOrbit (k*q) (k*z.1,k*z.2) n =
+      (k*(numeratorOrbit q z n).1,k*(numeratorOrbit q z n).2) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [numeratorOrbit,ih]
+    exact numeratorStep_scale hq hk (numeratorOrbit q z n)
+
+/-- Cross multiplication identifies different odd-denominator
+representations throughout their numerator orbits. -/
+theorem numeratorOrbit_cross {q r : ℤ} (hq : q % 2 = 1)
+    (hr : r % 2 = 1) (z w : Point)
+    (h : (r*z.1,r*z.2) = (q*w.1,q*w.2)) (n : ℕ) :
+    (r*(numeratorOrbit q z n).1,r*(numeratorOrbit q z n).2) =
+      (q*(numeratorOrbit r w n).1,q*(numeratorOrbit r w n).2) := by
+  rw [← numeratorOrbit_scale hq hr, ← numeratorOrbit_scale hr hq,
+    mul_comm r q,h]
+
+#print axioms odd_scale_emod_two
+#print axioms numeratorStep_scale
+#print axioms numeratorOrbit_scale
+#print axioms numeratorOrbit_cross
+
 /-! Rational coordinate closing candidates (manuscript thm:triangle).
 These are affine candidates, not a claim about all rational points under
 a separately defined 2-adic dynamical map. -/
