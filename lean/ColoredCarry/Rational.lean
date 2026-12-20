@@ -2,6 +2,7 @@ import ColoredCarry.Entropy
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.Convex.Combination
+import Mathlib.Analysis.Convex.Intrinsic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FieldSimp
@@ -887,5 +888,70 @@ theorem coloredRationalCandidate_eq_vertex_omegaSq_iff
       (colorBarycentric_real_zero_iff .omega w hs).mpr hw⟩
 
 #print axioms coloredRationalCandidate_eq_vertex_omegaSq_iff
+
+
+/-- The nondegenerate carry triangle spans the ambient real coordinate plane.
+This is the affine-span premise of the manuscript's interior classification. -/
+theorem carryTriangle_affineSpan_eq_top (r : ℝ) (hr : r ≠ 0) :
+    affineSpan ℝ (convexHull ℝ
+      ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))) = ⊤ := by
+  let T : Set (ℝ × ℝ) := convexHull ℝ
+    ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))
+  let S : AffineSubspace ℝ (ℝ × ℝ) := affineSpan ℝ T
+  change S = ⊤
+  have hv : (r,0) ∈ S :=
+    subset_affineSpan ℝ T (subset_convexHull ℝ _ (by simp))
+  have hw : (0,r) ∈ S :=
+    subset_affineSpan ℝ T (subset_convexHull ℝ _ (by simp))
+  have hz : (-r,-r) ∈ S :=
+    subset_affineSpan ℝ T (subset_convexHull ℝ _ (by simp))
+  apply le_antisymm le_top
+  rintro ⟨x,y⟩ _
+  let a : ℝ := (1 + 2*(x/r) - y/r)/3
+  let b : ℝ := (1 + 2*(y/r) - x/r)/3
+  have h1 := S.smul_vsub_vadd_mem a hv hz hz
+  have h2 := S.smul_vsub_vadd_mem b hw hz h1
+  change (b * (0 - -r) + (a * (r - -r) + -r),
+    b * (r - -r) + (a * (0 - -r) + -r)) ∈ S at h2
+  have he : (b * (0 - -r) + (a * (r - -r) + -r),
+      b * (r - -r) + (a * (0 - -r) + -r)) = (x,y) := by
+    apply Prod.ext <;> dsimp [a,b] <;> field_simp [hr] <;> ring
+  rw [he] at h2
+  exact h2
+
+/-- For a nondegenerate carry triangle, intrinsic interior agrees with
+ambient interior. At zero scale this assertion would be false. -/
+theorem carryTriangle_intrinsicInterior_eq_interior (r : ℝ) (hr : r ≠ 0) :
+    intrinsicInterior ℝ (convexHull ℝ
+      ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))) =
+    interior (convexHull ℝ ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))) := by
+  let T : Set (ℝ × ℝ) := convexHull ℝ
+    ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))
+  change intrinsicInterior ℝ T = interior T
+  have hs : affineSpan ℝ T = ⊤ := carryTriangle_affineSpan_eq_top r hr
+  have hopen : IsOpen (affineSpan ℝ T : Set (ℝ × ℝ)) := by
+    simpa [hs] using (isOpen_univ : IsOpen (Set.univ : Set (ℝ × ℝ)))
+  apply Set.Subset.antisymm
+  · intro x hx
+    obtain ⟨y,hy,rfl⟩ := mem_intrinsicInterior.mp hx
+    exact hopen.isOpenMap_subtype_val.interior_preimage_subset_preimage_interior hy
+  · exact interior_subset_intrinsicInterior
+
+/-- The manuscript's full-support classification in the intrinsic-interior API. -/
+theorem coloredRationalCandidate_mem_intrinsicInterior_iff (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      intrinsicInterior ℝ (convexHull ℝ
+        ({((colorWeightSum w : ℝ) / (colorDenom w : ℝ), 0),
+          (0, (colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+          (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+           -((colorWeightSum w : ℝ) / (colorDenom w : ℝ)))} : Set (ℝ × ℝ))) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∈ w := by
+  rw [carryTriangle_intrinsicInterior_eq_interior _ (colorTriangle_real_scale_ne_zero w hs)]
+  exact coloredRationalCandidate_mem_interior_iff w hs
+
+#print axioms carryTriangle_affineSpan_eq_top
+#print axioms carryTriangle_intrinsicInterior_eq_interior
+#print axioms coloredRationalCandidate_mem_intrinsicInterior_iff
 
 end ColoredCarry
