@@ -339,6 +339,68 @@ theorem odd_denominator_padic_even_iff {q : ℤ} (hq : q % 2 = 1)
 #print axioms odd_denominator_padic_norm_le_one
 #print axioms odd_denominator_padic_even_iff
 
+
+/-- Coordinates in the ambient 2-adic field, using a common numerator
+denominator. The unit-ball property is separately proved for odd q. -/
+noncomputable def padicNumeratorCoordinates (q : ℤ) (z : Point) : ℚ_[2] × ℚ_[2] :=
+  ((z.1 : ℚ_[2]) / (q : ℚ_[2]), (z.2 : ℚ_[2]) / (q : ℚ_[2]))
+
+/-- The manuscript's four affine branches in ambient 2-adic coordinates.
+Closure on arbitrary unit-ball points is a separate obligation. -/
+noncomputable def padicCoordinateStep (z : ℚ_[2] × ℚ_[2]) :
+    ℚ_[2] × ℚ_[2] :=
+  if ‖z.1‖ < 1 then
+    if ‖z.2‖ < 1 then (z.1 / 2, z.2 / 2)
+    else (3*z.1 / 2, (3*z.2+1) / 2)
+  else
+    if ‖z.2‖ < 1 then ((3*z.1+1) / 2, 3*z.2 / 2)
+    else ((3*z.1-1) / 2, (3*z.2-1) / 2)
+
+/-- A cleared integer branch equation gives the same affine equation
+after embedding into the 2-adic field. -/
+private theorem padic_cleared_coordinate {q a b m c : ℤ}
+    (hq : q ≠ 0) (h : 2*b = m*a+q*c) :
+    ((m : ℚ_[2]) * ((a : ℚ_[2]) / (q : ℚ_[2])) + (c : ℚ_[2])) / 2 =
+      (b : ℚ_[2]) / (q : ℚ_[2]) := by
+  have hq' : (q : ℚ_[2]) ≠ 0 := by exact_mod_cast hq
+  have ht : (2 : ℚ_[2]) ≠ 0 := by norm_num
+  have he : (2 : ℚ_[2]) * (b : ℚ_[2]) =
+      (m : ℚ_[2]) * (a : ℚ_[2]) + (q : ℚ_[2]) * (c : ℚ_[2]) := by
+    exact_mod_cast h
+  calc
+    _ = ((m : ℚ_[2]) * (a : ℚ_[2]) + (q : ℚ_[2]) * (c : ℚ_[2])) /
+        (2 * (q : ℚ_[2])) := by field_simp [hq',ht] <;> ring
+    _ = _ := by rw [← he]; field_simp [hq',ht]
+
+/-- The actual parity-selected affine branches commute with the fixed
+odd-denominator numerator dynamics. -/
+theorem padicCoordinateStep_numerator {q : ℤ} (hq : q % 2 = 1)
+    (z : Point) :
+    padicCoordinateStep (padicNumeratorCoordinates q z) =
+      padicNumeratorCoordinates q (numeratorStep q z) := by
+  have hq0 : q ≠ 0 := by omega
+  obtain ⟨h₁,h₂⟩ := numerator_equations hq z
+  have ha' := odd_denominator_padic_even_iff hq z.1
+  have hb' := odd_denominator_padic_even_iff hq z.2
+  by_cases ha : z.1 % 2 = 0 <;> by_cases hb : z.2 % 2 = 0
+  all_goals
+    simp [binaryOdd,multiplier,ha,hb] at h₁ h₂
+    simp only [padicCoordinateStep,padicNumeratorCoordinates,ha',hb',ha,hb,
+      if_true,if_false]
+    apply Prod.ext
+  · simpa using (padic_cleared_coordinate (a := z.1) (b := (numeratorStep q z).1) (m := 1) (c := 0) hq0 (by simpa [sub_eq_add_neg] using h₁))
+  · simpa using (padic_cleared_coordinate (a := z.2) (b := (numeratorStep q z).2) (m := 1) (c := 0) hq0 (by simpa [sub_eq_add_neg] using h₂))
+  · simpa using (padic_cleared_coordinate (a := z.1) (b := (numeratorStep q z).1) (m := 3) (c := 0) hq0 (by simpa [sub_eq_add_neg] using h₁))
+  · simpa using (padic_cleared_coordinate (a := z.2) (b := (numeratorStep q z).2) (m := 3) (c := 1) hq0 (by simpa [sub_eq_add_neg] using h₂))
+  · simpa using (padic_cleared_coordinate (a := z.1) (b := (numeratorStep q z).1) (m := 3) (c := 1) hq0 (by simpa [sub_eq_add_neg] using h₁))
+  · simpa using (padic_cleared_coordinate (a := z.2) (b := (numeratorStep q z).2) (m := 3) (c := 0) hq0 (by simpa [sub_eq_add_neg] using h₂))
+  · simpa [sub_eq_add_neg] using
+      (padic_cleared_coordinate (a := z.1) (b := (numeratorStep q z).1) (m := 3) (c := -1) hq0 (by simpa [sub_eq_add_neg] using h₁))
+  · simpa [sub_eq_add_neg] using
+      (padic_cleared_coordinate (a := z.2) (b := (numeratorStep q z).2) (m := 3) (c := -1) hq0 (by simpa [sub_eq_add_neg] using h₂))
+
+#print axioms padicCoordinateStep_numerator
+
 end PadicRepresentation
 
 /-! Rational coordinate closing candidates (manuscript thm:triangle).
