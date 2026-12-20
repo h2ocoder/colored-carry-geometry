@@ -1,5 +1,22 @@
 # Research status and backlog
 
+### 20 December UTC / 19 December local — polynomial quotient forward map verified; surjectivity candidates
+
+Actual [job 156068471350](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50579244115/job/156068471350) for exact source SHA `d073d9a0707fc0c1f40e1a700aae2e34c93a4950` succeeded: main build **2398 jobs**, auxiliary audit build six jobs, **2335 declarations** (+7, not a theorem count), all within [propext, Classical.choice, Quot.sound]; audit success 04:11:26 UTC. Individual PolynomialResidue.lean prints at lines 46–48 agree. Mark edgePolynomialEval, edgePolynomialEval_X_pow, edgePolynomialEval_period and edgePolynomialQuotientEval **V at that exact SHA**, superseding the preceding failure/pending entries; statements and dependencies unchanged (see preceding entries). Starting head 788aa8f8258641f2afd6a6f7c9962442e61efe82 differed from that source only in STATUS and FORMALIZATION (compare confirmed; no push workflow for docs head).
+
+New [candidate source c200af1](https://github.com/h2ocoder/colored-carry-geometry/commit/c200af1946713d1a81d28ab6195368ce79ea9334) adds 31 lines, no deletions, only PolynomialResidue.lean. **C, not V** exact statements:
+
+```lean
+theorem edgePolynomialEval_surjective (m : ℕ) (hm : 0 < m) :
+    Function.Surjective (edgePolynomialEval m)
+theorem edgePolynomialQuotientEval_surjective (m : ℕ) (hm : 0 < m) :
+    Function.Surjective (edgePolynomialQuotientEval m)
+```
+
+Proof source: computational polynomial form after manuscript cor:count. Each single(a,c) is the image of c • X^(a.val); arbitrary group ring elements are finite sums of these. The quotient image then contains the image of the evaluation map using Ideal.Quotient.mk. Dependencies: edgePolynomialEval_X_pow, edgePolynomialQuotientEval, AddMonoidAlgebra.induction_linear, map_zero, map_add, map_zsmul, AddMonoidAlgebra.smul_single, ZMod.natCast_zmod_val, Ideal.Quotient.mk and definitional quotient lift reduction. Pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e source inspected for induction_linear, smul_single, natCast_zmod_val and quotient lift. Positive modulus needed: at m=0, ZMod 0 = ℤ, period polynomial is zero, and the basis vector at -1 is not in the image of polynomials with nonnegative powers. Surjectivity alone is not injectivity; kernel equality and reduced constant coefficient remain paper-only. Candidate workflow lookup returned no push runs yet; [Actions branch view](https://github.com/h2ocoder/colored-carry-geometry/actions?query=branch%3Aresearch%2Fsu3-weight-lattice). Recheck actual exact-commit CI and logs before new work. No local replay claimed.
+
+Focused reread of STATUS, Backlog, FORMALIZATION, root imports, manuscript cor:count and supporting PolynomialResidue, Entropy, Rational, Symbolic modules. Not a complete semantic audit. Next: injectivity via unique reduced polynomial representatives (degree < m), then constant coefficient and product identification, then analytic bridges and comprehensive claim audit. Independent kernel replay and lint outstanding. Only research branch modified; manuscript, main, critical-dimension and complementary-product statements untouched; discovery paused.
+
 ### 20 December UTC / 19 December local — polynomial quotient CI repair
 
 Re-read actual failed [job 156053440267](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50574410883/job/156053440267) for source SHA `96236af01a475c5745060892372d46fe55616032`. Build failed 03:14:36 UTC in PolynomialResidue.lean:30:32 (could not synthesize HSub (Polynomial ?m.9) ℕ ?m.4), line 32:48 (200000-heartbeat whnf timeout), line 45:14 (unknown edgePolynomialQuotientEval, downstream). Individual X_pow and period axiom prints report only propext, Classical.choice, Quot.sound; **full axiom audit skipped**. All four candidates remain C, not V. Last successful [job 156034382449](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50568394232/job/156034382449) raw logs rechecked: exact SHA `a8607ed33fc9708a77bbdbdaac6ab26b8bb38894`, 2397 main build jobs and six audit jobs, 2328 declarations, all within allowlist [propext, Classical.choice, Quot.sound]; audit success 02:07:26 UTC.
