@@ -1,6 +1,27 @@
 # Research status and backlog
 
 
+### 20 December UTC / 20 December local — common odd denominator verified; 2-adic parity candidates
+
+Actual [job 156323795548](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50661088424/job/156323795548) raw logs confirm checkout of exact SHA `988edc9b5c81a5f442d90183d9c88181aa5452c0`, **2468 main build jobs**, six auxiliary audit jobs, **2412 declarations audited** (12 more than the previous raw-log count of 2400, generated-inclusive, not theorem count). Full audit succeeded at 18:10:31 UTC on 20 December, all within [propext, Classical.choice, Quot.sound]. Both rational_padic_norm_le_one_iff and exists_common_odd_denominator are **V at that exact SHA**, superseding the candidate entry below; individual prints confirm the same allowlist. Initial head ac2e956333a8d70e679aeed4ef43f1ff05c6bdf4 differed only in the two audit documents (compare confirmed). Independent nanoda replay was skipped; lake check-lint failed and lint skipped. No local replay.
+
+New [candidate 37f6784](https://github.com/h2ocoder/colored-carry-geometry/commit/37f6784ded6acd59b449cc54db95537156493f17), +32/-0 in lean/ColoredCarry/Rational.lean only (compare confirmed). All following are **C, not V**:
+```lean
+theorem odd_denominator_padic_norm {q : ℤ} (hq : q % 2 = 1) :
+    ‖(q : ℚ_[2])‖ = 1
+theorem odd_denominator_padic_norm_le_one {q : ℤ} (hq : q % 2 = 1)
+    (a : ℤ) : ‖(a : ℚ_[2]) / (q : ℚ_[2])‖ ≤ 1
+theorem odd_denominator_padic_even_iff {q : ℤ} (hq : q % 2 = 1)
+    (a : ℤ) : ‖(a : ℚ_[2]) / (q : ℚ_[2])‖ < 1 ↔ a % 2 = 0
+```
+Proof source: manuscript thm:subcritical common odd-denominator and parity-selected numerator argument; also prerequisite to thm:product scalar transport. Dependency order: pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e PadicInt.norm_intCast_eq_padic_norm, PadicInt.norm_le_one, Padic.norm_intCast_lt_one_iff (source inspected), integer divisibility/parity via omega, le_antisymm; then norm_div and div_one. The norm-one denominator makes the fraction's norm identical to its numerator norm. Oddness implies nonzero denominator and is essential: q=2 has norm 1/2; a=1, q=2 gives norm 2, violating the unit-ball conclusion; a=q=2 gives norm 1 despite even numerator. Zero numerators are allowed. These tests do not yet construct the branch map on all 2-adic integer points or prove orbit/coding transport. No local elaboration.
+
+[Candidate job 156344520829](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50667721873/job/156344520829) queued; raw log retrieval returned 404 BlobNotFound at 19:10:15 UTC. Recheck exact candidate CI before further Lean edits.
+
+Focused review of STATUS, FORMALIZATION, Backlog, root imports, Rational, Entropy, Symbolic, ParityCoding and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (thm:fiberdim, thm:subcritical, thm:product). Remaining: actual 2-adic branch map and orbit/coding transport, full infinite coding and cylinder geometry, Hausdorff dimension and measure lower bound, scalar transport, comprehensive semantic audit, independent replay and lint. Critical dimension and complementary product manuscript unchanged; no discovery or conjecture attacks, no main change. The full manuscript and backlog have not been exhaustively audited.
+
+
+
 ### 20 December UTC / 20 December local — rational-coordinate transport verified; common 2-adic denominator candidates
 
 Actual [job 156302365153](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50654225237/job/156302365153) raw logs confirm checkout of exact SHA `7b898f2f18af8e4f69a97282fea54a01bf48f2e7`, **2417 main build jobs**, six auxiliary audit jobs, **2400 declarations audited** (+9 generated-inclusive declarations, not theorem count). Full audit succeeded at 17:06:43 UTC, allowlist [propext, Classical.choice, Quot.sound]. Mark numeratorCoordinates, numeratorCoordinates_eq_iff, numeratorCoordinates_orbit_eq, numeratorCoordinates_parity_eq and numeratorCoordinates_code_eq **V at that exact SHA**, superseding C below; the four theorem-specific axiom prints are all within the same allowlist. Initial branch head bd8c0b409030b72618c51cc74e5aaa1d8de4a93e differs only in the two audit documents (compare confirmed). Nonfatal warnings; nanoda disabled/skipped; lake check-lint failed and lint skipped.
