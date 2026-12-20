@@ -1,5 +1,36 @@
 # Formalization and proof-audit sprint
 
+### 20 December UTC / 19 December local — intrinsic-interior bridge candidates
+
+Reconfirmed raw [job 156000261473](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50557536649/job/156000261473) for exact audited SHA `b5eef72d00dcce05ba433330a0f3ddade229549a`: 1784 main build jobs, 2325 declarations within [propext, Classical.choice, Quot.sound], at 00:10:33 UTC. No increase in verified declarations this pass. Starting head `42704d2ba1bd6081a479902f88c4d525569e5468` compared to audited source differs only in STATUS and FORMALIZATION. No later pending workflow before source edits.
+
+Candidate [a8607ed](https://github.com/h2ocoder/colored-carry-geometry/commit/a8607ed33fc9708a77bbdbdaac6ab26b8bb38894) adds 66 lines in Rational.lean only, including the Intrinsic import, three existing-claim bridge theorems and their axiom prints. **C, not V**:
+
+```lean
+theorem carryTriangle_affineSpan_eq_top (r : ℝ) (hr : r ≠ 0) :
+    affineSpan ℝ (convexHull ℝ
+      ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))) = ⊤
+
+theorem carryTriangle_intrinsicInterior_eq_interior (r : ℝ) (hr : r ≠ 0) :
+    intrinsicInterior ℝ (convexHull ℝ
+      ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))) =
+    interior (convexHull ℝ ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ)))
+
+theorem coloredRationalCandidate_mem_intrinsicInterior_iff (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      intrinsicInterior ℝ (convexHull ℝ
+        ({((colorWeightSum w : ℝ) / (colorDenom w : ℝ), 0),
+          (0, (colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+          (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+           -((colorWeightSum w : ℝ) / (colorDenom w : ℝ)))} : Set (ℝ × ℝ))) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∈ w
+```
+
+Proof source: manuscript thm:triangle, normalized barycentric coordinates and nondegenerate real triangle. For affine span, arbitrary (x,y) is obtained from (-r,-r) by adding a times the first vertex difference and b times the second, where a=(1+2x/r-y/r)/3 and b=(1+2y/r-x/r)/3; affine-subspace closure under smul_vsub_vadd_mem and field arithmetic suffice. The full span is open, hence its subtype inclusion is open and interior of the preimage is contained in the preimage of the ambient interior. The reverse inclusion is Mathlib interior_subset_intrinsicInterior. The third declaration rewrites the intrinsic interior to ambient interior and applies the existing colorTriangle_real_scale_ne_zero and coloredRationalCandidate_mem_interior_iff. Pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e source consulted for mem_intrinsicInterior, interior_subset_intrinsicInterior, IsOpen.isOpenMap_subtype_val, IsOpenMap.interior_preimage_subset_preimage_interior, and AffineSubspace.smul_vsub_vadd_mem. No hypotheses weakened, no proof admissions or new axioms. At r=0 the singleton has itself as intrinsic interior but empty ambient interior; positive odd count is essential to infer nonzero scale. Both signs of r allowed. This is a representation bridge, not a new dynamics claim.
+
+[Candidate job 156034382449](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50568394232/job/156034382449) queued; actual raw logs returned 404 BlobNotFound at 02:05:35 UTC. Recheck exact SHA/build/axiom audit before new work. Read STATUS, Backlog, inventory, 48 root imports, Entropy, Rational, Symbolic, pinned toolchain and manifest, and manuscript (same blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused thm:triangle/cor:count). No line-leading sorry/admit/axiom in Rational or Symbolic; not a complete semantic audit. Local lean/lake absent, independent replay and lint remain unverified. Rank-one polynomial quotient isomorphism, analytic bridges and comprehensive claim audit remain open. Main and manuscript unchanged, critical dimension and complementary product preserved, discovery paused.
+
 ### 20 December UTC / 19 December local — repaired combined counting formula verified
 
 Actual [job 156000261473](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50557536649/job/156000261473) checked out exact SHA `b5eef72d00dcce05ba433330a0f3ddade229549a`. Raw logs report successful main build (1784 jobs, 00:10:08 UTC), six auxiliary audit-build jobs, and **2325 declarations** (+2; not a theorem count) under ColoredCarry, all within [propext, Classical.choice, Quot.sound]; full axiom audit succeeded at 00:10:33 UTC on 20 December. The two individual prints at Entropy.lean:3997–3998 also list only the standard three. Mark integralMarkedPoints_card_explicit and threeColorResidueProduct_zero_coeff_partition V at this exact SHA, superseding the failed/pending entries below; exact statements are unchanged. Nanoda skipped and lake check-lint failed, so independent replay and lint remain unverified. Starting branch head `2eba1867a867b52d686ef34c9e9337607559dae4` differs from the built SHA only by two documentation commits (compare confirmed; no push workflow at docs head).
