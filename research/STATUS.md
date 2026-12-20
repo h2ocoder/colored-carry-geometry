@@ -4,6 +4,8 @@
 
 Actual [job 156034382449](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50568394232/job/156034382449) for exact SHA `a8607ed33fc9708a77bbdbdaac6ab26b8bb38894` passed: **2397** main build jobs, six auxiliary audit jobs, **2328 declarations** (+3, not a theorem count), all within [propext, Classical.choice, Quot.sound]. Audit completed 02:07:26 UTC. The three Rational.lean prints at lines 953–955 agree with the allowlist. Mark carryTriangle_affineSpan_eq_top, carryTriangle_intrinsicInterior_eq_interior and coloredRationalCandidate_mem_intrinsicInterior_iff **V at that SHA**, with unchanged exact statements, dependencies and zero-scale counterexample in the preceding entry. Starting head `720a5ca06d98bb0a0e8cac2f7f72317fb69dd394` differs only in STATUS and FORMALIZATION (compare confirmed). Lint skipped after lake check-lint failed; Nanoda disabled. Manuscript blob unchanged: 6a5dda3983e111a7a380df35ef5b1765ce3db3e9.
 
+Candidate exact SHA `96236af01a475c5745060892372d46fe55616032`; [run 50574410883, job 156053440267](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50574410883/job/156053440267) observed queued. Raw log retrieval failed at this checkpoint; no verification claimed. Recheck before new work.
+
 New **C, not V** rank-one forward-map candidates in lean/ColoredCarry/PolynomialResidue.lean, imported by the root. Exact definitions and theorem statements:
 
 ```lean
