@@ -1,5 +1,34 @@
 # Research status and backlog
 
+### 20 December UTC / 20 December local — rational itinerary repair verified; arbitrary rational-pair growth transport candidate
+
+Actual [repair job 156404748246](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50686837394/job/156404748246) raw logs confirm checkout of exact SHA `4e8db245fa5ef8a0692635843fba95abe50c3002`, **2468 main build jobs** and six auxiliary audit jobs; **2444 declarations audited** (+11 generated-inclusive, not theorem count) at 22:13:40 UTC. Full audit succeeded with allowlist [propext, Classical.choice, Quot.sound]. All six declarations padicCoordinateOrbit, padicCoordinateOrbit_numerator, padicCoordinateOrbit_numerator_unitBall, padicCoordinateCode, padicCoordinateCode_numerator, padicNumerator_negative_liminf_eventuallyPeriodic are **V at that exact SHA**, superseding the failed/C entry below (exact statements and dependencies unchanged). Initial head 78ca10c1cedd55f728c84f8bd6db60491dfe816b differs only in the two audit documents, confirmed by comparison. Independent nanoda replay disabled/skipped; lake check-lint failed and lint skipped.
+
+New [candidate bc01695](https://github.com/h2ocoder/colored-carry-geometry/commit/bc01695d411e1756668299705f67dacd6ab14557), +36/-0 in lean/ColoredCarry/Rational.lean only (comparison confirmed). Both declarations **C, not V**:
+```lean
+theorem exists_padic_common_odd_denominator (x y : ℚ)
+    (hx : ‖(x : ℚ_[2])‖ ≤ 1) (hy : ‖(y : ℚ_[2])‖ ≤ 1) :
+    ∃ (q : ℤ) (z : Point), 0 < q ∧ q % 2 = 1 ∧
+      padicNumeratorCoordinates q z = ((x : ℚ_[2]), (y : ℚ_[2]))
+
+theorem padicRational_negative_liminf_eventuallyPeriodic (x y : ℚ)
+    (hx : ‖(x : ℚ_[2])‖ ≤ 1) (hy : ‖(y : ℚ_[2])‖ ≤ 1)
+    (h : Filter.liminf
+      (normalizedLogRate (padicCoordinateCode ((x : ℚ_[2]), (y : ℚ_[2]))))
+      Filter.atTop < 0) :
+    ∃ i j : ℕ, i < j ∧ ∀ t : ℕ,
+      padicCoordinateOrbit ((x : ℚ_[2]), (y : ℚ_[2])) (i+t) =
+      padicCoordinateOrbit ((x : ℚ_[2]), (y : ℚ_[2])) (j+t)
+```
+Proof source: manuscript thm:subcritical, specifically its common odd denominator premise and growth-rate periodicity implication. Dependencies: exists_common_odd_denominator, componentwise rational-to-p-adic casts preserving division, padicNumeratorCoordinates, padicNumerator_negative_liminf_eventuallyPeriodic. No dimension claim; both norm bounds retained, as 1/2 is not in the unit ball and cannot have an odd denominator. Strict negative lower growth is required by the proof; no assertion at zero. Both declarations have individual axiom prints. No local elaboration or new axioms/admissions.
+
+[Candidate job 156423983508](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50692885996/job/156423983508) queued at first check. Log retrieval: NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version="1.0" encoding="utf-8"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.
+RequestId:bb423717-901e-0084-71d7-90953c000000
+Time:2026-12-20T23:10:18.3635208Z</Message></Error>. Recheck actual full build and audit before further Lean changes; candidate status only.
+
+Focused review fetched STATUS, FORMALIZATION, Backlog, root imports, Rational, Entropy, Symbolic, Parity, ParityCoding and manuscript (eq:pair, thm:fiberdim, thm:subcritical, thm:product inspected). Not an exhaustive semantic audit of all imported modules. Remaining: general unit-ball closure, scalar transport, infinite coding and cylinder geometry, Hausdorff dimension/measure, independent replay, lint and comprehensive claim audit. No discovery or conjecture attacks; main and manuscript unchanged.
+
+
 ### 20 December UTC / 20 December local — failed rational itinerary build; proof-order repair candidate
 
 Actual [job 156383316552](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50680052040/job/156383316552) raw logs confirm checkout of exact SHA `c050f2cab25ccb2a20a5653f8a3df3a127d4a4d0`. Build FAILED at 21:08:44 UTC: ColoredCarry/Rational.lean:439:42, unsolved goals in padicCoordinateCode_numerator. The original unrestricted simp unfolded padicNumeratorCoordinates before the orbit transport lemma matched (Lean reports padicCoordinateOrbit_numerator hq as unused). Individual #print axioms reports the standard allowlist for padicCoordinateOrbit, padicCoordinateOrbit_numerator, padicCoordinateOrbit_numerator_unitBall and padicCoordinateCode, but reports sorryAx for padicCoordinateCode_numerator and its dependent padicNumerator_negative_liminf_eventuallyPeriodic due to failed elaboration, not an explicit source admission. Full axiom audit, lint and independent replay were skipped. All six remain C (failed build, not V); no new successful audited count. Last successful full audit remains 2433 declarations, 2468 main build jobs, exact SHA 1fed4e9cd3cf5a0b5ead34fc0a6ce18650b337c5.
