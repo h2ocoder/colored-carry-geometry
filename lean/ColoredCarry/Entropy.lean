@@ -10,6 +10,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Algebra.MonoidAlgebra.Defs
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -202,6 +203,73 @@ are arbitrary, so there are arbitrarily late arbitrarily strong deficits. -/
 def Subcritical (w : ℕ → Bool) : Prop :=
   ∃ K : ℕ, 0 < K ∧ ∀ C N : ℕ, ∃ n : ℕ, N ≤ n ∧
     C * adjusted K w n < (2*K)^n
+
+
+/-- The adjustment tilt is strictly positive for a positive integer K. -/
+theorem adjusted_tilt_pos (K : ℕ) (hK : 0 < K) :
+    0 < Real.log ((K : ℝ) + 1) - Real.log (K : ℝ) := by
+  have hk : 0 < (K : ℝ) := by exact_mod_cast hK
+  exact sub_pos.mpr ((Real.log_lt_log_iff hk (by positivity)).mpr (by linarith))
+
+/-- The positive adjustment tilt can be made arbitrarily small. -/
+theorem exists_adjusted_tilt_lt (ε : ℝ) (hε : 0 < ε) :
+    ∃ K : ℕ, 0 < K ∧
+      Real.log ((K : ℝ) + 1) - Real.log (K : ℝ) < ε := by
+  obtain ⟨K, hK⟩ := exists_nat_gt (1 / ε)
+  have hk : 0 < (K : ℝ) := (by positivity : 0 < 1 / ε).trans hK
+  have hkn : 0 < K := by exact_mod_cast hk
+  refine ⟨K, hkn, ?_⟩
+  have hprod : 1 < (K : ℝ) * ε := (div_lt_iff₀ hε).mp hK
+  have hrec : 1 / (K : ℝ) < ε := (div_lt_iff₀ hk).mpr (by
+    simpa [mul_comm] using hprod)
+  rw [← Real.log_div (ne_of_gt (show 0 < (K : ℝ) + 1 by positivity)) (ne_of_gt hk)]
+  have hb := Real.log_le_sub_one_of_pos
+    (show 0 < ((K : ℝ) + 1) / (K : ℝ) by positivity)
+  have he : ((K : ℝ) + 1) / (K : ℝ) - 1 = 1 / (K : ℝ) := by
+    field_simp [ne_of_gt hk] <;> ring
+  rw [he] at hb
+  exact hb.trans_lt hrec
+
+/-- A strict negative lower homogeneous rate, expressed as a fixed
+linear deficit at arbitrarily late times. This is the quantified
+bridge; the identification with Filter.liminf is a separate step. -/
+theorem subcritical_iff_linear_log_deficit (w : ℕ → Bool) :
+    Subcritical w ↔ ∃ ε : ℝ, 0 < ε ∧ ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧
+      (oddCount w n : ℝ) * Real.log 3 - (n : ℝ) * Real.log 2 <
+        -(n : ℝ) * ε := by
+  constructor
+  · rintro ⟨K, hK, hdef⟩
+    refine ⟨Real.log ((K : ℝ) + 1) - Real.log (K : ℝ),
+      adjusted_tilt_pos K hK, ?_⟩
+    intro N
+    obtain ⟨n, hn, hd⟩ := hdef 1 N
+    have hh := (adjusted_power_lt_iff_log K 1 n w hK (by decide)).mp hd
+    simp only [Nat.cast_one, Real.log_one, zero_add] at hh
+    exact ⟨n, hn, by linarith⟩
+  · rintro ⟨ε, hε, hdef⟩
+    obtain ⟨K, hK, ht⟩ := exists_adjusted_tilt_lt (ε / 2) (by linarith)
+    refine ⟨K, hK, ?_⟩
+    intro C N
+    by_cases hC : C = 0
+    · subst C
+      refine ⟨N, le_rfl, ?_⟩
+      simp only [zero_mul]
+      exact pow_pos (by omega) _
+    · have hc : 0 < C := by omega
+      obtain ⟨L, hL⟩ := exists_nat_gt (Real.log (C : ℝ) / (ε / 2))
+      obtain ⟨n, hn, hd⟩ := hdef (max N L)
+      have hnL : L ≤ n := (le_max_right N L).trans hn
+      have hnL' : (L : ℝ) ≤ (n : ℝ) := by exact_mod_cast hnL
+      have hlog : Real.log (C : ℝ) < (n : ℝ) * (ε / 2) :=
+        (div_lt_iff₀ (show 0 < ε / 2 by linarith)).mp (hL.trans_le hnL')
+      have htilt := mul_le_mul_of_nonneg_left ht.le (Nat.cast_nonneg n : 0 ≤ (n : ℝ))
+      refine ⟨n, (le_max_left N L).trans hn, ?_⟩
+      apply (adjusted_power_lt_iff_log K C n w hK hc).mpr
+      linarith
+
+#print axioms adjusted_tilt_pos
+#print axioms exists_adjusted_tilt_lt
+#print axioms subcritical_iff_linear_log_deficit
 
 theorem bounded_error_returns (B : ℕ) (hB : 0 < B) (w : ℕ → Bool) (h : ℕ → ℕ)
     (hstep : ∀ i, 2*h (i+1) ≤ multiplier (w i)*h i+B)
