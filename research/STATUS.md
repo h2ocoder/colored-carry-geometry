@@ -1,5 +1,29 @@
 # Research status and backlog
 
+
+### 20 December UTC / 20 December local — finite log bridge verified; quantified negative growth candidates
+
+Actual [job 156205603577](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50623309161/job/156205603577) raw logs verified checkout of exact SHA `a64345fbc999217d595ee8ce90fab59ee643c13a`, 2417 main build jobs, six auxiliary audit jobs, **2364 audited declarations** (+2, not a theorem count), all within [propext, Classical.choice, Quot.sound]. Audit succeeded at 12:13:25 UTC. Individual axiom prints confirm `adjusted_log` and `adjusted_power_lt_iff_log`; mark **V at that exact SHA**, superseding candidate status. Exact statements, proof sources, dependencies and zero-threshold limitations remain in preceding entry. Initial head 7a321d475e4ab07a2ff355ad28e4c7e81e36757f differs only in STATUS and FORMALIZATION (compare confirmed). Nonfatal existing linter/deprecation warnings; no independent kernel replay or lint pass.
+
+New [candidate 37347fd](https://github.com/h2ocoder/colored-carry-geometry/commit/37347fdf8c98af5acb31648d6c902ec27e3f7b96), only Entropy.lean, adds the following declarations, **C pending actual full audit**:
+```lean
+theorem adjusted_tilt_pos (K : ℕ) (hK : 0 < K) :
+    0 < Real.log ((K : ℝ) + 1) - Real.log (K : ℝ)
+theorem exists_adjusted_tilt_lt (ε : ℝ) (hε : 0 < ε) :
+    ∃ K : ℕ, 0 < K ∧
+      Real.log ((K : ℝ) + 1) - Real.log (K : ℝ) < ε
+theorem subcritical_iff_linear_log_deficit (w : ℕ → Bool) :
+    Subcritical w ↔ ∃ ε : ℝ, 0 < ε ∧ ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧
+      (oddCount w n : ℝ) * Real.log 3 - (n : ℝ) * Real.log 2 <
+        -(n : ℝ) * ε
+```
+Proof source: manuscript sec:entropy, integer formulation immediately after thm:subcritical. Strict positivity by monotonicity of log; smallness via log(1+1/K) ≤ 1/K and Archimedean choice K>1/ε. Forward implication uses C=1 in the audited finite logarithm bridge. Reverse chooses tilt < ε/2 and L>log(C)/(ε/2), then a witness n≥max(N,L); C=0 handled separately by positivity of (2K)^N. Dependencies: Real.log_lt_log_iff, Real.log_div, Real.log_le_sub_one_of_pos, exists_nat_gt, div_lt_iff₀, adjusted_power_lt_iff_log, Subcritical, positivity, casts, field_simp, linarith; log and Archimedean signatures checked at pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e. K must be positive; at K=0 the formal log difference is 0, not positive. The fixed ε must be strictly positive and independent of N; a merely negative S_n at arbitrary late times is insufficient (the numerical sequence S_n=-1 has normalized lower rate zero). This is the quantified negative linear rate criterion, not yet a theorem about Filter.liminf, nor a Hausdorff dimension statement. The latter still requires a bounded normalized odd-count sequence, the exact 2-adic coding metric/cylinders and a measure lower bound. No equality-at-critical or divergence conclusion.
+
+[Candidate job 156225344632](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50629662568/job/156225344632), C, not V; latest workflow in_progress; actual job log unavailable (404 BlobNotFound at 13:12:42 UTC). Recheck exact commit build and full axiom audit before further edits.
+
+Focused review of STATUS, Backlog, FORMALIZATION, root imports, Entropy, Rational, Symbolic, IntegralComplement, CompanionBound, ParityCoding, PolynomialResidue, audit entry point/workflow and manuscript (unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9: thm:fiberdim, thm:subcritical and thm:product). The complementary proof uses fixed odd denominator numerator lattices, local finiteness, strict descent for large states, and parity injectivity; no global rationality assumption. No new manuscript edits, no discovery, no source admissions. Full corpus semantic inventory remains incomplete; no local Lean elaboration. Remaining: actual candidate CI, normalized liminf equivalence, Hausdorff dimension formula, audit of rational representation bridge and other existing claims, independent kernel replay and lint. Main unchanged by this run.
+
+
 ### 20 December UTC / 20 December local — subset-product verified; finite logarithmic bridge candidates
 
 Actual [job 156187152802](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50617392964/job/156187152802) raw logs checked out exact SHA `a3fb7c75602e26d9962eda89ee3a3ca759a19763` and passed: **2398 main build jobs**, six auxiliary audit jobs, **2362 audited declarations** (+13, including generated declarations; not a theorem count). All within [propext, Classical.choice, Quot.sound]; audit completed 11:11:34 UTC. Individual axiom prints agree. Mark edgePolynomialProduct, edgePolynomialEval_product, edgeMaskWeights_nonneg and edgePolynomialProduct_reduced_constant_ordinal **V at that exact SHA**; exact statements, dependencies, proof sources and limitations in preceding entry remain. Starting head 303d1929895c8e521e61fb7bc924caea9673ffd8 differed only in STATUS and FORMALIZATION (compare confirmed). The explicit polynomial counting correspondence is now audited; it counts indexed subsets, not primitive cycles.
