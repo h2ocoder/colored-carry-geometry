@@ -469,6 +469,42 @@ theorem padicNumerator_negative_liminf_eventuallyPeriodic {q : ℤ}
 #print axioms padicCoordinateCode_numerator
 #print axioms padicNumerator_negative_liminf_eventuallyPeriodic
 
+/-- Every rational pair in the 2-adic unit ball has an actual
+fixed positive odd-denominator representation in the ambient field. -/
+theorem exists_padic_common_odd_denominator (x y : ℚ)
+    (hx : ‖(x : ℚ_[2])‖ ≤ 1) (hy : ‖(y : ℚ_[2])‖ ≤ 1) :
+    ∃ (q : ℤ) (z : Point), 0 < q ∧ q % 2 = 1 ∧
+      padicNumeratorCoordinates q z = ((x : ℚ_[2]), (y : ℚ_[2])) := by
+  obtain ⟨q,z,hqpos,hq,he⟩ := exists_common_odd_denominator x y hx hy
+  refine ⟨q,z,hqpos,hq,?_⟩
+  apply Prod.ext
+  · have h := congrArg (fun p : ℚ × ℚ => (p.1 : ℚ_[2])) he
+    change (((z.1 : ℚ) / (q : ℚ) : ℚ) : ℚ_[2]) = (x : ℚ_[2]) at h
+    push_cast at h
+    exact h
+  · have h := congrArg (fun p : ℚ × ℚ => (p.2 : ℚ_[2])) he
+    change (((z.2 : ℚ) / (q : ℚ) : ℚ) : ℚ_[2]) = (y : ℚ_[2]) at h
+    push_cast at h
+    exact h
+
+/-- Manuscript subcritical periodicity, in growth-rate form, for every
+rational pair in the 2-adic unit ball. The dimension identification is
+a separate obligation. -/
+theorem padicRational_negative_liminf_eventuallyPeriodic (x y : ℚ)
+    (hx : ‖(x : ℚ_[2])‖ ≤ 1) (hy : ‖(y : ℚ_[2])‖ ≤ 1)
+    (h : Filter.liminf
+      (normalizedLogRate (padicCoordinateCode ((x : ℚ_[2]), (y : ℚ_[2]))))
+      Filter.atTop < 0) :
+    ∃ i j : ℕ, i < j ∧ ∀ t : ℕ,
+      padicCoordinateOrbit ((x : ℚ_[2]), (y : ℚ_[2])) (i+t) =
+      padicCoordinateOrbit ((x : ℚ_[2]), (y : ℚ_[2])) (j+t) := by
+  obtain ⟨q,z,_,hq,he⟩ := exists_padic_common_odd_denominator x y hx hy
+  rw [← he] at h ⊢
+  exact padicNumerator_negative_liminf_eventuallyPeriodic hq z h
+
+#print axioms exists_padic_common_odd_denominator
+#print axioms padicRational_negative_liminf_eventuallyPeriodic
+
 end PadicRepresentation
 
 /-! Rational coordinate closing candidates (manuscript thm:triangle).
