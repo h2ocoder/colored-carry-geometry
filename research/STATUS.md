@@ -1,5 +1,25 @@
 # Research status and backlog
 
+### 20 December UTC / 20 December local — quotient surjectivity verified; reduced coefficient candidates
+
+Actual [job 156083994790](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50584282743/job/156083994790) associated with exact source SHA `c200af1946713d1a81d28ab6195368ce79ea9334` passed: **2398 main build jobs**, six auxiliary audit jobs, **2337 declarations** (+2, not a theorem count), all within [propext, Classical.choice, Quot.sound]; full audit success at 05:09:25 UTC. Individual surjectivity axiom prints agree. Mark edgePolynomialEval_surjective and edgePolynomialQuotientEval_surjective **V at that exact SHA**; exact statements, dependencies and modulus-zero limitation in preceding entry unchanged. Starting head 80509c92a4b2f775dfe352ab260d043a30209c42 differed only in STATUS and FORMALIZATION (compare confirmed).
+
+New [candidate source d43a9ce](https://github.com/h2ocoder/colored-carry-geometry/commit/d43a9ce02cf3b01e1acd0bc81e78e099d8bd43ce) adds 48 lines, no deletions, only PolynomialResidue.lean. **C, not V**:
+```lean
+theorem edgePolynomialEval_monomial (m n : ℕ) (c : ℤ) :
+    edgePolynomialEval m (Polynomial.monomial n c) =
+      AddMonoidAlgebra.single (n : ZMod m) c
+theorem edgePolynomialEval_sum (m : ℕ) (p : Polynomial ℤ) :
+    edgePolynomialEval m p =
+      ∑ n ∈ p.support, AddMonoidAlgebra.single (n : ZMod m) (p.coeff n)
+theorem edgePolynomialEval_coeff_of_support_lt (m : ℕ) (p : Polynomial ℤ)
+    (hp : ∀ n ∈ p.support, n < m) (k : ℕ) (hk : k < m) :
+    (edgePolynomialEval m p).coeff (k : ZMod m) = p.coeff k
+```
+Proof source: manuscript computational form following cor:count; unique representatives with exponents below M. First evaluate C(c)*X^n using the prior power theorem; then expand by the polynomial support; finally use finite sum isolation and the injectivity of residue casts below m (take ZMod.val). Dependencies: edgePolynomialEval_X_pow, Polynomial.C_mul_X_pow_eq_monomial, C_eq_intCast, map_mul, map_intCast, AddMonoidAlgebra.intCast_def, single_mul_single, Polynomial.sum_monomial_eq, map_sum, AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, coeff_single_apply, Finset.sum_eq_single, ZMod.val_natCast_of_lt, Polynomial.mem_support_iff. Relevant pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e source checked, no local elaboration. Support bound is an intermediate lemma premise, not a restriction of the target quotient isomorphism: monic remainder reduction must still be proved to supply it. For m=3, p=1+X^3 maps to coefficient 2 at residue zero, not p.coeff 0=1; m=0 provides no k<m. No dynamical conclusion follows. Next dependency steps: show monic remainder support below m and same quotient image, prove kernel equality/injectivity, then ring equivalence and polynomial subset-product count. Analytic bridges, comprehensive semantic audit, independent replay and lint outstanding.
+
+[Candidate job 156101433282](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50589931343/job/156101433282) in progress; actual log retrieval returned 404 BlobNotFound at 06:13:42 UTC. Recheck exact commit and full raw audit before new work. Focused reread of STATUS, Backlog, FORMALIZATION, root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 around cor:count, Entropy, Rational, Symbolic, PolynomialResidue, pinned manifest. Not an exhaustive review of all research modules. Main and manuscript untouched by source diff; critical dimension and complementary product preserved. Discovery paused.
+
 ### 20 December UTC / 19 December local — polynomial quotient forward map verified; surjectivity candidates
 
 Actual [job 156068471350](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50579244115/job/156068471350) for exact source SHA `d073d9a0707fc0c1f40e1a700aae2e34c93a4950` succeeded: main build **2398 jobs**, auxiliary audit build six jobs, **2335 declarations** (+7, not a theorem count), all within [propext, Classical.choice, Quot.sound]; audit success 04:11:26 UTC. Individual PolynomialResidue.lean prints at lines 46–48 agree. Mark edgePolynomialEval, edgePolynomialEval_X_pow, edgePolynomialEval_period and edgePolynomialQuotientEval **V at that exact SHA**, superseding the preceding failure/pending entries; statements and dependencies unchanged (see preceding entries). Starting head 788aa8f8258641f2afd6a6f7c9962442e61efe82 differed from that source only in STATUS and FORMALIZATION (compare confirmed; no push workflow for docs head).
