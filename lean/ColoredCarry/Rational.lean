@@ -401,6 +401,72 @@ theorem padicCoordinateStep_numerator {q : ℤ} (hq : q % 2 = 1)
 
 #print axioms padicCoordinateStep_numerator
 
+/-- Iteration of the ambient affine branches; the full unit-ball self-map
+is a separate obligation. -/
+noncomputable def padicCoordinateOrbit (z : ℚ_[2] × ℚ_[2]) :
+    ℕ → ℚ_[2] × ℚ_[2]
+  | 0 => z
+  | n+1 => padicCoordinateStep (padicCoordinateOrbit z n)
+
+/-- Fixed odd-denominator transport at every finite time. -/
+theorem padicCoordinateOrbit_numerator {q : ℤ} (hq : q % 2 = 1)
+    (z : Point) (n : ℕ) :
+    padicCoordinateOrbit (padicNumeratorCoordinates q z) n =
+      padicNumeratorCoordinates q (numeratorOrbit q z n) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [padicCoordinateOrbit, ih, padicCoordinateStep_numerator hq, numeratorOrbit]
+
+/-- Every point of the transported rational orbit is in the unit ball. -/
+theorem padicCoordinateOrbit_numerator_unitBall {q : ℤ} (hq : q % 2 = 1)
+    (z : Point) (n : ℕ) :
+    ‖(padicCoordinateOrbit (padicNumeratorCoordinates q z) n).1‖ ≤ 1 ∧
+    ‖(padicCoordinateOrbit (padicNumeratorCoordinates q z) n).2‖ ≤ 1 := by
+  rw [padicCoordinateOrbit_numerator hq]
+  exact ⟨odd_denominator_padic_norm_le_one hq _,
+    odd_denominator_padic_norm_le_one hq _⟩
+
+/-- Binary itinerary in the ambient coordinates, restricted to unit-ball
+orbits when interpreted as a parity itinerary. -/
+noncomputable def padicCoordinateCode (z : ℚ_[2] × ℚ_[2]) (n : ℕ) : Bool :=
+  decide (¬ (‖(padicCoordinateOrbit z n).1‖ < 1 ∧
+    ‖(padicCoordinateOrbit z n).2‖ < 1))
+
+theorem padicCoordinateCode_numerator {q : ℤ} (hq : q % 2 = 1)
+    (z : Point) (n : ℕ) :
+    padicCoordinateCode (padicNumeratorCoordinates q z) n =
+      binaryOdd (numeratorOrbit q z n) := by
+  simp [padicCoordinateCode, padicCoordinateOrbit_numerator hq,
+    padicNumeratorCoordinates, binaryOdd, odd_denominator_padic_even_iff hq]
+
+/-- The negative lower logarithmic growth criterion implies eventual
+periodicity for the transported rational point. This is not yet a
+Hausdorff dimension statement. -/
+theorem padicNumerator_negative_liminf_eventuallyPeriodic {q : ℤ}
+    (hq : q % 2 = 1) (z : Point)
+    (h : Filter.liminf
+      (normalizedLogRate (padicCoordinateCode (padicNumeratorCoordinates q z)))
+      Filter.atTop < 0) :
+    ∃ i j : ℕ, i < j ∧ ∀ t : ℕ,
+      padicCoordinateOrbit (padicNumeratorCoordinates q z) (i+t) =
+      padicCoordinateOrbit (padicNumeratorCoordinates q z) (j+t) := by
+  have hc : padicCoordinateCode (padicNumeratorCoordinates q z) =
+      (fun n => binaryOdd (numeratorOrbit q z n)) := by
+    funext n
+    exact padicCoordinateCode_numerator hq z n
+  rw [hc] at h
+  obtain ⟨i,j,hij,he⟩ := rational_negative_liminf_eventuallyPeriodic hq z h
+  refine ⟨i,j,hij,fun t => ?_⟩
+  rw [padicCoordinateOrbit_numerator hq, padicCoordinateOrbit_numerator hq, he t]
+
+#print axioms padicCoordinateOrbit
+#print axioms padicCoordinateOrbit_numerator
+#print axioms padicCoordinateOrbit_numerator_unitBall
+#print axioms padicCoordinateCode
+#print axioms padicCoordinateCode_numerator
+#print axioms padicNumerator_negative_liminf_eventuallyPeriodic
+
 end PadicRepresentation
 
 /-! Rational coordinate closing candidates (manuscript thm:triangle).
