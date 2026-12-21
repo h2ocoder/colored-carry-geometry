@@ -1,4 +1,5 @@
 import ColoredCarry.Entropy
+import ColoredCarry.ParityCoding
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.Data.Real.Basic
@@ -504,6 +505,84 @@ theorem padicRational_negative_liminf_eventuallyPeriodic (x y : ℚ)
 
 #print axioms exists_padic_common_odd_denominator
 #print axioms padicRational_negative_liminf_eventuallyPeriodic
+
+/-- The shortened scalar map in ambient 2-adic coordinates. -/
+noncomputable def padicScalarStep (x : ℚ_[2]) : ℚ_[2] :=
+  if ‖x‖ < 1 then x/2 else (3*x+1)/2
+
+/-- Fixed odd-denominator scalar transport. -/
+theorem padicScalarStep_numerator {q : ℤ} (hq : q % 2 = 1) (a : ℤ) :
+    padicScalarStep ((a : ℚ_[2]) / (q : ℚ_[2])) =
+      (scalarStep q a : ℚ_[2]) / (q : ℚ_[2]) := by
+  have hq0 : q ≠ 0 := by omega
+  by_cases ha : a % 2 = 0
+  · have he : 2 * scalarStep q a = a := by
+      simp [scalarStep,ha]; omega
+    simp only [padicScalarStep, odd_denominator_padic_even_iff hq, ha, if_true]
+    simpa using (padic_cleared_coordinate (a := a) (b := scalarStep q a)
+      (m := 1) (c := 0) hq0 (by simpa using he))
+  · have he : 2 * scalarStep q a = 3*a+q := by
+      have hodd := Int.emod_two_eq_zero_or_one a
+      simp [scalarStep,ha]; omega
+    simp only [padicScalarStep, odd_denominator_padic_even_iff hq, ha, if_false]
+    simpa using (padic_cleared_coordinate (a := a) (b := scalarStep q a)
+      (m := 3) (c := 1) hq0 (by simpa using he))
+
+noncomputable def padicScalarOrbit (x : ℚ_[2]) : ℕ → ℚ_[2]
+  | 0 => x
+  | n+1 => padicScalarStep (padicScalarOrbit x n)
+
+theorem padicScalarOrbit_numerator {q : ℤ} (hq : q % 2 = 1)
+    (a : ℤ) (n : ℕ) :
+    padicScalarOrbit ((a : ℚ_[2]) / (q : ℚ_[2])) n =
+      (scalarOrbit q a n : ℚ_[2]) / (q : ℚ_[2]) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [padicScalarOrbit, ih, padicScalarStep_numerator hq, scalarOrbit]
+
+theorem padicScalarOrbit_numerator_even_iff {q : ℤ} (hq : q % 2 = 1)
+    (a : ℤ) (n : ℕ) :
+    ‖padicScalarOrbit ((a : ℚ_[2]) / (q : ℚ_[2])) n‖ < 1 ↔
+      scalarOrbit q a n % 2 = 0 := by
+  rw [padicScalarOrbit_numerator hq, odd_denominator_padic_even_iff hq]
+
+/-- Transport of the discrete complementary-product theorem to the
+actual 2-adic scalar map on rational unit-ball points. -/
+theorem padicRational_complementary_both_periodic (x y : ℚ)
+    (hx : ‖(x : ℚ_[2])‖ ≤ 1) (hy : ‖(y : ℚ_[2])‖ ≤ 1)
+    (h : ∀ n : ℕ, (‖padicScalarOrbit (x : ℚ_[2]) n‖ < 1) ↔
+      ¬ (‖padicScalarOrbit (y : ℚ_[2]) n‖ < 1)) :
+    (∃ i j : ℕ, i < j ∧ padicScalarOrbit (x : ℚ_[2]) i =
+      padicScalarOrbit (x : ℚ_[2]) j) ∧
+    (∃ i j : ℕ, i < j ∧ padicScalarOrbit (y : ℚ_[2]) i =
+      padicScalarOrbit (y : ℚ_[2]) j) := by
+  obtain ⟨q,z,_,hq,he⟩ := exists_padic_common_odd_denominator x y hx hy
+  have hx' := congrArg Prod.fst he
+  have hy' := congrArg Prod.snd he
+  change (z.1 : ℚ_[2]) / (q : ℚ_[2]) = (x : ℚ_[2]) at hx'
+  change (z.2 : ℚ_[2]) / (q : ℚ_[2]) = (y : ℚ_[2]) at hy'
+  rw [← hx', ← hy'] at h ⊢
+  have hp : ∀ n : ℕ, scalarOrbit q z.1 n % 2 ≠ scalarOrbit q z.2 n % 2 := by
+    intro n
+    have hn := h n
+    rw [padicScalarOrbit_numerator_even_iff hq,
+      padicScalarOrbit_numerator_even_iff hq] at hn
+    intro heq
+    rw [heq] at hn
+    by_cases hz : scalarOrbit q z.2 n % 2 = 0 <;> simp [hz] at hn
+  obtain ⟨⟨i,j,hij,hrep⟩,⟨k,l,hkl,hrep'⟩⟩ :=
+    complementary_both_periodic hq hq hp
+  refine ⟨⟨i,j,hij,?_⟩,⟨k,l,hkl,?_⟩⟩
+  · rw [padicScalarOrbit_numerator hq, padicScalarOrbit_numerator hq, hrep]
+  · rw [padicScalarOrbit_numerator hq, padicScalarOrbit_numerator hq, hrep']
+
+#print axioms padicScalarStep
+#print axioms padicScalarStep_numerator
+#print axioms padicScalarOrbit
+#print axioms padicScalarOrbit_numerator
+#print axioms padicScalarOrbit_numerator_even_iff
+#print axioms padicRational_complementary_both_periodic
 
 end PadicRepresentation
 
