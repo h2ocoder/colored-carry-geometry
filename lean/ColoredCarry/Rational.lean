@@ -2,6 +2,7 @@ import ColoredCarry.Entropy
 import ColoredCarry.ParityCoding
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Analysis.Convex.Intrinsic
@@ -615,6 +616,44 @@ theorem padic_even_three_div_two_unitBall (x : ℚ_[2]) (hx : ‖x‖ < 1) :
 
 #print axioms padic_even_div_two_unitBall
 #print axioms padic_even_three_div_two_unitBall
+
+/-- An odd point of the full 2-adic unit ball has residue one modulo two. -/
+theorem padic_odd_sub_one_even (x : ℚ_[2]) (hx : ‖x‖ ≤ 1)
+    (ho : ¬ ‖x‖ < 1) : ‖x - 1‖ < 1 := by
+  let u : ℤ_[2] := ⟨x, hx⟩
+  have hu : ¬ ‖u‖ < 1 := ho
+  have hn : u.zmodRepr ≠ 0 := by
+    intro hz
+    exact hu ((PadicInt.norm_lt_one_iff_dvd u).mpr
+      (PadicInt.zmodRepr_eq_zero_iff_dvd.mp hz))
+  have hr : u.zmodRepr < 2 := PadicInt.zmodRepr_lt_p u
+  have h1 : u.zmodRepr = 1 := by omega
+  have h := PadicInt.norm_sub_zmodRepr_lt_one u
+  rw [h1] at h
+  change ‖((u - ((1 : ℕ) : ℤ_[2])) : ℚ_[2])‖ < 1 at h
+  simpa only [u, PadicInt.coe_sub, PadicInt.coe_natCast, Nat.cast_one] using h
+
+/-- The odd-minus branch preserves the entire 2-adic unit ball. -/
+theorem padic_odd_three_sub_one_div_two_unitBall (x : ℚ_[2])
+    (hx : ‖x‖ ≤ 1) (ho : ¬ ‖x‖ < 1) : ‖(3*x-1)/2‖ ≤ 1 := by
+  have h3 : ‖(3 : ℚ_[2])‖ = 1 := by
+    simpa using (odd_denominator_padic_norm (q := 3) (by decide))
+  have hb : ‖3*x‖ ≤ 1 := by rw [norm_mul, h3, one_mul]; exact hx
+  have hn : ¬ ‖3*x‖ < 1 := by rw [norm_mul, h3, one_mul]; exact ho
+  exact padic_even_div_two_unitBall _ (padic_odd_sub_one_even _ hb hn)
+
+/-- The odd-plus branch follows by negating the odd-minus branch. -/
+theorem padic_odd_three_add_one_div_two_unitBall (x : ℚ_[2])
+    (hx : ‖x‖ ≤ 1) (ho : ¬ ‖x‖ < 1) : ‖(3*x+1)/2‖ ≤ 1 := by
+  have h := padic_odd_three_sub_one_div_two_unitBall (-x)
+    (by simpa only [norm_neg] using hx) (by simpa only [norm_neg] using ho)
+  have he : (3*x+1)/2 = -((3*(-x)-1)/2) := by ring
+  rw [he, norm_neg]
+  exact h
+
+#print axioms padic_odd_sub_one_even
+#print axioms padic_odd_three_sub_one_div_two_unitBall
+#print axioms padic_odd_three_add_one_div_two_unitBall
 
 end PadicRepresentation
 
