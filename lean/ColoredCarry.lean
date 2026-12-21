@@ -64,4 +64,7 @@ import ColoredCarry.E8Section
 import ColoredCarry.WalshSwitch
 import ColoredCarry.ParityGrid
 import ColoredCarry.SwitchTensor
+import ColoredCarry.WalshWindow
+import ColoredCarry.LatticeRuns
+import ColoredCarry.WindowDefects
 import ColoredCarry.SignedPowers

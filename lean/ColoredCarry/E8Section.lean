@@ -178,6 +178,16 @@ private theorem face_sums (x : Grid) :
   simp [W, row0, row1, row2, row4, Fin.sum_univ_succ]
   omega
 
+theorem faces_of_code {x : Grid} (hx : Code x) : Faces x := by
+  obtain ⟨hy, eq⟩ := code_map hx
+  have hf := face_sums x
+  simp_rw [eq] at hf
+  have := hy.1 1
+  have := hy.1 2
+  have := hy.1 4
+  unfold Faces
+  omega
+
 theorem d8_map {y : Grid} (hy : D8Plus y) :
     Code (back y) ∧ ∀ u, W y u = 4 * back y u := by
   have e (u : Corner) : W y u = 4 * back y u := by

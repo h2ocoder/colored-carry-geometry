@@ -21,6 +21,8 @@ CHECKS = (
     ("opposite_points", "opposite_point_results"),
     ("check_delay_sums", "delay_sum_results"),
     ("check_walsh_switches", "walsh_switch_results"),
+    ("check_walsh_windows", "walsh_window_results"),
+    ("check_window_defects", "window_defect_results"),
     ("check_dyadic_cycles", "dyadic_cycle_results"),
     ("check_block_sums", "block_sum_results"),
     ("cycle_rank_certificate", "cycle_rank_results"),

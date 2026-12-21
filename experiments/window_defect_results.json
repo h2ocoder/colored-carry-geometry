@@ -1,0 +1,117 @@
+{
+  "row_weights": {
+    "0": 16,
+    "1": 64,
+    "2": 96,
+    "3": 64,
+    "4": 16
+  },
+  "nine_bit_profiles": 512,
+  "nine_bit_counts_by_failures": {
+    "0": 8,
+    "1": 48,
+    "2": 456
+  },
+  "rank_tests_all_distinct_strides_through_64": 2016,
+  "adjacent_strides_one_two": 262144,
+  "finite_stride_pairs": 59392,
+  "sparse_test": {
+    "start": 4,
+    "stride": 2867,
+    "failed_rows_in_pair": 2
+  },
+  "sharp_d_Ud_Udplus1_mismatches": [
+    [
+      1,
+      1,
+      0,
+      1
+    ],
+    [
+      5,
+      5,
+      0,
+      21
+    ],
+    [
+      33,
+      33,
+      0,
+      161
+    ],
+    [
+      257,
+      257,
+      0,
+      1281
+    ]
+  ],
+  "labelled_diagonal_examples": [
+    {
+      "start": 27,
+      "stride": 18,
+      "active_blocks": 29,
+      "nonzero_entries": 70
+    },
+    {
+      "start": 27,
+      "stride": 69,
+      "active_blocks": 32,
+      "nonzero_entries": 96
+    },
+    {
+      "start": 715,
+      "stride": 4,
+      "active_blocks": 6,
+      "nonzero_entries": 13
+    },
+    {
+      "start": 1171,
+      "stride": 1,
+      "active_blocks": 0,
+      "nonzero_entries": 0
+    }
+  ],
+  "seed_entry_eventual_failures": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      3,
+      4,
+      2
+    ],
+    [
+      4,
+      1,
+      1
+    ],
+    [
+      27,
+      69,
+      32
+    ],
+    [
+      715,
+      18,
+      7
+    ],
+    [
+      1171,
+      38,
+      21
+    ],
+    [
+      6171,
+      164,
+      84
+    ]
+  ]
+}

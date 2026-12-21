@@ -1,0 +1,71 @@
+{
+  "stride_one_positive_starts": 8192,
+  "two_overlapping_lattice_windows": 128,
+  "five_multiples_of_four_by_label_4_to_7": [
+    16,
+    16,
+    16,
+    16
+  ],
+  "marked_primitive_rational_cycles_lengths_1_to_10": 1965,
+  "rational_strides": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "positive_cycle_stride_checks": 28676,
+  "runs_without_return_at_small_strides": 61,
+  "early_run_seeds": 514,
+  "examples": [
+    {
+      "seed": 27,
+      "entry": 69,
+      "height_threshold": 16,
+      "first_qualifying_stride_above_or_at_threshold": 18
+    },
+    {
+      "seed": 1171,
+      "entry": 38,
+      "height_threshold": 32,
+      "first_qualifying_stride_above_or_at_threshold": 32
+    },
+    {
+      "seed": 6171,
+      "entry": 164,
+      "height_threshold": 40,
+      "first_qualifying_stride_above_or_at_threshold": 41
+    }
+  ],
+  "prescribed_match_prefixes": 224,
+  "short_cutoff_failures": {
+    "strides": [
+      1,
+      32
+    ],
+    "lattice": 32,
+    "mod_four": 128,
+    "stride_one_seeds_labels_4_to_7": [
+      167,
+      192,
+      598,
+      715
+    ]
+  },
+  "worked_example": {
+    "x0": 1171,
+    "x4": 659,
+    "valuation": 9,
+    "walsh_111": [
+      -832,
+      -672,
+      720,
+      504,
+      -468,
+      -378,
+      405
+    ],
+    "first_odd": 6,
+    "odd_divisor_from_time_two": 9
+  }
+}
