@@ -18,11 +18,11 @@
 \definecolor{tealfig}{HTML}{147D73}\definecolor{violetfig}{HTML}{7556AB}\definecolor{orangefig}{HTML}{BD7024}
 \title{\textbf{Colored Carries and the Geometry of Periodic Points\\in an Eisenstein Extension of the Collatz Map}}
 \author{Working manuscript for the Collatz research project\\\small Author attribution to be confirmed}
-\date{December 15, 2026 \quad\textbullet\quad Draft 0.3 (research branch)}
+\date{December 21, 2026 \quad\textbullet\quad Draft 0.3 (research branch)}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator gives an asymptotic count of targets reached from a bounded starting class. Pairing adjacent parity windows and applying a two-term inequality of Evertse saves a fixed power over the single-window entropy bound. Three correlated observations give a stronger late-visit bound and a conditional recovery theorem for individual states. We also give a lower bound on parity mismatches without a height floor and apply it to all nontrivial rotations of primitive cycle words. Frequent polynomially bounded visits force a positive fraction of parity mismatches at every logarithmic lag. The resulting contraction of a probability affinity need not imply descent. We derive an averaged Poisson law for ambiguities in prime residue traces and prove that in almost every short window each branch difference has a prime divisor absent from the other positions. We bound prime cancellation across overlapping windows and give a distribution law for rational cycle denominators under simultaneous prefix count restrictions. A joint Fourier estimate for the starting height and the carry gives an upper bound $O(H^{\alpha-0.000055})$ on distinct visits up to height $H$, where $\alpha$ is the binary entropy of $\log_3 2$. Neither scalar problem is settled here.
+We study a residue-class-wise affine extension of the shortened Collatz map to the Eisenstein integers, in which the three nonzero classes modulo $2$ select the three cube roots of unity as additive corrections. For a fixed binary itinerary, its colored periodic points admit an exact description by partitions of a positive integer carry. The resulting rational candidates lie in a triangle; the vertices correspond to monochromatic words, the open edges to two-color words, and the interior to three-color words. Integrality is equivalent to equality of three partition sums modulo the usual Collatz denominator. In particular, a two-color periodic point with positive denominator projects to a nontrivial positive scalar cycle. We derive an exact subset-sum count of edge points, establish a cubic sector-polarity invariant, and show that off-axis trajectories cannot merge into the scalar dynamics. An exhaustive finite census illustrates the distinction between scalar and genuinely three-color cycles. We derive a denominator criterion for rational block returns, identify an exact critical Hausdorff dimension for nonperiodic rational trajectories, and classify which four-symbol permutations can preserve rationality globally. For nonrepeating scalar trajectories we bound the total affine distortion independently of segment length and prove inverse multiplier summability at the binary entropy of $\log_3 2$. For hypothetical primitive positive cycles we derive explicit bounds on the number of contraction stretches and prove a superlogarithmic growth condition using a fixed-dimensional $S$-unit estimate. Counting returns to bounded intervals gives a common sparse set of late targets and a lower bound for the peak of a distinct segment. A contracting operator gives an asymptotic count of targets reached from a bounded starting class. Pairing adjacent parity windows and applying a two-term inequality of Evertse saves a fixed power over the single-window entropy bound. Three correlated observations give a stronger late-visit bound and a conditional recovery theorem for individual states. We also give a lower bound on parity mismatches without a height floor and apply it to all nontrivial rotations of primitive cycle words. Frequent polynomially bounded visits force a positive fraction of parity mismatches at every logarithmic lag. The resulting contraction of a probability affinity need not imply descent. We derive an averaged Poisson law for ambiguities in prime residue traces and prove that in almost every short window each branch difference has a prime divisor absent from the other positions. We bound prime cancellation across overlapping windows and give a distribution law for rational cycle denominators under simultaneous prefix count restrictions. A joint Fourier estimate for the starting height and the carry gives an upper bound $O(H^{\alpha-0.000055})$ on distinct visits up to height $H$, where $\alpha$ is the binary entropy of $\log_3 2$. For the binary digits and addition carries of one orbit, a finite window rank defect over any field bounds the time of entry into a cycle. This gives a three-way tensor cost criterion distinguishing the short cycle, other cycles and nonrepetition. Neither scalar problem is settled here.
 \end{abstract}
 \noindent\textbf{Keywords:} Collatz map, Eisenstein integers, periodic points, affine itineraries, subset sums, polarity.
 
@@ -4564,6 +4564,1155 @@ See \path{research/Tensor-normal-form.md} for exact and smoothed cost
 formulas and \path{research/Coarse-CRT.md} for a construction using
 three shorter residue labels.
 
+\subsection{A carry record over every field}\label{sec:carryrecord}
+Consider the shortened positive integer orbit $x_t$ through time $N$.
+Choose $L\ge1$ with $x_t<2^L$ throughout this prefix. For one step
+$x\mapsto x'$ with $a=x\bmod2$, record $d_t=(b_j,c_j)_{0\le j<L}$, where
+\[
+ b_j=\lfloor x/2^j\rfloor\bmod 2,\qquad
+ c_j=\lfloor x'/2^j\rfloor-\lfloor x/2^{j+1}\rfloor
+                      -a\lfloor x/2^j\rfloor .
+\]
+These are the input bits and the incoming carries of the binary addition
+$x'=\lfloor x/2\rfloor+ax+a$. In particular $c_0=a=b_0$.
+The last record is computed from $x_N$ alone. Write $B(k)=k(k+3)/2$.
+
+\begin{theorem}\label{thm:carrywindow}
+For $k\ge1$ form the matrix $A_{(i,u),j}=d_{i+j,u}$, with $u$ indexing
+record entries, $0\le i\le N-k$ and $0\le j\le k$. If $N\ge B(k)$
+and the columns are dependent over any field, the actual orbit stays
+within $L$ bits forever and $x_{k+p}=x_k$ for some $p>0$. The same
+conclusion holds for
+\[
+ D_{(i,u),j}=d_{i+j+2,u}-d_{i+j,u},\qquad 0\le i\le N-k-2,
+\]
+at $N\ge B(k+2)$. Consequently for a nonrepeating orbit each of these
+matrices has an integer left inverse at its respective cutoff.
+\end{theorem}
+\begin{proof}
+Put $v=b'_j$, $b=b_{j+1}$, $c=c_j$, $f=c_{j+1}$ and $z=v+2f-b-c$.
+At every observed step, with $b_L=c_L=0$,
+\begin{equation}\label{eq:carrygates}
+       z=a b_j,\qquad f-2cf=bz-c(b+z).
+\end{equation}
+The first equation adds three bits $b,ab_j,c$, so induction from
+$c_0=a$ gives $f\in\{0,1\}$. The second states the majority rule for
+the outgoing carry. It gives $f=bz$ if $c=0$ and $f=b+z-bz$ if
+$c=1$. This determines $f$ and then $v$ uniquely in every field,
+including characteristics two and three. Both equations are quadratic
+in recorded values because $z$ is a linear combination of them.
+
+Let $r\le k$ be the index of the first dependent column of $A$.
+It gives a common order-$r$ recurrence extending the records through
+time $T=N-k+r\ge B(r)$. All extended coordinate sequences and their
+shifts lie in the same $r$-dimensional solution space. Its basis sequences
+together with their pairwise products, counting symmetric pairs once,
+span a shift-invariant space of dimension at most $B(r)$. Each residual
+in~\eqref{eq:carrygates} belongs to that space, using zero for the two
+unstored top entries. The same holds for $c_0-b_0$. The first $T$
+terms vanish, so they vanish forever by Cayley--Hamilton. Starting
+with the actual bits, induction on position forces all correct carry
+and output bits. The forced top carry is zero in the field, hence
+zero as an integer bit. Induction on time proves the asserted bound.
+
+This argument works for any nonzero relation of last index $r\le k$
+after normalizing its last coefficient. Thus every such relation
+persists. Boundedness gives an eventual period $p$. For each record
+stream $v$, the sequence $v_{t+p}-v_t$ satisfies the same recurrence
+and has a zero tail. Its zeros propagate backwards to the first
+nonzero coefficient index of the relation polynomial, hence at least
+as far as $k$. Equality of the bits gives $x_{k+p}=x_k$.
+
+A difference relation with polynomial $P$ gives the ordinary relation
+$(X^2-1)P$ at delay $k+2$ on the same origins. Its first nonzero index
+is the same as for $P$, at most $k$. This proves the second assertion.
+For a positive lag $s$, the same argument replaces $2$ by $s$ in
+the sample bound, keeping the entry time $k$. Under nonrepetition
+every prime sees full rank, so every Smith factor is one.
+\end{proof}
+
+\begin{corollary}\label{cor:latticecarrywindow}
+For the Eisenstein map, record the bits and incoming carries of the two
+coordinate magnitudes, $4L$ streams in all. A column dependence over
+any field in the ordinary window at $N\ge B(k)$ puts the point at
+time $k$ on a lattice cycle.
+\end{corollary}
+\begin{proof}
+The signs of both coordinates $u,v$ persist, by the four branches.
+Put $x=|u|$, $y=|v|$, $\alpha=x\bmod2$, $\beta=y\bmod2$,
+$h=\alpha\beta$ and $a=\alpha+\beta-h$. The update for $x$ is
+$\lfloor x/2\rfloor+ax+e_x$, where $e_x=\alpha-h$ if $u\ge0$
+and $e_x=h$ otherwise. The corresponding $e_y$ uses $\beta$ and
+the sign of $v$. These formulas include the odd-odd correction
+$(-1,-1)$. The incoming carry at position zero is $e_x$, so the
+initial sign expresses $h$ linearly as $\alpha-e_x$ or $e_x$.
+Hence $a$ too is linear in the record. Check $h=\alpha\beta$, both
+initial carries and~\eqref{eq:carrygates} on both coordinates.
+All checks are quadratic. The same extension and induction prove
+the result over any field. The fixed signs let us recover the whole
+point from its magnitude bits. On the expanding line this gives full
+rank at every prime.
+\end{proof}
+
+\subsection{The cost of the two-step difference}
+Set $R=k+1$, $w=3/2$ and put
+$W(D)=\sum_{j=0}^{k}D_{:j}\otimes e_j\otimes e_j$
+at the vertices of a unit equilateral triangle. Fix any modulus $m_0>1$.
+Consider all integral models $Z\equiv W(D)\pmod{m_0}$ entrywise.
+Represent $Z$ by a sum of restrictions of products of pairwise wires,
+allowing separate linear maps at the sites over $\overline{\Q}$.
+If a product has total log dimension $C_\nu$ in bits, charge the sum
+$\mathcal C=w\log_2\sum_\nu 2^{C_\nu/w}$, with zero cost for the
+zero tensor. The direct-sum rule bounds the geometric functional by
+$\mathcal C$, by first separating the products in blocks at every site.
+
+\begin{corollary}\label{cor:carrycost}
+For a fixed positive start $m$, $N\ge B(k+2)$ and $k$ tending to infinity,
+the optimum aggregate cost satisfies
+\[
+ \inf\mathcal C=
+ \begin{cases}
+ O_m(1) &\text{if the orbit reaches }1,2,\\
+ \log_2 R+O_m(1)&\text{if it enters any other cycle},\\
+ \tfrac32\log_2 R&\text{if it never repeats}.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+For nonrepetition, the integer left inverse takes the target to the
+shared diagonal $D_R$, and multiplying at that site by $D$ reverses
+this restriction. Thus all the local values of~\cite[Theorem~1.3]{simadelic}
+and the geometric value equal $w\log_2 R$ in bits. Choose a prime
+$p\mid m_0$. The left inverse takes $Z$ to $Z'=D_R+pU$ with $U$
+integral. Write $H$ for the geometric functional, $P_\lambda$ for
+a local functional in the common support at $p$ and scale $\lambda$.
+The ordinary sum inequality applied to $D_R=Z'-pU$ and the comparison
+$P_\lambda\le H$ on integral tensors give
+\[
+ R\le 2^{H(Z')/w}+2^{(H(U)-\lambda\log_2 p)/w}.
+\]
+Letting $\lambda$ tend to infinity proves $\mathcal C\ge w\log_2 R$.
+The $R$ simple terms defining $W(D)$ attain the bound.
+
+For preperiod $\tau$ and period $h$ group equal nonzero columns
+of multiplicities $t_i$. Each group needs one wire of dimension $t_i$
+between the delay sites. Its third factor is a vector. Concavity gives
+$w\log_2\sum_i t_i^{2/3}\le\log_2 R+\frac12\log_2(\tau+h)$.
+Unless the orbit reaches $1,2$, every column has a nonzero entry
+$\pm1$ at its first origin, since $x_{j+2}=x_j$ would force the
+known positive two-cycle. Flattening at a delay site then has rank
+$R$ modulo $p$ and rank at least $R$ for any lift. This is at most
+$\sum_\nu 2^{C_\nu}\le 2^{\mathcal C}$. For the known cycle only
+the first $\tau$ difference columns can be nonzero.
+\end{proof}
+
+The finite implications have Lean proofs in \texttt{CarryWindow},
+\texttt{ReturnTime} and \texttt{LatticeWindow}. The module \texttt{RecordedSlices}
+also proves that the slice rank of $W(D)$ equals the matrix rank
+of $D$ over every field. The comparison is a paper argument.
+For an elementary slice-rank proof of the exact congruence bound,
+see \path{research/Carry-window-tensors.md}. For simultaneous real and
+divisibility errors, \path{research/Recorded-windows.md} transfers
+the two-error inequality of~\cite{arithtensor} using a truncated inverse
+on a square minor. At $W(D)=Z+G+E$ with $Z$ dyadic of denominator
+dividing $2^b$, $G$ divisible by $2^q$, $b+\log_2 R=o(q)$ and
+$\|E\|_F\le\sqrt R/4$, nonrepetition still forces aggregate cost
+at least $(3/2-o(1))\log_2 R$. An independent saving in that leading
+coefficient would imply boundedness. No such saving is proved here.
+
+\subsection{Independent shifts on a cycle}\label{sec:cyclicshifts}
+Let $x$ be a positive numerator cycle of least period $n>1$,
+$2x_{t+1}=3^{a_t}x_t+qa_t$, where $q>0$ is odd and $a_t=x_t\bmod2$.
+Write $s=\sum_{t=0}^{n-1}a_t$, $B=n/\gcd(n,s)$ and
+$X(Z)=\sum_{t=0}^{n-1}x_tZ^t$. An order $d\mid n$ is active if $X$
+is nonzero at a primitive $d$th root, hence at all such roots. Put
+\[
+ A_{ij}=x_{i+j},\quad T_{ijk}=x_{i+j+k},\quad
+ r=\operatorname{rank}_{\Q} A=\sum_{d\ \mathrm{active}}\varphi(d)
+\]
+with cyclic indices. Indeed the Fourier matrices diagonalize both
+arrays up to scalars, with diagonal coefficients $X(\zeta)$.
+For the unit triangle, the geometric functional of~\cite{simadelic}
+therefore has $H(T)=\frac32\log_2 r$. At $p\nmid n$ the Fourier
+changes are integrally invertible, so its local values are
+$\frac32\log_2\sum_{\zeta^n=1}|X(\zeta)|_v^{2\lambda/3}$ in bits.
+See \path{research/Adelic-cycles.md} for the remaining primes
+and the comparison with recurrence orders modulo $p^h$.
+
+\begin{lemma}\label{lem:twoshifts}
+For any two full prime powers in the factorization of $n$, some active
+order contains both. This also holds for a single prime power.
+\end{lemma}
+\begin{proof}
+Take shifts $n/p_i$ and $n/p_j$. Otherwise every active character
+would be invariant under one or the other. The mixed second difference
+would vanish at every time. Thus the four corners satisfy $x+w=y+z$
+and so do their successors. Subtract the first identity from twice
+the second. Only odd corners contribute, with weight $2x+q$ at
+corner $x$. The number of odd corners is even. Two are impossible
+by positivity and distinctness across either shift. Hence all four
+parities agree at every time, contradicting parity injectivity for
+different phases. Taking the same shift twice proves the last assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:oppositesum}
+Let $n=2bcg$ with coprime $b,c\ge3$ and $P_t=x_t+x_{t+n/2}$.
+If for every $t$ the table $P_{t+(ic+jb)g}$ on $b$ rows and $c$
+columns is a row function plus a column function, then $bc\mid s$.
+In particular if $bc\nmid s$, some active order divides $n/2$
+but divides neither $cg$ nor $bg$.
+\end{lemma}
+\begin{proof}
+Pair the states giving each entry. The pairs are disjoint by the
+Chinese remainder theorem. On any rectangle the four states on
+one diagonal balance those on the other, as do their successors.
+Subtract the input equality from twice the successor equality.
+This balances $2x+q$ separately in each parity class. Thus the
+two counts in each class agree modulo four. Positivity excludes
+four against zero, and distinctness excludes one against one.
+The two diagonal counts of odd states agree and are even.
+
+Any two cells have a third cell differing in both coordinates
+from each. Thus either all pairs split into opposite parities or
+each pair has a common parity. At a split the odd members $O$
+form an additive table since $2P'=P+2O+q$. At a common step
+the branch bit $a$ is additive by the count equality, so depends
+on at most one axis. Indeed a nonzero row difference fixes both
+rows of a Boolean table, hence there is no column difference.
+Splits occur since opposite states cannot have identical parities
+forever. Their times are invariant under a shift by $g$, which
+permutes the pairs.
+
+Take $L$ steps from one split up to the next. If the intervening
+common words vary, suppose the first variation is by row.
+In $2P'=3^aP+2qa$ the column differences on both sides are
+independent of row, so must vanish. This propagates backwards
+through the preceding uniform common steps. It propagates forwards
+since $P'\equiv P/2+a\bmod 2$ at common steps and the parity
+of $P'$ is uniform. Thus the common words depend only on row,
+and $P$ at the next split is constant within each row.
+
+Follow the original odd members to their values $Z$ at that split.
+For a fixed difference of columns and $d_i$ odd common steps
+in row $i$,
+\[
+                   2^L\Delta Z_i=3^{1+d_i}\Delta O .
+\]
+Choose two columns of equal $Z$ parity in one row. Their parity
+agrees in every row by this formula. The absolute difference
+therefore equals that of the new odd members in each row, since
+the pair sums are constant along the row. It is nonzero and
+independent of row by additivity. Thus $d_i$ is constant.
+Over $g$ steps from a split the two tracks together use the
+same odd count in every cell. Summing these $bc$ counts gives $s$.
+The order statement follows by Fourier expansion of $P$.
+\end{proof}
+
+The lemma is formalized in \texttt{OppositePoints} and
+\texttt{OppositeFrequency}. For odd $b,c$, doubling the strides
+permutes each axis. By following the order of the two members,
+\path{research/Opposite-points.md} argues on paper that $2bc\mid s$
+and $g\ge4$. This strengthening is separate
+from the numerical estimate below.
+
+\subsection{Eight shifted states and the lattice \texorpdfstring{$E_8$}{E8}}
+\label{sec:cubeeight}
+\begin{theorem}\label{thm:tripleshifts}
+For each triple of distinct primes $p_i\mid B$, some active order
+is divisible by $\prod_{i=1}^3 p_i^{v_{p_i}(B)}$.
+\end{theorem}
+
+Put $h_i=p_i^{v_{p_i}(s)+1}$, $M=\prod h_i$ and $g=n/M$. All
+$h_i$ divide $n$ and none divides $s$. At time $t$ use the grid
+of states with offsets $\sum b_i n/h_i$, $b_i\in\Z/h_i$. These are
+the $M$ distinct multiples of $g$ modulo $n$. The states are distinct
+by the least period. Time advance by $g$ translates the grid. An
+order $d$ varies along axis $i$ exactly when $d\nmid n/h_i$, that is,
+$v_{p_i}(d)\ge v_{p_i}(B)$. Failure of the theorem would therefore
+imply vanishing of all third mixed differences, at all times.
+We work under this assumption and denote the three axes by $A,B,C$
+locally, using $B$ as an axis name only in the grid argument.
+
+\paragraph{Cube parities.}
+Write $Y=2x+q$ and $\chi=(-1)^a$. Then
+\[
+             2x'-x=aY,\qquad 2Y'=(2-\chi)Y+q .
+\]
+On each two-by-two-by-two cube the odd and even states separately
+balance in the alternating sum of $Y$. For each class its weights
+are congruent to one odd residue modulo four, so its two counts
+agree modulo four. Four against zero is impossible by positivity
+and one against one by distinctness. Thus $0,4$ or $8$ corners are
+odd, and the alternating sum of $a$ vanishes over the integers.
+
+Two parallel face counts sum to a multiple of four. Comparing three
+parallel faces in pairs makes every such face even. If one axis has
+just two levels, every face containing it is already even. Thus the
+parity change along that axis is constant modulo two. The remaining
+two opposite faces are either identical in parity, hence even by
+the total count, or complementary. In the latter case their integer
+alternating sums are equal and opposite, hence zero. Thus $\chi$
+is a product of one-variable signs by changing coordinates successively.
+At most two vary, or three toggles would violate the alternating sum of $a$.
+
+On the eight vertices indexed by $\mathbb F_2^3$ this gives
+$a_u=(1-\epsilon(-1)^{S\cdot u})/2$ with $\epsilon=\pm1$ and
+$S\ne h=(1,1,1)$. Allowing all $S$ gives the binary affine code
+$\mathrm{RM}(1,3)$ of size 16. The weights $0,4,8$ make it self-orthogonal
+by counting overlaps, hence self-dual. The lattice of $x/\sqrt2$
+with $x$ integral and $x\bmod2$ in the code is $E_8$. Indeed, for
+$W_{ju}=(-1)^{j\cdot u}$ the orthogonal map $W/\sqrt8$ takes this
+lattice to $D_8^+=D_8\cup(\tfrac12\mathbf1+D_8)$, with
+$D_d=\{z\in\Z^d:\sum z_i\in2\Z\}$. The entries of $Wx$ agree modulo
+four since affine half-space indicators belong to the code, and
+$\sum_j(Wx/4)_j=2x_0$. This gives inclusion and both covolumes are one.
+
+\begin{lemma}\label{lem:walshrule}
+Ignore constant steps when comparing successive sets of varying axes.
+A singleton cannot neighbor the complementary pair. At a change
+$AB\to AC$ the sign partitions on $A$ agree up to exchanging signs.
+\end{lemma}
+\begin{proof}
+The alternating sum makes $(Wx/4)_h=0$, cutting out the integral
+$D_7$ section. Set $v=WY/8=Wx/4+qe_0$. Then
+\[
+       2v'_j=2v_j-\epsilon v_{j\oplus S}+q[e_0]_j,
+       \qquad v\equiv e_S\pmod2
+\]
+by character multiplication and integrality at the next time.
+Since $v_h=v'_h=0$, the coordinate $h\oplus S$ vanishes at both
+times, giving the $D_6$ section for $S\ne0$. This zero persists
+through constant steps, excluding mask $h\oplus S$ next. We use
+integrality also after that next step. Choose levels toggling the
+relevant signs to exclude a singleton and its complementary pair.
+If the two partitions on $A$ differed, two levels of $A$ would
+toggle just one of them. Taking toggles also in $B,C$ would again
+give complementary masks.
+\end{proof}
+
+\begin{lemma}\label{lem:walshswitch}
+More generally suppose at every time that the eight states are
+distinct with affine parity, with $v_h=0$ for a fixed $h\ne0$.
+After a switch $S\to T$ of distinct nonzero masks, ignoring any
+intervening constant steps, set time zero at $T$. Put
+\[
+    U=\{0,S,T,S\oplus T\},\qquad C=h\oplus S\oplus T,\qquad
+    d=v_C(0).
+\]
+Then $d$ is a nonzero multiple of six. Counting \emph{all} steps
+from time zero, the first mask outside $\{0,S,T\}$ is at time
+$e=v_2(|d|)$, and is outside $U$.
+\end{lemma}
+\begin{proof}
+At the switch the three zeros $h,h\oplus S,h\oplus T$ cut out a
+$D_5$ section with 40 roots. They are distinct and nonzero. The
+unique odd coordinate $T$ implies $h\notin U$. Let $\nu$ be the
+unique nonzero vector perpendicular to $S,T$. Of the four indices
+in $h+U$ only $C$ can survive. Inverting $W$ yields
+\[
+          x_u(0)-x_{u\oplus\nu}(0)=d(-1)^{C\cdot u}.
+\]
+Thus $d\ne0$. In each pair the parities agree exactly when the
+mask is in $U$. In particular $d$ is even. At the preceding $S$
+there was a pair with both states odd, so its difference became
+divisible by three and stayed so across the constant steps.
+Thus $3\mid d$.
+
+While parities agree, each difference is multiplied by $1/2$ or
+$3/2$. All four become odd for the first time at $e$. Through this
+time $v_C$ is the average over the eight corners of these oriented
+differences times $(-1)^{C\cdot u}$, so it retains its original
+sign. A mask $S\oplus T$ would force $v_C=0$. This proves the claim.
+\end{proof}
+
+\paragraph{Two-axis blocks.}
+Attach empty steps to the preceding varying step. A block is a maximal
+run of one nonempty label. Every axis must occur or the count over $g$
+successive grids gives $h_i\mid s$ for the omitted axis. In particular
+there are distinct labels. For a singleton $A$, $\Delta_B\Delta_C Y$
+is zero at both ends of its step, since it is constant in $A$
+and multiplication by $2-\chi(A)$ must preserve that property.
+Here a difference subtracts values at any two fixed levels.
+During a step $AB$ write $\chi=\sigma(A)\tau(B)$. For different
+levels of $C$, $D=\Delta_C Y$ satisfies
+\begin{equation}\label{eq:cubespan}
+     D,D'\in\operatorname{span}\{\sigma,\tau\},\qquad
+     2D'=(2-\sigma\tau)D .
+\end{equation}
+Indeed both $D$ and $\sigma\tau D$ are sums of functions of $A$ and
+$B$. A change in $A$ between equal signs leaves $D$ unchanged or the
+corresponding change of $\sigma\tau D$ would depend on $B$.
+Likewise in $B$. The remaining constant term of $D$ is zero because
+multiplication would introduce a product term.
+
+\begin{lemma}\label{lem:centerblocks}
+For every pair block $AB$, its two neighbors share the same axis
+with it. Call that axis the center, say $A$. The odd count in the
+block is constant on the grid, the sign partition on $A$ is fixed
+and the block acts by
+\begin{equation}\label{eq:centerupdate}
+                 Y\longmapsto mY+d+\sigma(A)G(B)
+                  \qquad(m>0\text{ constant}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First suppose $h_C\ge3$. At a boundary with label $A$, $D$ is a
+multiple of $\sigma$ by \eqref{eq:cubespan}. The same holds with
+$AC$ for two $C$ levels having equal sign at its boundary step, by
+applying \eqref{eq:cubespan} to $\Delta_B Y$ in that neighbor.
+Use $\tau$ for $B,BC$. These are the only cases by
+Lemma~\ref{lem:walshrule}. If either neighbor is a singleton we
+can use a common pair of $C$ levels at both boundaries. So too if
+the space of all $C$ differences has dimension one, since at each end
+one pure sign then gives the whole space. This dimension is unchanged
+by pointwise multiplication by the same positive factor.
+The chosen $D$ keeps its sign pointwise, so the two neighbors use the
+same axis. Its absolute value is constant at each end, so their ratio
+$3^c/2^b$ for $c$ odd steps in length $b$ gives a constant $c$.
+
+In the remaining case both neighbors are pairs and the space has
+dimension two, so both partitions are fixed throughout. Indeed the
+span in \eqref{eq:cubespan} is full at each common step boundary
+and its intersection with functions of either axis recovers the sign
+line. Relabel so $h_A\ge3$. Choose two $A$ levels with equal sign.
+At an $AC$ boundary their $\Delta_A Y$ is constant by
+\eqref{eq:cubespan} on both sides and Lemma~\ref{lem:walshrule}.
+At a $BC$ boundary it is a multiple of the sign on $B$ since its
+$C$ difference vanishes. The levels have identical words, so sign
+preservation again forces the same shared axis at both ends. The
+ratio of magnitudes is constant. It tests both values of $\sigma\tau$
+as $B$ varies, and these determine the entire branch word. Thus
+the block multiplier is constant.
+
+With center $A$, the $D$ chosen pure on $A$ at entry stays of the
+same sign pointwise. In $u\sigma+v\tau$ this requires $|u|>|v|$,
+fixing the $A$ partition. Split at changes of the $B$ partition.
+At each split the intersection in \eqref{eq:cubespan} leaves only
+$\sigma$. At exit $D$ is also pure by the constant multiplier. Hence
+each piece has constant multiplier by the same ratio argument.
+Its word depends only on $\sigma\tau$, so its translation is a
+constant plus a multiple of that product. Composition gives
+\eqref{eq:centerupdate}.
+
+Now suppose $h_C=2$. Blocks $AC,BC$ already have the asserted
+properties. There must be a singleton $C$, or $2\mid s$ by counting
+on $g$ grids. A string of pairs after singleton $C$ can use only
+$AC,BC$ centered at $C$, by the neighbor condition already proved.
+Thus a direct change of singleton labels from $C$ must occur,
+or all counts varying in a large axis would be absent.
+
+Start at that change and proceed in time order. When the new
+singleton is $A$ (interchange the two large axes as needed), the
+preceding singleton is $B$ or $C$. Until a change of singleton,
+we show that all adjoining pairs stay centered at $A$ and
+$\Delta_B\Delta_C Y=0$ at block boundaries. This holds on entry
+and passes through singleton $A$ and through $AC$ centered at $A$
+by \eqref{eq:centerupdate}. It suffices to justify the next $AB$
+block and to show it can be followed only by $A,AC$.
+
+At entry $D=u\sigma(A)$ by \eqref{eq:cubespan}, so $\sigma$ is
+fixed as above. Split at changes of the $B$ partition. All pieces
+except possibly the last have \eqref{eq:centerupdate} as before.
+At the start of the last piece, differences in $B$ from a fixed
+base level form a vector independent of $C$, of the form
+\[
+                        f(A)U+\sigma(A)V
+\]
+with $U$ having distinct entries. Indeed after the latest $AC$
+of this center the vector is a sign times a fixed vector by
+\eqref{eq:cubespan} and $\Delta_B\Delta_C Y=0$. If there has been
+no $AC$ the vector at a switch from $C$ was constant in $A$.
+A switch from $B$ with no intervening $AC$ is impossible since
+$D$ then keeps a constant sign. From that starting boundary an
+initial singleton portion scales the vector by a function of $A$.
+All intervening $AB$ blocks have the same $\sigma$ by the sign of
+$D$, and satisfy \eqref{eq:centerupdate} by induction. Singleton
+gaps between them scale $D$ from a pure sign to a pure sign, so
+have constant multiplier. This proves the displayed form.
+
+The following label cannot be $B$ by the sign of $D$. For label $A$
+the last piece has constant multiplier by the pure signs at both
+ends. For a following $AC$ or $BC$, choose two $B$ levels with equal
+sign in the last piece. Their difference at exit is independent
+of $C$ by \eqref{eq:cubespan}. With $AC$ it is a multiple of
+$\sigma(A)$, and with $BC$ it is independent of $A$ too, using
+Lemma~\ref{lem:walshrule} and \eqref{eq:cubespan} in the neighbor.
+Their branch words agree and depend only on $\sigma(A)$.
+Hence their input difference depends only on $\sigma(A)$, forcing
+$f$ to do likewise since their entries in $U$ differ. Now take
+two $A$ levels with equal sign. Their input difference is constant
+in $B,C$ by the displayed form and the pure sign of $D$. Its sign
+stays constant. A following $BC$ would make their output difference
+a nonzero multiple of the varying sign on $B$, impossible. With
+$AC$ it is constant, by both span conditions and agreement on $A$.
+The ratio again tests both products $\sigma\tau$. This finishes
+the last piece, preserves the vanishing mixed difference and
+completes the induction.
+\end{proof}
+
+\paragraph{A rigidity fact.}
+A rational affine map $y=ax+b$, $a\ne0$, taking five distinct
+signed powers of three to signed powers of three has $b=0$. Each
+set may first be scaled by its own nonzero rational constant.
+Indeed if $b\ne0$ put $d=v_3(b)$. For $v_3(ax)>d$ the valuation
+and leading residue of $y$ fix $y$. For equality there are at
+most two $x$. For $v_3(ax)<d$ the valuation and leading residue
+of $y/x$ fix this ratio, hence $x$. There are at most four choices.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:tripleshifts}]
+Each axis must have a singleton block of nonconstant odd count, by
+Lemma~\ref{lem:centerblocks} and $h_i\nmid s$. Use a singleton as its
+own center. Group blocks with the same center into maximal intervals.
+Consecutive pairs have the same center, and an adjoining singleton must
+be that center. Thus each interval begins and ends with a singleton.
+
+Study an interval centered at $A$, entered from $B$. At entry only
+the $AB$ mixed difference can be nonzero. Throughout, at block
+boundaries, $\Delta_B\Delta_C Y=0$. Denote by $V_I(A)$ the vector of
+differences from a base level of $I=B,C$. It is independent of the
+third axis and has distinct entries. At entry $V_C$ is constant
+in $A$. At exit the vector on the axis other than $A$ and the next
+center is constant. A singleton portion multiplies both vectors
+by $\lambda(A)=2^{-b}3^{c(A)}$. At a pair $AI$ the transformations,
+for $J$ the other axis, are
+\[
+ V_I\mapsto m V_I+\sigma(A)G,\qquad
+ V_J\mapsto m V_J,\qquad V_J\text{ at input }=\sigma(A)U_J ,
+\]
+by \eqref{eq:centerupdate} and \eqref{eq:cubespan}.
+Combine consecutive uses of the same pair separated only by singleton
+$A$ steps. The intervening multiplier takes a sign times a fixed
+vector to another, hence is constant with the sign partition fixed.
+In the combined rule $G\ne0$. Otherwise at fixed $A$ the translation
+would be independent of $I$. Choose two $I$ levels toggling the
+first step. In the original coordinates $2^b\Delta_I x_{\rm out}
+=3^c\Delta_I x_{\rm in}$ is impossible for odd input difference.
+
+Suppose there are $t>0$ combined uses. The first must be $AC$,
+since $V_C$ starts constant and positive scaling cannot introduce
+a sign change. They alternate, and the last must change the vector
+that ends constant. Write $\sigma_1,\ldots,\sigma_t$ for their signs,
+$\sigma_0=\sigma_{t+1}=1$ and $\lambda_0,\ldots,\lambda_t$ for the
+singleton multipliers before, between and after, allowing empty
+portions. Set $f_i=\sigma_{i-1}\sigma_i/\lambda_{i-1}$ for
+$1\le i\le t+1$. At entry $V_B=f_1 U_B$ and at exit the vector on
+the next center is $U/f_{t+1}$ for fixed vectors with distinct
+entries. For the vector changed additively at use $i$, the preceding
+use scaled it from its prescribed sign form, or it was constant
+at entry. After the following singleton portion it must have the
+next prescribed sign form, or be constant at exit. Dividing the
+update by $\sigma_i$ gives
+\[
+                  f_{i+1}U'=(m_i/f_i)U+G_i .
+\]
+Here the preceding constant scale is absorbed in $U$. A nonzero
+coordinate of $G_i$ is away from the base level, so the corresponding
+entries of $U,U'$ are nonzero. Thus $f_{i+1}=a_i/f_i+b_i$ with
+$a_ib_i\ne0$. These functions have identical level partitions.
+Both are nonconstant since $f_1$ is. Subtracting at two different
+values shows $U,U'$ are proportional. Hence the line of each
+outside difference vector passes through the interval unchanged.
+Moreover $f_1$ cannot be injective on five or more levels by the
+rigidity fact.
+
+If there are no pairs in the interval, the multiplier $\lambda(A)$
+is constant when the next center is again $B$, using $V_C$ at both
+ends. When it is $C$, $V_B$ at entry is $U_B/\lambda$ and $V_C$
+at exit is $\lambda U_C$, directly giving the same partition and
+line conclusions for nonconstant $\lambda$.
+
+Skip intervals consisting only of singleton steps with constant
+multiplier. These scale every mixed difference by a common factor.
+Each remaining interval has exactly one nonzero mixed interaction
+at each end. Its matrix of differences from base levels has rank
+one. The factor on the center has the same level partition at the
+two ends and the other factor is injective. Between intervals the
+nonzero matrices agree up to scale. At a change of center, the
+old center's factor must therefore be injective. Propagating back
+through consecutive intervals of that center proves injectivity
+everywhere, since each center occurs. On any axis of at least five
+levels this excludes center intervals with pairs.
+
+Choose an odd axis $A$ with at least five levels. Immediately after
+one of its remaining intervals the $A$ factor of the mixed matrix
+lies on the line of $\lambda(A)-\lambda(A_0)$ with base level $A_0$.
+Follow this line until the next remaining interval centered at $A$.
+When the mixed pair contains $A$ use its $A$ factor. When it omits
+$A$ use the vector of $A$ differences, then constant in the other
+axes. These two descriptions pass through every other center's
+interval by the proportionality just proved. Skipped intervals
+scale the mixed matrix, and when the pair omits $A$ a skipped
+singleton $A$ is impossible since it would require that matrix to
+vanish. So the line persists. The next entering factor is the base
+difference of $1/\tilde\lambda$ for the new multiplier. Hence
+$1/\tilde\lambda=a\lambda+b$ with $a\ne0$. By injectivity and
+rigidity $b=0$, so the two odd counts sum to a constant on $A$.
+
+Take $2g$ steps from an interval boundary. Translation by $g$ preserves
+all labels and tests of constancy, giving an even number of the
+remaining intervals of center $A$. Pair them successively. Every
+other block counts independently of $A$, so $h_A\mid2s$ by counting
+two turns. Since $h_A$ is odd this is the desired contradiction.
+\end{proof}
+
+\paragraph{The layer below the full power of two.}
+\begin{lemma}\label{lem:alternatingquarter}
+If $n=4T$ and $s$ is odd, the alternating sum
+$L_t=x_t-x_{t+T}+x_{t+2T}-x_{t+3T}$ has least period $2T$.
+For each odd prime $p\mid n$ some active order containing the full
+$p$-part of $n$ has two-part exactly $2^{v_2(n)-1}$.
+\end{lemma}
+\begin{proof}
+Write $c_t=\sum_{j=0}^3 a_{t+jT}$. Since $\sum_{t<T}c_t=s$, some
+$c_t$ is odd, and $L_t\equiv c_t\bmod2$. If $i<j<i+2T$ have the
+same values of $L$ and the same next values of $L$, move negative
+terms across each equality. The two lists of four states are disjoint,
+even when $j=i+T$ gives repetitions within each list. The cube balance
+argument therefore gives $4\mid c_i+c_j$. A period $0<d<T$ gives this
+for all three pairs among $t,t+d,t+2d$, forcing $c_t$ even. Since
+$L_{t+T}=-L_t$, the half-period $2T$ works and $T$ does not. Any
+period strictly between $T$ and $2T$ would give a period below $T$
+by subtraction. Finally the multiplier $1-u+u^2-u^3$ for $u=\zeta^T$
+keeps exactly $u=-1$. If all these surviving orders lacked the full
+$p$-part, $n/p<2T$ would be a period.
+\end{proof}
+
+\paragraph{A numerical consequence.}
+For $P_i=p_i^{v_{p_i}(B)}$ keep the weights $u_i=\varphi(P_i)\ge4$.
+Write $e_j$ for their elementary symmetric sums. Each active order
+covering $l$ of the selected powers contains at least the product
+of those $l$ totients in its frequency count. Its sum of triple
+products is at most that product by $\binom l3/4^{l-3}\le1$
+for $l\ge3$, and similarly for pairs. Hence
+$r-1\ge\max\{\max_i u_i,e_2,e_3\}$, with empty maximum zero.
+
+For the cases needed below put $z=2^{v_2(B)}$ and let $U$ sum all
+selected odd-prime weights. We can charge further frequencies:
+\[
+ r\ge e_3+
+ \begin{cases}
+ 1+e_2 & z=4,\\
+ z+(z/4)U & z\ge8 .
+ \end{cases}
+\]
+For an active order write $P,V$ for the product and sum of the
+selected odd-prime weights it covers. For $z=4$ every selected odd
+pair occurs with $4$ by Theorem~\ref{thm:tripleshifts}. Such orders
+have totient at least $2P$, paying for all their odd triples and
+all their odd pairs separately. Add the constant.
+
+For $z\ge8$ and odd $s$, $X(1)$ is odd so all pure orders dividing
+$z$ occur by $\Phi_{2^j}(1)=2$ for $j\ge1$. Lemma~\ref{lem:alternatingquarter}
+covers all the selected odd powers at orders of two-part $z/2$.
+With at least one selected odd power such an order has totient
+at least $(z/4)P$. Only all-odd triples were charged there.
+For one or two odd powers $V\le P$ and no triples were charged.
+For three or more $V\le P/2$ and at most $P$ was charged.
+In both cases $(z/4)V$ remains available.
+For even $s$ the full two-part of $n$ is at least $2z$ and occurs
+with each selected odd power by the two-shift result. Each such
+order has totient at least $zP$, with at most $(z/2)P$ charged to
+triples. For two or more selected odd powers $P/2\ge1+V/4$.
+Otherwise no triples were charged and $P\ge1+V/4$. Charge $z$
+once at some full two-part order and $(z/4)V$ at each of them.
+
+If $\min_t x_t/q\ge2^{71}$, multiplying the step ratios gives
+$0<\log_3 2-s/n<1/(5\cdot2^{71})$. Under $r-1\le5\,000\,000$
+the integer sieve in \path{research/Cycle-rank-certificate.md}
+tests the full denominator range from the three bounds. A direct
+traversal of $357\,653\,000$ denominators and a faster traversal
+both leave four, of which three give reduced fractions, with
+$z=4,32,32$ in increasing order of denominator. The least
+resulting rank floor is
+\[
+                           r\ge4\,816\,416 .
+\]
+This bound holds also when $r-1>5\,000\,000$. With only the
+two-shift result, imposing the single and pair bounds at cap
+$53\,831$ leaves no candidate and gives $r\ge53\,833$ without
+the three-axis argument. The size hypothesis
+for nontrivial integer cycles uses~\cite{barina}. A recurrence on all
+bits induces one on $x_t$ over $\Q$, and a lag-two difference costs
+at most two extra orders. Thus, subject to that verification, rational
+dependence in the difference test of Theorem~\ref{thm:carrywindow}
+at $k<4\,816\,414$ is equivalent to $x_k\in\{1,2\}$. The reverse
+direction holds because column $k$ then vanishes.
+
+The full grid proof and the use of the sieve are paper arguments.
+The Lean modules \texttt{MixedShifts}, \texttt{CubeParity},
+\texttt{WalshStep}, \texttt{SignedPowers} and \texttt{QuarterSpectrum}
+verify the two-shift obstruction, local cube identities, the Walsh
+update and exclusion, the signed-power rigidity lemma and the
+alternating quarter-period lemma for a supplied expansion.
+The modules \texttt{E8Section}, \texttt{ParityGrid} and
+\texttt{WalshSwitch} verify the lattice correspondence, the
+extraction of the masks on a grid with one two-level axis and
+the timing in Lemma~\ref{lem:walshswitch}.
+See \path{research/Three-shifts.md}
+for a detailed account. The period-$180$ rational control with
+$s=90$ has no active order $180$, illustrating why reduction matters.
+
+\subsection{The exact modular cost of a sum of delays}
+\label{sec:sumdelays}
+A different use of three sites avoids copying a delay label.
+For an integer matrix $A$ with $R$ columns and any $M>1$, put
+\[
+ \rho_{p,h}(A)=\#\{i:v_p(s_i)<h\},\qquad
+ \rho_M(A)=\max_{p^h\parallel M}\rho_{p,h}(A),
+\]
+using the nonzero Smith factors $s_i$ of $A$. Work on the unit
+triangle with $w=3/2$ and aggregate cost as above.
+
+\begin{lemma}\label{lem:sumtriangle}
+Let an integral tensor $Z$ satisfy
+\[
+         Z_{:,j,l}\equiv A_{:,j+l}\pmod M
+               \qquad(0\le j,l<R,\ j+l<R).
+\]
+Then $\mathcal C(Z)\ge w\log_2\max(1,\rho_M(A))$, with no conditions
+on the remaining entries.
+\end{lemma}
+\begin{proof}
+A product of wires of sizes $a,b,c$ has a slice decomposition of size
+at most $\min(ab,bc,ca)\le(abc)^{2/3}$ by slicing at the smallest
+site. Thus it suffices to prove that any slice representation has
+at least $r=\rho_{p,h}(A)$ terms for $p^h\parallel M$. Suppose it
+has $d<r$ slices separating the $l$ site and $e$ others. Contract
+at $l$ with a nonzero $u$ supported on $0,\ldots,d$ annihilating
+the $d$ separate vectors. The result has rank at most $e$.
+Over a number field of definition rescale $u$ at a place above $p$
+to integral entries with one unit.
+
+Keep the first $R-d$ columns. The resulting matrix is congruent
+modulo $p^h$ to $AB_u$, where $B_u$ multiplies polynomials of
+degree below $R-d$ by $\sum_{l=0}^d u_l X^l$. Reduction modulo
+the maximal ideal preserves injectivity of $B_u$.
+Write $PAQ$ in Smith form with unimodular $P,Q$. The first $r$
+rows of $Q^{-1}B_u$ have rank at least $r-d$ after reduction.
+Select that many independent columns. A dependence on the corresponding
+columns of the actual contracted matrix can be normalized at the
+place to have integral coefficients with one unit. After multiplying
+by $P$ it would give a combination divisible by $p^h/s_i$ in each
+of the first $r$ rows of $Q^{-1}B_u$. The combination would vanish
+in the residue field, impossible. Thus $d+e\ge r$.
+\end{proof}
+
+\paragraph{An application at a switch.}
+In Lemma~\ref{lem:walshswitch}, take the difference $z_t$ between
+any paired corners. Require an integral model $Z$ of side $R=e+1$
+to satisfy only
+\[
+                 Z_{ijk}\equiv z_{i+j+k}\pmod M
+                               \qquad (i+j+k\le e).
+\]
+For every even $M$ the minimum cost is $w\log_2 R$. For every
+odd $M>1$ dividing $d$ it is zero. Indeed $2^t z_t$ is a multiple
+of $d$ through the exit. At two the prescribed values are zero
+except on the final sum, where they are one.
+
+To see the lower bound, contract at $k$ as above using a normalized
+vector on $0,\ldots,a$ killing the $a<R$ separate vectors at that
+site. Let $l$ be its last nonzero index after reduction at two.
+In the reduced matrix the square on $0,\ldots,e-l$ has zeros
+below the sum $e-l$ and nonzero entries on that sum. Its rank
+is $R-l\ge R-a$. Thus at least $R$ slices are necessary.
+Extending $z$ by period $R$ and using Fourier inversion gives
+$R$ simple terms. The Lean modules \texttt{DelaySums} and
+\texttt{SwitchTensor} prove the field lower bound and the
+divisibility by three. The valuation argument and the upper
+bound are on paper.
+
+For the first period-$120$ family below, at offsets $60i+40j+24k$
+in the example of \path{research/Walsh-switches.md}, the switch
+$101\to110$ with $h=111$ has $d=40\,595\,184=2^4\cdot2\,537\,199$.
+The masks from the switch through the exit are $110,110,101,101,100$.
+The five differences vanish modulo nine but force five slices
+modulo two. This saving at three concerns the restricted tensor.
+
+\begin{theorem}\label{thm:sumcycle}
+For any periodic integer vector sequence $x$ of period $n$,
+put $A_{(i,u),j}=x_{i+j,u}$, $T_{(i,u),j,l}=x_{i+j+l,u}$ with
+all time indices cyclic. Then
+\[
+          \min_{Z\equiv T\bmod M}\mathcal C(Z)
+                     = w\log_2\max(1,\rho_M(A)).
+\]
+This includes primes dividing $n$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:sumtriangle} gives the lower bound. At $p^h\parallel M$
+the column image $V$ over $\Z/p^h$ has $V/pV$ of dimension
+$\rho_{p,h}(A)$. The first that many columns span this quotient,
+since each column is a fixed shift of the preceding one. They span
+$V$ by successively removing multiples of $p$. Express the next
+column to obtain a monic recurrence valid at every origin.
+
+Pad each recurrence by a power of $X$ to degree $r=\rho_M(A)$.
+For $r=0$ take zero. Otherwise combine coefficients by Chinese
+remaindering, then lift to a monic integer polynomial with distinct
+nonzero roots by adjusting its constant term by a multiple of $M$.
+Only finitely many critical values are forbidden. The integer
+continuation $z_t$ of the first $r$ vectors by this recurrence is
+a sum of $r$ vector exponentials. Thus $z_{i+j+l,u}$ using ordinary
+integer sums is a sum of $r$ simple tensors and agrees with $T$
+modulo $M$, even across the two possible wraps. Its cost is at
+most $w\log_2 r$.
+\end{proof}
+
+\paragraph{Finite observations.}
+Take the scalar bit and carry record $d_t$ with lag-two differences
+and use $A_{(i,u),j}=d_{i+j+2,u}-d_{i+j,u}$ at the same origins as
+Theorem~\ref{thm:carrywindow}. For $R=k+1$, $H=\max_{p^h\parallel M}h$
+and $N\ge\max(B(k+2),B(2)+Hk)$, the minimum in
+Lemma~\ref{lem:sumtriangle} is again exactly
+$w\log_2\max(1,\rho_M(A))$.
+
+Indeed at depth $h$ put $r=\rho_{p,h}(A)$. For $r=R$ any monic
+recurrence of that degree fits the prescribed columns. Otherwise
+the first $r+1$ columns have a relation $P$ with a unit coefficient,
+since over $\Z/p^h$ any submodule of $V$ needs at most $r$ generators
+by counting its elements killed by $p$. If $j=\deg(P\bmod p)$,
+factor $P=UQ$ with $Q$ monic of degree $j$ and $U$ constant
+nonzero modulo $p$, of degree at most $k-j$. Start modulo $p$.
+At each further power divide the normalized product error by the
+monic factor modulo $p$, correcting $U$ by the quotient and $Q$
+by the remainder divided by the constant unit.
+A geometric sum gives $U^{-1}$ of degree at most $(h-1)(k-j)$.
+This leaves the ordinary recurrence $(X^2-1)Q$ fitted through time
+$N-h(k-j)\ge B(j+2)$ by convexity in $j$.
+The binary gate proof works over this ring. Use the $j+2$ fundamental
+solutions with unit initial vectors and their symmetric products,
+then Cayley--Hamilton and the unit $1-2C$. Thus the monic relation
+persists. The preceding lift applied to the columns gives the upper
+bound. The field lower bound and its implication for cycle entry are
+formalized in \texttt{DelaySums}. The depth argument and the cost
+optimization are on paper in \path{research/Sums-of-delays.md}.
+
+\paragraph{Approximation on ordinary sums.}
+For $n=2m-1$, use the same $A$ with $R=n$, $N\ge B(n+1)$.
+Take $T_{:,j,l}=A_{:,j+l}$ for $0\le j,l<m$ without wrap.
+Suppose $T=Z+G+E$ with $Z$ dyadic of denominator dividing $2^b$,
+$G$ divisible by $2^q$ and $b+\log_2 m=o(q)$. For a nonrepeating
+orbit we claim
+\[
+  \|E\|_F\le \sqrt{mn}/8
+   \quad\Longrightarrow\quad
+  \mathcal C(Z)\ge (3/2-o(1))\log_2 m .
+\]
+In particular the admissible absolute error is linear in $m$.
+
+Restrict to a nonsingular $n$-row minor of $A$, possible by
+Theorem~\ref{thm:carrywindow}. Write $U=T-E$ after restriction,
+$\bar U_{:s}$ for the average at each sum $s$, $l_s=\min(s+1,n-s)$
+for its multiplicity, $W=\operatorname{diag}\sqrt{l_s/m}$ and
+$F=\bar U W$. Then $\|AW-F\|_F\le\sqrt n/8$, and
+$|\det AW|>2^{-n}$ by integrality and $\prod l_s=(m!)^2/m$.
+Keep the $r$ singular values of $F$ at least $1/8$.
+If $r<n/2$, the root mean square of the lengths under $AW$
+of the discarded right singular vectors is below
+$(1+\sqrt2)/8<1/3$. Hadamard gives $2^{-n}<n^r3^{-(n-r)}$.
+Thus in either case $r\gg n/\log n$.
+
+Let $J$ be the truncated pseudoinverse divided by $\sqrt m$ and
+$P$ the retained right projector. Then
+$J\bar U_{:s}=P_{:s}/\sqrt{l_s}$ and $\|JU\|_F^2\le r+n$.
+Indeed the part constant on sums contributes $r$ and on the
+orthogonal residual use $\|J\|\le8/\sqrt m$. The averages only
+choose a first-site map. Apply the unitary Fourier transform of
+length $n$ at all three sites to $JU$, with negative exponent at
+the first and positive at the others, padding the delays by zeros.
+By orthogonality its inner product with $D_n$ is
+\[
+ n^{-1/2}\sum_{j,l}(JU)_{j+l,j,l}
+     =\sum_s\sqrt{l_s/n}\,P_{ss}\gg n/(\log n)^{3/2},
+\]
+since fewer than $r/2$ positions have $l_s<r/4$ and $P_{ss}\le1$.
+Of the four signed real product terms giving the real part, take
+one with at least a quarter of this inner product. Rescale it to
+inner product $n$. Its squared norm is $O(n\log^3 n)$ and the local
+maps including $J$ have norms at most $O((\log n)^{3/2})$.
+
+Apply independent signs $\sigma_i,\tau_i$ on the first two sites
+and $\sigma_i\tau_i$ on the third, followed by a common uniform
+permutation. The expectation is $D_n$. By the second moment,
+an average of $2^u\asymp(\log n)^6$ such choices achieves error
+$o(\sqrt n)$. Round the three local maps before these isometries
+to $O(\log n)$ binary places. This adds $o(\sqrt n)$ by telescoping
+on $U=Z+G$, since $\|U\|_F=O(n^{3/2})$. Applying the same maps
+separately to $Z,G$ costs $O(\log n)$ bits of denominator and
+divisibility, and the direct sum increases the spectral bound by
+at most $wu$. The two-error theorem of~\cite{arithtensor} on $D_n$
+now proves the claim. See \path{research/Approximate-sums.md} for
+finite constants. The low-cost models needed to infer a return
+remain to be constructed.
+
+\paragraph{A rational family where the saving is attained.}
+For distinct odd primes $p<r$ let $b,c$ be nonconstant bit lists
+of lengths $p,r$. For $0\le u<2pr$ concatenate the four bits
+\[
+ (\alpha_u,1-\alpha_u,\beta_u,1-\beta_u),\qquad
+ \alpha_u=(u\bmod2)\oplus b_{u\bmod p},\qquad
+ \beta_u=(u\bmod2)\oplus c_{u\bmod r}.
+\]
+Shifts by $n/2,n/p,n/r$ all change the word, so its least period
+is $n=8pr$. On pair boundaries the positive rational orbit obeys
+$4y_{t+2}=3y_t+2-a_t$, hence lies strictly between 1 and 2.
+In particular its reduced denominator $q$ exceeds one.
+Modulo $q$ the numerator orbit is homogeneous. With integer lifts
+$B_0,C_0$ of $3/4,1/2$ modulo $q$, set $A_0=B_0^2$. In four
+successive slots use the integer model
+\[
+ x_0 A_0^u(1,\ 1-C_0(-1)^{\alpha_u},\ B_0,\
+                        B_0(1-C_0(-1)^{\beta_u})).
+\]
+The constant part in the parentheses gives a sequence annihilated
+by $S^2-B_0$ and the two corrections by $S^{4p}+A_0^p$ and
+$S^{4r}+A_0^r$ for forward shift $S$. The latter share $S^4+A_0$.
+Their product with the first, divided by this common factor once,
+therefore gives an order $4(p+r)-2$ upper bound.
+
+At $p=3,r=5$ there are six such cycles up to rotation, all of
+denominator $q=213771625=5^3\cdot193\cdot8861$. At every one of
+these primes the Smith count is 30 through the depth of $q$ and
+88 one power deeper. Thus the minimum cost goes from
+$\tfrac32\log_2 30$ modulo $q$ to $\tfrac32\log_2 88$ modulo $q^2$.
+See \path{experiments/check_delay_sums.py} for both constructions.
+The general rational rank $8pr-4(p-1)(r-1)$ and the proposed
+classification of the first missing primitive order are discussed
+in \path{research/Primitive-frequency.md}. The latter needs the
+additional grid argument in \path{research/Three-axis-divisibility.md}.
+The saving modulo $q$ does not transfer to an integer cycle with
+$q=1$.
+
+A second family keeps $\alpha_u=b_{u\bmod p}$ without the alternating
+bit, allowing either order of $p,r$. The first correction is now
+annihilated by $S^{4p}-A_0^p$, already divisible by $S^2-B_0$.
+Thus order $4(p+r)$ suffices modulo $q$. At period 120 there are
+twelve such cycles of the same rational rank 88, with optimal
+orders 32 modulo $q$ and 88 modulo $q^2$. For example, with common
+string $10100$ and split string $100$ the orders at $5,25,125,625$
+are $32,32,82,88$. See \path{experiments/opposite_points.py}
+and \path{research/Split-pairs.md}.
+
+Here the opposite sums in Lemma~\ref{lem:oppositesum} are additive
+on the two odd axes. On a cube with half-turn as first axis the
+missing coordinate is $h=(0,1,1)$. The same Walsh update excludes
+$h\oplus S$ after $S$. For the strings $100,10000$ with common
+axis of size three the masks start $010,010,101,101$ at offsets
+$60i+40j+24k$. The transition from $010$ to $101$ would be
+forbidden for the earlier $h=(1,1,1)$.
+
+\paragraph{The first nonlinear precision.}
+There is a test at two which also applies to $q=1$. For forward
+shift $S$ and entrywise products, the two branches give
+\[
+       3(2S-1)x=qa+4a(Sx)\equiv q(a+4a(Sa))\pmod 8.
+\]
+The operator on the left is invertible by a geometric sum modulo
+each power of two. Thus the cyclic shift module has the same
+order of monic recurrence as the parity sequence modulo two and
+four, and as $a+4a(Sa)$ modulo eight. The following are the orders
+at powers of two for the eighteen cycles above, six per row.
+\[
+\begin{array}{l|rrrrrrr}
+\text{modulus} & 2&4&8&16&32&64&128\\ \hline
+\text{both pairs split} &29&29&61&87&87&87&88\\
+\text{common on three levels} &31&31&63&71&71&87&88\\
+\text{common on five levels} &31&31&63&79&79&87&88
+\end{array}
+\]
+The program \path{experiments/check_dyadic_cycles.py} computes these
+orders by elimination. See \path{research/Dyadic-cycles.md} for a
+derivation at general $8pr$. When each bit list spans the full zero-sum space over
+$\mathbb F_2$ after removing its constant component and taking shifts,
+the orders at eight are $4pr+1$ and $4pr+3$, respectively.
+The proof splits the odd characters and keeps all eight positions
+together at two. The hypotheses on the lists matter, as shown by
+a seven-position example in that note.
+
+\subsection{An upper bound on the rank at block boundaries}
+\label{sec:blockpacking}
+
+Here is an upper bound on a sampled tensor. It uses integral
+spacing and retains the order in which blocks occur.
+
+\begin{lemma}\label{lem:sumclock}
+Suppose integral streams on $m+1$ phases satisfy
+\[
+ B v_i(t+1)=A v_i(t)+g w_i(t)+d_t,\qquad
+ B\ge2,\qquad \gcd(B,g)=1.
+\]
+At each time the digits $w_i(t)$ lie in an interval of length $S$.
+The initial values lie in an interval of length $L$. Suppose the
+columns $(1,w_i(0),w_i(1),\ldots)$ are independent over $\Q$.
+For $K\ge0$ integral with $KS<B$, any collection of distinct
+integer coefficient lists of the same total and $\ell^1$ norm at
+most $K$ has size at most $KL+1$. In particular
+$\binom{K+m}{m}\le KL+1$.
+\end{lemma}
+\begin{proof}
+Take the difference $c$ of two lists. The sum of its coefficients
+vanishes. Thus $|\sum c_iw_i(t)|\le KS$ by subtracting the midpoint
+of the digit interval. Equality of the two sums of values at time
+$t$ forces $B\mid\sum c_iw_i(t)$, so this last sum is zero.
+The equality propagates to $t+1$. Thus equality at time zero
+would contradict independence. The distinct integer sums at
+time zero have diameter at most $KL$. Count the nonnegative
+lists of total $K$ for the binomial assertion.
+\end{proof}
+
+\paragraph{The block clock.}
+Cut a positive integer cycle of least period $kr$ into $r\ge3$
+blocks of length $k$ with the same odd count $s$. Write
+$B=2^k>A=3^s$, $y_i=x_{ki}$ and $By_{i+1}=Ay_i+c_i$.
+Set $G=\gcd_i(c_i-c_0)$, $w_i=(c_i-\min c)/G$ and $S=\max w$.
+The carries are nonconstant since the boundaries are distinct.
+Let $\nu$ count the active nonconstant frequencies of $w$.
+The rational rank of $(y_{i+j})$ is $\nu+1$ by the recurrence
+and positivity. Hence the exact wire cost of $y_{i+j+l}$ is
+$\tfrac32\log_2(\nu+1)$.
+
+Put $R=(B^r-A^r)/(B-A)$, $g=\gcd(G,R)$, $\Gamma=G/g$.
+Then $U_i=(y_i-y_0)/\Gamma$ is integral. Indeed subtract two
+rotated expansions of $(B^r-A^r)y_i$ and divide the carry
+differences by $G$. The new coefficients sum to zero and their
+weights $B^j A^{r-1-j}$ all agree modulo $B-A$. Thus
+$G\mid R(y_i-y_0)$. Apply Lemma~\ref{lem:sumclock} to the shifts
+of $U$ using $\nu+1$ independent phases and $K=\lfloor(B-1)/S\rfloor$.
+This gives an upper bound on the sampled rank, with
+$L=\max U-\min U$. Writing $\rho=\log_3 2$,
+\[
+   L \le (1-(A/B)^{r-1})\frac{\max c}{B-A}
+     < B^{1-\rho}\min(r-1,B).
+\]
+Indeed each block gives at least $A/B$ times its input, the
+minimum follows the maximum within $r-1$ steps, and
+$\max c\le B((3/2)^s-1)<B^{2-\rho}$.
+
+Counting signed lists sharpens this argument. It gives
+$S>3B^\rho/20$, and for $r\ge7$ also
+$S>B^{(2+\rho)/3}/11$. The finite calculation and a rescaling
+for arbitrary cuts are in \path{research/Block-sums.md}.
+The Lean modules \texttt{BlockSums} and \texttt{BlockClock}
+check Lemma~\ref{lem:sumclock}, the rescaled equation and the
+distinctness of the rescaled boundaries. These estimates do
+not impose the same cost bound on all $kr$ time positions.
+
+\paragraph{The cost of squaring the denominator.}
+For the two period-$8pr$ families above, uniformly over nonconstant
+lists as $pr$ grows, one has
+\[
+ q\gg(pr)^{15},\qquad
+ \rho_q\asymp p+r,\qquad \rho_{q^2}\asymp pr.
+\]
+Here the orders refer to the full numerator shift matrix.
+Thus doubling the precision at the primes of $q$ raises the
+minimum cost by $\tfrac32\log_2(pr/(p+r))+O(1)$.
+
+For the denominator bound each list produces a separate coordinate
+$16\eta F^+-9F=f$, with $\eta=\pm1$ and $f$ its sign list.
+The denominator $D$ of the differences of $F$ gives integer values
+$D(F_i-F_0)/2$ of diameter at most $D/7$. Lemma~\ref{lem:sumclock}
+applies at radix 16 to the binary digits with $K=15$, since all
+shifts of a nonconstant binary list of prime length are independent.
+The two resulting denominators are coprime divisors of $q$.
+
+For the cost bounds one extracts two small integer matrices.
+Modulo $q$ scaling the rows and columns by units and differencing
+the lists separately gives entries bounded by one and rational
+rank $4(p+r-2)$. A mixed difference followed by both coordinate
+operators gives $4q$ times a matrix of height at most 25 and rank
+$4(p-1)(r-1)$. This second matrix is available modulo $q$ from
+the trace modulo $q^2$. In either matrix of rank $d$ the loss
+$d-\rho_q$ forces every maximal minor to be divisible by
+$q^{d-\rho_q}$. Hadamard's bound gives a loss of at most
+$(1/30+o(1))d$. The details and finite bounds are in
+\path{research/Squared-denominators.md}. Neither modulus is useful
+when $q=1$.
+
+\subsection{Three colorings in a common root lattice}
+\label{sec:ternaryglue}
+Use $A_2$ weight coordinates $P=\Z^2$ with squared length
+$2(a^2-ab+b^2)/3$ and charge $c(a,b)=a+b\bmod3$.
+Inside $P^4$ impose the ternary tetracode on the four charges,
+\[
+         (u,v,-u-v,u-v),\qquad u,v\in\mathbb F_3 .
+\]
+The index is nine, so the Gram determinant is $9^2/3^4=1$.
+Every nonzero codeword has weight three, hence the lattice is even
+since $a^2-ab+b^2\equiv c(a,b)^2\bmod3$. This is the ternary model
+of $E_8$. Setting the last slot to zero gives the equal-charge
+lattice $\Lambda$ in $P^3$ of determinant $9^2/3^3=3$, a copy of $E_6$.
+Explicit bases with both Cartan matrices and the isometry to the
+binary model are given in \path{experiments/check_e8_carries.py}.
+
+Let $U_0=(1,0)$, $U_1=(0,1)$, $U_2=(-1,-1)$. Three synchronized
+colorings have active corrections $r_{ijk}=(U_i,U_j,U_k)$ among 27
+roots of $\Lambda$. The other steps have zero correction. At integral
+closure the three starting states have equal charge since each carry
+has charge $H$ and $3\nmid D$. The branch update preserves equality.
+
+For the matrix $R$ of distinct observed roots let $g$ collect the
+total weights at each root and let $R^+$ append a row of ones.
+\begin{theorem}\label{thm:colorbalance}
+Let $M>1$ divide $|D|$. If $Rg=0\bmod M$ and $H=\sum g_i\ne0\bmod M$,
+then $\operatorname{rank}_{\Q}R^+=1+\operatorname{rank}_{\Q}R$.
+Equivalently the observed triples admit rational signed weights
+summing to one with each color marginal equal to $1/3$ in each slot.
+\end{theorem}
+\begin{proof}
+Otherwise a linear functional $f$ gives one on each root. Select
+$d$ independent columns spanning the others. Let $L$ be their integer
+span, $\Gamma$ its saturation in $\Lambda$ and $\delta=[\Gamma:L]$.
+Hadamard gives $\delta^2\det\Gamma=\det L\le2^d$ for Gram determinants.
+Thus $\delta\le4$ for $d\le4$. For $d=5$ use the even determinant
+of an odd-dimensional even lattice, by reducing the Gram matrix
+modulo two. For $d=6$ use $\det\Gamma=3$. We have $Rg/M\in\Gamma$
+by equality of charges and $3\nmid M$. Therefore $\delta H/M$
+is integral by applying $f$. But $\gcd(M,6)=1$, so $M\mid H$.
+For the equivalence, the rank increase gives $Rt=0$ with
+$\sum t_i=1$, exactly the three uniform marginal conditions.
+\end{proof}
+
+At all primes $p\ge5$ both ranks and all ranks on subcollections
+are unchanged. Indeed any independent set extends to a full basis
+from the 27 columns. Nonzero full determinants have absolute values
+in $\{9,18,27\}$ for $R$ and in $27\{1,2,3,4\}$ for $R^+$, by the
+finite computation in \path{research/E8-carries.md}.
+Consequently, as matrices placed a unit apart, their local and
+geometric values in~\cite{simadelic} are the corresponding log
+ranks. A unit minor after localization gives the restriction to
+the identity at that prime. For $11101010$ with active strings
+$01102,12210,20021$ the two ranks are two and three. The triple
+passes modulo 13 while $H=283$ fails. The parity word has weight
+five and cannot itself be a word of the binary affine code above.
+
+\subsection{What division by the closing denominator costs}
+\label{sec:transport}
+Let $D=2^n-3^s>1$ for a binary word with $0<s<n$,
+$A e_i=3^{a_i}e_{i+1}$ cyclically, $B=2I-A$ and
+$K=\sum_{i=0}^{n-1}2^{n-1-i}A^i$. Then $BK=KB=DI$. For
+corrections $b_{i+1}$ applied at time $i$, the rotated numerators
+are $Kb$, so the states are $Kb/D$. The Smith factors of $B$
+are $1,\ldots,1,D$, using minors of size $n-1$ that are powers
+of two and three up to sign. Hence $K$ has factors $1,D,\ldots,D$.
+
+All entries of $K$ are units modulo $D$. Choose $j$ with $b_j=0$
+and an integral row $u^\top\equiv K_{j,:}/K_{jj}\bmod D$, $u_j=1$.
+Then $Z=K_{:j}u^\top\equiv K\bmod D$. Recording columns at two
+label sites as in Corollary~\ref{cor:carrycost}, $W(Z)$ costs
+$\log_2 n$ by a single wire, optimal by flattening. However
+$L=(K-Z)/D$ satisfies $BL=I-e_ju^\top$. Its nonpivot columns
+have an integral left inverse and its pivot column vanishes.
+Thus $W(L)$ costs exactly $\tfrac32\log_2(n-1)$ even modulo any
+integer greater than one. At closure the row can be changed by
+multiples of $D$ off the pivot to make $u^\top b=0$ integrally,
+since one unit is primitive and two distinct units form a basis.
+Then $Lb$ is the actual orbit. The cheap residue model already
+exists without closure. A useful saving must survive the division
+or exploit contraction by the specific input. See
+\path{research/Closing-transport.md} for the general trade-off.
+
 \section{A sharp exponent for complete traces}
 \label{sec:complete_trace}
 \begin{theorem}\label{thm:sharp_trace}
@@ -4930,6 +6079,7 @@ A possible further direction is to bound zero-sum subset counts or the geometry 
 \bibitem{trace} konan108, \href{https://rstation.ai/problems/collatz/papers/300/v3}{Run-conditioned floors for the two-branch Collatz map}, rStation 300 v3, Section 5, preprint.
 \bibitem{tao} T.~Tao, Almost all orbits of the Collatz map attain almost bounded values, \emph{Forum Math. Pi} 10 (2022), e12. \href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}.
 \bibitem{lagdigits} J.~C.~Lagarias, Ternary expansions of powers of 2, \emph{J. London Math. Soc.} 79 (2009), 562--588, Lemma 2.2.
-\bibitem{arithtensor} OpenAI, Arithmetic tensor geometry, December 11, 2026 edition, preprint, \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{manuscript}, theorem on planar spectral functionals and the two-error bound.
+\bibitem{arithtensor} OpenAI, Arithmetic tensor geometry, December 11, 2026 edition, preprint, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Theorem~1.1 on planar spectral functionals and the two-error bound}.
+\bibitem{simadelic} OpenAI, Simultaneous adelic comparison and arithmetic tensor geometry, December 14, 2026, preprint, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}{Theorem~1.3 and Definitions~1.1--1.2}.
 \end{thebibliography}
 \end{document}

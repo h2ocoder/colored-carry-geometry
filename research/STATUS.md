@@ -1,5 +1,37 @@
 # Research status and backlog
 
+## 21 December 2026 · Carry windows, arithmetic tensor geometry and E8
+
+[Manuscript §24](../paper/colored_carry_geometry.tex#L4497) · [Local Lean audit](FORMALIZATION.md) · [Proof obligations](Backlog.md#arithmetic-tensor-geometry-next-proof-obligations)
+
+**Open trajectories.** [Overlapping bit and carry records](Carry-window-tensors.md) force a return from a rank defect at a quadratic cutoff over any field. The same criterion works for signed Eisenstein coordinates. Compare the [state-only test](Adelic-windows.md) and the [expanding line](Expanding-line-rank.md). The [wire costs](Recorded-windows.md) separate the known cycle, any other cycle and nonrepetition. The approximate results for [copied delays](Recorded-windows.md#4-small-real-errors-together-with-divisibility) and [ordinary sums](Approximate-sums.md) use the December 11 planar comparison. Exact modular estimates also have elementary proofs. A saving on unbounded widths for each fixed seed is still missing. The [closing matrix](Closing-transport.md) explains why a cheap residue model before inserting the actual corrections is insufficient.
+
+**Cycles.** [Independent shifts](Adelic-cycles.md) measure more than least period. The [parity cube](E8-parity-cubes.md) gives a transition exclusion. The [three-prime proof](Three-shifts.md) strengthens the [four-direction result](Four-shifts.md) and gives the [conditional numerical lower bound](Cycle-rank-certificate.md) of 4,816,416 rationally independent shifts when the minimum divided by the fixed denominator is at least $2^{71}$. The application to every nontrivial positive integer cycle uses an external computation. The full grid argument and numerical enumeration are outside Lean. The simpler two-shift proof and search alone give 53,833. [Alternating quarters](Quarter-spectrum.md) contribute to the stronger bound. [Three synchronized colorings](E8-carries.md) give a different E8 section and a simultaneous lifting result at closing primes, with a counterexample for four colorings.
+
+**A local test at two primes.** A [change of masks](Walsh-switches.md) on the parity cube forces three zeros in Walsh coordinates, cutting out $D_5$. A fourth coordinate $d$ gives the exact wait $e=v_2(|d|)$ to the first mask outside the two directions and the constant mask. In a tensor of paired differences for sums $i+j+k\le e$, every completion takes $e+1$ slices modulo two. All prescribed entries vanish modulo three. The [Lean proof](../lean/ColoredCarry/SwitchTensor.lean) applies to both types of profiles. The program verifies all 6,592 switches in 17,280 steps on the examples below.
+
+**An example joining both problems.** The [stronger grid argument](Three-axis-divisibility.md) proposes a [classification at period 120](Primitive-frequency.md). [Summing three delays](Sums-of-delays.md) gives an exact cost formula for integral models modulo any integer greater than one. On each of six rational cycles it takes 30 simple terms at the reduced denominator and 88 at its square, both optimal even allowing more general wire products in the cost model. [Adding opposite points](Opposite-points.md) reveals [twelve more examples](Split-pairs.md) with respective orders 32 and 88. The test for divisibility by the grid size is in Lean. Its strengthening for odd axes remains a paper proof. For both constructions the [orders at powers of two](Dyadic-cycles.md) rise sharply at modulus eight, then reach 88 at modulus 128. The [interactive explorer](../experiments/e8_explorer.html) traces the two E8 sections and the change of modulus. Open the file locally in a modern browser.
+
+**An upper bound for boundary samples.** The [short-sum count](Block-sums.md) constrains the rank at equal block boundaries. It improves the [carry span](Block-clock.md) bound on a possible integer cycle. The [rescaling](../lean/ColoredCarry/BlockClock.lean) allows unequal cuts when their number divides both counts. For the two explicit families at period $8pr$, [packing 15 terms](Squared-denominators.md) forces $q\gg(pr)^{15}$. Squaring the modulus increases the cost by $\tfrac32\log_2(pr/(p+r))+O(1)$, uniformly in the two lists.
+
+**Reproduction.** Run `python3 experiments/verify_carry_tensors.py --cross-check` from the repository root with Python 3.9+ to verify the files in one pass. The rank certificate also requires a compiler supporting C++17 and unsigned 128-bit integers. The eleven outputs below and the original marked-word census reproduced byte for byte locally. The optional direct search and the faster one found identical lists of four denominators, three after reduction.
+
+```bash
+python3 experiments/check_adelic_windows.py | diff -u experiments/adelic_window_results.json -
+python3 experiments/check_carry_window.py | diff -u experiments/carry_window_results.json -
+python3 experiments/check_closing_transport.py | diff -u experiments/closing_transport_results.json -
+python3 experiments/check_e8_carries.py | diff -u experiments/e8_carry_results.json -
+python3 experiments/primitive_frequency.py | diff -u experiments/primitive_frequency_results.json -
+python3 experiments/opposite_points.py | diff -u experiments/opposite_point_results.json -
+python3 experiments/check_delay_sums.py | diff -u experiments/delay_sum_results.json -
+python3 experiments/check_walsh_switches.py | diff -u experiments/walsh_switch_results.json -
+python3 experiments/check_dyadic_cycles.py | diff -u experiments/dyadic_cycle_results.json -
+python3 experiments/check_block_sums.py | diff -u experiments/block_sum_results.json -
+python3 experiments/cycle_rank_certificate.py --cross-check | diff -u experiments/cycle_rank_results.json -
+```
+
+The optional numerical check `python3 experiments/check_approximate_sums.py` uses NumPy. The proof of boundedness and the exclusion of other positive cycles remain separate open tasks.
+
 ### 20 December UTC / 20 December local — rational itinerary repair verified; arbitrary rational-pair growth transport candidate
 
 Actual [repair job 156404748246](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50686837394/job/156404748246) raw logs confirm checkout of exact SHA `4e8db245fa5ef8a0692635843fba95abe50c3002`, **2468 main build jobs** and six auxiliary audit jobs; **2444 declarations audited** (+11 generated-inclusive, not theorem count) at 22:13:40 UTC. Full audit succeeded with allowlist [propext, Classical.choice, Quot.sound]. All six declarations padicCoordinateOrbit, padicCoordinateOrbit_numerator, padicCoordinateOrbit_numerator_unitBall, padicCoordinateCode, padicCoordinateCode_numerator, padicNumerator_negative_liminf_eventuallyPeriodic are **V at that exact SHA**, superseding the failed/C entry below (exact statements and dependencies unchanged). Initial head 78ca10c1cedd55f728c84f8bd6db60491dfe816b differs only in the two audit documents, confirmed by comparison. Independent nanoda replay disabled/skipped; lake check-lint failed and lint skipped.

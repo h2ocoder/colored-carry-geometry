@@ -1,5 +1,33 @@
 # Formalization and proof-audit sprint
 
+## 21 December 2026 · Carry and shift lemmas
+
+Local build on the tensor research branch based on `d299461`, using the pinned Lean `v4.35.0-rc3`. The build completed 2,497 jobs and the project audit checked **3,605 declarations** against `[propext, Classical.choice, Quot.sound]`. The twenty-two modules below account for 1,144 declarations including generated definitions. These numbers describe a local build. They are separate from the historical CI checkpoints below.
+
+```bash
+cd lean
+lake build
+lake env lean Audit.lean
+```
+
+| Modules | Main checked results |
+| --- | --- |
+| [BlockSums](../lean/ColoredCarry/BlockSums.lean), [BlockClock](../lean/ColoredCarry/BlockClock.lean) | `propagate`, `packing` and `binomial` prove the [short-sum count](Block-sums.md). `normalize` equalizes a block multiplier under the offset identities and `Cycle.separate` proves distinctness of the rescaled boundaries. |
+| [Hankel](../lean/ColoredCarry/Hankel.lean), [HankelRank](../lean/ColoredCarry/HankelRank.lean) | Branch propagation, integrality and a [state-window return](Adelic-windows.md) with a determinant hypothesis. |
+| [Quadratic](../lean/ColoredCarry/Quadratic.lean), [BinaryAdder](../lean/ColoredCarry/BinaryAdder.lean), [CarryWindow](../lean/ColoredCarry/CarryWindow.lean), [ReturnTime](../lean/ColoredCarry/ReturnTime.lean) | [Bit and carry test](Carry-window-tensors.md) over a field. `rank_defect_cycle` and `difference_defect_cycle` give a period through the specified delay. `kernel_stable` and `difference_kernel_stable` propagate individual relations. |
+| [LatticeWindow](../lean/ColoredCarry/LatticeWindow.lean) | Signed coordinates, `rank_defect_cycle` and `expanding_full_rank`. |
+| [RecordedSlices](../lean/ColoredCarry/RecordedSlices.lean) | `rank_le_slices`, `slices_of_rank` and `small_slices_cycle` connect a three-site decomposition directly to a return. |
+| [DelaySums](../lean/ColoredCarry/DelaySums.lean) | `rank_le_slices` and `small_slices_cycle` extend the lower bound to arbitrary completions of a [triangle of time sums](Sums-of-delays.md) over a field. `simplex_le_slices` gives the analogous lower bound from a constant nonzero last sum and zeros below it. |
+| [MixedShifts](../lean/ColoredCarry/MixedShifts.lean) | `primitive_mixed_witness` and `common_frequency` for [two shifts](Adelic-cycles.md). |
+| [QuarterSpectrum](../lean/ColoredCarry/QuarterSpectrum.lean) | [Alternating quarters](Quarter-spectrum.md). `least` proves the half-period is minimal when the odd-step count is odd, and `frequency` applies to a supplied expansion by roots of unity. |
+| [CubeParity](../lean/ColoredCarry/CubeParity.lean), [WalshStep](../lean/ColoredCarry/WalshStep.lean), [SignedPowers](../lean/ColoredCarry/SignedPowers.lean) | Local counts, the [eight-state update](E8-parity-cubes.md), `odd_coordinate`, `second_zero`, `across_constants` and `scaled_rigid`. |
+| [E8Section](../lean/ColoredCarry/E8Section.lean) | `equivalence` and `norm_eq` identify the parity and doubled Walsh presentations of the lattice. `zero_section` verifies the integer section. |
+| [ParityGrid](../lean/ColoredCarry/ParityGrid.lean), [WalshSwitch](../lean/ColoredCarry/WalshSwitch.lean) | `Table.trajectory` extracts the profiles on a two-by-many-by-many positive grid with vanishing mixed differences at every time. `after_switch` gives the [exact wait](Walsh-switches.md) for any nonzero missing index with profiles. |
+| [SwitchTensor](../lean/ColoredCarry/SwitchTensor.lean) | `tensor_at_switch` gives the [full slice lower bound](Walsh-switches.md#3-an-exact-cost-at-two-different-primes) modulo two on every completion and divisibility by three on the observed simplex. |
+| [OppositePoints](../lean/ColoredCarry/OppositePoints.lean), [OppositeFrequency](../lean/ColoredCarry/OppositeFrequency.lean) | [Adding opposite points](Opposite-points.md#verified-scope). `sync`, `split_counts`, `count_divisible` and `sum_frequency` prove the $bc$ test on cycles of length $2bcg$ with coprime $b,c\ge3$. |
+
+The stronger $2bc$ test for odd $b,c$, the [two-family classification](Split-pairs.md), the transitions between blocks in the [three-prime theorem](Three-shifts.md), the [rank calculation](Cycle-rank-certificate.md), the external tensor comparisons and their applications, the [Smith valuations at two](Dyadic-cycles.md), the [squared denominator estimate](Squared-denominators.md), the numerical carry span constants, the root counts, and the [ternary lattice and three-coloring statements](E8-carries.md) still require paper or computational review. See [status](STATUS.md) for the exact checks.
+
 ### 20 December UTC / 20 December local — rational itinerary repair verified; arbitrary rational-pair growth transport candidate
 
 Actual [repair job 156404748246](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50686837394/job/156404748246) raw logs confirm checkout of exact SHA `4e8db245fa5ef8a0692635843fba95abe50c3002`, **2468 main build jobs** and six auxiliary audit jobs; **2444 declarations audited** (+11 generated-inclusive, not theorem count) at 22:13:40 UTC. Full audit succeeded with allowlist [propext, Classical.choice, Quot.sound]. All six declarations padicCoordinateOrbit, padicCoordinateOrbit_numerator, padicCoordinateOrbit_numerator_unitBall, padicCoordinateCode, padicCoordinateCode_numerator, padicNumerator_negative_liminf_eventuallyPeriodic are **V at that exact SHA**, superseding the failed/C entry below (exact statements and dependencies unchanged). Initial head 78ca10c1cedd55f728c84f8bd6db60491dfe816b differs only in the two audit documents, confirmed by comparison. Independent nanoda replay disabled/skipped; lake check-lint failed and lint skipped.

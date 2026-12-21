@@ -8,6 +8,8 @@ Three tests are useful together.
 * A resultant bound forces a large denominator when all the carries occupy a short arithmetic progression. For $r\ge 3$, it gives a uniform lower bound on the number of steps of that progression in every integral example.
 * A height estimate shows that a primitive integral cycle in this class has distinct length-$k$ parity factors at **all** starting positions. In particular, an integral cycle with only two layouts would require $r=2$. That case has an exact denominator formula.
 
+**Update, 21 December 2026.** The [signed sum argument](Block-sums.md) strengthens the uniform span bound (6) to $S>3B^\rho/20$ independently of $\delta$, with $S>B^{(2+\rho)/3}/11$ for $r\ge7$. It also bounds the rank of the tensor on boundary values. A [rescaling](Block-sums.md#equalizing-unequal-blocks) extends these statements to unequal pieces with a discrepancy factor. The original argument below remains independent.
+
 ## Setup
 
 Use the shortened map. Write the rational orbit in lowest terms with common denominator $Q>0$. With parity $a=x\bmod 2$, the numerator rule is

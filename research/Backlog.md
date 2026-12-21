@@ -253,6 +253,21 @@ settled for global letter permutations. No literature priority claimed.
 
 ## Arithmetic tensor geometry: next proof obligations
 
+### 21 December 2026 · Testing one orbit at a time
+
+The [binary carry test](Carry-window-tensors.md) and [tensor cost estimates](Recorded-windows.md) answer part of item 2 below. The [state-only version](Adelic-windows.md) illustrates the losses that can occur without recording the actual gates. See [§24 of the manuscript](../paper/colored_carry_geometry.tex#L4497) and [the local Lean audit](FORMALIZATION.md).
+
+1. Seek a fixed-seed construction of models below $\tfrac32\log_2 R$ on unbounded widths, with the approximation and denominator hypotheses in the carry test. Check any proposal against [the expanding line](Expanding-line-rank.md). Small slice rank of the exact tensor already implies a cycle. A sequence of short programs is insufficient.
+2. Exploit the specific corrections **after** contraction. The [transport quotient](Closing-transport.md) shows why small wire cost before division does not survive taking the quotient. The [E6 rank test](E8-carries.md) rules out some triples of colorings but permits signed certificates. A scalar-closing word may itself have monochromatic colorings.
+3. Review the [three-prime proof](Three-shifts.md), especially the two-level inactive axis and propagation of the line of differences. Formalize the block argument starting from the [grid trajectory](../lean/ColoredCarry/ParityGrid.lean). Seek a complementary **upper** bound on independent shifts which uses integral closure. The [cycle rank certificate](Cycle-rank-certificate.md) is only a lower bound.
+4. For [sums of delays](Sums-of-delays.md), the [period-120 family](Primitive-frequency.md) saves cost because its additive correction disappears modulo its reduced denominator. That denominator is one in the integer problem. Can a comparable recurrence be obtained for the **actual** integral record with controlled real error and high divisibility? Test the first precision beyond any proposed saving. All six examples jump back to rational rank at this depth. The [other twelve](Split-pairs.md) have intermediate values.
+5. The [approximation theorem for ordinary sums](Approximate-sums.md) permits total real error $\sqrt{m(2m-1)}/8$ on two $m$-way delays. Try constructing an approximate recurrence for overlapping carry records at that precision. A saving confined to rare sums still has to pay for the others.
+6. In the [opposite-sum test](Opposite-points.md#verified-scope), divisibility by $bc$ is formalized even if one axis is even. Review the argument for $2bc$ when both are odd. Does the even-axis case also force any extra divisibility?
+7. The [switch test](Walsh-switches.md#3-an-exact-cost-at-two-different-primes) does not use a factor of the denominator. Can one assemble many of its time intervals into a single upper bound at three with small real error? The lower bound at two restricts such a construction. Account for all entries outside the observed simplices and the cost of specifying different pairs. Compare with the [full dyadic orders](Dyadic-cycles.md) at period $8pr$.
+8. The [block samples](Block-sums.md) have an upper rank bound when the normalized carry span is small. Seek cuts with small discrepancy and a large common spacing. An upper bound for decimated samples by itself need not restrict the rank at every time. The [squared denominator argument](Squared-denominators.md) gives a way to test how much a construction depends on the precision.
+
+### Earlier questions about the observation tensor
+
 [Observation tensor](Arithmetic-tensor-observations.md), [joint phase law](Shell-residue-law.md), [weighted cycles](Weighted-shell-excursions.md). Explore the December 2026 arithmetic tensor geometry and adelic comparison theorems with explicit hypothesis checking.
 
 1. Find a wire-network upper bound independently forced by fixed-seed dynamics or periodic closure. The input is the three-view observation tensor with injective forward/backward words and jointly bounded prime trace fibers. A direct encoding of an entire orbit through one shared index does not give a contradiction.
