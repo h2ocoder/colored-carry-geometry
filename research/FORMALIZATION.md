@@ -1,5 +1,16 @@
 # Formalization and proof-audit sprint
 
+### 21 December UTC / 20 December local — second even-ball coercion repair
+
+Actual [job 156485855076](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50712471498/job/156485855076) checked out `33fa0560c0a09b7e51d344aac3e4e93a75c764c3` and failed at Rational.lean:596:4 at 02:12:53 UTC. The previous simp addition did not eliminate the cast mismatch (RHS ↑2 * ↑v versus 2 * ↑v). Both even-ball declarations printed sorryAx due to failed elaboration; full audit skipped. No mathematical counterexample was found. They remain C/failed build, not V.
+
+[Second repair bc61c02](https://github.com/h2ocoder/colored-carry-geometry/commit/bc61c02047b16215cd1d9c10c6834192ccc4327b) uses a calc step with an explicit natural cast and a separate norm_num equality to the field numeral. Pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e source confirms PadicInt.coe_mul and PadicInt.coe_natCast. Only proof implementation changed (+4/-1); exact statements, hypotheses, dependencies, manuscript source and counterexamples remain as recorded below. No local elaboration. [Candidate job 156506751283](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50719031974/job/156506751283) in progress; raw-log lookup returned 404 BlobNotFound at 03:09:01 UTC. Recheck exact commit before further Lean edits.
+
+Re-read actual successful [job 156443420532](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50699042810/job/156443420532): exact SHA c26abd6b524ccd56c0fb775ecc9e417434f90123, 2468 main build jobs, 6 auxiliary jobs, 2461 declarations (generated-inclusive), full audit success at 00:12:57 UTC, allowlist propext, Classical.choice, Quot.sound. Last verified count unchanged. Main merge SHA d299461f123a706047f280af254ebf027f98750b push-run query still returned no runs; no changes to main.
+
+Reviewed STATUS, Backlog, FORMALIZATION, root imports, Rational and related Entropy, Symbolic, CompanionBound, Parity, ParityCoding modules, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 with eq:pair, thm:fiberdim, thm:subcritical and thm:product. Full semantic review, odd-branch and general orbit closure, infinite coding/cylinder geometry and Hausdorff dimension, independent replay and lint still outstanding. Discovery paused, manuscript preserved.
+
+
 ### 21 December UTC / 20 December local — even-ball coercion repair (CI pending)
 
 Actual [failed job 156464663341](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50705724665/job/156464663341) confirms exact checkout `bc0e536e3139f39e243c41d8b465df6055629005`. Lake build failed at Rational.lean:596:4 (01:12:38 UTC): after simplification `he` has RHS a natural cast of 2 times the embedded witness, rather than the field numeral 2 times the witness. Both `padic_even_div_two_unitBall` and dependent `padic_even_three_div_two_unitBall` printed `sorryAx` owing to failed elaboration; the full namespace axiom audit was skipped. Neither is verified; this is a proof implementation failure, not a counterexample to their statements.
