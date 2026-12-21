@@ -1,5 +1,48 @@
 # Research status and backlog
 
+### 20 December UTC / 20 December local — arbitrary rational growth transport verified; complementary scalar product transport candidate
+
+Actual [job 156423983508](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50692885996/job/156423983508) raw logs confirm exact checkout `bc01695d411e1756668299705f67dacd6ab14557`, **2468 main build jobs** and six auxiliary audit jobs; **2446 declarations audited** (+2 generated-inclusive, not theorem count) at 23:12:07 UTC. Full axiom audit succeeded, all within [propext, Classical.choice, Quot.sound]. Both exists_padic_common_odd_denominator and padicRational_negative_liminf_eventuallyPeriodic are **V at that exact SHA**, superseding C below. Initial head de68ee2a41fc8f4ed7900f911137c993fbea6d5c differed only in the two audit documents (compare confirmed). Independent nanoda replay disabled/skipped; lake check-lint failed and lint skipped.
+
+New [candidate c26abd6](https://github.com/h2ocoder/colored-carry-geometry/commit/c26abd6b524ccd56c0fb775ecc9e417434f90123), +79/-0 in lean/ColoredCarry/Rational.lean only (compare confirmed), imports existing ParityCoding, adds six declarations **C, not V** (no local elaboration):
+```lean
+noncomputable def padicScalarStep (x : ℚ_[2]) : ℚ_[2] :=
+  if ‖x‖ < 1 then x/2 else (3*x+1)/2
+
+/-- Fixed odd-denominator scalar transport. -/
+theorem padicScalarStep_numerator {q : ℤ} (hq : q % 2 = 1) (a : ℤ) :
+    padicScalarStep ((a : ℚ_[2]) / (q : ℚ_[2])) =
+      (scalarStep q a : ℚ_[2]) / (q : ℚ_[2])
+noncomputable def padicScalarOrbit (x : ℚ_[2]) : ℕ → ℚ_[2]
+  | 0 => x
+  | n+1 => padicScalarStep (padicScalarOrbit x n)
+
+theorem padicScalarOrbit_numerator {q : ℤ} (hq : q % 2 = 1)
+    (a : ℤ) (n : ℕ) :
+    padicScalarOrbit ((a : ℚ_[2]) / (q : ℚ_[2])) n =
+      (scalarOrbit q a n : ℚ_[2]) / (q : ℚ_[2])
+theorem padicScalarOrbit_numerator_even_iff {q : ℤ} (hq : q % 2 = 1)
+    (a : ℤ) (n : ℕ) :
+    ‖padicScalarOrbit ((a : ℚ_[2]) / (q : ℚ_[2])) n‖ < 1 ↔
+      scalarOrbit q a n % 2 = 0
+/-- Transport of the discrete complementary-product theorem to the
+actual 2-adic scalar map on rational unit-ball points. -/
+theorem padicRational_complementary_both_periodic (x y : ℚ)
+    (hx : ‖(x : ℚ_[2])‖ ≤ 1) (hy : ‖(y : ℚ_[2])‖ ≤ 1)
+    (h : ∀ n : ℕ, (‖padicScalarOrbit (x : ℚ_[2]) n‖ < 1) ↔
+      ¬ (‖padicScalarOrbit (y : ℚ_[2]) n‖ < 1)) :
+    (∃ i j : ℕ, i < j ∧ padicScalarOrbit (x : ℚ_[2]) i =
+      padicScalarOrbit (x : ℚ_[2]) j) ∧
+    (∃ i j : ℕ, i < j ∧ padicScalarOrbit (y : ℚ_[2]) i =
+      padicScalarOrbit (y : ℚ_[2]) j)
+```
+Proof source: manuscript thm:product, complementary rational product descent. Dependency order: scalarStep and parity arithmetic, odd_denominator_padic_even_iff, padic_cleared_coordinate, induction on scalarOrbit, exists_padic_common_odd_denominator, complementary_both_periodic (discrete product descent and parity injectivity on fixed odd-denominator lattices). Rational unit-ball premises and infinite complementarity are retained. Odd denominators are essential to numerator transport (q=2,a=2 represents 1 but scalarStep 2 2 / 2 = 1/2 instead of T(1)=2); 1/2 is outside the unit ball. A finite complementary prefix alone does not suffice. The repeat criterion implies eventual periodicity by deterministic iteration; no claim that every rational or every integer point is periodic, nor that complements exist rationally. No new axioms/admissions, no weakened hypotheses.
+
+Exact candidate push-workflow queries returned no runs at two checks. No job URL or actual candidate logs available yet; recheck exact commit before further Lean changes. Do not mark candidate verified. Last successful audit count remains 2446.
+
+Focused review retrieved STATUS, Backlog, FORMALIZATION, root imports, Rational, Entropy, Symbolic, CompanionBound, Parity, ParityCoding, manuscript eq:pair, thm:fiberdim, thm:subcritical, thm:product. Full manuscript and imported-module semantic audit not complete. Remaining: candidate CI, general unit-ball closure, infinite coding and cylinder geometry, Hausdorff dimension/measure, independent replay, lint and comprehensive audit. Main and manuscript unchanged; discovery paused.
+
+
 ### 20 December UTC / 20 December local — rational itinerary repair verified; arbitrary rational-pair growth transport candidate
 
 Actual [repair job 156404748246](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50686837394/job/156404748246) raw logs confirm checkout of exact SHA `4e8db245fa5ef8a0692635843fba95abe50c3002`, **2468 main build jobs** and six auxiliary audit jobs; **2444 declarations audited** (+11 generated-inclusive, not theorem count) at 22:13:40 UTC. Full audit succeeded with allowlist [propext, Classical.choice, Quot.sound]. All six declarations padicCoordinateOrbit, padicCoordinateOrbit_numerator, padicCoordinateOrbit_numerator_unitBall, padicCoordinateCode, padicCoordinateCode_numerator, padicNumerator_negative_liminf_eventuallyPeriodic are **V at that exact SHA**, superseding the failed/C entry below (exact statements and dependencies unchanged). Initial head 78ca10c1cedd55f728c84f8bd6db60491dfe816b differs only in the two audit documents, confirmed by comparison. Independent nanoda replay disabled/skipped; lake check-lint failed and lint skipped.
