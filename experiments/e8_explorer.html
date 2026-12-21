@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Eight shifted states · Colored Carry Geometry</title>
+<style>
+* {box-sizing:border-box}
+:root {
+  --bg:#f6f5ef;--paper:#fffefa;--ink:#162e3a;--muted:#536670;--rule:#d1dcd8;
+  --teal:#00665e;--wash:#e2f2eb;--light:#68a79c;--inactive:#b4c3c2;--ghost:#e1e9e6;
+  --purple:#654d91;--lilac:#f0ebf8;--rust:#ae4310;--orange:#fce7d8;
+  --serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,'DejaVu Sans Mono',monospace;
+  --main:var(--teal);--tint:var(--wash);--white:#fffefa
+}
+@media(prefers-color-scheme:dark){
+ :root {--bg:#111b20;--paper:#18272d;--ink:#eef4f1;--muted:#b2c4c6;--rule:#34474f;
+ --teal:#75dfc6;--wash:#203e3b;--light:#62ab9f;--inactive:#566971;--ghost:#30434b;
+ --purple:#bea6ff;--lilac:#2d2842;--rust:#ffae7b;--orange:#442b23;--white:#12212a}
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1152px;margin:auto;padding:32px 32px 48px}
+header,footer,.bar,.inline,.intro,.row,nav,.lead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header,footer,.bar,.intro,.lead{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding-bottom:14px}
+.brand,.eyebrow,.part,.k{font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:10px;color:var(--teal)}
+.eyebrow,.part,.light,small,footer{color:var(--muted)}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.035em}
+h1{font-size:clamp(34px,4.8vw,57px)}
+h2{font-size:clamp(26px,3vw,35px)}
+.intro{margin:25px 0 22px;gap:18px;align-items:flex-end}
+.intro p{margin-top:10px;max-width:65ch;color:var(--muted)}
+nav{gap:4px;background:var(--paper);border:1px solid var(--rule);border-radius:9px;padding:4px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--main);cursor:pointer}
+button,select{border:1px solid var(--rule);border-radius:6px;background:var(--paper);padding:8px 12px;font-size:14px;line-height:1.3}
+select{padding-right:6px;max-width:100%;color:var(--ink)}
+button:hover,select:hover{border-color:var(--main)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+nav button{border:0;padding:9px 14px;font-weight:600}
+nav button[aria-pressed=true]{background:var(--main);color:var(--white)}
+[hidden]{display:none!important}
+body.colors{--main:var(--purple);--tint:var(--lilac)}
+.scene{display:grid;grid-template-columns:1fr 1.07fr;gap:0;background:var(--paper);border-radius:15px;border:1px solid var(--rule);overflow:hidden}
+#plane{width:100%;max-width:422px;display:block;margin:5px auto;aspect-ratio:1;overflow:visible}
+figure{display:flex;flex-direction:column;justify-content:space-between;gap:4px;background:color-mix(in srgb,var(--tint) 29%,var(--paper));border-right:1px solid var(--rule)}
+figure,.panel,.block{padding:24px 27px}
+figcaption{font-size:13px;text-align:center;color:var(--muted)}
+.legend{display:flex;justify-content:center;gap:10px 17px;flex-wrap:wrap;margin-bottom:5px}
+.legend span{display:flex;align-items:center;gap:7px;font-weight:650}
+.legend i{width:10px;height:10px;border-radius:100%;background:var(--tone)}
+.panel{min-width:0;display:flex;flex-direction:column;gap:15px}
+.panel h2{margin-top:6px}
+.panel p,.opening{font-size:14px;color:var(--muted)}
+.part,.k,strong{color:var(--main)}
+.num,code,output,.digit,td{font-variant-numeric:tabular-nums}
+code,.digit,.mono{font-family:var(--mono);font-size:.95em}
+output{font-weight:650}
+.slider{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+input[type=range]{width:100%;margin:0;height:36px;min-width:35px}
+.slider button{font-size:20px;line-height:1.05;padding:8px 13px}
+.cubeRow{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:9px}
+#cube{width:100%;max-width:246px;display:block;margin:auto}
+#maskInfo{font-size:14px}
+#maskBits{font-size:clamp(23px,2.6vw,32px);display:block;margin:1px 0 7px;letter-spacing:.04em}
+#cubeBits{font-size:16px;letter-spacing:.07em;color:var(--ink)}
+#maskInfo hr{margin:11px 0}
+hr{border:0;border-top:1px solid var(--rule);margin:2px 0}
+label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:560}
+.inline{gap:8px 14px}
+.inline label{flex:1 1 auto;justify-content:space-between}
+.inline select{flex:1 1 auto}
+.info{background:var(--tint);border-radius:8px;padding:12px 15px;line-height:1.45}
+.info p{color:var(--ink)}
+.info p+p{margin-top:6px}
+#truth{font-size:13px;color:var(--teal);display:flex;align-items:center;gap:5px}
+.block{margin-top:18px;border-radius:14px;background:var(--paper);border:1px solid var(--rule)}
+.block h2{margin:4px 0 10px}
+.block p{color:var(--muted);font-size:14px;max-width:86ch}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0 8px;text-align:left}
+th,td{border-bottom:1px solid var(--rule);padding:8px 10px}
+th{font-size:12px;font-weight:600;color:var(--muted)}
+td{font-family:var(--mono);font-size:13px}
+td:last-child{font:13px system-ui,sans-serif}
+tr.odd{background:var(--tint);color:var(--teal);font-weight:700}
+tr.zero td:nth-last-child(-n+3){color:var(--rust)}
+.right{text-align:right}
+.equation{font:20px/1.5 var(--serif);text-align:center;padding:12px 0}
+details summary{cursor:pointer;color:var(--main);font-weight:600}
+details p{margin-top:10px}
+.forecast{background:var(--wash);border-radius:8px;padding:15px 18px;margin:18px 0 12px}
+.forecast h3{font:600 18px/1.3 var(--mono);margin:3px 0 0;color:var(--ink)}
+.forecast .lead{margin-bottom:8px}
+.forecast p{color:var(--ink)}
+#comparison{margin-top:14px}
+#pairedData{font:13px/1.7 var(--mono);overflow-wrap:anywhere}
+#steps{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
+#steps button{line-height:1.5;font:600 14px var(--mono);padding:6px 10px}
+#steps button:last-child{color:var(--rust);background:var(--orange)}
+#steps small{display:block;font:11px system-ui,sans-serif}
+#steps [aria-current]{outline:2px solid var(--teal);outline-offset:1px}
+#steps :focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+details+details{margin-top:12px}
+.costs{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:17px}
+.metric{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
+.metric strong{font:36px/1.1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.band{height:12px;border-radius:3px;background:var(--ghost);margin:11px 0}
+.band>div{background:var(--main);border-radius:3px;height:100%}
+#costRead{background:var(--tint);padding:16px 20px;border-radius:8px}
+#slotTable td:nth-child(1),#slotTable th:nth-child(1){padding-left:1px}
+.cell{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;margin:1px;font:600 12px var(--mono);color:var(--white);background:var(--tone)}
+#cellSummary{font-size:18px;margin-bottom:3px}
+#slotTable{margin:0}
+#slotTable select{padding:7px 4px;font:14px var(--mono)}
+#slotTable td:last-child{font:13px var(--mono)}
+#slotTable td{padding:8px 5px}
+#colorDetail{color:var(--ink)}
+#rootEq{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font:17px var(--mono);margin:15px 0}
+footer{margin:17px 1px 0;font-size:13px;gap:12px}
+a{color:var(--main);text-underline-offset:3px}
+#failure{background:var(--orange);color:var(--rust);padding:18px}
+@media(max-width:940px){
+ main{padding:23px 20px}
+ .scene{grid-template-columns:1fr 1.12fr}
+ figure,.panel,.block{padding:20px 19px}
+ .cubeRow{grid-template-columns:1fr 1fr}
+ .intro{align-items:center}
+ .costs{gap:16px}
+ .panel{gap:11px}
+}
+@media(max-width:790px){
+ main{max-width:660px}
+ .scene,.costs{grid-template-columns:1fr}
+ .panel{grid-row:1;gap:13px}
+ figure{border:0;border-top:1px solid var(--rule)}
+ th,td{padding:7px 6px}
+ .bar{gap:7px}
+ #plane{max-width:355px}
+ .intro{margin:18px 0 15px}
+}
+@media(max-width:560px){
+ main{padding:17px 12px 35px}
+ header{gap:8px}
+ header .eyebrow{display:none}
+ .panel,figure,.block{padding:16px}
+ .lead{gap:10px}
+ .cubeRow{grid-template-columns:minmax(123px,1.1fr) minmax(105px,1fr)}
+ #cubeBits{letter-spacing:0}
+ .wide{display:none}
+ .numT td,.numT th{font-size:11px;padding:7px 3px}
+ .numT td:last-child{font-family:var(--mono)}
+ .equation{font-size:17px}
+ #slotTable td{padding:6px 1px}
+ #slotTable .cell{width:19px;height:19px}
+ #slotTable th,#slotTable td:last-child{font-size:11px}
+ .inline label{min-width:100px}
+ .inline select{padding-left:7px}
+ nav{width:100%}
+ nav button{font-size:13px;flex:1;padding-inline:5px}
+}
+@media(max-width:450px){.numT .narrow{display:none}}
+@media(max-width:380px){
+ .numT td,.numT th{font-size:10px;padding:7px 2px}
+ #modulus{font-size:13px}
+ #slotTable .cell{width:16px;height:16px;margin:0}
+ .panel,figure,.block{padding:13px}
+ #slotTable select{font-size:12px}
+ .cubeRow{gap:3px}
+ #maskInfo{font-size:13px}
+ .eyebrow,.part,.k{font-size:10px}
+ .metric strong{font-size:30px}
+}
+@media(pointer:coarse){button,select{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+<path d="M14 1 27 14 14 27 1 14zM5 5H23V23H5zM14 1V27M1 14H27" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Colored Carry Geometry</div>
+<span class="eyebrow">Research notes &nbsp; / &nbsp; Arithmetic tensor geometry</span>
+</header>
+<div class="intro">
+<div><h1>Two sections of E<sub style="font-size:62%">8</sub></h1>
+<p id="subtitle">Explore eight shifts of a rational Collatz cycle. One Walsh coordinate is odd. The mask of the eight parities tells you where to find it.</p></div>
+<nav aria-label="Lattice construction">
+<button id="binary" aria-pressed="true">Eight states</button>
+<button id="ternary" aria-pressed="false">Three colorings</button>
+</nav>
+</div>
+<p id="failure" role="alert" hidden></p>
+<div class="scene">
+<figure>
+<div class="bar"><span class="part">Coxeter plane</span><span class="eyebrow">240 roots &nbsp; / &nbsp; 8 rings</span></div>
+<svg id="plane" viewBox="-107 -107 214 214" role="img" aria-label="Projection of the E8 roots"></svg>
+<figcaption>
+<div id="legend" class="legend"></div>
+<span id="caption"></span>
+</figcaption>
+</figure>
+<section class="panel" id="statePanel" aria-label="Eight shifted states">
+<div class="lead"><div><span class="part">Scalar numerator orbit</span><h2>Period 120</h2></div>
+<label>Cycle <select id="cycle" aria-label="Cycle number"></select></label>
+</div>
+<div class="inline">
+<label>Opposite points <select id="family" aria-label="Operation on opposite points">
+<option value="0">Difference · 111</option><option value="1">Sum · 011 · common B</option><option value="2">Sum · 011 · common C</option>
+</select></label>
+</div>
+<p id="orbitNote"></p>
+<div>
+<div class="bar"><label for="time">Time <output id="timeOut">0</output></label><span id="truth"></span></div>
+<div class="slider"><button id="back" aria-label="Previous step">←</button>
+<input type="range" min="0" max="119" value="0" id="time" aria-label="Time in the 120-step orbit">
+<button id="next" aria-label="Next step">→</button></div>
+</div>
+<div class="cubeRow">
+<svg id="cube" viewBox="0 0 200 174" role="img" aria-label="Eight corner parities"></svg>
+<div id="maskInfo" aria-live="polite">
+<div class="k">Parity mask S</div><strong id="maskBits"></strong>
+<span class="light">Eight parities</span><div class="mono" id="cubeBits"></div>
+<hr><div>Forbidden next mask</div><b id="complement" class="mono" style="color:var(--rust)"></b>
+</div></div>
+<div class="inline">
+<label>Axis B <select id="levelB" aria-label="Second level on axis B"></select></label>
+<label>Axis C <select id="levelC" aria-label="Second level on axis C"></select></label>
+</div>
+<div class="info"><p id="explain"></p></div>
+</section>
+<section class="panel" id="colorPanel" aria-label="Three synchronized colorings" hidden>
+<div><span class="part">Eisenstein coordinates</span><h2>One word, three slots</h2></div>
+<p>Each row is a coloring of the five active steps in <code>11101010</code>. All six choices in a row pass the full denominator test.</p>
+<table id="slotTable"><thead><tr><th>Coloring</th><th>Active steps</th><th class="right">Carry / 13</th></tr></thead><tbody id="slots"></tbody></table>
+<div><div class="k">Joint colors in time order</div><div id="rootEq"></div></div>
+<div class="info"><div id="cellSummary"></div><p id="colorDetail"></p></div>
+<p>The scalar carry is 283. It leaves remainder 10 modulo 13, so the scalar orbit fails to close for this word.</p>
+</section>
+</div>
+<div id="stateNotes">
+<section class="block">
+<span class="part">01 &nbsp; / &nbsp; The Walsh step</span>
+<h2>Reading the eight coordinates</h2>
+<p>The same binary index labels an input corner on the left and a Walsh frequency on the right. Each frequency uses all eight inputs. The odd entry identifies the active mask. The forced zeros determine the highlighted root section above.</p>
+<table class="numT">
+<thead><tr><th>Index</th><th class="narrow right">Input x</th><th class="wide right">Parity</th><th class="right">Walsh v</th><th class="right">Next v</th><th>Rule</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<div class="forecast">
+<div class="lead"><div><span class="k">At the last change of mask</span><h3 id="change"></h3></div>
+<button id="jump" title="Go to the first mask outside the pair"></button></div>
+<p id="timing"></p>
+<div id="steps" role="group" aria-label="Visit a mask in the predicted interval"></div>
+<small>Choose a time to inspect its cube. The outline marks the current step. Orange marks the first mask outside the pair.</small>
+<p id="comparison"></p>
+</div>
+<details><summary>Compare the two primes on one pair</summary>
+<p>Subtract the numerator at the second corner from the numerator at 000 at every step from the switch through the exit. The paired differences are</p>
+<p id="pairedData"></p>
+<p>In the tensor at time i + j + k, keep only sums through the exit and let later entries vary freely. Modulo two, only the last observed sum is odd. The resulting triangular pattern forces the full slice count for the interval. Any power of three that divides the first difference divides them all, so the zero tensor works at that modulus. The cost below for all 120 phases is a separate test.</p>
+</details>
+<details><summary>How the time is predicted</summary>
+<p>Skip constant steps when identifying a switch from S to T. At the first T, the three coordinates h, h ⊕ S and h ⊕ T vanish, giving the 40 roots of D₅. The coordinate at h ⊕ S ⊕ T measures a common signed distance between four pairs of numerators. It cannot be zero, since the states are distinct.</p>
+<p>Count the factors of two in that distance. While the paired parities agree, a step halves each distance or multiplies it by 3/2. The count therefore gives the exact wait until the parities disagree. During that interval the only possible masks are S, T and the constant mask 000. The final orange mask is read from the orbit to check the predicted exit time.</p>
+</details>
+<details><summary>Why a mask is forbidden</summary>
+<p>Pair each numerator with the one 60 steps later. On axes B and C the alternating sum of the pair differences (index 111) or of the pair sums (011) vanishes, depending on the family. Every face has even parity, giving the extended Hamming code [8, 4, 4]. Construction A places the corner vector divided by √2 in E₈. A Walsh transform gives integer coordinates on this section.</p>
+<div class="equation">v = W(2x + q) / 8 &emsp; · &emsp; W<sub>ju</sub> = (−1)<sup>j·u</sup></div>
+<p>Here x contains the eight numerators and q is their common denominator. Write the input sign as σ times the character of S. With ⊕ for bitwise addition modulo two, one step gives</p>
+<div class="equation">2v′(j) = 2v(j) − σv(j ⊕ S) + q [j = 000].</div>
+<p>Reducing modulo two makes S the only odd entry. If index h is always zero, applying the equation there and at h ⊕ S forces h ⊕ S to stay zero. That index cannot be the next mask. For a constant parity pattern S = 000, the two zeros coincide. These conclusions require the grid identities and need not hold on eight consecutive integers.</p>
+</details>
+</section>
+<section class="block">
+<div class="lead">
+<div><span class="part">02 &nbsp; / &nbsp; Cyclic time sums</span><h2>What a little more precision costs</h2></div>
+<label>Modulus <select id="prime" aria-label="Prime or full denominator">
+</select></label>
+</div>
+<p>For the 120 × 120 × 120 tensor of numerators at time i + j + k, the least wire cost is 1.5 log₂ of the recurrence order. The calculation below eliminates unit pivots of the 120 × 120 shift matrix modulo prime powers, then takes the largest surviving order.</p>
+<div class="costs">
+<div><div class="metric"><label id="depthLabel" for="depth">Precision</label><output id="modulus"></output></div>
+<input type="range" min="1" max="2" id="depth" value="1" aria-label="Exponent of the modulus">
+<div class="metric"><small id="lo"></small><small id="hi"></small></div>
+<p id="costNote" style="margin-top:10px"></p></div>
+<div id="costRead" aria-live="polite">
+<div class="metric"><strong id="terms"></strong><b id="bits"></b></div>
+<div class="band"><div id="fill"></div></div>
+<div class="metric"><small>Minimum order</small><small>Rational order 88</small></div></div>
+</div>
+</section>
+</div>
+<section id="colorNotes" class="block" hidden>
+<span class="part">The ternary construction</span><h2>Which triples balance?</h2>
+<p>Each triple is a column of six coordinates, two per coloring. Appending a row of ones tests whether the scalar sum adds an independent condition. The highlighted weights sum to one and distribute one third to each color in each slot.</p>
+<table><thead><tr><th>Triple</th><th>Grouped carry</th><th>Weight</th><th class="wide">Root coordinates</th></tr></thead><tbody id="balances"></tbody></table>
+<details><summary>Why these roots belong to E₆</summary>
+<p>In each A₂ weight lattice the color vectors (1, 0), (0, 1) and (−1, −1) have squared length 2/3 and charge one, the sum of their coordinates modulo three. Four copies glued by the ternary tetracode give E₈. Setting the fourth copy to zero leaves the equal-charge E₆ section. Its 72 roots include all 27 triples. Edges in the projection connect roots with inner product one before projection.</p>
+<p>The rank increase here is necessary when all three tests pass and the scalar test fails. It cannot decide closure on its own. In general the balance weights may be negative.</p>
+</details>
+</section>
+<footer><span>Exact rational examples · Both parts of the Collatz conjecture remain open.</span>
+<span class="row" id="sources"><a href="../research/E8-parity-cubes.md">Parity proof</a><a href="../research/Walsh-switches.md">Timing proof</a><a href="../research/Primitive-frequency.md">Differences</a><a href="../research/Split-pairs.md">Sums</a><a href="../research/Sums-of-delays.md">Wire costs</a><a href="../research/Dyadic-cycles.md">Powers of two</a><a href="../research/E8-carries.md">Color proof</a></span>
+</footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const binary = n => n.toString(2).padStart(3,"0");
+const num = n => n.toLocaleString("en-US").replace("-", "−");
+const digit = n => String(n).replace("-", "−");
+const check = (value,msg) => {
+  if (!value) {
+    el("failure").textContent = msg;
+    el("failure").hidden = false;
+    throw Error(msg);
+  }
+};
+const dot = (x,y) => x.reduce((s,v,i)=>s+v*y[i],0);
+const range = n => Array.from({length:n},(_,i)=>i);
+const chi = (i,j) => [1,-1,-1,1,-1,1,1,-1][i&j];
+const W = range(8).map(i => range(8).map(j=>chi(i,j)));
+const units = [[1,0],[0,1],[-1,-1]];
+const mod = (a,m) => (a%m+m)%m;
+
+const svg = (kind,attrs,body="") =>
+  "<"+kind+" "+Object.entries(attrs).map(([k,v])=>k+'="'+v+'"').join(" ")+">"+body+"</"+kind+">";
+const text = (x,y,s,attr={})=>svg("text",{x,y,"text-anchor":"middle",fill:"var(--ink)",...attr},s);
+
+// Corresponding simple roots as in check_e8_carries.py. A reflection
+// acts on both lists with identical integer coefficients.
+const binaryBasis = [
+ [-2,0,0,0,0,0,0,0],[1,0,0,-1,0,-1,-1,0],[0,0,0,2,0,0,0,0],
+ [0,0,-1,-1,0,0,1,-1],[0,0,2,0,0,0,0,0],[0,-1,-1,0,0,1,-1,0],
+ [0,0,0,0,-1,-1,1,1],[0,1,0,-1,0,1,0,1]
+];
+const ternaryBasis = [
+ [-2,-1,0,0,0,0,0,0],[1,-1,0,0,0,0,0,0],[0,1,-1,-1,-1,-1,0,0],
+ [0,0,0,0,1,2,0,0],[0,0,0,0,1,-1,0,0],[0,0,0,1,-1,0,-1,0],
+ [0,0,0,0,0,0,1,-1],[0,0,2,1,0,0,0,0]
+];
+const subtract = (x,y,n) => x.map((v,i)=>v-n*y[i]);
+function rootsInPlane(){
+  const roots=[{x:binaryBasis[0],y:ternaryBasis[0]}], all=new Map();
+  all.set(roots[0].x.join(),roots[0].y.join());
+  for(const {x,y} of roots) for(const i of range(8)){
+    const k=dot(x,binaryBasis[i])/2;
+    const b=subtract(x,binaryBasis[i],k), t=subtract(y,ternaryBasis[i],k);
+    check(Number.isInteger(k) && dot(b,b)===4,"Root pairing failed.");
+    if(!all.has(b.join())){
+      all.set(b.join(),t.join());
+      roots.push({x:b,y:t});
+    }
+    check(all.get(b.join())===t.join(),"The two root bases disagree.");
+  }
+  check(roots.length===240,"Unexpected number of E8 roots.");
+  for(const r of roots){
+    r.w=W.map(row=>dot(row,r.x));
+    r.e6=r.y[6]===0 && r.y[7]===0;
+    r.label=null;
+    if(r.e6){
+      const labels=range(3).map(i=>units.findIndex(a=>a.join()===r.y.slice(2*i,2*i+2).join()));
+      if(labels.every(i=>i>=0)) r.label=labels.join("");
+    }
+    let b=r.x,px=0,py=0;
+    for(let j=0;j<30;j++){
+      px+=b[0]*Math.cos(2*Math.PI*j/30);
+      py-=b[0]*Math.sin(2*Math.PI*j/30);
+      for(const v of binaryBasis) b=subtract(b,v,dot(b,v)/2);
+    }
+    check(b.join()===r.x.join(),"Incorrect Coxeter orbit.");
+    Object.assign(r,{px,py});
+  }
+  const scale=Math.max(...roots.map(r=>Math.hypot(r.px,r.py)));
+  for(const r of roots){
+    r.px=+(100*r.px/scale).toFixed(3);
+    r.py=+(100*r.py/scale).toFixed(3);
+  }
+  return roots;
+}
+const roots=rootsInPlane();
+const rings=[...new Set(roots.map(r=>Math.hypot(r.px,r.py).toFixed(2)))];
+// Rounding two components separately can give two radii at the last decimal.
+const radii=rings.map(Number).sort((a,b)=>a-b).filter((v,i,a)=>!i||v-a[i-1]>.1);
+check(radii.length===8,"Incorrect projection rings.");
+function plot(mask,cells,h=7,old=0){
+  const colored=!!cells;
+  const inner=r=>colored?r.e6:r.w[h]===0;
+  const active=r=>colored?!!r.label:mask!==0&&inner(r)&&r.w[h^mask]===0;
+  const selected=r=>colored?cells.includes(r.label):old!==0&&active(r)&&r.w[h^old]===0;
+  const tier=r=>selected(r)?3:active(r)?2:inner(r)?1:0;
+  const tones=colored?["var(--inactive)","var(--purple)","var(--rust)","var(--rust)"]:
+                       ["var(--inactive)","var(--light)","var(--teal)","var(--purple)"];
+  let out=radii.map(r=>svg("circle",{cx:0,cy:0,r,fill:"none",stroke:"var(--ghost)","stroke-width":.36})).join("");
+  const sections=colored?["72 in E₆","27 corrections"]:mask?["84 in D₇","60 in D₆"]:["84 in D₇"];
+  if(old)sections.push('40 in D₅');
+  [inner,active,selected].slice(0,sections.length).forEach((fn,i)=>{
+    const set=roots.filter(fn);
+    check(set.length===(colored?[72,27]:[84,60,40])[i],"Section size failed.");
+    let d="";
+    for(let j=0;j<set.length;j++) for(let k=0;k<j;k++)
+      if(dot(set[j].x,set[k].x)===2)
+        d+="M"+set[j].px+" "+set[j].py+"L"+set[k].px+" "+set[k].py;
+    out+=svg("path",{d,stroke:tones[i+1],"stroke-opacity":i?.26:.16,
+                      "stroke-width":i?.43:.31,fill:"none"});
+  });
+  for(const r of [...roots].sort((a,b)=>tier(a)-tier(b))){
+    const n=tier(r);
+    if(colored&&n===3)out+=svg("circle",{cx:r.px,cy:r.py,r:5.4,stroke:"var(--rust)",fill:"var(--paper)","stroke-width":1});
+    out+=svg("circle",{cx:r.px,cy:r.py,r:[.86,1.68,2.45,3.3][n],
+      fill:tones[n],stroke:"var(--paper)","stroke-width":.36,"fill-opacity":colored&&n===2?.65:1});
+  }
+  el("plane").innerHTML=out;
+  el("legend").innerHTML=sections.map((s,i)=>'<span><i style="--tone:'+tones[i+1]+'"></i>'+s+'</span>').join("");
+  el("caption").textContent=colored?"Rings mark the "+cells.length+" joint colors in use.":
+    old?"Violet roots vanish at "+[h,h^mask,h^old].map(binary).join(", ")+".":
+    mask?"The dark roots vanish at "+binary(h)+" and "+binary(h^mask)+".":
+    "The two zeros coincide at "+binary(h)+". All 84 roots remain.";
+  el("plane").setAttribute("aria-label",sections.join(", ")+". "+el("caption").textContent);
+}
+
+// Construct the eighteen traces with their reduced odd denominators.
+// Use exact BigInt for word carries, then checked safe integers for the cube.
+function buildOrbit(f,g,difference){
+  const w=[];
+  for(let u=0;u<30;u++) for(const bits of [f,g]){
+    const a=(difference||bits===g?u%2:0) ^ Number(bits[u%bits.length]);
+    w.push(a,1-a);
+  }
+  let h=0n;
+  w.forEach((a,i)=>{if(a) h=3n*h+2n**BigInt(i)});
+  const D=2n**120n-3n**60n;
+  let x0=h,x1=D;
+  while(x1!==0n)[x0,x1]=[x1,x0%x1];
+  const q=Number(D/x0);
+  check(Number.isSafeInteger(q)&&h*BigInt(q)%D===0n,"Inconsistent denominator.");
+  const start=Number(h*BigInt(q)/D), xs=[];
+  let x=start;
+  for(const bit of w){
+    check(x%2===bit&&Number.isSafeInteger(3*x+q),"Incorrect parity.");
+    xs.push(x);
+    x=bit?(3*x+q)/2:x/2;
+  }
+  check(x===start&&new Set(xs).size===120,"Invalid period.");
+  return {xs,q,h:difference?7:3,words:[f,g],layers:null};
+}
+const five=["10000","11000","10100","11100","10110","11110"];
+const families=[
+  five.map(g=>buildOrbit("100",g,true)),
+  ["100","011"].flatMap(f=>five.slice(0,3).map(g=>buildOrbit(f,g,false))),
+  five.map(f=>buildOrbit(f,"100",false))
+];
+const orbits=families.flat();
+check(new Set(orbits.map(o=>Math.min(...o.xs))).size===18,"Duplicate orbits.");
+function selectedOrbit(){return families[+el("family").value][+el("cycle").value]}
+function coordinates({xs,q,h},step,b,c){
+  const offsets=range(8).map(i=>(i>>2)*60+((i>>1)&1)*40*b+(i&1)*24*c);
+  const x=offsets.map(d=>xs[(step+d)%120]),parity=x.map(n=>n%2);
+  const y=x.map(a=>2*a+q),v=W.map(w=>dot(y,w)/8);
+  const odd=range(8).filter(i=>v[i]%2!==0);
+  check(v.every(Number.isSafeInteger)&&odd.length===1,"Invalid Walsh coordinates.");
+  const mask=odd[0],sign=1-2*parity[0];
+  check(mask!==h&&v[h]===0&&v[h^mask]===0,"Invalid vanishing pair.");
+  check(parity.every((p,i)=>1-2*p===sign*chi(mask,i)),"Parity mask failed.");
+  return {x,v,mask,sign,parity};
+}
+function drawCube(parity){
+  const xy=range(8).map(i=>[25+(i>>2)*95+(i&1)*55,145-((i>>1)&1)*83-(i&1)*34]);
+  let out="";
+  for(let i=0;i<8;i++)for(const k of [1,2,4])if(!(i&k)){
+    const [x1,y1]=xy[i],[x2,y2]=xy[i^k];
+    out+=svg("line",{x1,y1,x2,y2,stroke:"var(--light)","stroke-width":1.45,
+                     "stroke-dasharray":(i&1)?"3,3":"none"});
+  }
+  out+=text(73,168,"A",{"font-size":12})+text(6,107,"B",{"font-size":12})+
+       text(158,143,"C",{"font-size":12});
+  xy.forEach(([cx,cy],i)=>{
+    const fill=parity[i]?"var(--teal)":"var(--paper)";
+    out+=svg("circle",{cx,cy,r:13,fill,stroke:"var(--teal)","stroke-width":1.4});
+    out+=text(cx,cy+5,parity[i],{fill:parity[i]?"var(--white)":"var(--teal)","font-size":15,"font-weight":650});
+  });
+  el("cube").innerHTML=out;
+  el("cube").setAttribute("aria-label","Parity vector "+parity.join("")+" starting at the lower left front corner.");
+}
+// Use the coordinate at a switch to predict when a new mask must appear.
+// Every input here has a repeating, nonconstant sequence of masks.
+function forecast(orbit,b,c,time){
+  const read=i=>coordinates(orbit,mod(i,120),b,c);
+  let first=time,older=0,current=0;
+  for(let i=time;i>=time-120;i--){
+    const a=read(i).mask;
+    if(!a)continue;
+    if(current && a!==current){older=a;break}
+    first=i;
+    current=a;
+  }
+  check(current && older,"Missing mask switch.");
+  const index=orbit.h^older^current,value=read(first).v[index];
+  check(value!==0&&value%2===0,"Expected a nonzero even separation.");
+  let wait=0,odd=value;
+  while(odd%2===0){odd/=2;wait++}
+  check(first+wait>time,"Predicted interval ended too early.");
+  const frames=range(wait+1).map(j=>read(first+j)),sequence=frames.map(f=>f.mask);
+  const normal=range(8).find(j=>j&&chi(older,j)===1&&chi(current,j)===1);
+  const gaps=frames.map(({x})=>x[0]-x[normal]);
+  let three=3;
+  while(value%(three*3)===0)three*=3;
+  check(gaps[0]===value&&gaps.every((v,i)=>v%three===0&&(v%2!==0)===(i===wait)),
+        "Pair test failed.");
+  check(sequence.slice(0,wait).every(a=>[0,older,current].includes(a)) &&
+    ![0,older,current,older^current].includes(sequence[wait]),"Predicted exit failed.");
+  return {older,current,index,value,wait,odd,first,sequence,normal,gaps,three};
+}
+function visit(i){el("time").value=mod(i,120);state()}
+function showForecast(f,time){
+  const {older,current,index,value,wait,odd,first,sequence}=f;
+  el("change").textContent=binary(older)+" → "+binary(current)+" at time "+mod(first,120);
+  el("jump").textContent="Go to exit at "+mod(first+wait,120)+" →";
+  el("jump").onclick=()=>visit(first+wait);
+  el("timing").innerHTML="At this switch, v("+binary(index)+") = "+num(value)+
+     " = "+num(odd)+" × 2<sup>"+wait+"</sup>. The first mask outside "+
+     binary(older)+", "+binary(current)+" and 000 must occur exactly <strong>"+wait+
+     " steps</strong> later. The orbit confirms it.";
+  el("comparison").innerHTML="Through the exit, the time sums of differences between 000 and "+
+     binary(f.normal)+" require <strong>"+(wait+1)+" slices</strong> modulo 2. The minimum wire cost is "+
+     (1.5*Math.log2(wait+1)).toFixed(3)+" bits modulo 2 and 0 bits modulo "+num(f.three)+".";
+  el("pairedData").textContent=f.gaps.map(num).join(" · ");
+  el("steps").replaceChildren();
+  sequence.forEach((a,k)=>{
+    const t=mod(first+k,120),button=document.createElement("button");
+    button.innerHTML="<small>"+t+"</small>"+binary(a);
+    button.setAttribute("aria-label","Time "+t+", mask "+binary(a));
+    if(first+k===time)button.setAttribute("aria-current","step");
+    button.onclick=()=>visit(t);
+    el("steps").append(button);
+  });
+}
+function state(){
+  const orbit=selectedOrbit(),{q,h}=orbit,b=+el("levelB").value,c=+el("levelC").value;
+  const t=+el("time").value;
+  const {x,v,parity,mask,sign}=coordinates(orbit,t,b,c);
+  const next=coordinates(orbit,t+1,b,c),z=mask^h;
+  check(v.every((a,i)=>2*next.v[i]===2*a-sign*v[i^mask]+(i===0?q:0)),"Walsh update failed.");
+  check(next.v[z]===0&&next.mask!==z,"The predicted mask was not excluded.");
+  el("timeOut").textContent=t+" / 119";
+  el("truth").textContent="✓  Step equation holds";
+  el("maskBits").textContent=binary(mask)+" · "+["Fixed","C","B","BC","A","AC","AB","ABC"][mask];
+  el("cubeBits").textContent=parity.join("");
+  el("complement").textContent=binary(z);
+  el("explain").innerHTML="Only index <b>"+binary(mask)+"</b> is odd. Index <b>"+binary(z)+
+    "</b> stays zero, so it cannot be the next mask. The next mask is <b>"+binary(next.mask)+"</b>.";
+  const f=forecast(orbit,b,c,t),old=f.first===t?f.older:0;
+  showForecast(f,t);
+  el("rows").innerHTML=v.map((a,i)=>{
+    const cls=mask===i?"odd":i===h||i===z||i===(h^old)?"zero":"";
+    const rule=mask===i?"Odd":i===h?"Fixed":i===z?"Partner":old&&i===(h^old)?"Prior":old&&i===f.index?"Distance":"";
+    return '<tr class="'+cls+'"><td>'+binary(i)+'</td><td class="narrow right">'+num(x[i])+
+      '</td><td class="wide right">'+parity[i]+'</td><td class="right">'+num(a)+
+      '</td><td class="right">'+num(next.v[i])+'</td><td>'+rule+'</td></tr>';
+  }).join("");
+  drawCube(parity);
+  plot(mask,null,h,old);
+}
+// The largest local modulus used here is 8861². All products stay within
+// the exact integer range of a JavaScript Number. Products of moduli can
+// be larger, so q² and all checks of the denominator use BigInt.
+function smithLayers(xs,p,depth){
+  let m=p**depth;
+  check(Number.isSafeInteger(m*m),"Modulus too large for these pivots.");
+  let a=xs.map((_,j)=>xs.map((_,i)=>xs[(i+j)%xs.length]%m));
+  const answer=[];
+  let r=0;
+  for(let h=0;h<depth;h++){
+    while(a.length){
+      let i=0,j=-1;
+      while(i<a.length&&(j=a[i].findIndex(v=>v%p!==0))<0)i++;
+      if(i===a.length)break;
+      const row=a.splice(i,1)[0];
+      let b=m,c=row.splice(j,1)[0],s=0,t=1;
+      while(c){
+        const e=Math.floor(b/c);
+        [b,c]=[c,b-e*c];
+        [s,t]=[t,s-e*t];
+      }
+      check(b===1,"Non-unit pivot.");
+      for(const rest of a){
+        const y=mod(rest.splice(j,1)[0]*s,m);
+        for(let k=0;k<rest.length;k++)rest[k]=mod(rest[k]-y*row[k],m);
+      }
+      r++;
+    }
+    answer.push(r);
+    for(const rest of a)for(let k=0;k<rest.length;k++)rest[k]/=p;
+    m/=p;
+  }
+  return answer;
+}
+function costTable(orbit){
+  if(orbit.layers)return orbit.layers;
+  let m=orbit.q;
+  const table=new Map();
+  let atQ=0,atSquare=0;
+  for(let p=2;m>1;p++){
+    if(m%p)continue;
+    let h=0;
+    do{m/=p;h++}while(m%p===0);
+    const ranks=smithLayers(orbit.xs,p,h+(p===5?2:1));
+    check(ranks[ranks.length-1]===88,"Incomplete local recovery.");
+    table.set(String(p),{p,h,ranks});
+    atQ=Math.max(atQ,ranks[h-1]);
+    // All later layers equal 88 once the rational order is reached.
+    atSquare=Math.max(atSquare,ranks[Math.min(2*h,ranks.length)-1]);
+  }
+  check(atQ===(orbit.h===7?30:32)&&atSquare===88,"Unexpected denominator order.");
+  table.set("all",{p:orbit.q,h:1,ranks:[atQ,atSquare]});
+  for(const p of [2,3]){
+    const ranks=smithLayers(orbit.xs,p,10),end=ranks.indexOf(88);
+    check(end>=0,"Incomplete small prime recovery.");
+    table.set(String(p),{p,h:0,ranks:ranks.slice(0,end+1)});
+  }
+  orbit.layers=table;
+  return table;
+}
+function chooseOrbit(){
+  const orbit=selectedOrbit(),table=costTable(orbit);
+  const list=el("prime"),key=list.value,level=el("depth").value;
+  el("orbitNote").innerHTML="The denominator is <b>"+num(orbit.q)+"</b>. Take offsets 0 or +60 on axis A and choose the offsets on B and C below. "+
+    (orbit.h===7?"Order 120 is missing.":"Orders 15, 30 and 60 are missing.");
+  list.replaceChildren(new Option("Full denominator","all"));
+  for(const p of table.keys())if(p!=="all")list.add(new Option("Prime "+num(+p),p));
+  if(table.has(key)){list.value=key;el("depth").max=table.get(key).ranks.length;el("depth").value=level}
+  cost(!table.has(key));
+  state();
+}
+function cost(reset){
+  const key=el("prime").value,{p,h,ranks}=costTable(selectedOrbit()).get(key),slider=el("depth");
+  slider.max=ranks.length;
+  if(reset)slider.value=h||1;
+  const d=+slider.value,order=ranks[d-1];
+  const power=e=>key==="all"?(e===1?"q":"q²"):num(p)+(e===1?"":String(e).split("").map(v=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[v]).join(""));
+  el("depthLabel").textContent="Modulus "+power(d);
+  el("modulus").textContent=num(BigInt(p)**BigInt(d));
+  el("lo").textContent=power(1);
+  el("hi").textContent=power(ranks.length);
+  el("terms").textContent=order+" terms";
+  el("bits").textContent=(1.5*Math.log2(order)).toFixed(3)+" bits";
+  el("fill").style.width=(100*order/88)+"%";
+  el("costNote").textContent=!h?
+    (order===88?"All 88 independent shifts are visible. This prime does not divide the denominator.":
+    p===3?"The paired differences vanish modulo 3 through the exit. The full cycle still requires a recurrence of order "+order+" here.":
+    d<=2?"Up to modulus 4 the recurrence order agrees with the parity word. At modulus 8 a product of two successive parities enters.":
+    "At modulus 8 the order jumps from "+ranks[1]+" to "+ranks[2]+". The full order 88 appears at modulus 128."):
+    d<=h?
+    "This modulus divides the denominator. The additive term vanishes and a "+order+"-term model attains the lower bound.":
+    order===88?"The extra precision restores all 88 independent shifts. A smaller model no longer suffices.":
+    "The correction now matters. This layer restores "+(order-ranks[h-1])+" shifts. One more power of "+p+" brings the order back to 88.";
+}
+// Three colorings of 11101010. Compute ranks exactly with integer row operations.
+const strings=["01102","02201","10012","12210","20021","21120"],weights=[81,54,36,48,64];
+const cell=i=>'<span class="cell" style="--tone:var(--'+["teal","purple","rust"][i]+')">'+i+'</span>';
+const root=t=>[...t].flatMap(i=>units[+i]);
+function rank(columns){
+  const m=columns.map(row=>row.map(n=>BigInt(n)));
+  let r=0;
+  for(let j=0;j<m[0].length;j++){
+    const i=m.findIndex((row,i)=>i>=r&&row[j]!==0n);
+    if(i<0)continue;
+    [m[i],m[r]]=[m[r],m[i]];
+    for(let k=r+1;k<m.length;k++)m[k]=m[k].map((x,l)=>m[r][j]*x-m[k][j]*m[r][l]);
+    r++;
+  }
+  return r;
+}
+function color(){
+  const slots=range(3).map(i=>el("slot"+i).value);
+  const cells=range(5).map(t=>slots.map(w=>w[t]).join(""));
+  const labels=[...new Set(cells)].sort();
+  const group=labels.map(l=>weights.reduce((s,x,i)=>s+(cells[i]===l?x:0),0));
+  slots.forEach((s,i)=>{
+    el("swatch"+i).innerHTML=[...s].map(cell).join("");
+    const pair=[0,1].map(j=>dot([...s].map(v=>units[v][j]),weights));
+    check(pair.every(v=>v%13===0),"A coloring failed its carry test.");
+    el("value"+i).textContent="("+pair.map(v=>digit(v/13)).join(", ")+")";
+  });
+  const active=labels.map(root);
+  const r=rank(active),aug=rank(active.map(row=>[...row,1]));
+  check(aug===r+1,"Incorrect color rank.");
+  // For this word the three occupied cells form a permutation in every slot.
+  check(labels.length===3 && range(6).every(j=>active.reduce((s,w)=>s+w[j],0)===0),
+        "A joint color is unbalanced.");
+  el("rootEq").innerHTML=cells.map(s=>"<span>"+[...s].map(cell).join("")+"</span>").join("");
+  el("cellSummary").innerHTML="Rank <strong>"+r+" → "+aug+"</strong> with the scalar row";
+  el("colorDetail").textContent="The three occupied roots sum to zero. Their uniform relation disappears once a row of ones is added.";
+  el("balances").innerHTML=labels.map((s,i)=>"<tr><td>"+s+"</td><td>"+group[i]+"</td><td>1/3</td>"+
+    '<td class="wide">('+root(s).map(digit).join(", ")+")</td></tr>").join("");
+  plot(null,labels);
+}
+function mode(colored){
+  document.body.classList.toggle("colors",colored);
+  el("binary").setAttribute("aria-pressed",!colored);
+  el("ternary").setAttribute("aria-pressed",colored);
+  el("stateNotes").hidden=el("statePanel").hidden=colored;
+  el("colorNotes").hidden=el("colorPanel").hidden=!colored;
+  el("subtitle").textContent=colored?
+    "Compare three colorings of one itinerary. Each joint correction is one of 27 roots in the equal-charge section.":
+    "Explore eight shifts of a rational Collatz cycle. One Walsh coordinate is odd. The mask of the eight parities tells you where to find it.";
+  if(colored) color(); else state();
+}
+function step(delta){el("time").value=mod(+el("time").value+delta,120);state()}
+families[0].forEach((o,i)=>el("cycle").add(new Option(String(i+1)+" of 6",i)));
+for(const [name,size,stepSize] of [["levelB",3,40],["levelC",5,24]])
+  for(let i=1;i<size;i++)el(name).add(new Option("0, +"+i*stepSize,i));
+for(const i of range(3)){
+  const tr=el("slots").insertRow();
+  tr.innerHTML='<td><select aria-label="Coloring '+(i+1)+'" id="slot'+i+'"></select></td><td id="swatch'+i+
+    '"></td><td id="value'+i+'" class="right"></td>';
+  strings.forEach(s=>el("slot"+i).add(new Option(s,s)));
+  el("slot"+i).value=["01102","12210","20021"][i];
+  el("slot"+i).onchange=color;
+}
+el("binary").onclick=()=>mode(false);
+el("ternary").onclick=()=>mode(true);
+el("back").onclick=()=>step(-1);
+el("next").onclick=()=>step(1);
+el("time").oninput=state;
+for(const name of ["levelB","levelC"])el(name).onchange=state;
+for(const name of ["cycle","family"])el(name).onchange=chooseOrbit;
+el("prime").onchange=()=>cost(true);
+el("depth").oninput=()=>cost(false);
+if(location.protocol==="file:")for(const a of el("sources").querySelectorAll("a"))
+  a.href="https://github.com/h2ocoder/colored-carry-geometry/blob/research/adelic-carry-tensors/"+a.getAttribute("href").slice(3);
+chooseOrbit();
+</script>
+</body>
+</html>
