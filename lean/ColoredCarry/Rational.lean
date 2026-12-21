@@ -593,7 +593,7 @@ theorem padic_even_div_two_unitBall (x : ℚ_[2]) (hx : ‖x‖ < 1) :
   obtain ⟨v,hv⟩ := (PadicInt.norm_lt_one_iff_dvd u).mp hu
   have he := congrArg (fun t : ℤ_[2] => (t : ℚ_[2])) hv
   have he' : x = (2 : ℚ_[2]) * (v : ℚ_[2]) := by
-    simpa [u] using he
+    simpa [u, Nat.cast_ofNat] using he
   have hdiv : x / 2 = (v : ℚ_[2]) := by
     apply (div_eq_iff (by norm_num : (2 : ℚ_[2]) ≠ 0)).2
     simpa [mul_comm] using he'
