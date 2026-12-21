@@ -46,3 +46,4 @@ import ColoredCarry.QuarterShift
 import ColoredCarry.OrderedSums
 import ColoredCarry.EndpointDefect
 import ColoredCarry.InverseLift
+import ColoredCarry.PolynomialResidue

@@ -1,5 +1,1675 @@
 # Formalization and proof-audit sprint
 
+### 20 December UTC / 20 December local — rational itinerary repair verified; arbitrary rational-pair growth transport candidate
+
+Actual [repair job 156404748246](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50686837394/job/156404748246) raw logs confirm checkout of exact SHA `4e8db245fa5ef8a0692635843fba95abe50c3002`, **2468 main build jobs** and six auxiliary audit jobs; **2444 declarations audited** (+11 generated-inclusive, not theorem count) at 22:13:40 UTC. Full audit succeeded with allowlist [propext, Classical.choice, Quot.sound]. All six declarations padicCoordinateOrbit, padicCoordinateOrbit_numerator, padicCoordinateOrbit_numerator_unitBall, padicCoordinateCode, padicCoordinateCode_numerator, padicNumerator_negative_liminf_eventuallyPeriodic are **V at that exact SHA**, superseding the failed/C entry below (exact statements and dependencies unchanged). Initial head 78ca10c1cedd55f728c84f8bd6db60491dfe816b differs only in the two audit documents, confirmed by comparison. Independent nanoda replay disabled/skipped; lake check-lint failed and lint skipped.
+
+New [candidate bc01695](https://github.com/h2ocoder/colored-carry-geometry/commit/bc01695d411e1756668299705f67dacd6ab14557), +36/-0 in lean/ColoredCarry/Rational.lean only (comparison confirmed). Both declarations **C, not V**:
+```lean
+theorem exists_padic_common_odd_denominator (x y : ℚ)
+    (hx : ‖(x : ℚ_[2])‖ ≤ 1) (hy : ‖(y : ℚ_[2])‖ ≤ 1) :
+    ∃ (q : ℤ) (z : Point), 0 < q ∧ q % 2 = 1 ∧
+      padicNumeratorCoordinates q z = ((x : ℚ_[2]), (y : ℚ_[2]))
+
+theorem padicRational_negative_liminf_eventuallyPeriodic (x y : ℚ)
+    (hx : ‖(x : ℚ_[2])‖ ≤ 1) (hy : ‖(y : ℚ_[2])‖ ≤ 1)
+    (h : Filter.liminf
+      (normalizedLogRate (padicCoordinateCode ((x : ℚ_[2]), (y : ℚ_[2]))))
+      Filter.atTop < 0) :
+    ∃ i j : ℕ, i < j ∧ ∀ t : ℕ,
+      padicCoordinateOrbit ((x : ℚ_[2]), (y : ℚ_[2])) (i+t) =
+      padicCoordinateOrbit ((x : ℚ_[2]), (y : ℚ_[2])) (j+t)
+```
+Proof source: manuscript thm:subcritical, specifically its common odd denominator premise and growth-rate periodicity implication. Dependencies: exists_common_odd_denominator, componentwise rational-to-p-adic casts preserving division, padicNumeratorCoordinates, padicNumerator_negative_liminf_eventuallyPeriodic. No dimension claim; both norm bounds retained, as 1/2 is not in the unit ball and cannot have an odd denominator. Strict negative lower growth is required by the proof; no assertion at zero. Both declarations have individual axiom prints. No local elaboration or new axioms/admissions.
+
+[Candidate job 156423983508](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50692885996/job/156423983508) queued at first check. Log retrieval: NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version="1.0" encoding="utf-8"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.
+RequestId:bb423717-901e-0084-71d7-90953c000000
+Time:2026-12-20T23:10:18.3635208Z</Message></Error>. Recheck actual full build and audit before further Lean changes; candidate status only.
+
+Focused review fetched STATUS, FORMALIZATION, Backlog, root imports, Rational, Entropy, Symbolic, Parity, ParityCoding and manuscript (eq:pair, thm:fiberdim, thm:subcritical, thm:product inspected). Not an exhaustive semantic audit of all imported modules. Remaining: general unit-ball closure, scalar transport, infinite coding and cylinder geometry, Hausdorff dimension/measure, independent replay, lint and comprehensive claim audit. No discovery or conjecture attacks; main and manuscript unchanged.
+
+
+### 20 December UTC / 20 December local — failed rational itinerary build; proof-order repair candidate
+
+Actual [job 156383316552](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50680052040/job/156383316552) raw logs confirm checkout of exact SHA `c050f2cab25ccb2a20a5653f8a3df3a127d4a4d0`. Build FAILED at 21:08:44 UTC: ColoredCarry/Rational.lean:439:42, unsolved goals in padicCoordinateCode_numerator. The original unrestricted simp unfolded padicNumeratorCoordinates before the orbit transport lemma matched (Lean reports padicCoordinateOrbit_numerator hq as unused). Individual #print axioms reports the standard allowlist for padicCoordinateOrbit, padicCoordinateOrbit_numerator, padicCoordinateOrbit_numerator_unitBall and padicCoordinateCode, but reports sorryAx for padicCoordinateCode_numerator and its dependent padicNumerator_negative_liminf_eventuallyPeriodic due to failed elaboration, not an explicit source admission. Full axiom audit, lint and independent replay were skipped. All six remain C (failed build, not V); no new successful audited count. Last successful full audit remains 2433 declarations, 2468 main build jobs, exact SHA 1fed4e9cd3cf5a0b5ead34fc0a6ce18650b337c5.
+
+Repair [4e8db24](https://github.com/h2ocoder/colored-carry-geometry/commit/4e8db245fa5ef8a0692635843fba95abe50c3002) changes only the proof script (+4/-2 lines; comparison confirmed). Unfold padicCoordinateCode, explicitly rewrite padicCoordinateOrbit_numerator hq BEFORE unfolding the numerator coordinates, then simp only with the two projection reductions, binaryOdd and odd_denominator_padic_even_iff hq. All six exact statements, dependencies and limitations in the immediately preceding entry are unchanged. No sorry/admit/new axioms added; no hypothesis changes. [Repair job 156404748246](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50686837394/job/156404748246) in progress at first check. C only until actual successful build and full audit logs are retrieved. Prioritize this CI before any further Lean edits.
+
+Fetched status, inventory, backlog, root imports, Rational, Entropy, Symbolic, Parity, ParityCoding, and manuscript (thm:fiberdim, thm:subcritical and thm:product inspected). No exhaustive semantic audit of all modules or manuscript claims this pass. General unit-ball closure, representation of all rational pairs, scalar transport, infinite coding, Hausdorff measure/dimension, independent replay and lint remain open. No discovery or conjecture attacks; no edits to main or manuscript.
+
+
+
+### 20 December UTC / 20 December local — ambient branch transport verified; rational orbit and binary itinerary candidates
+
+Actual [job 156364315363](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50674011911/job/156364315363) raw logs confirm checkout of exact SHA `1fed4e9cd3cf5a0b5ead34fc0a6ce18650b337c5`, **2468 main build jobs**, six auxiliary audit jobs, **2433 declarations audited** (+16 generated-inclusive, not theorem count). Audit succeeded at 20:12:18 UTC on 20 December; all dependencies within [propext, Classical.choice, Quot.sound]. The two definitions padicNumeratorCoordinates and padicCoordinateStep, private lemma padic_cleared_coordinate and theorem padicCoordinateStep_numerator are **V at that exact SHA** (full namespace audit; individual print for the public transport theorem), superseding the C entry below. Initial head bf34c8788be47d2fba1d842c76f0e814e38fc634 differed only in the two audit documents (compare confirmed). Independent nanoda replay disabled/skipped, lake check-lint failed and lint skipped; no local replay.
+
+New [candidate c050f2c](https://github.com/h2ocoder/colored-carry-geometry/commit/c050f2cab25ccb2a20a5653f8a3df3a127d4a4d0), +66/-0 in lean/ColoredCarry/Rational.lean only (compare confirmed). Six declarations **C, not V**:
+```lean
+noncomputable def padicCoordinateOrbit (z : ℚ_[2] × ℚ_[2]) :
+    ℕ → ℚ_[2] × ℚ_[2]
+  | 0 => z
+  | n+1 => padicCoordinateStep (padicCoordinateOrbit z n)
+
+theorem padicCoordinateOrbit_numerator {q : ℤ} (hq : q % 2 = 1)
+    (z : Point) (n : ℕ) :
+    padicCoordinateOrbit (padicNumeratorCoordinates q z) n =
+      padicNumeratorCoordinates q (numeratorOrbit q z n)
+
+theorem padicCoordinateOrbit_numerator_unitBall {q : ℤ} (hq : q % 2 = 1)
+    (z : Point) (n : ℕ) :
+    ‖(padicCoordinateOrbit (padicNumeratorCoordinates q z) n).1‖ ≤ 1 ∧
+    ‖(padicCoordinateOrbit (padicNumeratorCoordinates q z) n).2‖ ≤ 1
+
+noncomputable def padicCoordinateCode (z : ℚ_[2] × ℚ_[2]) (n : ℕ) : Bool :=
+  decide (¬ (‖(padicCoordinateOrbit z n).1‖ < 1 ∧
+    ‖(padicCoordinateOrbit z n).2‖ < 1))
+
+theorem padicCoordinateCode_numerator {q : ℤ} (hq : q % 2 = 1)
+    (z : Point) (n : ℕ) :
+    padicCoordinateCode (padicNumeratorCoordinates q z) n =
+      binaryOdd (numeratorOrbit q z n)
+
+theorem padicNumerator_negative_liminf_eventuallyPeriodic {q : ℤ}
+    (hq : q % 2 = 1) (z : Point)
+    (h : Filter.liminf
+      (normalizedLogRate (padicCoordinateCode (padicNumeratorCoordinates q z)))
+      Filter.atTop < 0) :
+    ∃ i j : ℕ, i < j ∧ ∀ t : ℕ,
+      padicCoordinateOrbit (padicNumeratorCoordinates q z) (i+t) =
+      padicCoordinateOrbit (padicNumeratorCoordinates q z) (j+t)
+```
+Proof source: manuscript eq:pair, thm:subcritical (fixed odd denominator and periodicity from negative lower growth). Dependencies: padicCoordinateStep_numerator by induction on time, odd_denominator_padic_norm_le_one for rational-orbit closure, odd_denominator_padic_even_iff and binaryOdd for itinerary equality, rational_negative_liminf_eventuallyPeriodic and function extensionality for the final implication. No dimension identification is asserted. Oddness is essential (q=2, z=(2,0) already breaks one-step transport; q=2, z=(1,0) is outside the unit ball); arbitrary ambient field points are not assumed to have a residue itinerary. The unit-ball result is only for fixed odd-denominator representations; no general unit-ball closure or infinite coding theorem follows from it alone. The lower growth premise remains strict; rate zero is not covered. All six declarations are individually printed for audit. No new axioms or weakened premises; not locally elaborated.
+
+[Candidate job 156383316552](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50680052040/job/156383316552) queued; raw log retrieval returned 404 BlobNotFound at 21:07:27 UTC. Recheck exact candidate CI before further Lean edits.
+
+Focused review: retrieved STATUS, FORMALIZATION, Backlog, Lean root imports, Rational, Entropy, Symbolic, ParityCoding and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (eq:pair, thm:fiberdim, thm:subcritical, thm:product). Full manuscript/backlog and every imported module have not been exhaustively audited. Remaining: arbitrary unit-ball closure, representation of all rational 2-adic pairs in the actual orbit API, scalar transport, infinite coding and cylinder geometry, Hausdorff dimension and measure lower bound, comprehensive semantic audit, independent replay and lint. No discovery or conjecture attacks; main and manuscript unchanged.
+
+
+
+### 20 December UTC / 20 December local — 2-adic parity verified; ambient branch transport candidate
+
+Actual [job 156344520829](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50667721873/job/156344520829) raw logs confirm checkout of exact SHA `37f6784ded6acd59b449cc54db95537156493f17`, **2468 main build jobs**, six auxiliary audit jobs, **2417 declarations audited** (+5 generated-inclusive, not theorem count). Full audit succeeded 19:12:32 UTC, 20 December, allowlist [propext, Classical.choice, Quot.sound]. All three individually printed declarations odd_denominator_padic_norm, odd_denominator_padic_norm_le_one, odd_denominator_padic_even_iff are **V at that exact SHA**, superseding C below. Starting head e64d3511c7fbae6e04a6144ef1e06f61de641c49 differs only in the two audit documents (compare confirmed). Independent nanoda replay skipped; lake check-lint failed and lint skipped; no local replay.
+
+New [candidate 1fed4e9](https://github.com/h2ocoder/colored-carry-geometry/commit/1fed4e9cd3cf5a0b5ead34fc0a6ce18650b337c5), +62/-0 in lean/ColoredCarry/Rational.lean only (compare confirmed). All new declarations **C, not V**:
+```lean
+noncomputable def padicNumeratorCoordinates (q : ℤ) (z : Point) : ℚ_[2] × ℚ_[2] :=
+  ((z.1 : ℚ_[2]) / (q : ℚ_[2]), (z.2 : ℚ_[2]) / (q : ℚ_[2]))
+noncomputable def padicCoordinateStep (z : ℚ_[2] × ℚ_[2]) : ℚ_[2] × ℚ_[2] :=
+  if ‖z.1‖ < 1 then
+    if ‖z.2‖ < 1 then (z.1 / 2, z.2 / 2)
+    else (3*z.1 / 2, (3*z.2+1) / 2)
+  else
+    if ‖z.2‖ < 1 then ((3*z.1+1) / 2, 3*z.2 / 2)
+    else ((3*z.1-1) / 2, (3*z.2-1) / 2)
+private theorem padic_cleared_coordinate {q a b m c : ℤ}
+    (hq : q ≠ 0) (h : 2*b = m*a+q*c) :
+    ((m : ℚ_[2]) * ((a : ℚ_[2]) / (q : ℚ_[2])) + (c : ℚ_[2])) / 2 =
+      (b : ℚ_[2]) / (q : ℚ_[2])
+theorem padicCoordinateStep_numerator {q : ℤ} (hq : q % 2 = 1)
+    (z : Point) :
+    padicCoordinateStep (padicNumeratorCoordinates q z) =
+      padicNumeratorCoordinates q (numeratorStep q z)
+```
+Proof source: manuscript eq:pair, thm:subcritical, prerequisite to thm:product. Dependency order: ambient field arithmetic and casts, cleared coordinate identity by field_simp, prior numerator_equations and odd_denominator_padic_even_iff, four parity cases. The definition on the whole field is only an ambient extension; do not identify it with a self-map of all of the 2-adic unit ball until closure is proved. Outside the unit ball the norm test is not a residue parity test (e.g. 1/2 has norm 2). Oddness is essential for transport: q=2, z=(2,0) represents (1,0), whose ambient step is (2,0), while the numerator step represents (1/2,0). Zero denominators cannot be cancelled. No new axioms or weakened premises. Not locally elaborated.
+
+[Candidate job 156364315363](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50674011911/job/156364315363) in progress, raw logs returned 404 BlobNotFound at 20:10:17 UTC. Recheck exact candidate CI before further Lean changes.
+
+Focused review of STATUS, FORMALIZATION, Backlog, Lean root imports, Rational, Entropy, Symbolic, ParityCoding and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (eq:pair, thm:fiberdim, thm:subcritical, thm:product). Remaining: arbitrary unit-ball closure, orbit/coding transport, scalar transport, infinite coding and cylinder geometry, Hausdorff dimension and measure lower bound, comprehensive semantic audit, independent replay and lint. Full manuscript/backlog and all imported modules have not been exhaustively audited in this pass. No discovery, no conjecture attacks, no main or manuscript changes.
+
+
+
+### 20 December UTC / 20 December local — common odd denominator verified; 2-adic parity candidates
+
+Actual [job 156323795548](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50661088424/job/156323795548) raw logs confirm checkout of exact SHA `988edc9b5c81a5f442d90183d9c88181aa5452c0`, **2468 main build jobs**, six auxiliary audit jobs, **2412 declarations audited** (12 more than the previous raw-log count of 2400, generated-inclusive, not theorem count). Full audit succeeded at 18:10:31 UTC on 20 December, all within [propext, Classical.choice, Quot.sound]. Both rational_padic_norm_le_one_iff and exists_common_odd_denominator are **V at that exact SHA**, superseding the candidate entry below; individual prints confirm the same allowlist. Initial head ac2e956333a8d70e679aeed4ef43f1ff05c6bdf4 differed only in the two audit documents (compare confirmed). Independent nanoda replay was skipped; lake check-lint failed and lint skipped. No local replay.
+
+New [candidate 37f6784](https://github.com/h2ocoder/colored-carry-geometry/commit/37f6784ded6acd59b449cc54db95537156493f17), +32/-0 in lean/ColoredCarry/Rational.lean only (compare confirmed). All following are **C, not V**:
+```lean
+theorem odd_denominator_padic_norm {q : ℤ} (hq : q % 2 = 1) :
+    ‖(q : ℚ_[2])‖ = 1
+theorem odd_denominator_padic_norm_le_one {q : ℤ} (hq : q % 2 = 1)
+    (a : ℤ) : ‖(a : ℚ_[2]) / (q : ℚ_[2])‖ ≤ 1
+theorem odd_denominator_padic_even_iff {q : ℤ} (hq : q % 2 = 1)
+    (a : ℤ) : ‖(a : ℚ_[2]) / (q : ℚ_[2])‖ < 1 ↔ a % 2 = 0
+```
+Proof source: manuscript thm:subcritical common odd-denominator and parity-selected numerator argument; also prerequisite to thm:product scalar transport. Dependency order: pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e PadicInt.norm_intCast_eq_padic_norm, PadicInt.norm_le_one, Padic.norm_intCast_lt_one_iff (source inspected), integer divisibility/parity via omega, le_antisymm; then norm_div and div_one. The norm-one denominator makes the fraction's norm identical to its numerator norm. Oddness implies nonzero denominator and is essential: q=2 has norm 1/2; a=1, q=2 gives norm 2, violating the unit-ball conclusion; a=q=2 gives norm 1 despite even numerator. Zero numerators are allowed. These tests do not yet construct the branch map on all 2-adic integer points or prove orbit/coding transport. No local elaboration.
+
+[Candidate job 156344520829](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50667721873/job/156344520829) queued; raw log retrieval returned 404 BlobNotFound at 19:10:15 UTC. Recheck exact candidate CI before further Lean edits.
+
+Focused review of STATUS, FORMALIZATION, Backlog, root imports, Rational, Entropy, Symbolic, ParityCoding and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (thm:fiberdim, thm:subcritical, thm:product). Remaining: actual 2-adic branch map and orbit/coding transport, full infinite coding and cylinder geometry, Hausdorff dimension and measure lower bound, scalar transport, comprehensive semantic audit, independent replay and lint. Critical dimension and complementary product manuscript unchanged; no discovery or conjecture attacks, no main change. The full manuscript and backlog have not been exhaustively audited.
+
+
+
+### 20 December UTC / 20 December local — rational-coordinate transport verified; common 2-adic denominator candidates
+
+Actual [job 156302365153](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50654225237/job/156302365153) raw logs confirm checkout of exact SHA `7b898f2f18af8e4f69a97282fea54a01bf48f2e7`, **2417 main build jobs**, six auxiliary audit jobs, **2400 declarations audited** (+9 generated-inclusive declarations, not theorem count). Full audit succeeded at 17:06:43 UTC, allowlist [propext, Classical.choice, Quot.sound]. Mark numeratorCoordinates, numeratorCoordinates_eq_iff, numeratorCoordinates_orbit_eq, numeratorCoordinates_parity_eq and numeratorCoordinates_code_eq **V at that exact SHA**, superseding C below; the four theorem-specific axiom prints are all within the same allowlist. Initial branch head bd8c0b409030b72618c51cc74e5aaa1d8de4a93e differs only in the two audit documents (compare confirmed). Nonfatal warnings; nanoda disabled/skipped; lake check-lint failed and lint skipped.
+
+New [candidate 988edc9](https://github.com/h2ocoder/colored-carry-geometry/commit/988edc9b5c81a5f442d90183d9c88181aa5452c0), +61/-0 only in lean/ColoredCarry/Rational.lean (compare confirmed), adds PadicIntegers import and a local proof of primality of 2, not an axiom. Both declarations **C, not V**:
+```lean
+theorem rational_padic_norm_le_one_iff (x : ℚ) :
+    ‖(x : ℚ_[2])‖ ≤ 1 ↔ ¬ (2 : ℕ) ∣ x.den
+theorem exists_common_odd_denominator (x y : ℚ)
+    (hx : ‖(x : ℚ_[2])‖ ≤ 1) (hy : ‖(y : ℚ_[2])‖ ≤ 1) :
+    ∃ (q : ℤ) (z : Point), 0 < q ∧ q % 2 = 1 ∧
+      numeratorCoordinates q z = (x,y)
+```
+Proof source: manuscript thm:subcritical common odd-denominator premise, also relevant to scalar thm:product. Pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e source inspected for PadicInt.isUnit_den, PadicInt.isUnit_iff, PadicInt.norm_natCast_lt_one_iff and Padic.norm_rat_le_one; the first equivalence follows from unit denominator vs norm strictly below one and the converse theorem. Common q is the product of reduced denominators, z consists of cross-multiplied numerators. Dependencies: preceding norm equivalence, Rat.pos, Rat.den_ne_zero, Rat.num_div_den, integer parity arithmetic, mul_pos, field_simp, ring. No minimality assumption on q; zero coordinates are allowed. Without the norm premise, x=1/2 is a counterexample to existence of an odd denominator, since 2a=q contradicts q odd. The denominator theorem refers to the reduced denominator, not arbitrary unreduced representations (1=2/2). It does not yet identify the branch map on PadicInt coordinates, prove coding onto the fiber, or establish the Hausdorff dimension. No local elaboration performed.
+
+[Candidate job 156323795548](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50661088424/job/156323795548) queued for exact candidate SHA; raw log retrieval returned 404 BlobNotFound at 18:08:35 UTC. Recheck exact candidate CI before any further Lean edits.
+
+Reviewed STATUS, FORMALIZATION, Backlog (focused sections), root imports, Rational and relevant declaration inventories of Entropy, Symbolic, ParityCoding, IntegralComplement, CompanionBound; manuscript thm:fiberdim, thm:subcritical and thm:product. Full manuscript semantic audit remains incomplete. Fiber dimension remains paper-only; full coding, cylinder sizes, measure lower bound and scalar/2-adic map transport remain gaps. Complementary product statement remains unchanged and its fixed odd-denominator scalar counterpart verified at prior checkpoints. No main changes or manuscript edits; discovery paused.
+
+
+
+### 20 December UTC / 20 December local — odd-denominator compatibility verified; rational-coordinate transport candidates
+
+Actual [job 156282532388](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50647891293/job/156282532388) raw logs confirm checkout of exact SHA `4f3594365ad2189663186239839833bcaa686161`, **2417 main build jobs**, six auxiliary audit jobs and **2391 declarations audited** (+10 including generated declarations, not theorem count), all within [propext, Classical.choice, Quot.sound]. Full audit succeeded at 16:07:20 UTC. Individual prints: odd_scale_emod_two (propext), numeratorStep_scale, numeratorOrbit_scale and numeratorOrbit_cross (standard allowlist). Mark all four **V at that exact SHA**, superseding C below; exact statements, dependencies and counterexample remain in preceding entry. Initial branch head a990254380090e184d5ab0a49f5717e141e95128 differs from built SHA only in the two audit documents (compare confirmed). Nonfatal warnings; nanoda skipped; lake check-lint failed, lint skipped.
+
+New [candidate 7b898f2](https://github.com/h2ocoder/colored-carry-geometry/commit/7b898f2f18af8e4f69a97282fea54a01bf48f2e7), +87/-0 in lean/ColoredCarry/Rational.lean only (compare confirmed). All following are **C, not V**:
+```lean
+def numeratorCoordinates (q : ℤ) (z : Point) : ℚ × ℚ :=
+  ((z.1 : ℚ) / (q : ℚ), (z.2 : ℚ) / (q : ℚ))
+theorem numeratorCoordinates_eq_iff {q r : ℤ} (hq : q ≠ 0)
+    (hr : r ≠ 0) (z w : Point) :
+    numeratorCoordinates q z = numeratorCoordinates r w ↔
+      (r*z.1,r*z.2) = (q*w.1,q*w.2)
+theorem numeratorCoordinates_orbit_eq {q r : ℤ} (hq : q % 2 = 1)
+    (hr : r % 2 = 1) (z w : Point)
+    (h : numeratorCoordinates q z = numeratorCoordinates r w) (n : ℕ) :
+    numeratorCoordinates q (numeratorOrbit q z n) =
+      numeratorCoordinates r (numeratorOrbit r w n)
+theorem numeratorCoordinates_parity_eq {q r : ℤ} (hq : q % 2 = 1)
+    (hr : r % 2 = 1) (z w : Point)
+    (h : numeratorCoordinates q z = numeratorCoordinates r w) :
+    z.1 % 2 = w.1 % 2 ∧ z.2 % 2 = w.2 % 2
+theorem numeratorCoordinates_code_eq {q r : ℤ} (hq : q % 2 = 1)
+    (hr : r % 2 = 1) (z w : Point)
+    (h : numeratorCoordinates q z = numeratorCoordinates r w) (n : ℕ) :
+    binaryOdd (numeratorOrbit q z n) = binaryOdd (numeratorOrbit r w n)
+```
+Proof source: manuscript thm:subcritical common odd-denominator representation; relevant to thm:product but scalar transport separate. Dependencies: div_eq_div_iff, exact_mod_cast, Prod.ext, congrArg, mul_comm, omega, audited numeratorOrbit_cross, odd_scale_emod_two, binaryOdd. Nonzero denominators permit cross multiplication; odd denominators then permit coordinate parity comparison via the common denominator, and orbit transport follows by applying the audited cross theorem. Equality lemma genuinely needs nonzero denominators: q=0, r=1, z=(1,0), w=(0,0) has equal totalized rational coordinates (0,0), but unequal cross products. Oddness is required for branch transport; previous even-scaling counterexample applies. This proves representation independence only for explicitly given odd denominators, not yet an identification with the actual p-adic map F or that all rational 2-adic integers have such representations. No local elaboration performed.
+
+[Candidate job 156302365153](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50654225237/job/156302365153) queued on exact candidate SHA; raw log request returned 404 BlobNotFound at 17:04:30 UTC. Recheck exact commit before further Lean edits.
+
+Reviewed STATUS, FORMALIZATION, Backlog (focused sections), root imports, Rational and relevant portions of Entropy, Symbolic, ParityCoding, IntegralComplement, CompanionBound, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (thm:fiberdim, thm:subcritical, thm:product). Public Mathlib PadicIntegers and PadicNorm documentation consulted; no pinned proof of p-adic transport yet. Fiber dimension remains paper-only: full infinite coding, ultrametric cylinder diameters, uniform cylinder probability and measure bounds must be formalized. Complementary product remains verified on fixed odd-denominator scalar numerator lattices; no universal rational complement existence assertion. Remaining: candidate CI, actual rational/p-adic map transport, Hausdorff dimension, comprehensive semantic audit, independent replay and lint. Main and manuscript unchanged by this run; discovery paused.
+
+
+
+### 20 December UTC / 20 December local — periodicity implication verified; odd-denominator representation candidates
+
+Actual [job 156263318789](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50641765209/job/156263318789) raw logs verify checkout of exact SHA `2c57173ed20d6c1ef1c5e6e38226f841c2137604`: **2417 main build jobs**, six auxiliary audit jobs, **2381 declarations audited** (+3, declaration count rather than theorem count). Full audit succeeded at 15:10:34 UTC; allowlist [propext, Classical.choice, Quot.sound]. Individual prints confirm numerator_repeat_persists (propext only), rational_negative_liminf_eventuallyPeriodic and integer_nonperiodic_liminf_nonneg (standard allowlist). Mark all three **V at that exact SHA**, superseding C. Exact statements, proof sources, dependencies and limitations remain in the preceding entry. Compare confirms initial head c774b466d991a273d6fde071719e5f7edb75c2d2 differs from audited SHA only in STATUS and FORMALIZATION. No push CI run on the documentation-only head. Nonfatal warnings remain; independent nanoda replay disabled; lake check-lint failed and lint skipped.
+
+New [candidate 4f35943](https://github.com/h2ocoder/colored-carry-geometry/commit/4f3594365ad2189663186239839833bcaa686161), +63/-0 only in lean/ColoredCarry/Rational.lean (compare confirmed). All four are **C, not V**. Exact statements:
+```lean
+theorem odd_scale_emod_two (k a : ℤ) (hk : k % 2 = 1) :
+    (k*a) % 2 = a % 2
+theorem numeratorStep_scale {q k : ℤ} (hq : q % 2 = 1)
+    (hk : k % 2 = 1) (z : Point) :
+    numeratorStep (k*q) (k*z.1,k*z.2) =
+      (k*(numeratorStep q z).1,k*(numeratorStep q z).2)
+theorem numeratorOrbit_scale {q k : ℤ} (hq : q % 2 = 1)
+    (hk : k % 2 = 1) (z : Point) (n : ℕ) :
+    numeratorOrbit (k*q) (k*z.1,k*z.2) n =
+      (k*(numeratorOrbit q z n).1,k*(numeratorOrbit q z n).2)
+theorem numeratorOrbit_cross {q r : ℤ} (hq : q % 2 = 1)
+    (hr : r % 2 = 1) (z w : Point)
+    (h : (r*z.1,r*z.2) = (q*w.1,q*w.2)) (n : ℕ) :
+    (r*(numeratorOrbit q z n).1,r*(numeratorOrbit q z n).2) =
+      (q*(numeratorOrbit r w n).1,q*(numeratorOrbit r w n).2)
+```
+Proof source: manuscript thm:subcritical rational-lattice representation (also relevant to thm:product, though scalar transport remains separate). Dependencies: Int.mul_emod, Int.emod_emod, numerator_equations, binaryOdd, multiplier, integer congrArg, Prod.ext, nlinarith, numeratorOrbit recursion, mul_comm. Odd multiplication preserves residues mod 2, so the same affine branch is selected; compare cleared equations after multiplying by k; induct on time; use common odd denominator qr for the cross-product statement. No new mathematical assumption; no local elaboration. Both original denominator and rescaling must be odd; e.g. q=1, k=2, z=(1,0) gives numeratorStep 2 (2,0)=(1,0) but twice numeratorStep 1 (1,0)=(4,0). Odd q and r are nonzero, so cross multiplication characterizes equality of rational coordinate representations, but this characterization as a map on rational or p-adic coordinates and the corresponding parity itinerary still need explicit formal transport. No claim about all of Q∩Z₂ yet, or actual Hausdorff dimension.
+
+[Candidate job 156282532388](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50647891293/job/156282532388) in_progress; actual raw log fetch returned 404 BlobNotFound at 16:05:25 UTC. Recheck exact-commit build and full audit before additional source edits.
+
+Focused review of STATUS, FORMALIZATION, Backlog, root imports, Rational, Entropy, Symbolic, ParityCoding, IntegralComplement, CompanionBound and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (thm:fiberdim, thm:subcritical, thm:product). The dimension identity is still paper-only, requiring full prefix coding onto the fiber, ambient cylinder diameters, exact counts and consistent probability measure lower bound. Public Mathlib PadicIntegers documentation confirms the norm-bounded subtype representation, but not a pinned API proof or the odd-denominator characterization. Complementary product theorem still has a verified fixed odd-denominator scalar numerator formulation; no new existence or no-cycle assertion. Remaining: candidate CI, rational/p-adic and scalar representation transport, Hausdorff dimension, independent replay, lint and comprehensive semantic audit. Main and manuscript unchanged by this run; discovery paused.
+
+
+
+
+### 20 December UTC / 20 December local — normalized lower exponent verified; periodicity bridge candidates
+
+Actual [job 156244746281](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50635838218/job/156244746281) raw logs verify checkout of exact SHA `7de2191bec2365bd78f67b458ca8cb18fab00cb7`: **2417 main build jobs**, six auxiliary audit jobs, **2378 declarations audited** (+9 including generated declarations, not a theorem count). Full audit succeeded at 14:15:50 UTC; allowlist [propext, Classical.choice, Quot.sound]. Individual prints for oddCount_le_index, normalizedLogRate_bounds and subcritical_iff_liminf_normalizedLogRate agree. Mark these and the normalizedLogRate definition **V at that exact SHA**, superseding C. Exact statements, dependencies and limitations remain in preceding entry. Starting head 675652eb1edc865a2dbe88b3e0008cc79793cc14 differs only in STATUS and FORMALIZATION (compare confirmed). Nonfatal warnings, nanoda skipped, lake check-lint failed and lint skipped.
+
+New [candidate 2c57173](https://github.com/h2ocoder/colored-carry-geometry/commit/2c57173ed20d6c1ef1c5e6e38226f841c2137604), +37/-0 only in lean/ColoredCarry/Rational.lean. **C, not V**, exact statements:
+```lean
+theorem numerator_repeat_persists {q : ℤ} {z : Point} {i j : ℕ}
+    (h : numeratorOrbit q z i = numeratorOrbit q z j) (t : ℕ) :
+    numeratorOrbit q z (i+t) = numeratorOrbit q z (j+t)
+theorem rational_negative_liminf_eventuallyPeriodic {q : ℤ}
+    (hq : q % 2 = 1) (z : Point)
+    (h : Filter.liminf
+      (normalizedLogRate (fun i => binaryOdd (numeratorOrbit q z i)))
+      Filter.atTop < 0) :
+    ∃ i j : ℕ, i < j ∧
+      ∀ t : ℕ, numeratorOrbit q z (i+t) = numeratorOrbit q z (j+t)
+theorem integer_nonperiodic_liminf_nonneg (z : Point)
+    (h : ¬ EventuallyPeriodic z) :
+    0 ≤ Filter.liminf (normalizedLogRate (code z)) Filter.atTop
+```
+Proof source: manuscript thm:subcritical and thm:fiberdim growth identity. Deterministic repeat propagation by induction and congrArg numeratorStep; negative liminf implies existing Subcritical by the newly audited equivalence; apply rational_subcritical_repeat and propagate; integral conclusion is contrapositive of subcritical_eventuallyPeriodic. Dependencies: numeratorOrbit, numeratorStep, congrArg, rational_subcritical_repeat, subcritical_iff_liminf_normalizedLogRate, EventuallyPeriodic, code, subcritical_eventuallyPeriodic, linear real order. No new mathematical hypothesis, no local elaboration. Repeat propagation itself requires no parity premise, but the rational implication retains q odd (nonzero and exact branch division). Strict negative rate required; at zero, these results give no periodicity. The numerator representation is not yet a formal definition/transport for every point in Q∩Z_2. No assertion of actual Hausdorff dimension, no existence of rational complement, no divergence or cycle exclusion. The existing dimension theorem remains paper-only; no analytic hypothesis introduced as axiom.
+
+[Candidate job 156263318789](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50641765209/job/156263318789) in_progress, actual raw log fetch returned 404 BlobNotFound at 15:08:49 UTC. Recheck exact-commit build and full axiom audit before further source edits.
+
+Focused review of STATUS, Backlog, FORMALIZATION, root imports, Entropy, Rational, Symbolic, ParityCoding, IntegralComplement, CompanionBound, PolynomialResidue and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (thm:fiberdim, thm:subcritical, thm:product). The dimension proof still requires full prefix coding, ambient ultrametric cylinders, exact counts, cover upper bound and probability mass lower bound; current public Mathlib HausdorffDimension docs identify dimH and the Hausdorff-measure characterization, not a verified proof for these fibers or a pinned API check. Complementary product relies on fixed positive odd denominator lattices, strict descent of positive integer products and parity injectivity; manuscript preserved. Remaining: actual candidate CI, rational-coordinate transport, Hausdorff dimension theorem, independent kernel replay, lint and comprehensive semantic audit. No discovery, no manuscript edits, main unchanged by this run.
+
+
+
+### 20 December UTC / 20 December local — quantified deficit verified; normalized lower exponent candidate
+
+Actual [job 156225344632](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50629662568/job/156225344632) raw logs verified checkout of exact SHA `37347fdf8c98af5acb31648d6c902ec27e3f7b96`: **2417 main build jobs**, six auxiliary audit jobs, **2369 declarations audited** (+5 including generated declarations, not a theorem count). All within [propext, Classical.choice, Quot.sound]; full audit succeeded at 13:15:32 UTC. Individual axiom prints agree. Mark adjusted_tilt_pos, exists_adjusted_tilt_lt and subcritical_iff_linear_log_deficit **V at that exact SHA**, superseding earlier C status. Exact statements, dependencies and limitations remain in the preceding entry. Starting head 54ee3e2ce34acca3ce91c4f1aaacb4c3b16d4114 differs from that audited SHA only in the two audit documents (compare confirmed). Nonfatal linter/deprecation warnings; nanoda skipped; lake check-lint failed and lint was skipped.
+
+New [candidate 7de2191](https://github.com/h2ocoder/colored-carry-geometry/commit/7de2191bec2365bd78f67b458ca8cb18fab00cb7), 83 added lines, no deletions, only lean/ColoredCarry/Entropy.lean. All following are **C, not V**, exact statements:
+```lean
+theorem oddCount_le_index (w : ℕ → Bool) (n : ℕ) : oddCount w n ≤ n
+noncomputable def normalizedLogRate (w : ℕ → Bool) (n : ℕ) : ℝ :=
+  ((oddCount w n : ℝ) * Real.log 3 - (n : ℝ) * Real.log 2) / (n : ℝ)
+theorem normalizedLogRate_bounds (w : ℕ → Bool) (n : ℕ) :
+    -Real.log 2 ≤ normalizedLogRate w n ∧ normalizedLogRate w n ≤ Real.log 3
+theorem subcritical_iff_liminf_normalizedLogRate (w : ℕ → Bool) :
+    Subcritical w ↔ Filter.liminf (normalizedLogRate w) Filter.atTop < 0
+```
+Proof source: sec:entropy, thm:fiberdim growth identity and the integer formulation after thm:subcritical. Prefix bound by Boolean induction. Uniform real bounds use nonnegative log(2), log(3), and 0≤s_n≤n; handle n=0 separately. These bounds explicitly justify real filter liminf boundedness/coboundedness. Forward implication from audited fixed linear deficit uses arbitrarily late witnesses n≥max(N,1) to divide by n, then frequently ≤ -ε implies liminf ≤ -ε. Reverse chooses ε=-liminf/2>0; frequently below -ε yields arbitrarily late linear deficits by positive multiplication. Dependencies: oddCount, Nat.cast, Real.log_nonneg, positive division inequalities, Filter.isBoundedUnder_of_eventually_ge, Filter.isCoboundedUnder_ge_of_eventually_le, Filter.frequently_atTop, Filter.liminf_le_of_frequently_le, Filter.frequently_lt_of_liminf_lt, subcritical_iff_linear_log_deficit, omega and linarith. Checked relevant source and dual attributes in Mathlib/Order/LiminfLimsup.lean, Mathlib/Order/Filter/IsBounded.lean and Mathlib/Order/Filter/AtTopBot/Basic.lean at pinned c55e6e786f49471c72fbddbec5415808896aec1e; local elaboration not performed. Zero term defined by totalized real division, excluded from all divisions in proof by n≥1; a finite initial term cannot affect atTop. Fixed strict gap is essential; e.g. S_n=-1 for n≥1 gives lower normalized exponent 0 despite unboundedly many negative values. No equivalence at critical equality and no divergence result. The exponent is not yet identified in Lean with actual Hausdorff dimension: coding onto the full fiber, its ultrametric cylinder diameters, counting, and measure lower bound still required.
+
+[Candidate job 156244746281](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50635838218/job/156244746281) in_progress, actual raw log returned 404 BlobNotFound at 14:12:55 UTC. Recheck exact commit build and full axiom audit before further edits.
+
+Focused review of STATUS, Backlog, FORMALIZATION, root imports, Entropy, Rational, Symbolic, IntegralComplement, CompanionBound, ParityCoding, PolynomialResidue and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9, including thm:fiberdim, thm:subcritical and thm:product. Manuscript dimension proof requires full coding and uniform cylinder probability, not merely a finite count. Complementary product proof relies on fixed positive odd denominators, discreteness and strict descent for both nonrepeating orbits, plus parity injectivity when one repeats; no new claim or premise change. No manuscript edits or discovery. Remaining: actual candidate CI, identification of growth exponent with fiber dimension and full Hausdorff dimension formalization, rational representation bridge, comprehensive semantic claim audit, independent replay and lint. Main unchanged by this run.
+
+
+### 20 December UTC / 20 December local — finite log bridge verified; quantified negative growth candidates
+
+Actual [job 156205603577](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50623309161/job/156205603577) raw logs verified checkout of exact SHA `a64345fbc999217d595ee8ce90fab59ee643c13a`, 2417 main build jobs, six auxiliary audit jobs, **2364 audited declarations** (+2, not a theorem count), all within [propext, Classical.choice, Quot.sound]. Audit succeeded at 12:13:25 UTC. Individual axiom prints confirm `adjusted_log` and `adjusted_power_lt_iff_log`; mark **V at that exact SHA**, superseding candidate status. Exact statements, proof sources, dependencies and zero-threshold limitations remain in preceding entry. Initial head 7a321d475e4ab07a2ff355ad28e4c7e81e36757f differs only in STATUS and FORMALIZATION (compare confirmed). Nonfatal existing linter/deprecation warnings; no independent kernel replay or lint pass.
+
+New [candidate 37347fd](https://github.com/h2ocoder/colored-carry-geometry/commit/37347fdf8c98af5acb31648d6c902ec27e3f7b96), only Entropy.lean, adds the following declarations, **C pending actual full audit**:
+```lean
+theorem adjusted_tilt_pos (K : ℕ) (hK : 0 < K) :
+    0 < Real.log ((K : ℝ) + 1) - Real.log (K : ℝ)
+theorem exists_adjusted_tilt_lt (ε : ℝ) (hε : 0 < ε) :
+    ∃ K : ℕ, 0 < K ∧
+      Real.log ((K : ℝ) + 1) - Real.log (K : ℝ) < ε
+theorem subcritical_iff_linear_log_deficit (w : ℕ → Bool) :
+    Subcritical w ↔ ∃ ε : ℝ, 0 < ε ∧ ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧
+      (oddCount w n : ℝ) * Real.log 3 - (n : ℝ) * Real.log 2 <
+        -(n : ℝ) * ε
+```
+Proof source: manuscript sec:entropy, integer formulation immediately after thm:subcritical. Strict positivity by monotonicity of log; smallness via log(1+1/K) ≤ 1/K and Archimedean choice K>1/ε. Forward implication uses C=1 in the audited finite logarithm bridge. Reverse chooses tilt < ε/2 and L>log(C)/(ε/2), then a witness n≥max(N,L); C=0 handled separately by positivity of (2K)^N. Dependencies: Real.log_lt_log_iff, Real.log_div, Real.log_le_sub_one_of_pos, exists_nat_gt, div_lt_iff₀, adjusted_power_lt_iff_log, Subcritical, positivity, casts, field_simp, linarith; log and Archimedean signatures checked at pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e. K must be positive; at K=0 the formal log difference is 0, not positive. The fixed ε must be strictly positive and independent of N; a merely negative S_n at arbitrary late times is insufficient (the numerical sequence S_n=-1 has normalized lower rate zero). This is the quantified negative linear rate criterion, not yet a theorem about Filter.liminf, nor a Hausdorff dimension statement. The latter still requires a bounded normalized odd-count sequence, the exact 2-adic coding metric/cylinders and a measure lower bound. No equality-at-critical or divergence conclusion.
+
+[Candidate job 156225344632](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50629662568/job/156225344632), C, not V; latest workflow in_progress; actual job log unavailable (404 BlobNotFound at 13:12:42 UTC). Recheck exact commit build and full axiom audit before further edits.
+
+Focused review of STATUS, Backlog, FORMALIZATION, root imports, Entropy, Rational, Symbolic, IntegralComplement, CompanionBound, ParityCoding, PolynomialResidue, audit entry point/workflow and manuscript (unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9: thm:fiberdim, thm:subcritical and thm:product). The complementary proof uses fixed odd denominator numerator lattices, local finiteness, strict descent for large states, and parity injectivity; no global rationality assumption. No new manuscript edits, no discovery, no source admissions. Full corpus semantic inventory remains incomplete; no local Lean elaboration. Remaining: actual candidate CI, normalized liminf equivalence, Hausdorff dimension formula, audit of rational representation bridge and other existing claims, independent kernel replay and lint. Main unchanged by this run.
+
+
+### 20 December UTC / 20 December local — subset-product verified; finite logarithmic bridge candidates
+
+Actual [job 156187152802](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50617392964/job/156187152802) raw logs checked out exact SHA `a3fb7c75602e26d9962eda89ee3a3ca759a19763` and passed: **2398 main build jobs**, six auxiliary audit jobs, **2362 audited declarations** (+13, including generated declarations; not a theorem count). All within [propext, Classical.choice, Quot.sound]; audit completed 11:11:34 UTC. Individual axiom prints agree. Mark edgePolynomialProduct, edgePolynomialEval_product, edgeMaskWeights_nonneg and edgePolynomialProduct_reduced_constant_ordinal **V at that exact SHA**; exact statements, dependencies, proof sources and limitations in preceding entry remain. Starting head 303d1929895c8e521e61fb7bc924caea9673ffd8 differed only in STATUS and FORMALIZATION (compare confirmed). The explicit polynomial counting correspondence is now audited; it counts indexed subsets, not primitive cycles.
+
+New [candidate source a64345f](https://github.com/h2ocoder/colored-carry-geometry/commit/a64345fbc999217d595ee8ce90fab59ee643c13a), +42/-4 only in lean/ColoredCarry/Entropy.lean, including updated introductory comment and explicit Mathlib imports. **C, not V**, exact statements:
+```lean
+theorem adjusted_log (K : ℕ) (w : ℕ → Bool) (n : ℕ) :
+    Real.log (adjusted K w n : ℝ) =
+      (n : ℝ) * Real.log ((K : ℝ) + 1) +
+        (oddCount w n : ℝ) * Real.log 3
+theorem adjusted_power_lt_iff_log (K C n : ℕ) (w : ℕ → Bool)
+    (hK : 0 < K) (hC : 0 < C) :
+    C * adjusted K w n < (2*K)^n ↔
+      Real.log (C : ℝ) +
+        ((oddCount w n : ℝ) * Real.log 3 - (n : ℝ) * Real.log 2) +
+        (n : ℝ) * (Real.log ((K : ℝ) + 1) - Real.log (K : ℝ)) < 0
+```
+Proof source: integer formulation paragraph after manuscript thm:subcritical in sec:entropy, with S_n = s_n log 3 - n log 2. Expand adjusted_eq, use real log multiplication/power identities, transfer positive natural inequalities by casts and strict monotonicity of log, then rearrange. Dependencies: adjusted_eq, adjusted_pos, Real.log_mul, Real.log_pow, Real.log_lt_log_iff, positivity, norm_cast, linarith; log signatures checked in pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e. The positive threshold C is required for the log inequality: C=0,K=1,n=1,w(0)=true makes the natural inequality true but the displayed log inequality false because Lean log 0 = 0. C=0 in Subcritical is trivial with K>0, to be discharged separately. K=0 is excluded by the existing Subcritical definition. These statements are finite identities, not yet an equivalence to a negative liminf or Hausdorff dimension; neither equality at critical dimension nor divergence is addressed. Next dependency: prove the positive tilt can be chosen arbitrarily small, then prove both directions of the strict negative lower growth exponent equivalence with explicit quantifiers and a separate dimension proof. No new assumptions or source admissions.
+
+[Candidate job 156205603577](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50623309161/job/156205603577) in progress; actual raw logs returned 404 BlobNotFound at 12:10:50 UTC. Recheck actual exact-commit build and axiom audit before further proof edits.
+
+Reread current STATUS, Backlog, FORMALIZATION, root imports, Entropy, PolynomialResidue, Rational, Symbolic, IntegralComplement, CompanionBound and ParityCoding, and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 focused on thm:fiberdim, thm:subcritical and thm:product. Five supporting modules had no line-leading proof-admission/axiom matches; this is not exhaustive semantic audit. Complementary product paper proof relies on fixed odd denominators, escape from local finiteness for nonrepeating rational orbits, and parity-code uniqueness (existing complementary_both_periodic in ParityCoding); unchanged. Dimension upper bound uses cylinders, lower bound requires a probability measure and mass distribution, not yet formalized. No local elaboration, independent kernel replay, lint or complete corpus audit. Main and manuscript unchanged; discovery paused.
+
+### 20 December UTC / 20 December local — quotient equivalence verified; explicit subset-product bridge candidate
+
+Actual [job 156170081501](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50611953846/job/156170081501) raw logs checked out exact SHA `0b5490f2a9287f626b2a597aa027fc1d2d21b77e` and passed: **2398 main build jobs**, six auxiliary audit jobs, **2349 declarations** (+5, not a theorem count), all within [propext, Classical.choice, Quot.sound]; audit success 10:14:52 UTC. The three individual axiom prints agree. Mark edgePolynomialEval_ker_le_period, edgePolynomialQuotientEval_injective and edgePolynomialQuotientEquiv **V at that exact SHA**, superseding failed/pending status. Exact statements and proof sources are in preceding entries; correct dependency is RingHom.lift_injective_of_ker_le_ideal. Positive modulus remains essential. Starting head 251d94e2844525c00bf80706e6ecd3c9df71c44a differs only in STATUS and FORMALIZATION (compare confirmed). Warnings: letI style, deprecated coeff_single_apply, Node 20 action runtime.
+
+New [candidate source a3fb7c7](https://github.com/h2ocoder/colored-carry-geometry/commit/a3fb7c75602e26d9962eda89ee3a3ca759a19763), +55/-1 only in PolynomialResidue.lean (one stale comment updated). **C, not V** exact statements:
+```lean
+noncomputable def edgePolynomialProduct : List ℤ → Polynomial ℤ
+  | [] => 1
+  | x :: a => edgePolynomialProduct a * (1 + Polynomial.X ^ x.toNat)
+theorem edgePolynomialEval_product (m : ℕ) (a : List ℤ)
+    (ha : ∀ x ∈ a, 0 ≤ x) :
+    edgePolynomialEval m (edgePolynomialProduct a) = edgeResidueProduct m a
+theorem edgeMaskWeights_nonneg (b : List Bool) (j : ℕ) :
+    ∀ x ∈ edgeMaskWeights j b, 0 ≤ x
+theorem edgePolynomialProduct_reduced_constant_ordinal (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (Polynomial.modByMonic
+      (edgePolynomialProduct (edgeMaskWeights 0 (colorBinaryMask v)))
+      ((Polynomial.X : Polynomial ℤ) ^ (colorDenom v).natAbs - 1)).coeff 0 =
+      ((edgeOrdinalZeroResidueSubsets v).card : ℤ)
+```
+Proof source: computational form immediately after manuscript cor:count. Induction on the list and ring homomorphism laws send each 1+X^h to one plus the corresponding residue basis vector. The nonnegative premise is discharged for the actual carry weights by induction and positivity. Monic reduction and the already audited ordinal-subset coefficient theorem identify the exact reduced constant with Z_w. Dependencies: edgePolynomialEval_X_pow, map_mul, map_add, map_one, Int.toNat_of_nonneg, Int.cast_natCast, edgeMaskWeights, List.mem_cons, edgePolynomialEval_reduced_constant, edgeResidueProduct_modulus_pos, edgeResidueProduct_zero_coeff_ordinal. For negative arbitrary weights toNat truncates: m=3, a=[-1] gives polynomial 2 but residue product 1+e_2; no assertion for negative weights. At m=0 monic reduction does not give a finite cyclic representative; the actual positive odd-count premise ensures modulus positive. Indexed subsets count multiplicities, not primitive cycles. No local elaboration; proof candidate only. [Candidate job 156187152802](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50617392964/job/156187152802) in progress; actual raw logs returned 404 BlobNotFound at 11:09:45 UTC. Recheck exact commit build and full audit before any new work.
+
+Focused reread of STATUS, Backlog, FORMALIZATION, root imports, pinned manifest, PolynomialResidue, Entropy, Rational, Symbolic and manuscript cor:count (blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9). Not exhaustive corpus semantic audit. Remaining: subset-product CI, analytic formalization with verified assumptions only, comprehensive semantic audit, independent kernel replay and lint. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery paused.
+
+### 20 December UTC / 20 December local — quotient equivalence CI namespace repair
+
+Actual [failed job 156149822558](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50605512605/job/156149822558) checked out exact source SHA `065a512bfc8883280040da8a91ef1167567ee62f`. At 09:07:33 UTC, PolynomialResidue.lean:204:8 failed with unknown constant Ideal.Quotient.lift_injective_of_ker_le_ideal; lake build failed and the full audit did not execute. The individual print for edgePolynomialEval_ker_le_period reports only propext, Classical.choice, Quot.sound, but the prints for edgePolynomialQuotientEval_injective and edgePolynomialQuotientEquiv include sorryAx from failed elaboration and downstream dependency (not an explicit admission). All three remain C (failed build), not V. Last successful [job 156132456281](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50599977391/job/156132456281) raw logs rechecked: exact audited source cad6c1b010e8168f56cfbc15b076af18619bc77a, 2398 main build jobs, 2344 audited declarations (not a theorem count), all within [propext, Classical.choice, Quot.sound] at 08:09:15 UTC.
+
+[Repair source 0b5490f](https://github.com/h2ocoder/colored-carry-geometry/commit/0b5490f2a9287f626b2a597aa027fc1d2d21b77e), +1/-1 only in lean/ColoredCarry/PolynomialResidue.lean (compare confirmed): replace the incorrect namespace with RingHom.lift_injective_of_ker_le_ideal. The exact signature in [pinned Mathlib Operations.lean](https://github.com/leanprover-community/mathlib4/blob/c55e6e786f49471c72fbddbec5415808896aec1e/Mathlib/RingTheory/Ideal/Quotient/Operations.lean) was fetched and checked: explicit ideal I, implicit f, explicit annihilation proof H and kernel containment hI. No statements or hypotheses changed; exact statements, proof source, dependency lists (with corrected lemma namespace), and positive-modulus limitation are in the preceding entry. [Repair job 156170081501](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50611953846/job/156170081501) in progress; actual raw log fetch returned 404 BlobNotFound at 10:13:34 UTC. No promotion until exact-commit build and full audit succeed.
+
+Focused reread of STATUS, Backlog, FORMALIZATION, root imports, pinned manifest, PolynomialResidue, Entropy, Rational, Symbolic and manuscript cor:count (unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9). Starting head 206dc27e9dea3c416f8fb178c29758c60e01f44c differed from failed source only in STATUS and FORMALIZATION (compare confirmed). No line-leading source admissions found in the supporting modules checked; not an exhaustive semantic audit. No local elaboration or independent kernel replay. Main and manuscript untouched; critical dimension and complementary product preserved. Remaining: exact repair CI and audit, explicit polynomial subset-product bridge, analytic formalization, exhaustive semantic audit, independent replay and lint. Discovery paused.
+
+### 20 December UTC / 20 December local — monic remainder verified; quotient ring equivalence candidates
+
+Actual [job 156132456281](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50599977391/job/156132456281) checked out exact source SHA `cad6c1b010e8168f56cfbc15b076af18619bc77a` and passed: **2398 main build jobs**, six auxiliary audit jobs, **2344 declarations** (+4, not a theorem count), all within [propext, Classical.choice, Quot.sound]; full audit completed at 08:09:15 UTC. The three individual axiom prints agree. Mark edgePolynomialRemainder_support_lt, edgePolynomialEval_remainder, edgePolynomialEval_reduced_constant **V at that exact SHA**, superseding pending status; exact statements, dependencies and limitations in preceding entry remain. Nonfatal warnings include deprecated coeff_single_apply and tactic suggestions. Starting head c2b4a2f7f2b699dd2c705e5e3c8158544c2c40d8 differed from audited source only in STATUS and FORMALIZATION (compare confirmed).
+
+New [candidate source 065a512](https://github.com/h2ocoder/colored-carry-geometry/commit/065a512bfc8883280040da8a91ef1167567ee62f) adds 45 lines without deletions, only PolynomialResidue.lean. **C, not V**, exact statements:
+```lean
+theorem edgePolynomialEval_ker_le_period (m : ℕ) (hm : 0 < m) :
+    RingHom.ker (edgePolynomialEval m) ≤
+      Ideal.span {((Polynomial.X : Polynomial ℤ) ^ m - (1 : Polynomial ℤ))}
+theorem edgePolynomialQuotientEval_injective (m : ℕ) (hm : 0 < m) :
+    Function.Injective (edgePolynomialQuotientEval m)
+noncomputable def edgePolynomialQuotientEquiv (m : ℕ) (hm : 0 < m) :
+    (Polynomial ℤ ⧸ Ideal.span {((Polynomial.X : Polynomial ℤ) ^ m - (1 : Polynomial ℤ))}) ≃+*
+      AddMonoidAlgebra ℤ (ZMod m)
+```
+Proof source: manuscript computational form after cor:count and its polynomial/residue interpretation. If evaluation vanishes then the monic remainder evaluates to zero. For k<m, coefficient recovery forces its kth coefficient to vanish; for k≥m the verified support bound gives the same result. Polynomial extensionality gives remainder zero and monic division implies divisibility by the period polynomial. Kernel inclusion yields quotient injectivity; previously verified surjectivity gives a ring equivalence via RingEquiv.ofBijective on the actual evaluation map. Dependencies: edgePolynomialRemainder_support_lt, edgePolynomialEval_remainder, edgePolynomialEval_coeff_of_support_lt, RingHom.mem_ker, Polynomial.ext, Polynomial.mem_support_iff, Ideal.mem_span_singleton, Polynomial.modByMonic_eq_zero_iff_dvd, Polynomial.monic_X_pow_sub_one, Ideal.Quotient.lift_injective_of_ker_le_ideal, edgePolynomialQuotientEval_surjective, RingEquiv.ofBijective. The positive modulus is retained throughout; at m=0 evaluation cannot hit the negative-exponent basis elements, so the claimed natural evaluation equivalence is not valid there. No primitive-cycle claim. Explicit evaluation of the subset-product polynomial and identification of its reduced constant coefficient with Z_w remain separate obligations; the ring equivalence is not yet V.
+
+Pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e Div, Ideal/Quotient/Defs, Basic, Operations, Polynomial/Quotient and Ring/Equiv sources checked; public API documentation also consulted. No local elaboration. [Candidate job 156149822558](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50605512605/job/156149822558) in progress; actual raw log retrieval returned 404 BlobNotFound at 09:06:42 UTC. Recheck exact commit build and full audit before further edits.
+
+Focused reread of STATUS, Backlog, FORMALIZATION, root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 around cor:count, PolynomialResidue, Entropy, Rational, Symbolic and pinned manifest. No explicit line-leading admissions in those Lean modules; this is not an exhaustive semantic audit. Main and manuscript untouched; critical dimension and complementary product preserved. Independent kernel replay, lint, analytic bridges and full corpus audit outstanding. Discovery paused.
+
+### 20 December UTC / 20 December local — coefficient recovery verified; monic remainder candidates
+
+Actual [job 156117353807](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50595124323/job/156117353807) for exact source SHA `4a9d4ea1d93406a65218db84265e788dad4ecfe1` succeeded: **2398 main build jobs**, six auxiliary audit jobs, **2340 declarations** (+3, not a theorem count), all within [propext, Classical.choice, Quot.sound]; full audit success at 07:14:36 UTC. The three individual axiom prints agree. Mark edgePolynomialEval_monomial, edgePolynomialEval_sum and edgePolynomialEval_coeff_of_support_lt **V at that exact SHA**, superseding earlier failure/pending entries; statements, limitations and corrected dependencies in preceding entries remain. Nonfatal warnings include deprecated coeff_single_apply and a tactic suggestion; lint not completed. Starting head c9fc2cc1bb505b744ef1b60368e0d79a0dc2db06 differed from audited source only by the two audit documents (compare confirmed).
+
+New [candidate source cad6c1b](https://github.com/h2ocoder/colored-carry-geometry/commit/cad6c1b010e8168f56cfbc15b076af18619bc77a) adds three declarations in PolynomialResidue.lean and explicit Mathlib division/support imports. **C, not V** exact statements:
+```lean
+theorem edgePolynomialRemainder_support_lt (m : ℕ) (hm : 0 < m)
+    (p : Polynomial ℤ) :
+    ∀ n ∈ (Polynomial.modByMonic p ((Polynomial.X : Polynomial ℤ) ^ m - 1)).support,
+      n < m
+theorem edgePolynomialEval_remainder (m : ℕ) (p : Polynomial ℤ) :
+    edgePolynomialEval m (Polynomial.modByMonic p ((Polynomial.X : Polynomial ℤ) ^ m - 1)) =
+      edgePolynomialEval m p
+theorem edgePolynomialEval_reduced_constant (m : ℕ) (hm : 0 < m)
+    (p : Polynomial ℤ) :
+    (edgePolynomialEval m p).coeff 0 =
+      (Polynomial.modByMonic p ((Polynomial.X : Polynomial ℤ) ^ m - 1)).coeff 0
+```
+Proof source: computational form after manuscript cor:count. The period polynomial has degree m and is monic for m>0. Monic remainder has smaller degree, hence all support indices <m; the division identity and edgePolynomialEval_period give evaluation invariance (even at m=0, where the remainder is unchanged). Previously verified coefficient recovery then gives the reduced constant. Dependencies: Polynomial.natDegree_X_pow_sub_C, natDegree_one, monic_X_pow_sub_one, natDegree_modByMonic_lt, le_natDegree_of_mem_supp, modByMonic_add_div, map_add, map_mul, edgePolynomialEval_period, edgePolynomialEval_coeff_of_support_lt. Positive modulus is necessary for the support bound (m=0, p=1 gives support {0}); raw constant is not invariant under reduction (m=3, p=1+X^3). No claim of primitive cycles or scalar descent. Quotient injectivity, ring equivalence and explicit polynomial subset-product correspondence remain open as formalization tasks. Mathlib Div, Monic and Degree/Operations checked at pinned c55e6e786f49471c72fbddbec5415808896aec1e; support lemma also checked in public API docs, no local elaboration.
+
+[Candidate job 156132456281](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50599977391/job/156132456281) queued; actual log retrieval returned 404 BlobNotFound at 08:07:23 UTC. Recheck exact commit build and full audit before new work. Focused reread of STATUS, Backlog, FORMALIZATION, root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 around cor:count, PolynomialResidue, Entropy, Rational, Symbolic and pinned manifest. No explicit line-leading proof admissions in these modules; not exhaustive semantic audit. Main and manuscript untouched; critical dimension and complementary product preserved. Independent kernel replay, lint, analytic bridges and full corpus audit outstanding. Discovery paused.
+
+### 20 December UTC / 20 December local — reduced coefficient CI repair
+
+Actual [failed job 156101433282](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50589931343/job/156101433282) checked out exact source SHA `d43a9ce02cf3b01e1acd0bc81e78e099d8bd43ce`. At 06:15:02 UTC, PolynomialResidue.lean:86:44 failed to rewrite `Polynomial.C ↑?n` against `Polynomial.C c` (c : ℤ); lake build failed and full axiom audit did not run. The individual prints for edgePolynomialEval_monomial, edgePolynomialEval_sum and edgePolynomialEval_coeff_of_support_lt reported sorryAx from failed elaboration and downstream dependency, **not** an explicit source admission. All three remain C (failed build), not V. No new axioms allowed. Last successful [job 156083994790](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50584282743/job/156083994790) raw logs rechecked: exact audited source c200af1946713d1a81d28ab6195368ce79ea9334, 2398 main build jobs, six audit jobs, 2337 declarations within [propext, Classical.choice, Quot.sound] at 05:09:25 UTC.
+
+Targeted [repair 4a9d4ea](https://github.com/h2ocoder/colored-carry-geometry/commit/4a9d4ea1d93406a65218db84265e788dad4ecfe1), +6/-3 only in lean/ColoredCarry/PolynomialResidue.lean, replaces the unsuccessful C_eq_intCast rewrite with an explicit local equality evaluating C c directly via edgePolynomialEval and simp (pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e Eval/Defs.lean checked: eval₂_C, coe_eval₂RingHom). Then map_mul and the existing power and singleton product lemmas complete the intended proof. No theorem statements, hypotheses, or downstream proofs changed; exact statements, proof sources and limitations in preceding entry apply. The dependency list for monomial evaluation now uses direct eval₂_C instead of C_eq_intCast and map_intCast. No new claims or source admissions. [Repair job 156117353807](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50595124323/job/156117353807) queued; actual raw log retrieval at 07:12:37 UTC returned 404 BlobNotFound. Do not promote any candidate until exact-commit build and full audit succeed; recheck before further edits.
+
+Focused read of STATUS, Backlog, FORMALIZATION, root imports, PolynomialResidue, Entropy, Rational, Symbolic, pinned manifest, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 around cor:count. Starting head afc35047d607c95722869491c04710ed05c01617 differed from failed source only by two audit docs (compare confirmed). No explicit line-leading sorry/admit/axiom in the three supporting modules checked; not exhaustive semantic audit. Main and manuscript untouched; critical-dimension and complementary-product statements preserved. Remaining: repair build and axiom audit, monic remainder reduction, quotient injectivity and reduced coefficient correspondence, analytic bridges, exhaustive semantic audit, independent kernel replay and lint. Discovery paused.
+
+### 20 December UTC / 20 December local — quotient surjectivity verified; reduced coefficient candidates
+
+Actual [job 156083994790](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50584282743/job/156083994790) associated with exact source SHA `c200af1946713d1a81d28ab6195368ce79ea9334` passed: **2398 main build jobs**, six auxiliary audit jobs, **2337 declarations** (+2, not a theorem count), all within [propext, Classical.choice, Quot.sound]; full audit success at 05:09:25 UTC. Individual surjectivity axiom prints agree. Mark edgePolynomialEval_surjective and edgePolynomialQuotientEval_surjective **V at that exact SHA**; exact statements, dependencies and modulus-zero limitation in preceding entry unchanged. Starting head 80509c92a4b2f775dfe352ab260d043a30209c42 differed only in STATUS and FORMALIZATION (compare confirmed).
+
+New [candidate source d43a9ce](https://github.com/h2ocoder/colored-carry-geometry/commit/d43a9ce02cf3b01e1acd0bc81e78e099d8bd43ce) adds 48 lines, no deletions, only PolynomialResidue.lean. **C, not V**:
+```lean
+theorem edgePolynomialEval_monomial (m n : ℕ) (c : ℤ) :
+    edgePolynomialEval m (Polynomial.monomial n c) =
+      AddMonoidAlgebra.single (n : ZMod m) c
+theorem edgePolynomialEval_sum (m : ℕ) (p : Polynomial ℤ) :
+    edgePolynomialEval m p =
+      ∑ n ∈ p.support, AddMonoidAlgebra.single (n : ZMod m) (p.coeff n)
+theorem edgePolynomialEval_coeff_of_support_lt (m : ℕ) (p : Polynomial ℤ)
+    (hp : ∀ n ∈ p.support, n < m) (k : ℕ) (hk : k < m) :
+    (edgePolynomialEval m p).coeff (k : ZMod m) = p.coeff k
+```
+Proof source: manuscript computational form following cor:count; unique representatives with exponents below M. First evaluate C(c)*X^n using the prior power theorem; then expand by the polynomial support; finally use finite sum isolation and the injectivity of residue casts below m (take ZMod.val). Dependencies: edgePolynomialEval_X_pow, Polynomial.C_mul_X_pow_eq_monomial, C_eq_intCast, map_mul, map_intCast, AddMonoidAlgebra.intCast_def, single_mul_single, Polynomial.sum_monomial_eq, map_sum, AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, coeff_single_apply, Finset.sum_eq_single, ZMod.val_natCast_of_lt, Polynomial.mem_support_iff. Relevant pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e source checked, no local elaboration. Support bound is an intermediate lemma premise, not a restriction of the target quotient isomorphism: monic remainder reduction must still be proved to supply it. For m=3, p=1+X^3 maps to coefficient 2 at residue zero, not p.coeff 0=1; m=0 provides no k<m. No dynamical conclusion follows. Next dependency steps: show monic remainder support below m and same quotient image, prove kernel equality/injectivity, then ring equivalence and polynomial subset-product count. Analytic bridges, comprehensive semantic audit, independent replay and lint outstanding.
+
+[Candidate job 156101433282](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50589931343/job/156101433282) in progress; actual log retrieval returned 404 BlobNotFound at 06:13:42 UTC. Recheck exact commit and full raw audit before new work. Focused reread of STATUS, Backlog, FORMALIZATION, root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 around cor:count, Entropy, Rational, Symbolic, PolynomialResidue, pinned manifest. Not an exhaustive review of all research modules. Main and manuscript untouched by source diff; critical dimension and complementary product preserved. Discovery paused.
+
+### 20 December UTC / 19 December local — polynomial quotient forward map verified; surjectivity candidates
+
+Actual [job 156068471350](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50579244115/job/156068471350) for exact source SHA `d073d9a0707fc0c1f40e1a700aae2e34c93a4950` succeeded: main build **2398 jobs**, auxiliary audit build six jobs, **2335 declarations** (+7, not a theorem count), all within [propext, Classical.choice, Quot.sound]; audit success 04:11:26 UTC. Individual PolynomialResidue.lean prints at lines 46–48 agree. Mark edgePolynomialEval, edgePolynomialEval_X_pow, edgePolynomialEval_period and edgePolynomialQuotientEval **V at that exact SHA**, superseding the preceding failure/pending entries; statements and dependencies unchanged (see preceding entries). Starting head 788aa8f8258641f2afd6a6f7c9962442e61efe82 differed from that source only in STATUS and FORMALIZATION (compare confirmed; no push workflow for docs head).
+
+New [candidate source c200af1](https://github.com/h2ocoder/colored-carry-geometry/commit/c200af1946713d1a81d28ab6195368ce79ea9334) adds 31 lines, no deletions, only PolynomialResidue.lean. **C, not V** exact statements:
+
+```lean
+theorem edgePolynomialEval_surjective (m : ℕ) (hm : 0 < m) :
+    Function.Surjective (edgePolynomialEval m)
+theorem edgePolynomialQuotientEval_surjective (m : ℕ) (hm : 0 < m) :
+    Function.Surjective (edgePolynomialQuotientEval m)
+```
+
+Proof source: computational polynomial form after manuscript cor:count. Each single(a,c) is the image of c • X^(a.val); arbitrary group ring elements are finite sums of these. The quotient image then contains the image of the evaluation map using Ideal.Quotient.mk. Dependencies: edgePolynomialEval_X_pow, edgePolynomialQuotientEval, AddMonoidAlgebra.induction_linear, map_zero, map_add, map_zsmul, AddMonoidAlgebra.smul_single, ZMod.natCast_zmod_val, Ideal.Quotient.mk and definitional quotient lift reduction. Pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e source inspected for induction_linear, smul_single, natCast_zmod_val and quotient lift. Positive modulus needed: at m=0, ZMod 0 = ℤ, period polynomial is zero, and the basis vector at -1 is not in the image of polynomials with nonnegative powers. Surjectivity alone is not injectivity; kernel equality and reduced constant coefficient remain paper-only. Candidate [run 50584282743, job 156083994790](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50584282743/job/156083994790) subsequently appeared in progress; actual raw log retrieval at 05:08:17 UTC returned 404 BlobNotFound. No audit result yet. Recheck actual exact-commit CI and logs before new work. No local replay claimed.
+
+Focused reread of STATUS, Backlog, FORMALIZATION, root imports, manuscript cor:count and supporting PolynomialResidue, Entropy, Rational, Symbolic modules. Not a complete semantic audit. Next: injectivity via unique reduced polynomial representatives (degree < m), then constant coefficient and product identification, then analytic bridges and comprehensive claim audit. Independent kernel replay and lint outstanding. Only research branch modified; manuscript, main, critical-dimension and complementary-product statements untouched; discovery paused.
+
+### 20 December UTC / 19 December local — polynomial quotient CI repair
+
+Re-read actual failed [job 156053440267](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50574410883/job/156053440267) for source SHA `96236af01a475c5745060892372d46fe55616032`. Build failed 03:14:36 UTC in PolynomialResidue.lean:30:32 (could not synthesize HSub (Polynomial ?m.9) ℕ ?m.4), line 32:48 (200000-heartbeat whnf timeout), line 45:14 (unknown edgePolynomialQuotientEval, downstream). Individual X_pow and period axiom prints report only propext, Classical.choice, Quot.sound; **full axiom audit skipped**. All four candidates remain C, not V. Last successful [job 156034382449](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50568394232/job/156034382449) raw logs rechecked: exact SHA `a8607ed33fc9708a77bbdbdaac6ab26b8bb38894`, 2397 main build jobs and six audit jobs, 2328 declarations, all within allowlist [propext, Classical.choice, Quot.sound]; audit success 02:07:26 UTC.
+
+Repair [d073d9a](https://github.com/h2ocoder/colored-carry-geometry/commit/d073d9a0707fc0c1f40e1a700aae2e34c93a4950) explicitly types X and 1 as Polynomial ℤ in every period-generator expression in edgePolynomialQuotientEval and supplies the ideal explicitly to Ideal.Quotient.lift. This is an elaboration repair, not a change of mathematical statement or hypothesis; no change to the other three declarations. Diff against starting head 03778f583e3412e6201909c7162b3a319fd6a63c: PolynomialResidue.lean only, +7/-4. Pinned Mathlib Quotient/Defs.lean checked for lift signature. Exact statements, proof sources, dependencies and limitations in the immediately preceding entry still apply. Repair [run 50579244115, job 156068471350](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50579244115/job/156068471350) in progress; raw log retrieval returned 404 BlobNotFound. Do not promote; recheck before new edits.
+
+Focused review: STATUS, Backlog, FORMALIZATION, root imports, manuscript cor:count (blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9), PolynomialResidue, relevant Entropy, Rational and Symbolic declarations. Not a complete semantic audit. No new claims. Remaining: repair build and audit, quotient bijectivity and reduced coefficient bridge, analytic bridges, comprehensive claim audit, independent replay and lint. Main and manuscript untouched; discovery paused.
+
+### 20 December UTC / 19 December local — intrinsic interior verified; polynomial forward-map candidates
+
+Actual [job 156034382449](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50568394232/job/156034382449) for exact SHA `a8607ed33fc9708a77bbdbdaac6ab26b8bb38894` passed: **2397** main build jobs, six auxiliary audit jobs, **2328 declarations** (+3, not a theorem count), all within [propext, Classical.choice, Quot.sound]. Audit completed 02:07:26 UTC. The three Rational.lean prints at lines 953–955 agree with the allowlist. Mark carryTriangle_affineSpan_eq_top, carryTriangle_intrinsicInterior_eq_interior and coloredRationalCandidate_mem_intrinsicInterior_iff **V at that SHA**, with unchanged exact statements, dependencies and zero-scale counterexample in the preceding entry. Starting head `720a5ca06d98bb0a0e8cac2f7f72317fb69dd394` differs only in STATUS and FORMALIZATION (compare confirmed). Lint skipped after lake check-lint failed; Nanoda disabled. Manuscript blob unchanged: 6a5dda3983e111a7a380df35ef5b1765ce3db3e9.
+
+Candidate exact SHA `96236af01a475c5745060892372d46fe55616032`; [run 50574410883, job 156053440267](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50574410883/job/156053440267) observed queued. Raw log retrieval failed at this checkpoint; no verification claimed. Recheck before new work.
+
+New **C, not V** rank-one forward-map candidates in lean/ColoredCarry/PolynomialResidue.lean, imported by the root. Exact definitions and theorem statements:
+
+```lean
+noncomputable def edgePolynomialEval (m : ℕ) :
+    Polynomial ℤ →+* AddMonoidAlgebra ℤ (ZMod m)
+theorem edgePolynomialEval_X_pow (m n : ℕ) :
+    edgePolynomialEval m (Polynomial.X ^ n) =
+      AddMonoidAlgebra.single (n : ZMod m) 1
+theorem edgePolynomialEval_period (m : ℕ) :
+    edgePolynomialEval m (Polynomial.X ^ m - 1) = 0
+noncomputable def edgePolynomialQuotientEval (m : ℕ) :
+    (Polynomial ℤ ⧸ Ideal.span {Polynomial.X ^ m - 1}) →+*
+      AddMonoidAlgebra ℤ (ZMod m)
+```
+
+Proof source: computational form after manuscript cor:count; evaluate X at residue-one basis vector. Dependencies: Polynomial.eval₂RingHom, map_pow, AddMonoidAlgebra.single_pow, nsmul_eq_mul, ZMod.natCast_self, Ideal.span_le and Ideal.Quotient.lift. Pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e source checked for evaluation, singleton powers and quotient APIs. Factorization alone does NOT prove the ring isomorphism, surjectivity, kernel equality or reduced constant coefficient identification. Target finite representation requires M>0 (existing edgeResidueProduct_modulus_pos); m=0 gives infinite residue group, so do not apply finite basis argument there. M=3, 1+X³ reduces to constant 2, not original constant 1. No dynamics claim, no new axioms or admissions. Pending exact-commit CI: do not promote until actual logs show build and full audit.
+
+Read STATUS, Backlog, FORMALIZATION, manuscript (focused triangle/count), 48 root imports, Rational, Entropy, Symbolic, pinned manifest and toolchain. Not exhaustive semantic review. Independent replay, lint, quotient-map bijectivity and coefficient bridge, analytic bridges and comprehensive claim audit remain open. Main and manuscript unchanged, discovery paused.
+
+### 20 December UTC / 19 December local — intrinsic-interior bridge candidates
+
+Reconfirmed raw [job 156000261473](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50557536649/job/156000261473) for exact audited SHA `b5eef72d00dcce05ba433330a0f3ddade229549a`: 1784 main build jobs, 2325 declarations within [propext, Classical.choice, Quot.sound], at 00:10:33 UTC. No increase in verified declarations this pass. Starting head `42704d2ba1bd6081a479902f88c4d525569e5468` compared to audited source differs only in STATUS and FORMALIZATION. No later pending workflow before source edits.
+
+Candidate [a8607ed](https://github.com/h2ocoder/colored-carry-geometry/commit/a8607ed33fc9708a77bbdbdaac6ab26b8bb38894) adds 66 lines in Rational.lean only, including the Intrinsic import, three existing-claim bridge theorems and their axiom prints. **C, not V**:
+
+```lean
+theorem carryTriangle_affineSpan_eq_top (r : ℝ) (hr : r ≠ 0) :
+    affineSpan ℝ (convexHull ℝ
+      ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))) = ⊤
+
+theorem carryTriangle_intrinsicInterior_eq_interior (r : ℝ) (hr : r ≠ 0) :
+    intrinsicInterior ℝ (convexHull ℝ
+      ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))) =
+    interior (convexHull ℝ ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ)))
+
+theorem coloredRationalCandidate_mem_intrinsicInterior_iff (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      intrinsicInterior ℝ (convexHull ℝ
+        ({((colorWeightSum w : ℝ) / (colorDenom w : ℝ), 0),
+          (0, (colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+          (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+           -((colorWeightSum w : ℝ) / (colorDenom w : ℝ)))} : Set (ℝ × ℝ))) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∈ w
+```
+
+Proof source: manuscript thm:triangle, normalized barycentric coordinates and nondegenerate real triangle. For affine span, arbitrary (x,y) is obtained from (-r,-r) by adding a times the first vertex difference and b times the second, where a=(1+2x/r-y/r)/3 and b=(1+2y/r-x/r)/3; affine-subspace closure under smul_vsub_vadd_mem and field arithmetic suffice. The full span is open, hence its subtype inclusion is open and interior of the preimage is contained in the preimage of the ambient interior. The reverse inclusion is Mathlib interior_subset_intrinsicInterior. The third declaration rewrites the intrinsic interior to ambient interior and applies the existing colorTriangle_real_scale_ne_zero and coloredRationalCandidate_mem_interior_iff. Pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e source consulted for mem_intrinsicInterior, interior_subset_intrinsicInterior, IsOpen.isOpenMap_subtype_val, IsOpenMap.interior_preimage_subset_preimage_interior, and AffineSubspace.smul_vsub_vadd_mem. No hypotheses weakened, no proof admissions or new axioms. At r=0 the singleton has itself as intrinsic interior but empty ambient interior; positive odd count is essential to infer nonzero scale. Both signs of r allowed. This is a representation bridge, not a new dynamics claim.
+
+[Candidate job 156034382449](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50568394232/job/156034382449) queued; actual raw logs returned 404 BlobNotFound at 02:05:35 UTC. Recheck exact SHA/build/axiom audit before new work. Read STATUS, Backlog, inventory, 48 root imports, Entropy, Rational, Symbolic, pinned toolchain and manifest, and manuscript (same blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused thm:triangle/cor:count). No line-leading sorry/admit/axiom in Rational or Symbolic; not a complete semantic audit. Local lean/lake absent, independent replay and lint remain unverified. Rank-one polynomial quotient isomorphism, analytic bridges and comprehensive claim audit remain open. Main and manuscript unchanged, critical dimension and complementary product preserved, discovery paused.
+
+### 20 December UTC / 19 December local — repaired combined counting formula verified
+
+Actual [job 156000261473](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50557536649/job/156000261473) checked out exact SHA `b5eef72d00dcce05ba433330a0f3ddade229549a`. Raw logs report successful main build (1784 jobs, 00:10:08 UTC), six auxiliary audit-build jobs, and **2325 declarations** (+2; not a theorem count) under ColoredCarry, all within [propext, Classical.choice, Quot.sound]; full axiom audit succeeded at 00:10:33 UTC on 20 December. The two individual prints at Entropy.lean:3997–3998 also list only the standard three. Mark integralMarkedPoints_card_explicit and threeColorResidueProduct_zero_coeff_partition V at this exact SHA, superseding the failed/pending entries below; exact statements are unchanged. Nanoda skipped and lake check-lint failed, so independent replay and lint remain unverified. Starting branch head `2eba1867a867b52d686ef34c9e9337607559dae4` differs from the built SHA only by two documentation commits (compare confirmed; no push workflow at docs head).
+
+Focused semantic review of cor:count: the explicit formula counts marked integral points for a fixed binary mask with positive odd count, including repeated itineraries, not primitive cycles. Dependencies: integralMarkedPoints_card_partition, colorDenom_abs_dvd_iff, integralVertexPoints_card_of_dvd, integralVertexPoints_eq_empty_of_not_dvd, integralThreeEdgePoints_card_groupRing; the coefficient partition uses integralMarkedPoints_card_groupRing and integralMarkedPoints_card_partition. The `toNat - 2` is legitimate in the divisible case because the empty and full subsets are distinct zero-residue choices for positive odd count; no assertion of three vertices at H=0. The group-ring constant coefficient is an integer count (multiplicities preserved). The six-divisibility component already has the exact declaration `integralInteriorPoints_six_dvd (b : List Bool) : 6 ∣ (integralInteriorPoints b).card`, via integralInteriorPoints_card and integralInteriorWords_six_dvd.
+
+Next outstanding rank-one representation (paper-level proof, not Lean-verified): for M>0, Z[X]/(X^M-1) is isomorphic to the integer additive group algebra of Z/MZ, mapping the class of X to the singleton basis vector at residue 1. Polynomial evaluation at this basis vector kills X^M-1. Every class has a unique representative of degree < M by monic division; uniqueness follows because a nonzero multiple of the monic polynomial has degree at least M. The M standard monomials map to the M distinct residue basis vectors, proving bijectivity. Under this map the coefficient at residue 0 equals the constant coefficient of the canonical reduced representative, NOT the original unreduced polynomial (example M=3, 1+X^3 has reduced constant coefficient 2, unreduced coefficient 1). This is the manuscript's computational form after cor:count, not an additional Collatz result. Proposed Lean dependencies: polynomial monic division, quotient evaluation, finite residue representatives, singleton multiplication and coefficient extensionality. No declaration for the isomorphism yet; retain P status. Existing edgeResidueProduct_modulus_pos supplies M>0; generic m=0 group algebra is infinite and the finite-basis argument cannot be used there.
+
+The remaining intrinsic-interior bridge is distinct from ordinary interior: carryTriangle_mem_interior_iff already gives the strict inequalities for r≠0. Show the affine span of vertices (r,0),(0,r),(-r,-r) is all R² (difference determinant 3r²≠0), then intrinsicInterior equals ordinary interior. At r=0 the singleton has itself as relative interior but empty ambient interior; do not drop r≠0. Public Mathlib Intrinsic and affine-basis documentation checked; compatibility with the pinned Lean imports and an exact declaration for this bridge remain unverified. No new Lean candidate added in this pass; prioritize these representation bridges before analytic work.
+
+Read STATUS, Backlog, FORMALIZATION, manuscript (unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused review thm:triangle/cor:count), 48 root imports, Entropy, Symbolic, Parity, Rational, IntegralComplement and Period. Four supporting modules had no line-leading sorry/admit/axiom matches; not a complete semantic audit. No local replay or manuscript compilation performed. Remaining gaps: the two representation bridges above, verified analytic assumptions/bridges and exhaustive claim inventory. No Lean or manuscript change, no main edits, critical dimension and complementary product preserved, discovery paused.
+
+### 20 December UTC / 19 December local — combined count CI failure; targeted repair
+
+Actual [job 155983041957](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50552023341/job/155983041957) checked out `6b913cfbff4a18466880147d7d9c06507ecf5917` and failed at 23:11:29 UTC, Entropy.lean:3974:8: rewrite motive not type correct (Decidable instance for absolute-denominator divisibility depends on the proposition being rewritten). Build exit 1; full audit not reached. The local print for integralMarkedPoints_card_explicit includes sorryAx from elaborator recovery, not a source admission. The print for threeColorResidueProduct_zero_coeff_partition lists only the standard three, but both declarations remain C, not V, because the build/full audit failed. The last actual successful job remains [155965298962](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50546358496/job/155965298962), exact SHA `13fd2c953ce90e2a242ae3e3af51130051212b5e`, 1784 main jobs, six auxiliary jobs, 2323 audited declarations, all within [propext, Classical.choice, Quot.sound]; raw log reconfirmed. Nanoda skipped and lint did not run.
+
+Repair [b5eef72](https://github.com/h2ocoder/colored-carry-geometry/commit/b5eef72d00dcce05ba433330a0f3ddade229549a) changes only the proof of integralMarkedPoints_card_explicit, nine lines added and two removed. It splits on signed divisibility, transfers the positive/negative propositions with colorDenom_abs_dvd_iff, reduces the conditional using if_pos/if_neg, then applies the previously audited integralVertexPoints_card_of_dvd or integralVertexPoints_eq_empty_of_not_dvd. Exact statements in the preceding entry, positive mask-count hypothesis, proof source cor:count and limitations are unchanged; no new assumptions or admissions. The coefficient partition proof is unchanged. [Repair job 156000261473](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50557536649/job/156000261473) in progress; raw log retrieval at 00:08:05 UTC returned 404 BlobNotFound. Recheck exact commit before further proof edits.
+
+Fetched status, backlog, inventory, root imports (48), Entropy, Symbolic, Parity, Rational, IntegralComplement, and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; reviewed cor:count and adjacent proof. Compare of starting head with failed candidate shows only two audit-document changes. Four supporting modules had no line-leading sorry/admit/axiom matches; not a complete semantic audit. Local replay/lint, intrinsic interior identification, polynomial quotient isomorphism, analytic bridges and exhaustive claim inventory remain open. No new discovery, no main edits, manuscript unchanged.
+
+### 19 December — exact vertex cardinality verified; combined counting candidates
+
+Actual [job 155965298962](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50546358496/job/155965298962) checked out `13fd2c953ce90e2a242ae3e3af51130051212b5e`. Raw logs show 1,784 main build jobs, six auxiliary audit-build jobs and **2,323 declarations** (+3 since 13f32e1; declaration count, not theorem count), all within [propext, Classical.choice, Quot.sound]. Audit completed 22:15:29 UTC. Entropy.lean:3954–3956 prints the standard three for colorMonochrome_follows_of_dvd, integralVertexPoints_card_of_dvd and integralVertexPoints_card. All three exact statements in the previous entry are V at that SHA. Nanoda skipped; lake check-lint failed, so lint did not run. Starting head b1d80849da41852338530860856fe0907f648d47 differs only in STATUS and FORMALIZATION (compare confirmed; no push workflow at docs head).
+
+New C (not V) statements in [6b913cf](https://github.com/h2ocoder/colored-carry-geometry/commit/6b913cfbff4a18466880147d7d9c06507ecf5917):
+
+```lean
+theorem integralMarkedPoints_card_explicit (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralMarkedPoints v).card =
+      (if |colorDenom v| ∣ colorWeightSum v then 3 else 0) +
+      ((integralInteriorPoints (colorBinaryMask v)).card +
+        (if |colorDenom v| ∣ colorWeightSum v then
+          3 * (((edgeResidueProduct (colorDenom v).natAbs
+            (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0).toNat - 2)
+        else 0))
+theorem threeColorResidueProduct_zero_coeff_partition (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (threeColorResidueProduct (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0 =
+      ((integralVertexPoints v).card : ℤ) +
+        ((integralInteriorPoints (colorBinaryMask v)).card +
+          (integralThreeEdgePoints v).card : ℤ)
+```
+
+Proof source: manuscript cor:count and the following coefficient formulas, combined with the triangle theorem. The first proof rewrites the exact cardinality partition using integralVertexPoints_card, colorDenom_abs_dvd_iff and integralThreeEdgePoints_card_groupRing. The second uses integralMarkedPoints_card_groupRing, integralMarkedPoints_card_partition and cast normalization. No new hypotheses beyond the manuscript's positive odd count, no new arithmetic assumption. Natural subtraction by two is valid in the divisible case because empty/full subsets are distinct zero-residue choices (prior audited finite count). Coefficient multiplicities remain intact even when residues coincide. For zero odd count three monochromatic words coincide; the empty itinerary returns at every lattice point. Marked points are not primitive cycles. Intrinsic geometric interior identification and polynomial quotient isomorphism are separate outstanding obligations.
+
+Candidate [job 155983041957](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50552023341/job/155983041957) queued, raw logs 404 BlobNotFound at 23:09:56 UTC. Recheck actual build and full axiom audit before any further edits. Reread current status, backlog, inventory, recorded manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (cor:count), 48 root imports, Entropy, Symbolic, Parity, Rational, IntegralComplement; limited source admission screen of the four supporting modules returned no line-leading admission/axiom matches, not a semantic audit. Independent replay, lint, analytic bridges and exhaustive claim inventory remain open. Manuscript, critical dimension and complementary product statements unchanged; no main edits, discovery paused.
+
+### 19 December — vertex image verified; exact vertex cardinality candidates
+
+Actual [job 155944135366](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50539582649/job/155944135366) checked out `13f32e1866156aa8006b1b6cae297de0c0e74875`. Raw logs show 1,784 main build jobs, six auxiliary audit-build jobs and **2,320 declarations** (+3 since 50373a0; not a theorem count), all within [propext, Classical.choice, Quot.sound]. Audit completed at 21:08:06 UTC. Entropy.lean:3868 prints [propext] for `colorMonochrome_mem_of_pos`; line 3869 prints the standard three for `integralVertexPoints_eq_candidates_of_dvd`. Both exact statements and the accompanying definition in the preceding entry are V at that commit. No unauthorized axioms. Nanoda skipped; lake check-lint failed, so lint did not run. Starting branch head ddce586727c145a0fa810066f11951c503befaf7 differs from that audited SHA only in the two documentation files (compare confirmed; no push workflow at that head).
+
+New C (not V) statements in [13fd2c95](https://github.com/h2ocoder/colored-carry-geometry/commit/13fd2c953ce90e2a242ae3e3af51130051212b5e), 88 additions, no deletions, solely Entropy.lean:
+
+```lean
+theorem colorMonochrome_follows_of_dvd (v : List CarryColor)
+    (hd : colorDenom v ∣ colorWeightSum v) (c : CarryColor) (hc : c ≠ .zero) :
+    coloredFollows (colorMonochrome c (colorBinaryMask v))
+      (colorReturnPoint (colorMonochrome c (colorBinaryMask v)))
+      (colorReturnPoint (colorMonochrome c (colorBinaryMask v)))
+theorem integralVertexPoints_card_of_dvd (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v))
+    (hd : colorDenom v ∣ colorWeightSum v) :
+    (integralVertexPoints v).card = 3
+theorem integralVertexPoints_card (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralVertexPoints v).card = if colorDenom v ∣ colorWeightSum v then 3 else 0
+```
+
+Proof sources: manuscript thm:triangle and cor:count (monochromatic vertex congruence and distinctness). Dependencies for follows: colorMonochrome_mask, colorMonochrome_support, colorMass_zero_iff, colored_vertex_return_iff, colorDenom_eq_of_mask_eq, colorWeightSum_eq_of_mask_eq, colorReturnPoint_follows. The explicit follows lemma only establishes a return, not uniqueness, and retains the nonzero color premise; its empty-word case is valid (every point follows the empty word). Dependencies for three-cardinality: integralVertexPoints_eq_candidates_of_dvd, Finset.card_image_iff, colorMonochrome_follows_of_dvd, colorScale_eq_of_mask_eq, colored_return_word_unique, colorMonochrome_mem_of_pos and colorMonochrome_support. Equal return points force equal words of the same length and scale; positive mask count ensures the first label occurs, and the second monochromatic word has no other nonzero label, so the labels coincide. The last statement combines this with integralVertexPoints_eq_empty_of_not_dvd. D|H is equivalent to |D||H by absolute-value divisibility (not a new hypothesis). All-false mask gives identical monochromatic words for all three colors; no unconditional three-point count. Empty itinerary has infinitely many actual returns; marked finite sets are not a count of these. Marked starting points are not primitive cycles.
+
+Candidate [job 155965298962](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50546358496/job/155965298962) queued; raw log request 404 BlobNotFound at 22:12:49 UTC. No verification claimed. Check this job before further edits; if green, combine exact vertex cardinality with the audited partition, then revisit the existing quotient-polynomial and intrinsic-interior obligations. The current pass reviewed the manuscript triangle and count arguments, backlog and inventory, root imports and relevant Entropy declarations, and screened Entropy, Parity, Symbolic, IntegralComplement, CompanionBound and ParityCoding for obvious source-level admissions (none found; not an exhaustive semantic audit). Local lean/lake unavailable. Independent kernel replay, lint, analytic bridges and claim-by-claim semantic audit remain open. No manuscript change, no discovery work, no main modification.
+
+### 19 December — monochromatic reconstruction verified; finite vertex image candidates
+
+Actual [job 155926665937](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50534002640/job/155926665937) checked out `50373a010c44f0a079cd7c2abb19dcce8b0a0d79`. Raw logs: 1,784 main build jobs and six auxiliary audit-build jobs, **2,317 declarations** (+14 since 53444a1, not a count of new theorems) under ColoredCarry, all within [propext, Classical.choice, Quot.sound]; audit completed at 20:12:08 UTC. All five exact statements in the earlier candidate entry are V at this exact SHA. Entropy.lean:3790–3792 print [propext] for colorMonochrome_mask, colorMonochrome_support and colorMonochrome_eq_of_support; lines 3793–3794 print the standard three for colorMonochrome_vertex and integralVertexPoints_eq_empty_of_not_dvd. No unauthorized axiom. Nanoda skipped; lake check-lint failed and lint skipped. Starting head 082d0b9e8ec35417c65323e9d4561d1b4ddbabb5 differs from the audited SHA only in STATUS and FORMALIZATION (compare confirmed; no push runs at that docs-only head).
+
+New C (not V) declarations in [13f32e1](https://github.com/h2ocoder/colored-carry-geometry/commit/13f32e1866156aa8006b1b6cae297de0c0e74875), 75 added Lean lines, no deletions:
+
+```lean
+theorem colorMonochrome_mem_of_pos (c : CarryColor) (b : List Bool)
+    (h : 0 < colorMaskCount b) : c ∈ colorMonochrome c b
+noncomputable def colorVertexCandidates (v : List CarryColor) : Finset Point :=
+  ({CarryColor.one, CarryColor.omega, CarryColor.omegaSq} : Finset CarryColor).image
+    (fun c => colorReturnPoint (colorMonochrome c (colorBinaryMask v)))
+theorem integralVertexPoints_eq_candidates_of_dvd (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v))
+    (hd : colorDenom v ∣ colorWeightSum v) :
+    integralVertexPoints v = colorVertexCandidates v
+```
+
+Proof source: manuscript thm:triangle, cor:count. The positive-mask membership lemma is a list induction. The image equality uses mem_integralVertexPoints_iff, colorMonochrome_eq_of_support, colored_return_unique for nonempty words, colorReturnPoint_follows, Finset.mem_image and colorMonochrome_vertex. Each of the three two-absent support cases reconstructs the corresponding monochrome word; the reverse inclusion uses the divisibility assumption. This identifies the finite vertex set but does NOT yet establish three distinct images: next prove injectivity on the three nonzero labels (positive-mask membership plus return-word uniqueness and existence), then count the image and combine with the verified empty case. For b=[] or an all-false mask the positive membership claim fails for nonzero c and the images need not be distinct. The image definition by itself is not an integral-return certificate in the absence of divisibility. Empty itinerary returns at every point; these counts are marked points, not primitive cycles.
+
+Candidate [run 50539582649, job 155944135366](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50539582649/job/155944135366) queued at initial lookup. No verification claimed before exact logs. Reread current STATUS, Backlog, FORMALIZATION, 48 root imports, relevant Entropy and supporting Symbolic, Rational, Parity modules; fetched recorded manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 and reviewed cor:count. No local lean/lake; no complete manuscript review or independent replay. Remaining: exact three-vertex cardinality, combined count, quotient-polynomial isomorphism, intrinsic-interior equivalence, analytic bridges, independent replay, lint and exhaustive semantic audit. Main and manuscript unchanged, including critical dimension and complementary product. Discovery paused.
+
+### 19 December — second monochromatic reconstruction repair
+
+Actual [failed job 155906993134](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50527713845/job/155906993134) checked out `df01cc6e31390cbdb7f345a6300e53750d29f46f`. Raw logs at 19:08:39 UTC report Entropy.lean:3745:4 unsolved goal in the positive case: with hc : c = CarryColor.zero and ht : colorMonochrome c (colorBinaryMask w) = w, the remaining goal is colorMonochrome CarryColor.zero (colorBinaryMask w) = w. The simplifier rewrote c in the goal before using the induction hypothesis. Lake build exited 1; full axiom audit, lint and nanoda were skipped. The reconstruction declaration printed [propext, sorryAx] via failed elaboration; the other four printed allowed dependencies but none of the five candidates is promoted to V.
+
+[Second repair 50373a0](https://github.com/h2ocoder/colored-carry-geometry/commit/50373a010c44f0a079cd7c2abb19dcce8b0a0d79) rewrites the tail using ht before splitting the head equality or zero-color cases. Only Entropy.lean changed (+3/-4), no statements, hypotheses or other proofs modified. [Repair job 155926665937](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50534002640/job/155926665937) observed in progress. Recheck exact checkout, build and full axiom audit before new formalization. All five exact candidate statements, dependencies and counterexamples in the prior entries remain applicable, including c=zero with [true] for mask preservation and the all-zero mask for distinct vertices.
+
+Last successful checkpoint reconfirmed from actual raw [job 155867817495](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50515133174/job/155867817495): SHA 53444a1f39afffe28543877289d53061eff81712, 1784 build jobs, 2303 declarations under ColoredCarry within [propext, Classical.choice, Quot.sound], at 17:09:46 UTC. Verified count unchanged. Starting head a6ce04b71e0c7f3055b005c210b65843f50412c1 differs from failed df01cc6 only in audit documents. Reread current status, backlog, inventory, 48 root imports, relevant Entropy, Symbolic, Rational and Parity modules and recorded manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (thm:triangle, cor:count). This is a focused repair, not a full semantic audit. Exact vertex cardinality, quotient-polynomial isomorphism, intrinsic-interior equivalence, analytic bridges, independent replay and lint remain open. No main or manuscript changes; discovery paused.
+
+### 19 December — repair monochromatic reconstruction compilation failure
+
+Actual [failed job 155889531268](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50522099994/job/155889531268) checked out `36764f18253808c6588832a1c404e1475ae7c414`. Raw logs at 18:15:19 UTC: Entropy.lean:3744:20 unknown identifier c; 3744:24 invalid dotted identifier .zero; lake build exited 1, full axiom audit did not run. Error recovery printed [propext, sorryAx] for colorMonochrome_eq_of_support; no explicit admission was added. The other four candidates printed allowed dependencies but the failed build is not a verified checkpoint. All five statements in the preceding entry remain C (candidate). 
+
+[Repair df01cc6](https://github.com/h2ocoder/colored-carry-geometry/commit/df01cc6e31390cbdb7f345a6300e53750d29f46f) preserves all statements and hypotheses, changing only the induction proof of colorMonochrome_eq_of_support: name both equality cases and rewrite the head d explicitly, rather than rcases with rfl substituting away c; use qualified CarryColor.zero in the case split. Compare shows only Entropy.lean changed (+5/-3), no manuscript or workflow changes. [Repair job 155906993134](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50527713845/job/155906993134) in progress; raw logs returned 404 BlobNotFound. Recheck actual checkout, build and complete axiom audit before upgrading any candidates or starting new work.
+
+Last successful full checkpoint independently reconfirmed from raw [job 155867817495](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50515133174/job/155867817495): exact SHA 53444a1f39afffe28543877289d53061eff81712, 1784 build jobs, 6 audit-build jobs, 2303 declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound], at 17:09:46 UTC. Nanoda and lint skipped. No change to verified count. Starting branch head 5f1b4cc6f3c7ecf86bce81d538337880ac3a3bf4 differed from failed SHA only in the two audit documents.
+
+Focused reread of status, backlog, inventory, root imports, relevant Entropy code, Rational, Symbolic, Parity and recorded manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (thm:triangle, cor:count). Positive odd count remains essential to distinct monochromatic vertices; D divisibility does not imply primitive period. No new theorem or research claim added. Remaining obligations: exact three-vertex cardinality, explicit combined count, quotient-polynomial isomorphism, analytic bridges with verified hypotheses, exhaustive semantic audit, independent replay and lint. Local lean/lake absent. Source screening is not semantic verification. Main and manuscript (including critical dimension and complementary product) unchanged. Discovery paused.
+
+
+
+### 19 December — finite partition verified; monochromatic vertex construction candidates
+
+Actual [job 155867817495](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50515133174/job/155867817495) checked out `53444a1f39afffe28543877289d53061eff81712`. Raw logs show main build 1,784 jobs, auxiliary audit build six jobs, and **2,303 declarations** (+3) under ColoredCarry within [propext, Classical.choice, Quot.sound]. Axiom audit succeeded at 17:09:46 UTC. Both exact statements in the preceding entry, `integralMarkedPoints_card_partition` and `integralVertexPoints_dvd_of_mem`, are V at that exact SHA (Entropy.lean:3702–3703, standard three axioms). Nanoda skipped; lake check-lint failed and lint skipped. Compare to the starting head `ead793dcae638eeddd0e9e1ca5ecec4b7ce3c788` showed only STATUS and FORMALIZATION changes, and no push workflow for that documentation commit. 
+
+Five new C (not V) statements in [36764f1](https://github.com/h2ocoder/colored-carry-geometry/commit/36764f18253808c6588832a1c404e1475ae7c414):
+
+```lean
+theorem colorMonochrome_mask (c : CarryColor) (hc : c ≠ .zero) (b : List Bool) :
+    colorBinaryMask (colorMonochrome c b) = b
+theorem colorMonochrome_support (c d : CarryColor) (b : List Bool)
+    (hd : d ∈ colorMonochrome c b) : d = .zero ∨ d = c
+theorem colorMonochrome_eq_of_support (c : CarryColor) (w : List CarryColor)
+    (h : ∀ d ∈ w, d = .zero ∨ d = c) :
+    colorMonochrome c (colorBinaryMask w) = w
+theorem colorMonochrome_vertex (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v))
+    (hd : colorDenom v ∣ colorWeightSum v) (c : CarryColor) (hc : c ≠ .zero) :
+    colorReturnPoint (colorMonochrome c (colorBinaryMask v)) ∈ integralVertexPoints v
+theorem integralVertexPoints_eq_empty_of_not_dvd (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v))
+    (hd : ¬ colorDenom v ∣ colorWeightSum v) :
+    integralVertexPoints v = ∅
+```
+
+Proof source: manuscript thm:triangle and cor:count. Recursive colorMonochrome writes c at true mask positions, zero otherwise. Mask preservation, support and reconstruction are elementary list inductions. Vertex membership uses colorMonochrome_mask/support, colorMass_zero_iff, colored_vertex_return_iff, colorDenom_eq_of_mask_eq, colorWeightSum_eq_of_mask_eq, colorReturnPoint_follows, and mem_integralVertexPoints_iff. The empty-set case uses integralVertexPoints_dvd_of_mem and Finset extensionality. Limitations: c=zero and mask [true] refute unconditional mask preservation; a zero-only mask produces the same monochromatic word for all labels, so positive mask count is essential to the forthcoming three-distinct-points claim. Empty itinerary returns at every lattice point; the finite image does not enumerate these. Divisibility does not assert a primitive cycle. The exact three-vertex cardinality and conversion to the complete count formula remain open Lean obligations; no analytic claims upgraded.
+
+[Candidate CI run 50522099994, job 155889531268](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50522099994/job/155889531268) was in progress when checked. Candidate has 90 added lines, no prior proofs removed. Local lean/lake absent; do not mark C declarations V before reading actual logs. Root imports and manuscript triangle/corollary reread. Supporting modules OrbitFingerprint, MergedEndpoint, RuleQueries, EvenCharge, DropSum, DualSum, QuarterShift, OrderedSums, EndpointDefect and InverseLift screened for obvious standalone proof-admission syntax; no matches, not a semantic audit. Discovery paused; main and manuscript not edited.
+
+
+
+### 19 December — vertex support verified; finite partition candidates
+
+Actual [job 155848290891](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50508821793/job/155848290891) checked out `0c1bf38fcb2d38cd5db017323769697af9552ced`. Raw logs: main build completed with 1,784 jobs; auxiliary audit build six jobs; **2,300 declarations** (+7) under ColoredCarry, all within [propext, Classical.choice, Quot.sound]; audit completed at 16:09:02 UTC. The three exact statements in the preceding entry are V at that exact SHA: colorFullSupport_iff no axioms, colorVertexSupport_iff [propext], mem_integralVertexPoints_iff the standard three (Entropy.lean:3667–3669). Nanoda skipped and lake check-lint failed, so lint skipped. The starting branch head e6b790329b83357382c7848991a8732ad73f9992 differed from the audited commit only in STATUS and FORMALIZATION (compare verified).
+
+Two new C (not V) statements in [53444a1](https://github.com/h2ocoder/colored-carry-geometry/commit/53444a1f39afffe28543877289d53061eff81712):
+
+```lean
+theorem integralMarkedPoints_card_partition (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralVertexPoints v).card +
+      ((integralInteriorPoints (colorBinaryMask v)).card +
+        (integralThreeEdgePoints v).card) = (integralMarkedPoints v).card
+
+theorem integralVertexPoints_dvd_of_mem (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) (x : Point)
+    (hx : x ∈ integralVertexPoints v) :
+    colorDenom v ∣ colorWeightSum v
+```
+
+Proof source: manuscript thm:triangle/cor:count and residual vertex definition. Partition uses integralInteriorPoints_subset_marked, integralThreeEdgePoints_subset_marked, integralInteriorPoints_disjoint_threeEdge, Finset.card_union_of_disjoint, Finset.card_sdiff_add_card_eq_card. Divisibility uses mem_integralVertexPoints_iff, colorMass_zero_iff, colored_vertex_return_iff, colorDenom_eq_of_mask_eq and colorWeightSum_eq_of_mask_eq. Signed D divisibility is equivalent to |D| divisibility by existing colorDenom_abs_dvd_iff. Retain positive mask count for geometric interpretation; empty itinerary returns every point and does not have a finite exhaustive marked-point set. The cardinality partition does not yet evaluate the vertex term; divisibility is necessary, not an existence/count theorem. Still need exactly three distinct monochromatic assignments/points when D divides H and none otherwise. These are marked starting points, not primitive cycles.
+
+Candidate [run 50515133174, job 155867817495](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50515133174/job/155867817495) queued at lookup; raw logs returned 404 BlobNotFound. No verification claim until actual logs are available.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, root imports (48), Entropy and five supporting modules (SuccessorCapacity, FiniteHeight, Parity, Rational, Precision); source-level screening of these five found no line-leading proof admissions or axioms. Reviewed unchanged manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 at thm:triangle and cor:count. Not an exhaustive semantic audit. Local replay and manuscript compilation not performed. Remaining: exact vertex enumeration, rank-one quotient-polynomial isomorphism, intrinsic-interior equivalence, analytic bridges and full semantic inventory. No manuscript or main changes; critical dimension and complementary product statements preserved. Discovery paused.
+
+
+
+### 19 December — face subfamilies verified; residual vertex support candidates
+
+Actual [job 155831615618](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50503440926/job/155831615618) checked out `b89022bf6ef099decbe8cd6b61b53fb258d13521`. Raw logs confirm **2,293 declarations** (+4) under ColoredCarry within [propext, Classical.choice, Quot.sound], 1,784 main build jobs and six auxiliary build jobs. Axiom audit completed at 15:15:38 UTC. All four exact statements in the previous entry (integralInteriorPoints_subset_marked, integralThreeEdgePoints_subset_marked, integralInteriorPoints_disjoint_threeEdge, integralInterior_edge_card_le_marked) individually printed the allowlist (Entropy.lean:3589–3592). Mark all four V at that exact SHA. Nanoda skipped, lake check-lint failed and lint skipped. Compared starting head 3a0270748c9686792895ae418f8954514d815bdd against b89022bf; only STATUS and FORMALIZATION changed.
+
+New candidate C (not V), [0c1bf38](https://github.com/h2ocoder/colored-carry-geometry/commit/0c1bf38fcb2d38cd5db017323769697af9552ced), residual finite vertex family and three support lemmas:
+
+```lean
+noncomputable def integralVertexPoints (v : List CarryColor) : Finset Point :=
+  integralMarkedPoints v \ (integralInteriorPoints (colorBinaryMask v) ∪
+    integralThreeEdgePoints v)
+
+theorem colorFullSupport_iff (w : List CarryColor) :
+    (∀ c : CarryColor, c ≠ .zero → c ∈ w) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∈ w
+
+theorem colorVertexSupport_iff (w : List CarryColor) :
+    ((CarryColor.one ∉ w ∧ CarryColor.omega ∉ w) ∨
+     (CarryColor.one ∉ w ∧ CarryColor.omegaSq ∉ w) ∨
+     (CarryColor.omega ∉ w ∧ CarryColor.omegaSq ∉ w)) ↔
+    ¬ (∀ c : CarryColor, c ≠ .zero → c ∈ w) ∧
+    ¬ ((CarryColor.omegaSq ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omega ∈ w) ∨
+       (CarryColor.omega ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omegaSq ∈ w) ∨
+       (CarryColor.one ∉ w ∧ CarryColor.omegaSq ∈ w ∧ CarryColor.omega ∈ w))
+
+theorem mem_integralVertexPoints_iff (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) (x : Point) :
+    x ∈ integralVertexPoints v ↔
+      ∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        coloredFollows w x x ∧
+        ((CarryColor.one ∉ w ∧ CarryColor.omega ∉ w) ∨
+         (CarryColor.one ∉ w ∧ CarryColor.omegaSq ∉ w) ∨
+         (CarryColor.omega ∉ w ∧ CarryColor.omegaSq ∉ w))
+```
+
+Proof source: thm:triangle and cor:count, classify the three nonzero letters by presence/absence. Dependencies: the full-support equivalence enumerates CarryColor; vertex-support equivalence uses the eight possible presence combinations. Residual membership uses Finset.mem_sdiff/mem_union, mem_integralMarkedPoints_iff (positive count), mem_integralInteriorPoints_iff, mem_integralThreeEdgePoints_iff and colored_return_word_unique with same-mask length and colorScale_eq_of_mask_eq. The zero-support case satisfies the standalone two-absent predicate (e.g. []); it is excluded in the vertex point membership interpretation by positive mask count, which implies positive odd count (colorMaskCount_binary), hence positive H (colorWeightSum_pos), incompatible with all three masses zero (colorMass_total and colorMass_zero_iff). This is at-most-one support before that domain restriction. The candidate is a support characterization, not yet proof that the vertex family has cardinality 3 if M divides H and 0 otherwise, nor a formal cardinality partition equation. No new conjecture or primitive-cycle assertion.
+
+Candidate [run 50508821793 job 155848290891](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50508821793/job/155848290891) in progress at lookup; raw logs not yet verified. Check exact build and audit before additional Lean edits.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, root imports (48), Entropy, Period, Rational, Symbolic, ParityCoding, IntegralComplement, DenominatorClock, GlobalClock, TotientBound and manuscript (unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused review thm:triangle/cor:count). Six supporting modules screened for line-leading sorry/admit/axiom; none found. This is not an exhaustive semantic audit. Local kernel replay and manuscript compilation not performed; lint skipped. Remaining: candidate CI, exact vertex enumeration and partition cardinality, rank-one quotient-polynomial isomorphism, intrinsic-interior equivalence, analytic bridges and complete semantic inventory. Main and manuscript untouched. Critical dimension and complementary product statements preserved. Discovery remains paused.
+
+
+### 19 December — total marked-point count verified; disjoint face subfamilies candidates
+
+Actual [job 155812787178](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50497333372/job/155812787178) checked out `5dc2ade862c789a643cb7dfac1a5cadc9e6c0d48`. Raw logs show 1,784 main build jobs, six auxiliary audit build jobs, and **2,289 declarations** under ColoredCarry within [propext, Classical.choice, Quot.sound]; axiom audit completed successfully at 14:14:48 UTC. The four exact statements in the preceding candidate entry (mem_threeColorResidueWords_compress_iff, threeColorExpand_return_of_mem, mem_integralMarkedPoints_iff, integralMarkedPoints_card_groupRing) individually printed precisely that allowlist (Entropy.lean:3538–3541). Mark all four V at this exact SHA. The increment of six counts declarations, not theorems. Nanoda was skipped and lake check-lint failed, so lint skipped. Starting head e18f477f7a558025295ee49318692d144928ed8a differs only in STATUS and FORMALIZATION (compare confirmed). The paired membership and cardinality statements now prove the manuscript's rank-two group-ring total marked-point count for s>0, using the existing positive modulus lemma; this is not primitive-cycle enumeration or the separate rank-one quotient-polynomial isomorphism.
+
+New candidates C (not V), [b89022bf](https://github.com/h2ocoder/colored-carry-geometry/commit/b89022bf6ef099decbe8cd6b61b53fb258d13521), +51/-0 lines in lean/ColoredCarry/Entropy.lean only, for the finite face partition implicit in cor:count:
+
+```lean
+theorem integralInteriorPoints_subset_marked (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    integralInteriorPoints (colorBinaryMask v) ⊆ integralMarkedPoints v
+
+theorem integralThreeEdgePoints_subset_marked (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    integralThreeEdgePoints v ⊆ integralMarkedPoints v
+
+theorem integralInteriorPoints_disjoint_threeEdge (v : List CarryColor) :
+    Disjoint (integralInteriorPoints (colorBinaryMask v)) (integralThreeEdgePoints v)
+
+theorem integralInterior_edge_card_le_marked (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralInteriorPoints (colorBinaryMask v)).card +
+      (integralThreeEdgePoints v).card ≤ (integralMarkedPoints v).card
+```
+
+Proof sources: cor:count and thm:triangle's unique colored candidate for a fixed itinerary. The subset lemmas use mem_integralMarkedPoints_iff with its positive marked count and the existing mem_integralInteriorPoints_iff or mem_integralThreeEdgePoints_iff. Disjointness uses the equal mask to derive equal lengths and scale (colorScale_eq_of_mask_eq), then colored_return_word_unique to show the same point has the same word; the missing edge color contradicts full interior support. The cardinality inequality uses Finset.card_union_of_disjoint, Finset.card_le_card and the two subset lemmas. This only proves inclusion/disjointness and the resulting inequality, not the complete vertex-edge-interior partition or vertex count. The positive odd count matches the nondegenerate manuscript domain; without it the empty itinerary returns at every lattice point while integralMarkedPoints [] is a singleton. The disjointness statement itself is valid without that premise. No new discovery or primitive-cycle claim.
+
+Candidate [run 50503440926 job 155831615618](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50503440926/job/155831615618) in progress, raw log fetch 404 BlobNotFound at 15:13:24 UTC; no candidate verification. Inspect exact build/audit before further proofs.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, 48 root imports, Entropy, Rational, Period, Symbolic, ParityCoding, IntegralComplement, DenominatorClock and manuscript (unchanged blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused review of cor:count and projection). Five supporting modules screened for line-leading sorry/admit/axiom; none found; attempted lean/ColoredCarry/Audit.lean returned 404 (not among root imports). This is not a full semantic audit. Local lean/lake absent; no independent replay or manuscript compilation. Remaining: candidate CI; exact vertex family and complete disjoint partition; rank-one quotient-polynomial isomorphism; intrinsicInterior API equivalence; analytic bridges and exhaustive semantic audit. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery remains paused.
+
+
+
+### 19 December — modular carry bridge verified; total marked-point counting candidates
+
+Actual [job 155794792710](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50491460092/job/155794792710) checked out `9d55670dd451e7d2185591327fbb001ffdf569ef`. Raw logs confirm 1,784 successful main build jobs, six auxiliary audit build jobs and **2,283 declarations** under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Axiom audit completed successfully at 13:13:51 UTC. The exact statements recorded below of threeColorWeightedResidue_selectedMass and threeColorWeightedResidue_carry printed [propext, Quot.sound], and threeColorWeightedResidue_zero_iff_return printed [propext, Classical.choice, Quot.sound] (Entropy.lean:3447–3449): V at that exact commit. Nanoda skipped and lake check-lint failed, so lint skipped. Starting head `3815f34c56e74606578b94ead07caba19599df59` differs from the verified repair only in STATUS and FORMALIZATION, as confirmed by compare.
+
+New candidates C, not V, for manuscript thm:triangle and cor:count's total-count computational form:
+
+```lean
+theorem mem_threeColorResidueWords_compress_iff (v w : List CarryColor)
+    (hm : colorBinaryMask w = colorBinaryMask v) :
+    threeColorCompress w ∈ threeColorResidueWords (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v)) 0 ↔
+      ∃ x : Point, coloredFollows w x x
+
+theorem threeColorExpand_return_of_mem (v u : List CarryColor)
+    (hu : u ∈ threeColorResidueWords (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v)) 0) :
+    colorBinaryMask (threeColorExpand (colorBinaryMask v) u) = colorBinaryMask v ∧
+      ∃ x : Point, coloredFollows (threeColorExpand (colorBinaryMask v) u) x x
+
+noncomputable def integralMarkedPoints (v : List CarryColor) : Finset Point :=
+  (threeColorResidueWords (colorDenom v).natAbs
+    (edgeMaskWeights 0 (colorBinaryMask v)) 0).image
+    (fun u => colorReturnPoint (threeColorExpand (colorBinaryMask v) u))
+
+theorem mem_integralMarkedPoints_iff (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) (x : Point) :
+    x ∈ integralMarkedPoints v ↔
+      ∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        coloredFollows w x x
+
+theorem integralMarkedPoints_card_groupRing (v : List CarryColor) :
+    ((integralMarkedPoints v).card : ℤ) =
+      (threeColorResidueProduct (colorDenom v).natAbs
+        (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0
+```
+
+Dependencies: the first bridge combines mem_threeColorResidueWords_iff, threeColorCompress_length/no_zero, edgeMaskWeights_length, colorMaskCount_binary, colorDenom_eq_of_mask_eq and verified threeColorWeightedResidue_zero_iff_return. The second uses threeColorExpand_mask and threeColorCompress_expand. Point membership uses both bridges, threeColorExpand_compress, colorReturnPoint_follows and colored_return_unique; the positive marked count implies nonempty word. Cardinality uses threeColorResidueProduct_coeff_words, Finset.card_image_iff, colored_return_word_unique and the fixed-mask scale and length identities, then compresses the equal expanded words. The cardinality identity concerns the defined finite image even for the empty word, not all possible returns there: every lattice point follows the empty word, whereas the selected finite image is a singleton. Only the paired membership theorem with its retained positive odd-count premise interprets this as the manuscript's total geometric count. No primitive-cycle count is asserted.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, all 48 root imports, Entropy, Period, Symbolic, ParityCoding, Rational, Audit and manuscript (focused cor:count proof). No line-leading sorry/admit/axiom in the four additionally screened modules; source screening is not a complete semantic audit. Local lean/lake absent; no independent replay or manuscript compilation. Remaining: candidate CI, quotient-polynomial isomorphism, intrinsicInterior equivalence, analytic bridges and exhaustive semantic audit. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery remains paused.
+
+
+Candidate checkpoint: `5dc2ade862c789a643cb7dfac1a5cadc9e6c0d48`, [run 50497333372 job 155812787178](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50497333372/job/155812787178), queued at lookup; raw log retrieval did not supply completed build/audit evidence. Compare confirms +92/-0 Lean lines and changes only in these two inventory documents otherwise. All four new statements remain C pending exact-commit build and axiom audit.
+
+### 19 December — modular carry bridge failed CI; targeted repair
+
+Actual [failed job 155775519542](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50485169472/job/155775519542) for `80c55c0e015fa898b2b6b35f55f30b96a09aa7e7`: Entropy.lean:3407:8 and 3410:10 unsolved base-case goals `0 = (0, 0)` in the product ZMod type; 3434:8 cast-divisibility equivalence has reversed equality orientation. Lake build failed; individual prints for all three modular candidates included sorryAx from elaboration failure, and separate axiom audit was skipped. Status failed C, not V, for threeColorWeightedResidue_selectedMass, threeColorWeightedResidue_carry (dependency), threeColorWeightedResidue_zero_iff_return. This is a proof-script failure, not a counterexample to the mathematical claims. Starting head c12a3a9d1d7a10ed579b16c2151811b2bbb73d6c differs from failed candidate only by STATUS and FORMALIZATION (compare confirmed).
+
+Last verified [job 155759321203](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50479849909/job/155759321203) at `da509cc8289c1e10cd7164d2256592f4208335ad`: re-read actual checkout, 1,784-job successful lake build, six auxiliary audit jobs, **2,280 declarations** under ColoredCarry all within [propext, Classical.choice, Quot.sound]; axiom-audit success. No verified increment. Independent kernel replay and lint remain outstanding.
+
+[Repair 9d55670](https://github.com/h2ocoder/colored-carry-geometry/commit/9d55670dd451e7d2185591327fbb001ffdf569ef) adds reflexivity after simplification in the two nil branches, and an explicitly typed eq_comm step before the existing ZMod.intCast_eq_intCast_iff_dvd_sub 0 r m equivalence. Compare confirms +4/-3 lines in lean/ColoredCarry/Entropy.lean only. Exact statements and dependencies remain as in the immediately following entry; no new theorem, weakened premise, explicit admission or new axiom. All three are C at repair SHA, awaiting [run 50491460092 job 155794792710](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50491460092/job/155794792710), queued; raw log fetch returned 404 BlobNotFound. Must inspect its actual build and separate axiom audit before any new proof edits.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, root imports, Entropy, Period and manuscript (focused thm:triangle and cor:count review). No line-leading admissions in Entropy or Period; not a full semantic audit. Local lean/lake absent and direct GitHub DNS unavailable. The truncated generic weighted sum is not a count without length matching; empty word returns at every point (D=0), and integral return is not necessarily primitive. Remaining: exact distinct geometric cardinality bridge with s>0, quotient-polynomial isomorphism, intrinsicInterior equivalence, analytic bridges and complete corpus audit. No discovery, no main or manuscript change; critical dimension and complementary product preserved.
+
+### 19 December — positional mass audit passed; modular carry bridge candidates
+
+Actual [job 155759321203](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50479849909/job/155759321203) checked out `da509cc8289c1e10cd7164d2256592f4208335ad`. Raw logs confirm 1,784 main build jobs, six auxiliary audit build jobs, **2,280** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The exact statement of threeColorSelectedMass_weights in the previous entry individually printed [propext, Quot.sound] (Entropy.lean:3395), V at that exact commit. Increase of eight is declarations, not theorems. Nanoda skipped and lake check-lint failed, so lint skipped. Starting head `2922e14210565bc109324a65131f7693caf17c10` differs only in these two documentation files (compare confirmed).
+
+New candidates C, not V, in [80c55c0](https://github.com/h2ocoder/colored-carry-geometry/commit/80c55c0e015fa898b2b6b35f55f30b96a09aa7e7), +53/-0 Lean lines:
+
+```lean
+theorem threeColorWeightedResidue_selectedMass (m : ℕ)
+    (a : List ℤ) (w : List CarryColor) :
+    threeColorWeightedResidue m a w =
+      (((threeColorSelectedMass .one a w - threeColorSelectedMass .omegaSq a w : ℤ) : ZMod m),
+       ((threeColorSelectedMass .omega a w - threeColorSelectedMass .omegaSq a w : ℤ) : ZMod m))
+
+theorem threeColorWeightedResidue_carry (m : ℕ) (w : List CarryColor) :
+    threeColorWeightedResidue m (edgeMaskWeights 0 (colorBinaryMask w))
+      (threeColorCompress w) =
+        (((colorCarry w).1 : ZMod m), ((colorCarry w).2 : ZMod m))
+
+theorem threeColorWeightedResidue_zero_iff_return (w : List CarryColor) :
+    threeColorWeightedResidue (colorDenom w).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask w)) (threeColorCompress w) = 0 ↔
+      ∃ x : Point, coloredFollows w x x
+```
+
+Proof sources: manuscript thm:triangle congruence and cor:count computational form. First use simultaneous list recursion and coordinate ring identities (zero letter contributes zero and mismatched lengths truncate both sides); second use threeColorSelectedMass_weights at j=0 and colorCarry_partition; third use ZMod.intCast_eq_intCast_iff_dvd_sub, Int.natCast_natAbs, colorDenom_abs_dvd_iff and colored_integral_return_iff. The generic equality is a statement about the defined recursive sums, not about enumeration of arbitrary mismatched lists. The specialized equality preserves the exact binary mask and the nonzero-color mass conditions. Empty word gives D=0 and a return at every point, so the zero-residue equivalence itself does not imply a finite or injective geometric count; the manuscript's s>0 premise is essential for the finite cyclic group and unique return point. The return need not have least period equal to the word length. No total cardinality result yet.
+
+Candidate [run 50485169472 job 155775519542](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50485169472/job/155775519542) queued at lookup; actual logs returned 404 BlobNotFound. No candidate theorem verified until exact SHA build and axiom audit pass. 
+
+Fetched STATUS, Backlog, FORMALIZATION, 48 root imports, Entropy, Period and manuscript (focused triangle and count review, 396869 characters). Local lean/lake unavailable and direct GitHub DNS failed; connector works. No independent replay, exhaustive semantic audit or manuscript compilation this pass. Outstanding: count of distinct integral points (bijection of fixed-mask words to zero residues, then injective return point image), quotient-polynomial isomorphism, intrinsicInterior equivalence, analytic bridges and complete semantic audit. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery remains paused.
+
+
+### 19 December — fixed-mask bijection verified; integer mass bridge candidate
+
+Actual [job 155743866774](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50474857792/job/155743866774) checked out `326eeab6eabc625e44a726897687a1419cfad434`. Raw logs confirm 1,784 main build jobs, six auxiliary audit build jobs, **2,272** declarations under ColoredCarry within [propext, Classical.choice, Quot.sound]. The exact statements in the preceding entry, threeColorExpand_mask and threeColorCompress_eq_iff_of_mask_eq, individually printed [propext, Classical.choice, Quot.sound] and [propext], respectively: V at that exact commit. Nanoda skipped; lake check-lint failed and lint skipped. Starting head `972127fb983352a2c72b08d06c7ad7baffde8576` differs only in STATUS and FORMALIZATION (compare confirmed).
+
+New candidate C (not V), integer positional mass bridge for manuscript thm:triangle and cor:count:
+
+```lean
+theorem threeColorSelectedMass_weights (c : CarryColor) (w : List CarryColor)
+    (hc : c ≠ CarryColor.zero) (j : ℕ) :
+    threeColorSelectedMass c (edgeMaskWeights j (colorBinaryMask w))
+      (threeColorCompress w) = (2 : ℤ)^j * colorMass c w
+```
+
+Proof source: manuscript h_i weights and A,B,G partition sums; induction on the full word using colorMass, colorScale_eq, colorMaskCount_binary, edgeMaskWeights, threeColorCompress and integer ring identities. The new recursive sum truncates mismatched input lengths; the stated inputs match by prior verified length lemmas. Nonzero-color premise is essential: w=[zero], c=zero, j=0 gives left 0, right 1. This establishes only the integer mass correspondence if CI passes; no modular or total cardinality claim yet. No new discovery.
+
+Re-read STATUS, Backlog, FORMALIZATION, root imports, Entropy, Period, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (focused triangle/count proof). No independent kernel replay or exhaustive semantic audit in this pass. Remaining: modular carry equivalence, distinct integral candidate count, quotient-polynomial isomorphism, intrinsicInterior equivalence, analytic bridges and complete semantic audit. Manuscript and main untouched, critical dimension and complementary product preserved. Candidate CI must pass before assigning V.
+
+
+Candidate checkpoint: `da509cc8289c1e10cd7164d2256592f4208335ad`, [run 50479849909 job 155759321203](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50479849909/job/155759321203), queued at lookup; raw log request returned 404 BlobNotFound. Compare confirmed +31/-0 Lean lines and only these two inventory documents changed otherwise. No verified increment until exact candidate build and audit pass.
+
+### 19 December — compression/reconstruction audit passed; fixed-mask bijection candidates
+
+Actual [job 155725696295](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50469062061/job/155725696295) checked out `1a2b5eb692b61ff220e711c79365291d7a23d796`. Main build 1,784 jobs; auxiliary audit build 6 jobs; **2,270** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The four exact statements in the preceding entry (threeColorCompress_length, threeColorCompress_no_zero, threeColorExpand_compress, threeColorCompress_expand) printed only the allowed axioms (first three propext alone); status V at that exact commit. Increase of 29 is declarations, not theorems. Nanoda and lint skipped (lake check-lint failed). Starting head `53e2bb58afcc76820b9b747cec819f47ac33b6ad` differs only in STATUS and FORMALIZATION (compare confirmed); no push workflow run at that documentation-only SHA.
+
+Two new candidates (C, not V) finish the elementary fixed-mask inverse argument from manuscript cor:count, but do not yet prove the weighted residue/carry or geometric cardinality correspondence.
+
+```lean
+theorem threeColorExpand_mask (b : List Bool) (w : List CarryColor)
+    (hl : w.length = colorMaskCount b) (hn : CarryColor.zero ∉ w) :
+    colorBinaryMask (threeColorExpand b w) = b
+
+theorem threeColorCompress_eq_iff_of_mask_eq (u v : List CarryColor)
+    (hm : colorBinaryMask u = colorBinaryMask v) :
+    threeColorCompress u = threeColorCompress v ↔ u = v
+```
+
+Proof sources/dependencies: marked-word interpretation in cor:count; induction on mask with colorMaskCount, colorBinaryMask, threeColorExpand and List.mem_cons_of_mem for mask preservation; the verified threeColorExpand_compress and congrArg for fixed-mask injectivity. Retain exact-length and nonzero-color assumptions of the inverse domain (no claim of wider coverage). A true bit expanded with [zero] violates mask preservation even at matching length. Compression alone cannot be globally injective: [one,zero] and [zero,one] have the same compression but different masks. Together with the four prior verified lemmas these candidates give the bijection on the intended domains once CI passes. No primitive-cycle claim.
+
+Fetched STATUS, Backlog, FORMALIZATION, 48 root imports, workflow, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (focused cor:count review), Entropy, Period, Parity, ParityCoding and Symbolic. No line-leading admissions found in the last three modules; not an exhaustive semantic audit. No independent local kernel replay. Outstanding: weighted-residue-to-carry congruence, distinct integral candidate cardinality, quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges and full corpus audit. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery paused. Candidate SHA/job to be recorded after push; check actual CI before further proof edits.
+
+Candidate checkpoint: `326eeab6eabc625e44a726897687a1419cfad434`, [run 50474857792 job 155743866774](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50474857792/job/155743866774), queued at lookup; actual log request returned 404 BlobNotFound. Candidate diff confirmed +51/-0 Lean lines. No verified increment until the exact commit's build and audit pass.
+
+### 19 December — weighted-residue repair verified; ordered mask compression candidates
+
+Actual [job 155708447462](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50463571143/job/155708447462) checked out `9e5239ac84b0bdcc63e09a3e8f463cf3e4334e77`. Main build 1,784 jobs; auxiliary audit build 6 jobs; **2,241** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The explicit print for `ColoredCarry.mem_threeColorResidueWords_iff` at Entropy.lean:3241 confirms exactly that allowlist; V at that exact commit. Increase of 21 is declarations, not theorems. Nanoda skipped and check-lint failed, so lint skipped. Starting head `9d28a58f25d734593f75d7536708ae57971c66f0` is two commits ahead of the verified repair with only STATUS and FORMALIZATION changes (compare verified); no separate workflow run for that documentation head.
+
+Next candidate (C, not V): ordered compression and reconstruction of the nonzero letters for the fixed-mask total-count bridge in manuscript cor:count. Exact statements:
+
+```lean
+theorem threeColorCompress_length (w : List CarryColor) :
+    (threeColorCompress w).length = colorOddCount w
+
+theorem threeColorCompress_no_zero (w : List CarryColor) :
+    CarryColor.zero ∉ threeColorCompress w
+
+theorem threeColorExpand_compress (w : List CarryColor) :
+    threeColorExpand (colorBinaryMask w) (threeColorCompress w) = w
+
+theorem threeColorCompress_expand (b : List Bool) (w : List CarryColor)
+    (hl : w.length = colorMaskCount b) (hn : CarryColor.zero ∉ w) :
+    threeColorCompress (threeColorExpand b w) = w
+```
+
+Proof source: manuscript cor:count, marked-word interpretation; induction on full word or mask, using the new recursive threeColorCompress/threeColorExpand, colorBinaryMask, colorOddCount, colorMaskCount, List.mem_cons_of_mem. Exact-length and nonzero hypotheses are required: with empty mask and word [one], compression after expansion is []; with mask [true] and word [zero], it is also [], despite equal lengths. Reconstruction defaults to one if a true mask position has no remaining letter; that default is outside the inverse theorem's domain. No claim yet that expansion preserves a valid mask (next lemma), or that its weighted residue agrees with the cleared carry. No primitive-cycle count, new discovery, or changed manuscript claim. Candidate code is in this commit; CI must be checked at its exact SHA before assigning V.
+
+Candidate checkpoint: `1a2b5eb692b61ff220e711c79365291d7a23d796`, [run 50469062061 job 155725696295](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50469062061/job/155725696295), in progress at last lookup; actual log request returned 404 BlobNotFound. Candidate diff is 72 Lean additions, zero deletions. No verified count increment for this candidate until its own build and audit complete.
+
+Fetched STATUS, Backlog, FORMALIZATION, 48 root imports, manuscript (focused cor:count), Entropy, Period and seven supporting modules EvenCharge, DropSum, DualSum, QuarterShift, OrderedSums, EndpointDefect, InverseLift; no line-leading admissions in those seven. This is not exhaustive semantic review. No local Lean replay. Outstanding: expansion mask preservation, weighted-residue-to-carry congruence, distinct integral candidate cardinality, quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges and full corpus audit. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery paused.
+
+
+
+### 19 December — weighted-residue membership CI failure and cancellation repair
+
+Actual [failed job 155691589910](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50458237277/job/155691589910) for candidate `561b2285d9fc25cf41b2e366f8b23d1cb223bdbc`: Entropy.lean:3224:7 unknown tactic (abel not imported); unsolved goals at 3222:4, 3220:32, 3207:47. The printed axiom set for mem_threeColorResidueWords_iff includes sorryAx from elaboration failure; lake build failed and the separate axiom-audit action was skipped. Status: failed candidate, not V; this is a proof-script failure, not a counterexample to the statement. No explicit admission added. Compare to starting head `220211daea4406241c34d71078c38d9ecf7e9171` showed only STATUS and FORMALIZATION changes. Re-read actual [last successful job 155674297137](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50452716243/job/155674297137) at `037a374ee25a67587035e7c659cc6777f21c54c2`: 1,784 main build jobs, 6 auxiliary audit jobs, 2,220 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. No increase in verified count this pass.
+
+[Repair 9e5239a](https://github.com/h2ocoder/colored-carry-geometry/commit/9e5239ac84b0bdcc63e09a3e8f463cf3e4334e77) replaces the two abel invocations with explicit add_assoc, add_comm, add_neg_cancel and add_zero rewrites in the local shift equivalence. Diff: Entropy.lean only, +4/-3. No statement or hypothesis changes.
+
+```lean
+theorem mem_threeColorResidueWords_iff (m : ℕ) (a : List ℤ)
+    (r : ZMod m × ZMod m) (w : List CarryColor) :
+    w ∈ threeColorResidueWords m a r ↔
+      w.length = a.length ∧ CarryColor.zero ∉ w ∧
+        threeColorWeightedResidue m a w = r
+```
+
+Proof source: manuscript cor:count and thm:triangle congruence; dependencies: threeColorResidueWords, threeColorWeightedResidue, Finset.mem_image, List.cons.inj, Finset.mem_union, additive group laws, induction on weights. Status C at repair commit, awaiting [run 50463571143 job 155708447462](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50463571143/job/155708447462), in progress; raw logs returned 404 BlobNotFound. The rest of the proof may expose additional errors once cancellation elaborates. Length matching prevents truncation (nonempty zero-weight word vs empty weight list), zero colors must be excluded even if their residue coincides with an allowed color. No new theorem, discovery, or claims about primitive cycles.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, root 48 imports, Entropy, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (focused review of cor:count), and twelve supporting modules WindowDivisors, MixedDigits, ShellCrossing, TraceRecovery, Transition, ResonantClosure, PrefixGap, TraceRatio, RotationGap, OrbitFingerprint, MergedEndpoint, RuleQueries; no line-leading admissions found in these twelve, not exhaustive semantic review. Local lean/lake absent; git DNS resolution failed. No independent local replay. Mask compression/expansion bijection, weighted-residue-to-carry congruence, integral candidate cardinality, quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges and full semantic audit remain outstanding. Main and manuscript untouched; critical dimension and complementary product preserved. Check exact repair CI before further edits; discovery paused.
+
+
+### 19 December — rank-two word-count audit passed; weighted-residue membership candidate
+
+Actual [job 155674297137](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50452716243/job/155674297137) logs confirm checkout `037a374ee25a67587035e7c659cc6777f21c54c2`, main build 1,784 jobs (also replayed), auxiliary audit build 6 jobs, and **2,220** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both build and axiom-audit succeeded. The exact three statements in the preceding rank-two word-count entry (threeColorResidueWords_card_nil, threeColorResidueWords_card_cons, threeColorResidueProduct_coeff_words) individually printed only that allowlist: V at that exact commit. Increase of 13 is declarations, not 13 theorems. Nanoda skipped; lake check-lint failed and lint skipped; no independent local replay. Starting branch head `1217cfd1ede32b46c4f3c4ebff558c6bd5d1393c` differed only in STATUS and FORMALIZATION (verified via compare).
+
+New [candidate 561b228](https://github.com/h2ocoder/colored-carry-geometry/commit/561b2285d9fc25cf41b2e366f8b23d1cb223bdbc) adds 56 Lean lines, no deletions, in Entropy.lean. Exact statement (C, not V):
+
+```lean
+theorem mem_threeColorResidueWords_iff (m : ℕ) (a : List ℤ)
+    (r : ZMod m × ZMod m) (w : List CarryColor) :
+    w ∈ threeColorResidueWords m a r ↔
+      w.length = a.length ∧ CarryColor.zero ∉ w ∧
+        threeColorWeightedResidue m a w = r
+```
+
+Proof source: manuscript cor:count computational paragraph and thm:triangle congruence. The weighted residue is the recursive sum of vectors (x,0), (0,x), (-x,-x) for one, omega, omegaSq; zero maps to zero but is excluded in the theorem. Mismatched list lengths truncate the sum, hence the explicit length premise on the membership side is essential: a nonempty zero-weight word cannot belong to the empty-weight enumeration, even with sum zero. Zero color is not an allowed fourth choice, even if its residue equals an allowed color. Dependencies: existing threeColorResidueWords definition, Finset.mem_image, List.cons.inj, Finset.mem_union, additive group cancellation (abel) and induction on weights. No weakened hypotheses or new axioms/admissions. Still need the mask compression/expansion bijection and weighted-residue-to-colorCarry congruence, followed by integral point cardinality via the existing uniqueness and return lemmas; no claim of that bridge, primitive cycle enumeration or analytic result.
+
+Candidate [job 155691589910](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50458237277/job/155691589910), queued, no conclusion; raw log request returned 404 BlobNotFound. Check actual logs for this exact candidate before further proof edits.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, 48 root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (focused cor:count and thm:triangle review), Entropy, and twelve additional supporting modules (ValleyTrace, ResidueOperator, VisitPacking, HeightOperator, PairedWindows, ThreeWindows, WindowCertificate, AgreementBudget, Overlap, Shear, PrimeCuts, CarryFrequency). No obvious line-leading proof admission in those twelve; not exhaustive semantic auditing. Local Lean/lake absent and direct GitHub DNS resolution failed; connector operational. Outstanding total count geometric bridge, quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges and exhaustive semantic corpus audit. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery remains paused.
+
+
+### 19 December — rank-two coefficient recurrence verified; finite color-word counting candidates
+
+Actual [job 155655846400](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50446878485/job/155655846400) raw logs confirm checkout `ff548104a1617ab8cf37d3cfd2c863d3857b988d`, 1,784 successful main build jobs, six auxiliary audit build jobs, and **2,207** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Build and axiom audit succeeded; both threeColorResidueProduct_coeff_nil and threeColorResidueProduct_coeff_cons individually printed the allowlist and are V at that exact commit. Increase of eight is a declaration count, not a theorem count. Nanoda and lint skipped (lake check-lint failed); no independent local replay. Starting head 23bbf7ee2a018d2fa7e2b8c7796633e49fda9354 differed from the verified commit only in these two documents.
+
+New [candidate 037a374](https://github.com/h2ocoder/colored-carry-geometry/commit/037a374ee25a67587035e7c659cc6777f21c54c2) adds 78 lines in Entropy.lean, no deletions. Exact candidate statements (C, not V):
+
+```lean
+theorem threeColorResidueWords_card_nil (m : ℕ) (r : ZMod m × ZMod m) :
+    (threeColorResidueWords m [] r).card = if 0 = r then 1 else 0
+
+theorem threeColorResidueWords_card_cons (m : ℕ) (x : ℤ) (a : List ℤ)
+    (r : ZMod m × ZMod m) :
+    (threeColorResidueWords m (x :: a) r).card =
+      (threeColorResidueWords m a (r + -((x : ZMod m), 0))).card +
+      (threeColorResidueWords m a (r + -(0, (x : ZMod m)))).card +
+      (threeColorResidueWords m a
+        (r + -(-(x : ZMod m), -(x : ZMod m)))).card
+
+theorem threeColorResidueProduct_coeff_words (m : ℕ) (a : List ℤ)
+    (r : ZMod m × ZMod m) :
+    (threeColorResidueProduct m a).coeff r =
+      ((threeColorResidueWords m a r).card : ℤ)
+```
+
+Proof source: manuscript cor:count computational paragraph (total count of marked words), with the new enumeration taking the empty word only at residue zero and prefixing one, omega, omegaSq at their corresponding shifted targets. Dependencies: Finset.mem_image, List.cons.inj, Finset.disjoint_left, Finset.card_image_iff, Finset.card_union_of_disjoint, Nat.cast_add, and the two verified rank-two coefficient recurrences. Distinct prefixes are disjoint even for identical shifts; modulus one with one weight contributes three distinct words, not one. The generic identity holds for m=0 but finite cyclic interpretation requires positive modulus. Still need independent membership characterization as a weighted vector sum and correspondence with mask-constrained full itineraries and distinct integral candidates; no claim of that bridge or primitive cycle enumeration. No theorem statement weakened, no admissions or new axioms introduced.
+
+Candidate CI: [run 50452716243, job 155674297137](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50452716243/job/155674297137) in progress, no conclusion; raw logs returned 404 BlobNotFound. Check actual logs for exact candidate commit before further proof edits.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, all 48 root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (focused review of cor:count), Entropy and 16 supporting modules (Symbolic, CompanionBound, ParityCoding, IntegralComplement, DenominatorClock, GlobalClock, TotientBound, SuccessorCapacity, FiniteHeight, Parity, Rational, Sparsity, Precision, Contraction, Period, Valley). No obvious line-leading admissions in the 16 supporting modules; screening is not a full semantic audit. Local lean unavailable and direct git network resolution failed; connector remains functional. Outstanding: total count geometric bridge, quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges, exhaustive semantic corpus audit. Main and manuscript untouched, critical dimension and complementary product preserved. Discovery paused.
+
+
+### 18 December — exact edge-count bridge verified; rank-two coefficient recurrence candidates
+
+Actual [job 155637453372](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50441143148/job/155637453372) raw logs confirm checkout `778e4bdc5d27e37f3b6173ce89d15158d5f8186f`, successful main build (1,784 jobs), auxiliary audit build (6 jobs), and **2,199** declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both build and axiom audit succeeded. The three statements immediately below, edgeResidueProduct_modulus_pos, edgeResidueProduct_zero_coeff_ordinal and integralThreeEdgePoints_card_groupRing, are V at that exact commit; each explicitly printed only allowlisted axioms. The starting head c47cfecd85887e76e593c47482d086bc8b87ba8c differed only in STATUS and FORMALIZATION. Nanoda skipped, check-lint failed so lint skipped; independent local replay not performed.
+
+New [candidate ff548104](https://github.com/h2ocoder/colored-carry-geometry/commit/ff548104a1617ab8cf37d3cfd2c863d3857b988d) introduces the actual Mathlib group algebra on two cyclic coordinates, and its empty-product and three-term coefficient recurrence. Exact new statements (C, not V):
+
+```lean
+theorem threeColorResidueProduct_coeff_nil (m : ℕ)
+    (r : ZMod m × ZMod m) :
+    (threeColorResidueProduct m []).coeff r =
+      if 0 = r then 1 else 0
+
+theorem threeColorResidueProduct_coeff_cons (m : ℕ) (x : ℤ)
+    (a : List ℤ) (r : ZMod m × ZMod m) :
+    (threeColorResidueProduct m (x :: a)).coeff r =
+      (threeColorResidueProduct m a).coeff (r + -((x : ZMod m), 0)) +
+      (threeColorResidueProduct m a).coeff (r + -(0, (x : ZMod m))) +
+      (threeColorResidueProduct m a).coeff
+        (r + -(-(x : ZMod m), -(x : ZMod m)))
+```
+
+Proof source: manuscript cor:count computational paragraph, total-count coefficient of the product of X^h + Y^h + X^(-h)Y^(-h). Definition uses integer coefficients and single monomials at (x,0),(0,x),(-x,-x), recursively multiplied. Dependencies: Mathlib AddMonoidAlgebra.one_def, coeff_single_apply, distributivity, coeff_mul_single_apply and mul_one; modeled on verified edgeResidueProduct_coeff. No color choices are deduplicated: for m=1 a one-weight factor has zero coefficient 3, not 1 (here zero coefficient means coefficient at the zero group element). Modulus zero is allowed generically but not finite; the manuscript's nonempty odd itinerary supplies m>0 via the newly verified edgeResidueProduct_modulus_pos. These are algebraic recurrences, not yet the counting theorem: still need a three-choice enumeration recurrence and its identification with the manuscript's color-word congruence filter and distinct integral candidates. No new assumptions in the existing theorems.
+
+[Candidate run 50446878485 job 155655846400](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50446878485/job/155655846400) queued, no conclusion; raw logs returned 404 BlobNotFound. Check exact CI before further proof edits. Re-read STATUS, Backlog, FORMALIZATION, root 48 imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (especially cor:count), and twelve supporting modules Entropy, Symbolic, CompanionBound, ParityCoding, IntegralComplement, DenominatorClock, GlobalClock, TotientBound, SuccessorCapacity, FiniteHeight, Parity, Rational. No obvious line-leading admission in those modules; attempted broader module fetch hit tool-call limit, not an exhaustive audit. Main and manuscript untouched; critical dimension and complementary product preserved. Remaining gaps also include quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges and complete semantic corpus audit. Discovery remains paused.
+
+
+### 18 December — repaired group-ring coefficient verified; geometric count bridge candidates
+
+Actual [job 155620344977](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50435899171/job/155620344977) raw logs confirm checkout `fd8d184408935d1a4b8dc645a00f982bd24fb3bf`: successful main build (1,784 jobs), auxiliary audit build (6 jobs), and 2,196 declarations under ColoredCarry all within [propext, Classical.choice, Quot.sound]. Build and axiom-audit actions both succeeded. All three prior candidates edgeResidueChoices_card_nil, edgeResidueProduct_coeff and edgeResidueProduct_zero_coeff explicitly printed only these axioms and are V at this exact commit, superseding the failed/pending records below. Increase of 13 counts declarations, not theorem statements. Nanoda skipped; lake check-lint failed, lint skipped; no independent local replay. Starting branch head c7bfdd2a20b9184de1c74f4455b29da517a987c8 was two commits ahead of fd8d184, only these two documentation files changed.
+
+New [candidate 778e4bd](https://github.com/h2ocoder/colored-carry-geometry/commit/778e4bdc5d27e37f3b6173ce89d15158d5f8186f) adds 34 Lean lines without deletion in Entropy.lean, connecting the now verified group-ring identity to the manuscript cor:count. Exact statements (C, not V):
+
+```lean
+theorem edgeResidueProduct_modulus_pos (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    0 < (colorDenom v).natAbs
+
+theorem edgeResidueProduct_zero_coeff_ordinal (v : List CarryColor) :
+    (edgeResidueProduct (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0 =
+      ((edgeOrdinalZeroResidueSubsets v).card : ℤ)
+
+theorem integralThreeEdgePoints_card_groupRing (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralThreeEdgePoints v).card =
+      if |colorDenom v| ∣ colorWeightSum v then
+        3 * (((edgeResidueProduct (colorDenom v).natAbs
+          (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0).toNat - 2)
+      else 0
+```
+
+Proof sources/dependencies: cor:count and its computational paragraph, Entropy.lean; respectively colorDenom_ne_zero and Int.natAbs_pos (positive odd count forces nonempty word); edgeResidueProduct_zero_coeff and edgeOrdinalZeroResidueSubsets_card; edgeResidueProduct_zero_coeff, integer-to-natural simplification and integralThreeEdgePoints_card_abs. Empty word has D=0 (not finite cyclic modulus), hence positive odd count retained for the modulus and geometric cardinality; generic coefficient identity still valid for ZMod 0. Coefficient is nonnegative by equality to a cardinality; toNat is not an unjustified truncation. Empty and full subsets must be distinct for subtracting two; divisibility of H retained, and counts marked points not necessarily primitive cycles. Quotient polynomial isomorphism and two-dimensional group ring still not formalized. No prior theorem weakened; no new admissions or axioms.
+
+[Candidate run 50441143148 job 155637453372](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50441143148/job/155637453372) queued, no conclusion; raw logs 404 BlobNotFound. Check exact candidate CI before more proof work. Re-fetched STATUS, Backlog, FORMALIZATION, 48 root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (cor:count and computational paragraph), and twelve modules Entropy, Symbolic, CompanionBound, ParityCoding, IntegralComplement, DenominatorClock, GlobalClock, TotientBound, SuccessorCapacity, FiniteHeight, Parity, Rational. No obvious line-leading sorry/admit/axiom in these twelve, not exhaustive semantic review. Public Int.natAbs_pos API checked. Main and manuscript unchanged, critical dimension and complementary product preserved. Remaining gaps include actual two-dimensional generating-function correspondence, quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges and exhaustive semantic corpus audit. Discovery paused.
+
+
+### 18 December — repair failed integer group-ring build (no new claims)
+
+Retrieved actual [failed job 155599014119](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50429465536/job/155599014119) for candidate `9968ff631161d409d36fe85d115427e562a28661`. The build fails at Entropy.lean:3003:10: "Function expected at eq_comm"; Lean's equality symmetry is an equivalence with implicit arguments. The base-cardinality lemma printed only the allowlist, but the failed coefficient proof and its zero specialization printed sorryAx (Lean error recovery, not an explicit source admission). The required build failed, axiom-audit and independent checks were skipped, so none of the three candidates are V at that commit. No successful audited-declaration count exists for that run.
+
+Re-fetched actual [successful job 155579884423](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50423674800/job/155579884423): exact checkout `4cbb38a43468ac0506882611a54598b3e857f747`, 1,783 build jobs and 6 auxiliary audit build jobs, 2,183 declarations under ColoredCarry within [propext, Classical.choice, Quot.sound]. This remains the last confirmed V checkpoint.
+
+Starting branch head `a3a10df0cda4641ccf082dfb56aefff742cb37b9` differed from the failed candidate only by the two inventory/status edits. Repair [fd8d184](https://github.com/h2ocoder/colored-carry-geometry/commit/fd8d184408935d1a4b8dc645a00f982bd24fb3bf) changes only Entropy.lean (+4/-2). Use a typed calc equivalence via eq_comm, followed by ZMod.intCast_eq_intCast_iff_dvd_sub r 0 m and explicit Int.cast_zero/zero_sub simplifications. The orientation matters: Mathlib's divisibility is b-a, so r then 0 gives -r. No theorem statement, hypothesis, definition or prior result changed. The three exact candidate statements, proof sources, dependencies and limitations in the next entry remain applicable. Public Mathlib ZMod Basic API documentation consulted. No new axiom or proof admission introduced.
+
+[Repair job 155620344977](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50435899171/job/155620344977) is in progress; raw log request returned 404 BlobNotFound. All three candidate declarations remain C (failed at prior commit, repair pending). Check exact repair CI before any further proof edits. No new discovery.
+
+Re-fetched STATUS, Backlog, FORMALIZATION, 48 root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (cor:count and its computational form), Entropy, Parity, Rational, Symbolic, CompanionBound, ParityCoding, IntegralComplement, DenominatorClock, GlobalClock, TotientBound, SuccessorCapacity and FiniteHeight. Twelve modules screened for obvious line-leading admission tokens, none found; not an exhaustive semantic audit or local replay. Remaining gaps include the two-dimensional group-ring identity, quotient-polynomial isomorphism, intrinsicInterior API equivalence, analytic bridges and full semantic corpus audit. Main and manuscript unchanged, critical dimension and complementary product preserved.
+
+
+
+### 18 December — finite residue recursion verified; integer group-ring coefficient candidates
+
+Actual [job 155579884423](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50423674800/job/155579884423) raw logs confirm checkout `4cbb38a43468ac0506882611a54598b3e857f747`, successful build (1,783 jobs; audit executable 6 jobs), and 2,183 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The four declarations mem_edgeResidueChoices_iff, edgeResidueChoices_cons, edgeResidueChoices_card_cons and edgeResidueChoices_zero_eq explicitly print only those axioms; V at that exact commit, superseding C below. The increase is eight audited declarations, not eight new theorems. Starting head b7721669179e5f63b2eaf4282255b3ec1d3bd4c3 differed only in STATUS and FORMALIZATION (two commits). Nanoda disabled/skipped; lake check-lint failed and lint skipped; no independent local replay.
+
+New [candidate 9968ff6](https://github.com/h2ocoder/colored-carry-geometry/commit/9968ff631161d409d36fe85d115427e562a28661) adds 52 lines, no deletions, in lean/ColoredCarry/Entropy.lean, including the Mathlib AddMonoidAlgebra and ZMod imports. [Run 50429465536, job 155599014119](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50429465536/job/155599014119) was queued, without conclusion. The following statements are C, not V:
+
+```lean
+theorem edgeResidueChoices_card_nil (d r : ℤ) :
+    (edgeResidueChoices [] d r).card = if d ∣ -r then 1 else 0
+
+noncomputable def edgeResidueProduct (m : ℕ) :
+    List ℤ → AddMonoidAlgebra ℤ (ZMod m)
+  | [] => 1
+  | x :: a => edgeResidueProduct m a * (1 + AddMonoidAlgebra.single (x : ZMod m) 1)
+
+theorem edgeResidueProduct_coeff (m : ℕ) (a : List ℤ) (r : ℤ) :
+    (edgeResidueProduct m a).coeff (r : ZMod m) =
+      ((edgeResidueChoices a (m : ℤ) r).card : ℤ)
+
+theorem edgeResidueProduct_zero_coeff (v : List CarryColor) :
+    (edgeResidueProduct (colorDenom v).natAbs
+      (edgeMaskWeights 0 (colorBinaryMask v))).coeff 0 =
+      ((edgeZeroResidueChoices v).card : ℤ)
+```
+
+Proof source: manuscript cor:count, computational form after the proof. Base case: the only length-zero Boolean word is empty, with selected sum zero. Coefficient induction uses multiplication by 1 + single x 1, distributivity, the Mathlib coefficient of a product by a singleton, ZMod integer cast/subtraction and divisibility equivalences, and verified edgeResidueChoices_card_cons. Specialization uses edgeResidueChoices_zero_eq and Int.natCast_natAbs. The reversed factor order is immaterial in this commutative cyclic group ring. Multiplicities are preserved (e.g. weights [1,1], modulus 3, residue 1 contribute twice). For the manuscript's finite cyclic group ring require M>0, justified by nonempty itinerary and colorDenom_ne_zero; the generic arithmetic statement also permits m=0, for which ZMod 0 represents integers rather than a finite group. Positive odd count remains necessary for the manuscript's nondegenerate triangle and open-edge count. This is the group-algebra formulation of the coefficient, not a separate formal isomorphism to the quotient polynomial ring. The two-dimensional three-color generating function, intrinsicInterior API correspondence, analytic bridges, and exhaustive semantic claim audit remain outstanding.
+
+Fetched STATUS, Backlog, FORMALIZATION, root imports (48), Entropy, Rational, Parity, Symbolic, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused review of cor:count and related finite definitions, not an exhaustive audit or manuscript recompilation. Obvious line-leading admission scan of four modules found none. Public Mathlib API documentation consulted; compatibility with pinned v4.35.0-rc3 remains to be checked by CI. Main and manuscript unchanged; critical-dimension and complementary-product statements preserved. Discovery paused. Check actual candidate CI before any further edits to proofs; fix failures first.
+
+
+
+### 18 December — vertex classification verified; finite subset coefficient recursion candidates
+
+Actual [job 155555164645](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50416327122/job/155555164645) raw logs (19 December UTC) confirm checkout `24cc5d31ec533f029b26d9e99d2e0d462124706e`, successful build (1,783 jobs; audit executable 6 jobs), and 2,175 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The six `carryTriangle_eq_vertex_{one,omega,omegaSq}_iff` and `coloredRationalCandidate_eq_vertex_{one,omega,omegaSq}_iff` declarations explicitly print only those axioms; V at that exact commit, superseding the C status and retaining exact statements/dependencies in the earlier entry. Starting head 62a96c25698f3afc80588499b50e1a55ebf429cc was four commits ahead, differing only in STATUS and FORMALIZATION. No push workflow for that docs-only head. Nanoda skipped and lake check-lint failed, so lint skipped; no independent replay.
+
+New [candidate 4cbb38a](https://github.com/h2ocoder/colored-carry-geometry/commit/4cbb38a43468ac0506882611a54598b3e857f747) adds 93 lines, zero deletions, to lean/ColoredCarry/Entropy.lean. [Run 50423674800, job 155579884423](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50423674800/job/155579884423) is in_progress; raw logs returned 404 BlobNotFound while running. All four following declarations are C, not V; check actual exact build and audit before editing further.
+
+```lean
+theorem mem_edgeResidueChoices_iff (a : List ℤ) (d r : ℤ) (t : List Bool) :
+    t ∈ edgeResidueChoices a d r ↔
+      t.length = a.length ∧ d ∣ edgeSelectedSum a t - r
+
+theorem edgeResidueChoices_cons (x : ℤ) (a : List ℤ) (d r : ℤ) :
+    edgeResidueChoices (x :: a) d r =
+      ((edgeResidueChoices a d r).image (List.cons false)) ∪
+      ((edgeResidueChoices a d (r-x)).image (List.cons true))
+
+theorem edgeResidueChoices_card_cons (x : ℤ) (a : List ℤ) (d r : ℤ) :
+    (edgeResidueChoices (x :: a) d r).card =
+      (edgeResidueChoices a d r).card +
+      (edgeResidueChoices a d (r-x)).card
+
+theorem edgeResidueChoices_zero_eq (v : List CarryColor) :
+    edgeResidueChoices (edgeMaskWeights 0 (colorBinaryMask v)) |colorDenom v| 0 =
+      edgeZeroResidueChoices v
+```
+
+Proof source: manuscript cor:count immediately following the corollary, coefficient of X^0 in the product of (1+X^h). New definition filters edgeBoolWordsOfLength a.length by d dividing selected sum minus r; membership uses mem_edgeBoolWordsOfLength_iff; cons decomposition uses Boolean cases, edgeSelectedSum, Finset.mem_image/mem_union and integer arithmetic; card recurrence uses disjoint images (different first bits), injective List.cons and Finset.card_union_of_disjoint/card_image_iff. Specialization uses mem_edgeZeroResidueChoices_iff_abs_weighted, edgeMaskWeights_length and sub_zero. This is a finite arithmetic recurrence, not yet an identity involving a Mathlib group ring or quotient polynomial coefficient. Need base case and coefficient transport, then the three-color two-dimensional analogue. Multiplicities matter: a=[1,1], d=3, r=1 has two choices with the same sum, not one. Recurrence is valid even at d=0 as an exact equality filter, but the manuscript finite cyclic group ring uses M>0, justified by nonempty itinerary and colorDenom_ne_zero; s>0 remains required in the original triangle/edge-count formula. No assumption D>0. Counts are marked words, not primitive cycles. IntrinsicInterior API equivalence, full p-adic/analytic bridges and complete semantic audit remain separate gaps.
+
+Fetched STATUS, Backlog, FORMALIZATION, all 48 root import lines, Rational, Entropy, Parity, Symbolic and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused review of thm:triangle and cor:count. Obvious line-leading admission scan of the four modules returned none; not exhaustive or semantic. Local replay not performed. Main and manuscript untouched; critical dimension and complementary product statements preserved. Discovery paused.
+
+
+### 18 December — open-edge color support verified; vertex specialization candidates
+
+Actual [job 155525250510](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50407479653/job/155525250510) raw logs confirm checkout `8acf69ecb32141ac3cbc301132689e9edb9a7c38`, successful build (1,783 jobs; auxiliary audit executable 6 jobs), and 2,169 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The four declarations `colorBarycentric_real_zero_iff`, `coloredRationalCandidate_mem_openSegment_one_omega_iff`, `coloredRationalCandidate_mem_openSegment_one_omegaSq_iff`, and `coloredRationalCandidate_mem_openSegment_omega_omegaSq_iff` are V at that exact commit, superseding C in the following entry (which records their statements and proof dependencies). Starting branch head `6770b1c76141dfbebda11e7d3178f3415186e12f` is two commits ahead with only additions to STATUS and FORMALIZATION. No push workflow returned for that docs-only head. Nanoda was disabled/skipped; lake check-lint failed so lint was skipped. No local replay.
+
+New [candidate 24cc5d3](https://github.com/h2ocoder/colored-carry-geometry/commit/24cc5d31ec533f029b26d9e99d2e0d462124706e) adds 139 lines without deletions to lean/ColoredCarry/Rational.lean. [Run 50416327122](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50416327122) was in_progress (no conclusion) when queried; no successful raw build and axiom-audit evidence for this commit has been established. [Job 155555164645](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50416327122/job/155555164645) is in progress; raw log retrieval returned 404 BlobNotFound. Recheck before editing proofs. The six following declarations are C, not V.
+
+```lean
+theorem carryTriangle_eq_vertex_one_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) = ((r,0) : ℝ × ℝ) ↔ b = 0 ∧ g = 0
+
+theorem carryTriangle_eq_vertex_omega_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) = ((0,r) : ℝ × ℝ) ↔ a = 0 ∧ g = 0
+
+theorem carryTriangle_eq_vertex_omegaSq_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) = ((-r,-r) : ℝ × ℝ) ↔ a = 0 ∧ b = 0
+
+theorem coloredRationalCandidate_eq_vertex_one_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) =
+      ((((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),0) : ℝ × ℝ) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∉ w ∧ CarryColor.omegaSq ∉ w
+
+theorem coloredRationalCandidate_eq_vertex_omega_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) =
+      ((0,((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) : ℝ × ℝ) ↔
+      CarryColor.omega ∈ w ∧ CarryColor.one ∉ w ∧ CarryColor.omegaSq ∉ w
+
+theorem coloredRationalCandidate_eq_vertex_omegaSq_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) =
+      ((-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),-((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) : ℝ × ℝ) ↔
+      CarryColor.omegaSq ∈ w ∧ CarryColor.one ∉ w ∧ CarryColor.omega ∉ w
+```
+
+Proof source: manuscript thm:triangle (vertices use one color). Generic dependencies: carryTriangle_real_affine_iff, nonzero signed scale, normalized affine coordinates; evaluate the inverse affine formulas at each vertex and recover the two vanishing coefficients. Specialized dependencies: coloredRationalCandidate_real_barycentric, colorTriangle_real_scale_ne_zero, colorBarycentric_real_pos_iff, colorBarycentric_real_zero_iff, corresponding generic vertex criterion. Normalization forces the surviving coefficient to equal one when the other two vanish. Limitations: at r=0 all three vertices coincide; choosing (a,b,g)=(0,1,0) gives (x,y)=(0,0) but falsifies the one-vertex criterion without hr. All-even words likewise degenerate; hs retained. No restriction D>0. Even positions allowed; this is a geometric classification of rational candidates, not integrality or an existence assertion. The previously audited openSegment equivalences do not separately establish the intrinsicInterior API correspondence. Group-ring counting formula, analytic bridges, independent replay and complete semantic audit remain outstanding.
+
+Fetched STATUS, Backlog, FORMALIZATION, all 48 root imports (import list), Rational, Parity, Entropy, Symbolic and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused review of thm:triangle and cor:count, not exhaustive review of every proof. Screened Parity, Entropy, Symbolic for line-leading admissions; none found, not a semantic audit. Main and manuscript untouched; critical-dimension and complementary-product statements preserved. Discovery paused. Check exact candidate CI before further proof edits; fix failures first.
+
+
+### 18 December — generic open edges verified; color-support specializations
+
+Actual [job 155495980739](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50398918479/job/155495980739) raw logs confirm checkout `4a50b7de1e95032ee1ac1526403ebf16928e69e2`, successful build (1,783 jobs; auxiliary audit executable build 6 jobs), and 2,165 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The three carryTriangle_mem_openSegment_*_iff statements listed below are V at this exact commit, superseding their earlier C status. The starting head 65cdf63cc6bd9d768274f892970ccbb276d427ef was two commits ahead, differing only in STATUS and FORMALIZATION. Nanoda disabled/skipped; lake check-lint failed so lint was skipped. No independent local kernel replay.
+
+New [candidate 8acf69e](https://github.com/h2ocoder/colored-carry-geometry/commit/8acf69ecb32141ac3cbc301132689e9edb9a7c38) adds 72 lines without deletions to lean/ColoredCarry/Rational.lean. [Job 155525250510](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50407479653/job/155525250510) was in progress when checked. All four following statements are C, not verified.
+
+```lean
+theorem colorBarycentric_real_zero_iff (c : CarryColor) (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (colorBarycentric c w : ℝ) = 0 ↔ c ∉ w
+
+theorem coloredRationalCandidate_mem_openSegment_one_omega_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      openSegment ℝ ((((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),0) : ℝ × ℝ)
+        (0,((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∉ w
+
+theorem coloredRationalCandidate_mem_openSegment_one_omegaSq_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      openSegment ℝ ((((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),0) : ℝ × ℝ)
+        (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),-((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omegaSq ∈ w ∧ CarryColor.omega ∉ w
+
+theorem coloredRationalCandidate_mem_openSegment_omega_omegaSq_iff
+    (w : List CarryColor) (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      openSegment ℝ ((0,((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) : ℝ × ℝ)
+        (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),-((colorWeightSum w : ℝ) / (colorDenom w : ℝ))) ↔
+      CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∈ w ∧ CarryColor.one ∉ w
+```
+
+Proof source: manuscript thm:triangle; each open edge is exactly the colorings using the endpoint colors and omitting the third. Dependencies: colorBarycentric_zero_iff and exact rational-to-real cast transport; coloredRationalCandidate_real_barycentric, colorTriangle_real_scale_ne_zero, the corresponding verified carryTriangle_mem_openSegment_*_iff, colorBarycentric_real_pos_iff and the new real-zero lemma. Proof strategy: rewrite actual open-segment membership by the generic affine criterion, then rewrite positivity and vanishing by occurrence and absence. Positive odd count is retained, which excludes an all-even itinerary (H=0, degenerate coincident vertices) and supplies nonzero signed scale. No positivity restriction on D. This is a classification of rational candidates, not a proof of their integrality; actual periodic points still require the congruence condition. Intrinsic-interior API equivalence is not separately established. Vertex specialization, group-ring coefficient formula, analytical bridges and complete semantic corpus audit remain outstanding.
+
+Fetched STATUS, Backlog, FORMALIZATION, 48 root imports, Rational, Parity, Entropy, Audit.lean and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9; focused review of thm:triangle and cor:count. Screened Parity, Entropy and Audit for obvious line-leading admissions, none detected; not exhaustive. Main and manuscript untouched; critical-dimension and complementary-product statements preserved. Discovery paused. Check exact candidate CI before further proof edits; fix failures first.
+
+
+### 18 December — exact interior verified; three open-segment candidates
+
+Actual [job 155460544273](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50388702066/job/155460544273) raw logs confirm checkout `41b79c336cd77d92f6e636161111635ae6bcd99f`, successful build (1,783 jobs; auxiliary build 6 jobs), and 2,162 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_mem_interior_iff and coloredRationalCandidate_mem_interior_iff explicitly print only those axioms; V at that exact commit, superseding C below. Nanoda disabled and skipped; lake check-lint failed and lint was not run. The starting branch head 984562a8678073f7997a3c0985557622844d14bd differed only in STATUS and FORMALIZATION (two commits); no push workflow for that docs-only head.
+
+New [candidate 4a50b7d](https://github.com/h2ocoder/colored-carry-geometry/commit/4a50b7de1e95032ee1ac1526403ebf16928e69e2) adds 85 lines to lean/ColoredCarry/Rational.lean, no deletions. [Job 155495980739](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50398918479/job/155495980739) queued when checked. C, not verified.
+
+```lean
+theorem carryTriangle_mem_openSegment_one_omega_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) ∈ openSegment ℝ ((r,0) : ℝ × ℝ) (0,r) ↔
+      0 < a ∧ 0 < b ∧ g = 0
+
+theorem carryTriangle_mem_openSegment_one_omegaSq_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) ∈ openSegment ℝ ((r,0) : ℝ × ℝ) (-r,-r) ↔
+      0 < a ∧ 0 < g ∧ b = 0
+
+theorem carryTriangle_mem_openSegment_omega_omegaSq_iff
+    (r x y a b g : ℝ) (hr : r ≠ 0)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r) :
+    (x,y) ∈ openSegment ℝ ((0,r) : ℝ × ℝ) (-r,-r) ↔
+      0 < b ∧ 0 < g ∧ a = 0
+```
+
+Proof source: manuscript thm:triangle, exact face classification via normalized barycentric support. Dependencies: Mathlib openSegment (strict positive pair of coefficients summing to one), carryTriangle_real_affine_iff, product coordinate projections and elementary ring/linear arithmetic. Forward: extract the two segment coefficients, append a zero coefficient for the missing vertex, and identify them by uniqueness of normalized coordinates. Reverse: supply the two positive coefficients as the segment witnesses. Nonzero r is essential: at r=0 all vertices coincide and Mathlib openSegment of that point with itself contains the origin even for coefficients (1,0,0). No sign restriction on r. This does not yet specialize to color occurrence or prove a formal equivalence with Mathlib intrinsic interior; the open segment between distinct endpoints is the intended relative edge interior. Remaining: color support specialization, vertex geometric equivalence, group-ring coefficient counts, analytic consequences and semantic corpus audit.
+
+Fetched STATUS, Backlog, FORMALIZATION, root imports (48), manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (focused on thm:triangle and cor:count), Rational, Entropy, Symbolic, ParityCoding and Audit.lean. Screened the latter four for obvious line-leading admissions; none found. Consulted Mathlib's public Segment documentation for openSegment; pinned version compatibility and local kernel replay not checked. No full semantic audit or manuscript recompilation. Main and manuscript untouched; critical dimension and complementary product preserved. Discovery paused. Check exact candidate CI before any further proof edits and repair failures first.
+
+
+### 18 December — strict interior inclusion verified; exact interior candidates
+
+Actual [job 155427531495](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50379406754/job/155427531495) raw logs confirm checkout `082355521c7d7623a06f3ebed9af95d2452fbbd8`, successful build (1,783 jobs), and 2,153 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_mem_interior_of_strict and coloredRationalCandidate_mem_interior_of_colors print only these axioms; V at that exact commit, superseding C below. Nanoda disabled; lake check-lint failed and lint skipped. Comparison to starting head 9bb796c5422d7b518c74a250bc9e26bb37e66070 confirms only STATUS and FORMALIZATION changed in two commits.
+
+New [candidate 41b79c3](https://github.com/h2ocoder/colored-carry-geometry/commit/41b79c336cd77d92f6e636161111635ae6bcd99f) adds 77 lines to lean/ColoredCarry/Rational.lean without removing prior statements. [Job 155460544273](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50388702066/job/155460544273) in progress when checked; C, not verified.
+
+```lean
+theorem carryTriangle_mem_interior_iff (r x y : ℝ) (hr : r ≠ 0) :
+    (x,y) ∈ interior (convexHull ℝ
+      ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))) ↔
+      0 < 1 + 2*(x/r) - y/r ∧
+      0 < 1 + 2*(y/r) - x/r ∧ 0 < 1 - x/r - y/r
+
+theorem coloredRationalCandidate_mem_interior_iff (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      interior (convexHull ℝ
+        ({((colorWeightSum w : ℝ) / (colorDenom w : ℝ), 0),
+          (0, (colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+          (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+           -((colorWeightSum w : ℝ) / (colorDenom w : ℝ)))} : Set (ℝ × ℝ))) ↔
+      CarryColor.one ∈ w ∧ CarryColor.omega ∈ w ∧ CarryColor.omegaSq ∈ w
+```
+
+Proof source: manuscript thm:triangle, eq:triangle, positive barycentric coordinate characterization. First lemma uses openness of the preimage of the interior under two continuous paths (x±rt,y±rt), Metric.isOpen_iff to obtain positive nearby t, interior_subset and carryTriangle_mem_convexHull_halfplanes_iff to force the first two inequalities strictly positive for the minus path and the third strictly positive for the plus path. Converse reuses carryTriangle_mem_interior_of_strict. Second lemma uses coloredRationalCandidate_real_barycentric, colorTriangle_real_scale_ne_zero, carryTriangle_real_affine_iff, colorBarycentric_real_pos_iff and coloredRationalCandidate_mem_interior_of_colors. Both signs of r are supported; r=0 is excluded (strict normalized half-planes otherwise hold even at the origin of a singleton hull). The positive odd-count assumption excludes the all-even degenerate triangle. No assertion that rational candidates are integral or that their periods are primitive. Relative interiors of edges, group-ring counts, analytic bridge and full semantic audit remain.
+
+Read STATUS, Backlog, FORMALIZATION, all 48 root imports, Rational and six supporting modules (Entropy, Symbolic, ParityCoding, Period, CompanionBound, FiniteHeight); screened those six for obvious line-leading proof admissions, none found. Fetched manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 and focused on thm:triangle and cor:count. Not an exhaustive semantic audit; no local Lean replay or manuscript recompilation performed. Main and manuscript untouched in this pass; critical dimension and complementary product preserved. Check actual exact candidate build and axiom audit before further proof work; fix any failures first. Discovery paused.
+
+
+
+### 18 December — exact closed triangle verified; strict interior inclusion candidates
+
+Actual [job 155387048586](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50367976894/job/155387048586) raw logs confirm checkout `25c73bfe86c5a5d399e36102c97523c68b90df69`, successful build (1,485 jobs), and 2,151 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_mem_convexHull_iff and carryTriangle_mem_convexHull_halfplanes_iff explicitly print only these axioms; V at that exact commit, superseding C below. Nanoda disabled; lake check-lint failed and lint skipped. Starting head 16e7f3973d5b5bd9732b868d875d72cbf4384504 differs from verified source only in STATUS and FORMALIZATION (two commits).
+
+New [candidate 0823555](https://github.com/h2ocoder/colored-carry-geometry/commit/082355521c7d7623a06f3ebed9af95d2452fbbd8) adds 56 lines in lean/ColoredCarry/Rational.lean, no deletions. Exact [job 155427531495](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50379406754/job/155427531495) in progress; C pending actual build and axiom audit.
+
+```lean
+theorem carryTriangle_mem_interior_of_strict (r x y : ℝ) (hr : r ≠ 0)
+    (ha : 0 < 1 + 2*(x/r) - y/r) (hb : 0 < 1 + 2*(y/r) - x/r)
+    (hg : 0 < 1 - x/r - y/r) :
+    (x,y) ∈ interior (convexHull ℝ
+      ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ)))
+
+theorem coloredRationalCandidate_mem_interior_of_colors (w : List CarryColor)
+    (hs : 0 < colorOddCount w) (ha : CarryColor.one ∈ w)
+    (hb : CarryColor.omega ∈ w) (hg : CarryColor.omegaSq ∈ w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      interior (convexHull ℝ
+        ({((colorWeightSum w : ℝ) / (colorDenom w : ℝ), 0),
+          (0, (colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+          (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+           -((colorWeightSum w : ℝ) / (colorDenom w : ℝ)))} : Set (ℝ × ℝ)))
+```
+
+Proof source: manuscript thm:triangle and eq:triangle, positive barycentric coordinates. First lemma constructs open intersection of strict continuous affine half-planes and uses carryTriangle_mem_convexHull_halfplanes_iff and interior_maximal. Second uses coloredRationalCandidate_real_barycentric, colorTriangle_real_scale_ne_zero, carryTriangle_real_pos_iff, and colorBarycentric_real_pos_iff. No restriction on sign of scale; r≠0 is necessary (r=0 makes all normalized inequalities strict even at the origin of the singleton hull, which has empty interior). This proves only the sufficient direction, not the reverse interior implication or relative interior of edges. Next check exact CI before extending; reverse direction, open-edge classification, group-ring counts, analytic claims and full semantic audit remain.
+
+Read STATUS, Backlog, FORMALIZATION, all 48 root imports, manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (focused on triangle and count), Rational, Entropy, Symbolic, Parity, IntegralComplement, Precision and Contraction. Six supporting modules screened for obvious line-leading admissions, none found; not an exhaustive semantic audit. Public Mathlib Topology.Closure and Real.Lemmas documentation consulted; exact version still requires CI. No local replay or manuscript recompilation. Main and manuscript unchanged by this pass; critical dimension and complementary product preserved. Discovery paused.
+
+
+### 18 December — convex hull inclusion verified; reverse convex hull candidates
+
+Actual [job 155351773738](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50357837866/job/155351773738) raw logs confirm checkout `a9cb75e715d85db403253c8abda68fb7e3e70710`, successful build (1,485 jobs), and 2,147 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_mem_convexHull and coloredRationalCandidate_mem_real_convexHull explicitly print only these axioms; V at that exact commit, superseding C below. Independent nanoda replay and lint skipped. Starting head 2ac82199a6886eee69ca510a954fa0c753599091 differs from the verified source only in STATUS and FORMALIZATION (two commits).
+
+New [candidate 25c73bfe86c5a5d399e36102c97523c68b90df69](https://github.com/h2ocoder/colored-carry-geometry/commit/25c73bfe86c5a5d399e36102c97523c68b90df69) adds 58 Lean lines without deletions in lean/ColoredCarry/Rational.lean. Exact [job 155387048586](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50367976894/job/155387048586) in progress; raw logs returned 404 BlobNotFound. Both declarations C pending exact successful build and audit:
+
+```lean
+theorem carryTriangle_mem_convexHull_iff (r x y : ℝ) :
+    (x,y) ∈ convexHull ℝ ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ)) ↔
+    ∃ a b g : ℝ, a+b+g = 1 ∧ x = (a-g)*r ∧ y = (b-g)*r ∧
+      0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ g
+
+theorem carryTriangle_mem_convexHull_halfplanes_iff (r x y : ℝ) (hr : r ≠ 0) :
+    (x,y) ∈ convexHull ℝ ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ)) ↔
+    0 ≤ 1 + 2*(x/r) - y/r ∧
+    0 ≤ 1 + 2*(y/r) - x/r ∧
+    0 ≤ 1 - x/r - y/r
+```
+
+Proof source: manuscript thm:triangle, eq:triangle, normalized barycentric argument. The reverse inclusion constructs the convex set of nonnegative normalized affine combinations, proves all three vertices are in it and uses Mathlib convexHull_min; forward inclusion uses carryTriangle_mem_convexHull. Second theorem uses carryTriangle_real_nonneg_iff. The first equivalence remains valid at r=0, but the half-plane equivalence needs r≠0: at r=0 and (x,y)=(1,0), totalized division makes all three inequalities true while the convex hull is the singleton origin. Negative r allowed. These do not yet prove topological interior or relative interior of edges. Remaining: actual topological face classification, group-ring coefficient count, analytic formalization and semantic corpus audit.
+
+Fetched STATUS, Backlog, FORMALIZATION, manuscript (396869 chars), all 48 root imports, Rational, Entropy and Symbolic. Focused review of manuscript triangle and exact edge count, relevant definitions and proofs; no full semantic audit. Public Mathlib Convex.Basic/Hull documentation checked; candidate pinned-version compilation pending. No local replay. Main and manuscript untouched by this pass; critical dimension and complementary product unchanged. Discovery paused.
+
+### 18 December — real barycentric transport verified; actual convex hull membership candidates
+
+Actual [job 155311786331](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50346335859/job/155311786331) logs confirm exact checkout `c3d087eb6a31ed5e9c684638e95187cfaa4fc5af`, 1,233 successful build jobs, and 2,145 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both coloredRationalCandidate_real_barycentric and colorTriangle_real_scale_ne_zero explicitly print only those axioms; V at that exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled. Starting head 300221d79e2c79cfb8d76fd4ce62e54e9497d0b3 differs from the verified source only in STATUS and FORMALIZATION (two commits).
+
+New [candidate a9cb75e715d85db403253c8abda68fb7e3e70710](https://github.com/h2ocoder/colored-carry-geometry/commit/a9cb75e715d85db403253c8abda68fb7e3e70710) adds 44 Lean lines without deletions in lean/ColoredCarry/Rational.lean. Exact [push job 155351773738](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50357837866/job/155351773738) in progress; raw logs returned 404 BlobNotFound at check. Both new declarations C until exact build and axiom audit:
+
+```lean
+theorem carryTriangle_mem_convexHull (r x y a b g : ℝ)
+    (ht : a+b+g = 1) (hx : x = (a-g)*r) (hy : y = (b-g)*r)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hg : 0 ≤ g) :
+    (x,y) ∈ convexHull ℝ ({(r,0),(0,r),(-r,-r)} : Set (ℝ × ℝ))
+
+theorem coloredRationalCandidate_mem_real_convexHull (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (((coloredRationalCandidate w).1 : ℝ), ((coloredRationalCandidate w).2 : ℝ)) ∈
+      convexHull ℝ
+        ({((colorWeightSum w : ℝ) / (colorDenom w : ℝ), 0),
+          (0, (colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+          (-((colorWeightSum w : ℝ) / (colorDenom w : ℝ)),
+           -((colorWeightSum w : ℝ) / (colorDenom w : ℝ)))} : Set (ℝ × ℝ))
+```
+
+Proof source manuscript thm:triangle (eq:triangle), actual convex hull inclusion. Generic lemma uses Mathlib.Analysis.Convex.Combination's mem_convexHull_of_exists_fintype on Fin 3, finite-sum expansion, and coordinate polynomial arithmetic. Specialization uses coloredRationalCandidate_real_barycentric and colorBarycentric_nonneg with exact_mod_cast. Generic inclusion works even at r=0 (no uniqueness or nondegeneracy asserted); specialization retains s>0. Negative scale permitted. This formalizes only inclusion, not the reverse half-plane characterization, interior, relative interior, or topological face theorem. At r=0 all vertices coincide, so a naive strict-positivity/interior equivalence is false. Group-ring counting, analytic claims and semantic corpus auditing remain outstanding.
+
+Fetched STATUS, Backlog, FORMALIZATION, all 48 root import lines, Rational, Entropy and Symbolic, and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (reviewed triangle theorem and exact edge count). Initial wrong root-relative Lean/manuscript paths returned 404; recovered source via lean/ paths and manuscript via recorded blob SHA. Focused review, not exhaustive semantic audit. Mathlib public Combination and VecNotation documentation consulted for API; exact pinned version must still build in CI. No local replay or manuscript compilation performed. Main, manuscript, critical dimension and complementary product unchanged. Discovery paused.
+
+
+### 18 December — strict real positivity verified; real barycentric transport candidates
+
+Actual [job 155270790075](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50334549284/job/155270790075) logs confirm checkout `fe395b7f7b1f25cb0186c9607c12c3261bca5a00`, 1,233 successful build jobs and 2,143 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both `carryTriangle_real_pos_iff` and `colorBarycentric_real_pos_iff` explicitly print those axioms; V at that exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled (no independent replay). Starting head `fdb04d18d2fce4a52b540f9a3f937666155fad10` differs from the verified source only in STATUS and FORMALIZATION.
+
+New [candidate c3d087eb6a31ed5e9c684638e95187cfaa4fc5af](https://github.com/h2ocoder/colored-carry-geometry/commit/c3d087eb6a31ed5e9c684638e95187cfaa4fc5af) adds 36 Lean lines without deletions to Rational.lean. Exact [push job 155311786331](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50346335859/job/155311786331) was in progress. Raw job log unavailable: NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version="1.0" encoding="utf-8"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.
+Re Both declarations C until exact build and audit evidence; check this commit before further Lean edits.
+
+```lean
+theorem coloredRationalCandidate_real_barycentric (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (colorBarycentric .one w : ℝ) + (colorBarycentric .omega w : ℝ) +
+      (colorBarycentric .omegaSq w : ℝ) = 1 ∧
+    ((coloredRationalCandidate w).1 : ℝ) =
+      ((colorBarycentric .one w : ℝ) - (colorBarycentric .omegaSq w : ℝ)) *
+        ((colorWeightSum w : ℝ) / (colorDenom w : ℝ)) ∧
+    ((coloredRationalCandidate w).2 : ℝ) =
+      ((colorBarycentric .omega w : ℝ) - (colorBarycentric .omegaSq w : ℝ)) *
+        ((colorWeightSum w : ℝ) / (colorDenom w : ℝ))
+
+theorem colorTriangle_real_scale_ne_zero (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    (colorWeightSum w : ℝ) / (colorDenom w : ℝ) ≠ 0
+```
+
+Proof source manuscript thm:triangle, rational barycentric proof. First uses coloredRationalCandidate_barycentric, colorBarycentric_total, and exact_mod_cast; second uses colorWeightSum_pos and colorDenom_ne_zero, deriving w ≠ [] from positive odd count. Neither assumes D positive. The all-even nonempty word gives H=0 and degenerate scale; hence the second lemma cannot be extended to all nonempty words. These statements transport the actual candidate coordinates, not convexHull membership or topological interior. Remaining: real convex hull, relative-interior/open-edge classification, group-ring coefficient count, analytic claims and full semantic corpus audit. No new discovery.
+
+Fetched STATUS, Backlog, FORMALIZATION, manuscript, root imports, Rational, Entropy, Symbolic and Parity; inspected triangle proof and relevant rational lemmas. No obvious line-leading sorry/admit/axiom in the three screened modules (not a semantic audit). Full documents are large; this checkpoint is focused, not an exhaustive reread. Core.lean lookup failed (404); no reliance on that path. Manuscript, main, critical dimension and complementary product unchanged. Local replay not performed.
+
+### 18 December — real affine coordinates verified; strict positivity and cast support candidates
+
+Actual [job 155233048518](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50323736422/job/155233048518) logs confirm exact checkout `f2edb567a46fc3e02d79778f04fb949be1866aa6`, 1,233 successful build jobs and 2,141 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Both carryTriangle_real_affine_iff and carryTriangle_real_nonneg_iff explicitly print those axioms; V at that exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled, no independent replay. Starting branch head a01b47fa2916655871fed8da23d359d68e42fe67 differs from the verified source only in STATUS and FORMALIZATION (two commits).
+
+New [candidate fe395b7f7b1f25cb0186c9607c12c3261bca5a00](https://github.com/h2ocoder/colored-carry-geometry/commit/fe395b7f7b1f25cb0186c9607c12c3261bca5a00) adds 36 Lean lines, zero deletions, to Rational.lean. Exact [push job 155270790075](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50334549284/job/155270790075) is in progress; raw logs returned 404 BlobNotFound. Both declarations C until actual build and audit; recheck exact job before further Lean changes.
+
+```lean
+theorem carryTriangle_real_pos_iff (r x y : ℝ) (hr : r ≠ 0) :
+    (∃ a b g : ℝ, a + b + g = 1 ∧ x = (a-g)*r ∧ y = (b-g)*r ∧
+      0 < a ∧ 0 < b ∧ 0 < g) ↔
+      0 < 1 + 2*(x/r) - y/r ∧
+      0 < 1 + 2*(y/r) - x/r ∧
+      0 < 1 - x/r - y/r
+
+theorem colorBarycentric_real_pos_iff (c : CarryColor) (w : List CarryColor)
+    (hs : 0 < colorOddCount w) :
+    0 < (colorBarycentric c w : ℝ) ↔ c ∈ w
+```
+
+Proof source manuscript thm:triangle and cor:count. First uses carryTriangle_real_affine_iff and linear arithmetic, preserving nonzero signed scale; without it the affine-coordinate inversion fails (at r=0, x=1, y=0 the normalized strict inequalities hold under totalized division but no affine solution exists). Second uses colorBarycentric_pos_iff and rational-to-real order preservation. Positive odd count retained as in the original nondegenerate triangle theorem; no claim for the all-even degenerate case. The cast positivity lemma alone does not transport the whole affine representation. Real convexHull membership, topological interior and relative-interior face classification and group-ring coefficients remain separate obligations. No new discovery.
+
+Re-read STATUS, Backlog, FORMALIZATION, root imports, Rational and Entropy, and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (triangle and exact edge count excerpts). Full semantic corpus audit and analytic formalization incomplete. Main and manuscript not edited.
+
+### 18 December — positional order verified; real affine triangle coordinates candidates
+
+Actual [job 155194172486](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50312527723/job/155194172486) raw logs confirm exact checkout `510f9db2b153056dc57f0a35f5c45bf6d8635cae`, 1,226 successful build jobs, 2,139 declarations audited under ColoredCarry (including generated declarations), all within [propext, Classical.choice, Quot.sound]. Explicit prints for edgeMaskRank_strictMono and edgeMaskRank_injective list exactly those axioms. Both V at that exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled, no independent replay. Starting branch head de96ed5081b31311b317b6c32cf323bd81333869 differs from verified source only in STATUS and FORMALIZATION (two commits, no push workflow run at that head).
+
+New [candidate f2edb567a46fc3e02d79778f04fb949be1866aa6](https://github.com/h2ocoder/colored-carry-geometry/commit/f2edb567a46fc3e02d79778f04fb949be1866aa6) adds 47 Lean lines (no deletions) to Rational.lean, including the Real.Basic import. Exact [push job 155233048518](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50323736422/job/155233048518) in progress; raw logs returned 404 BlobNotFound. Both lemmas C pending actual build and audit, which must be checked before further Lean edits.
+
+```lean
+theorem carryTriangle_real_affine_iff (r x y a b g : ℝ) (hr : r ≠ 0) :
+    (a + b + g = 1 ∧ x = (a-g)*r ∧ y = (b-g)*r) ↔
+      a = (1 + 2*(x/r) - y/r)/3 ∧
+      b = (1 + 2*(y/r) - x/r)/3 ∧
+      g = (1 - x/r - y/r)/3
+
+theorem carryTriangle_real_nonneg_iff (r x y : ℝ) (hr : r ≠ 0) :
+    (∃ a b g : ℝ, a + b + g = 1 ∧ x = (a-g)*r ∧ y = (b-g)*r ∧
+      0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ g) ↔
+      0 ≤ 1 + 2*(x/r) - y/r ∧
+      0 ≤ 1 + 2*(y/r) - x/r ∧
+      0 ≤ 1 - x/r - y/r
+```
+
+Proof source: manuscript thm:triangle, eq:triangle, cor:count; invert normalized affine coordinates by div_eq_iff and linear arithmetic, then substitute the unique coefficients. Second theorem depends on first. In application r=H/D is nonzero by positive odd count (colorWeightSum_pos) and nonempty closing word (colorDenom_ne_zero). The condition r≠0 is indispensable: at r=0, x=y=0, every normalized triple solves the affine equations, not just (1/3,1/3,1/3). Negative r is permitted, so inequalities are expressed after normalization instead of multiplying by r. These are real affine coordinate statements, not a formal convexHull or topological interior/relative-interior theorem; connecting cast rational candidates to these criteria, proving convex hull membership and face classification, and the group-ring coefficient formula remain open formalization obligations. No new Collatz discovery.
+
+Fetched STATUS, Backlog, FORMALIZATION, root imports, Entropy, Rational, and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (triangle, affine realization and count reviewed, not full semantic audit). Screened EndpointDefect, InverseLift and OrderedSums for obvious line-leading admissions (none detected; not an exhaustive scan or semantic verification). Full corpus and analytic audit remain incomplete. Main and manuscript unchanged.
+
+
+### 18 December — positional existence verified; strict rank order and uniqueness candidates
+
+Actual [job 155159682580](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50302466894/job/155159682580) raw logs confirm checkout `1a084f22ed0f415c9e658d0bb3d02091b0aa75f1`, 1,226 successful build jobs and 2,131 declarations audited under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Explicit prints for exists_edgeMask_true_at_rank and edgeMaskWeights_get_rank list those same axioms. Both are V at this exact commit, superseding C below. Lint skipped after lake check-lint failed; nanoda disabled, so no separate replay. Starting head 5f6c5baabcbf1eb4d93b4255496f142f4d6e253c differs only in STATUS and FORMALIZATION (four commits, no push workflow run at that head).
+
+Candidate source [510f9db2b153056dc57f0a35f5c45bf6d8635cae](https://github.com/h2ocoder/colored-carry-geometry/commit/510f9db2b153056dc57f0a35f5c45bf6d8635cae) adds 44 Lean lines in Entropy.lean, no deletions. Exact push [run 50312527723, job 155194172486](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50312527723/job/155194172486) is in progress; raw logs returned 404 BlobNotFound. Both lemmas C until actual build and audit; check exact job before further Lean edits.
+
+```lean
+theorem edgeMaskRank_strictMono (b : List Bool) (i k : ℕ)
+    (hi : b[i]? = some true) (hk : b[k]? = some true) (hik : i < k) :
+    colorMaskCount (b.take i) < colorMaskCount (b.take k)
+theorem edgeMaskRank_injective (b : List Bool) (i k : ℕ)
+    (hi : b[i]? = some true) (hk : b[k]? = some true)
+    (he : colorMaskCount (b.take i) = colorMaskCount (b.take k)) :
+    i = k
+```
+
+Proof source: induction on b, case split on i and k, colorMaskCount recursion and natural arithmetic; injectivity follows by strict rank order in both directions. With the verified rank existence and forward weight formula, these candidates supply the unique ordered positions in manuscript eq:weights. This is a theorem on positions, not an assertion about numerical weight injectivity. True-position restrictions matter: e.g. b=[false,true] has equal prefix counts at positions 0 and 1, despite 0<1. No extra positive odd-count assumption is needed for the ordering identities; s>0 remains necessary in the manuscript edge count for distinct endpoint subtraction. Real convex face geometry and group-ring coefficient formula remain paper-only. No claim of a primitive-cycle count or exclusion of general Collatz cycles.
+
+Fetched STATUS, Backlog, FORMALIZATION, root imports, Entropy, manuscript (triangle, cor:count and weights excerpts; not full semantic audit); screened Overlap, Shear, PrimeCuts, CarryFrequency, WindowDivisors, MixedDigits, ShellCrossing for obvious admission tokens outside comments (none detected; not kernel or semantic verification). Local lean/lake unavailable. Full corpus and analytic audit incomplete. Main and manuscript unchanged; discovery paused.
+
+
+### 18 December — explicit positional weights verified; ordinal rank realization candidates
+
+Actual [job 155125209912](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50292292972/job/155125209912) raw logs confirm checkout `b01bf64eb273ed838e5ebdf1e03a9e281a85540e`, 1,226 successful build jobs and 2,129 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Explicit prints for edgeMaskCount_at_true, edgeMaskWeights_get_at_true and edgeMaskWeights_get_ordinal_at_true list only those axioms. All three are V at this exact commit, superseding C below. +7 counts generated auxiliaries as well. Lint skipped after lake check-lint failed; nanoda disabled. Starting branch head a5567acd2a5a3abade912ce73d2708ee83e73723 differs only in FORMALIZATION and STATUS.
+
+Candidate source [1a084f22ed0f415c9e658d0bb3d02091b0aa75f1](https://github.com/h2ocoder/colored-carry-geometry/commit/1a084f22ed0f415c9e658d0bb3d02091b0aa75f1) adds 42 Lean lines, no deletions, in Entropy.lean. First lookup returned no push run, then exact [run 50302466894, job 155159682580](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50302466894/job/155159682580) appeared in progress; actual logs returned 404 BlobNotFound. Both declarations remain C; recheck this exact job before further Lean edits.
+
+```lean
+theorem exists_edgeMask_true_at_rank (b : List Bool) (r : ℕ)
+    (hr : r < colorMaskCount b) :
+    ∃ i : ℕ, b[i]? = some true ∧ colorMaskCount (b.take i) = r
+theorem edgeMaskWeights_get_rank (b : List Bool) (j r : ℕ)
+    (hr : r < colorMaskCount b) :
+    ∃ i : ℕ, b[i]? = some true ∧ colorMaskCount (b.take i) = r ∧
+      (edgeMaskWeights j b)[r]? =
+        some ((2 : ℤ)^(j+i) * (3 : ℤ)^(colorMaskCount b - 1 - r))
+```
+
+Proof source: direct induction on b and rank, splitting the first bit and using List.take/getElem?, colorMaskCount; second uses the first and edgeMaskWeights_get_ordinal_at_true. The bound r < colorMaskCount b is required (e.g. b=[false] has no true position at rank 0). Together with the forward lookup this gives existence for every in-range ordinal weight; no standalone uniqueness/strict ordering theorem is claimed here. Manuscript eq:weights, thm:triangle, cor:count. Arithmetic count is not yet a formal real open-face theorem, and group-ring coefficients remain paper-only. Read STATUS, Backlog, FORMALIZATION, root imports, Entropy and manuscript triangle/count excerpts; screened Period, Valley, ValleyTrace, ResidueOperator, VisitPacking, HeightOperator and WindowCertificate for obvious admission tokens outside comments (none detected; not a semantic audit). Full corpus and analytic audit remain incomplete. Main and manuscript unchanged; discovery paused.
+
+
+### 18 December — filtered ordinal count verified; positional weight bridge candidates
+
+Actual [job 155095471464](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50283510139/job/155095471464) raw logs confirm checkout `17786c74a4a05468ac8da0c589ca472833d82ccc`, 1,226 successful build jobs and 2,122 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. Explicit prints for mem_edgeOrdinalZeroResidueSubsets_iff, edgeOrdinalZeroResidueSubsets_image, edgeOrdinalZeroResidueSubsets_card and integralThreeEdgePoints_card_ordinal all list exactly these three axioms. All four are V at this exact source; +8 includes generated auxiliaries. This supersedes the pending entry below. Lint skipped after lake check-lint failed; nanoda disabled, no independent replay. Starting branch head 70e91f73e2fd7021bde923d9f64276aac2bbfebc differs only in STATUS and FORMALIZATION, with no push run.
+
+Candidate source [b01bf64eb273ed838e5ebdf1e03a9e281a85540e](https://github.com/h2ocoder/colored-carry-geometry/commit/b01bf64eb273ed838e5ebdf1e03a9e281a85540e), exact push [job 155125209912](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50292292972/job/155125209912): queued when checked; actual raw log retrieval returned 404 BlobNotFound. All three candidate lemmas remain C; recheck this exact job before further Lean edits. Compare confirms 58 added Lean lines, zero deletions, plus documentation only.
+
+Next candidates in Entropy.lean (manuscript eq:weights, thm:triangle and cor:count; C until exact push CI):
+
+```lean
+theorem edgeMaskCount_at_true (b : List Bool) (i : ℕ)
+    (hi : b[i]? = some true) :
+    colorMaskCount b = colorMaskCount (b.take i) + 1 +
+      colorMaskCount (b.drop (i+1))
+theorem edgeMaskWeights_get_at_true (b : List Bool) (j i : ℕ)
+    (hi : b[i]? = some true) :
+    (edgeMaskWeights j b)[colorMaskCount (b.take i)]? =
+      some ((2 : ℤ)^(j+i) * (3 : ℤ)^colorMaskCount (b.drop (i+1)))
+theorem edgeMaskWeights_get_ordinal_at_true (b : List Bool) (j i : ℕ)
+    (hi : b[i]? = some true) :
+    (edgeMaskWeights j b)[colorMaskCount (b.take i)]? =
+      some ((2 : ℤ)^(j+i) *
+        (3 : ℤ)^(colorMaskCount b - 1 - colorMaskCount (b.take i)))
+```
+
+Proof source: direct induction on the mask and binary position, using colorMaskCount, edgeMaskWeights, List.take/drop/getElem? and natural arithmetic; last lemma uses the first two. At offset j=0, a true position i of rank r (prefix count) has weight 2^i 3^(s-1-r), precisely the manuscript's positional expression. The premise b[i]? = some true ensures the position exists and is nonzero; for b=[false,true], i=0 is not a weight position (rank zero has weight 2, not 1). No denominator assumptions are needed for these identities. This is a forward lookup at true positions; a standalone surjectivity theorem from each ordinal rank to a true binary position remains to be checked. Arithmetic edge count still requires positive odd count and is not a real open-face theorem or a primitive-cycle count. The manuscript's group-ring coefficient formula remains paper-only. Re-read root imports, Entropy, STATUS, Backlog, FORMALIZATION and manuscript triangle/count. Screened SuccessorCapacity, FiniteHeight, Parity, Rational, Sparsity, Precision and Contraction for obvious admission tokens outside comments (none detected; not semantic audit). Full semantic and analytic audit incomplete. No new research claims; manuscript and main unchanged.
+
+
+### 18 December — indexed sums verified; filtered ordinal residue count candidates
+
+Actual [job 155061903527](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50273618490/job/155061903527) raw logs confirm checkout `d69a09d424cb22367b5df3eeb87f0d9cb74867f8`, 1,226 successful build jobs and 2,114 audited declarations under ColoredCarry, all within [propext, Classical.choice, Quot.sound]. The explicit prints for edgeSelectedSum_ofFn, edgeSelectedSum_ordinal_ofFn and edgeSelectedSum_ordinal all list only these axioms; V at that exact source, superseding the pending entry below. Lint skipped after lake check-lint failed; nanoda disabled (no independent replay). Starting head c8184b4bcdea412525a3ce5d1bb4f9c69b3dbb8f is a documentation-only child with no push workflow run; compare confirms no Lean or manuscript differences.
+
+Candidate source [17786c74a4a05468ac8da0c589ca472833d82ccc](https://github.com/h2ocoder/colored-carry-geometry/commit/17786c74a4a05468ac8da0c589ca472833d82ccc), exact push [job 155095471464](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50283510139/job/155095471464): in progress when checked; raw log retrieval returned 404 BlobNotFound. All four new theorems remain C. Recheck exact job before any further Lean edits. Diff: 59 Lean lines added, no deletions.
+
+Next candidates (Entropy.lean, manuscript cor:count; all C until exact push CI):
+
+```lean
+/-! Filter the ordinal subsets by the manuscript's zero-residue condition.
+The index length is the actual weight-list length, already proved equal
+to the odd count by edgeMaskWeights_length. -/
+
+noncomputable def edgeOrdinalZeroResidueSubsets (v : List CarryColor) :
+    Finset (Finset (Fin (edgeMaskWeights 0 (colorBinaryMask v)).length)) [proof omitted]
+
+theorem mem_edgeOrdinalZeroResidueSubsets_iff (v : List CarryColor)
+    (S : Finset (Fin (edgeMaskWeights 0 (colorBinaryMask v)).length)) :
+    S ∈ edgeOrdinalZeroResidueSubsets v ↔
+      edgeOrdinalChoices S ∈ edgeZeroResidueChoices v [proof omitted]
+
+theorem edgeOrdinalZeroResidueSubsets_image (v : List CarryColor) :
+    (edgeOrdinalZeroResidueSubsets v).image (fun S => edgeOrdinalChoices S) =
+      edgeZeroResidueChoices v [proof omitted]
+
+theorem edgeOrdinalZeroResidueSubsets_card (v : List CarryColor) :
+    (edgeZeroResidueChoices v).card = (edgeOrdinalZeroResidueSubsets v).card [proof omitted]
+
+theorem integralThreeEdgePoints_card_ordinal (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralThreeEdgePoints v).card =
+      if |colorDenom v| ∣ colorWeightSum v then
+        3 * ((edgeOrdinalZeroResidueSubsets v).card - 2) else 0 [proof omitted]
+```
+
+Dependencies: edgeMaskWeights_length, edgeSelectedSum_ordinal, mem_edgeZeroResidueChoices_iff_abs_weighted, exists_edgeOrdinalChoices_iff, edgeOrdinalChoices_injective, Finset.mem_image and Finset.card_image_iff; final count uses integralThreeEdgePoints_card_abs. The filter counts subsets of indices, not subsets of distinct weight values; the weight-list length equals the odd count. No positivity assumption for the filter or bijection; positive odd count retained for the endpoint subtraction/count theorem. Without it, the empty and full subsets coincide when s=0, so subtracting two distinct endpoints is not justified. Counts are arithmetic returning points of a fixed marked itinerary, not primitive cycles; real open-face correspondence, explicit manuscript weight indexing and group-ring coefficients remain separate obligations. Re-read STATUS, Backlog, FORMALIZATION, manuscript triangle/cor:count, root imports, Entropy and screened Symbolic, IntegralComplement, CompanionBound, ParityCoding, DenominatorClock, GlobalClock, TotientBound for obvious admissions outside comments (none detected; not semantic audit). Full corpus and analytic audit incomplete. Main and manuscript unchanged; discovery paused.
+
+
+### 18 December — ordinal encoding verified; indexed weighted sum candidates
+
+Candidate source [d69a09d424cb22367b5df3eeb87f0d9cb74867f8](https://github.com/h2ocoder/colored-carry-geometry/commit/d69a09d424cb22367b5df3eeb87f0d9cb74867f8), exact push [job 155061903527](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50273618490/job/155061903527): in progress when checked; raw logs returned 404 BlobNotFound. All three weighted sum declarations remain C. Check this exact job before further Lean edits; latest V source is 480e5d01fd384a82a838b98fc198cae3e2fb6d29 (2,111 audited declarations).
+
+
+Actual [job 155025195701](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50262748447/job/155025195701) confirms checkout `480e5d01fd384a82a838b98fc198cae3e2fb6d29`, 1,222 successful build jobs and 2,111 audited declarations, all within [propext, Classical.choice, Quot.sound]. Explicit axiom prints for edgeOrdinalChoices_injective and exists_edgeOrdinalChoices_iff list all three allowed axioms; both V at that exact source. +6 declarations includes generated auxiliaries. Lint skipped after check-lint failed; nanoda disabled. Starting head ddc53134ef4f29d447e27203f1e70a81f2d6fffe is a documentation-only child with no push workflow run found.
+
+Candidate statements (Entropy.lean; manuscript cor:count):
+
+```lean
+theorem edgeSelectedSum_ofFn (n : ℕ) (f : Fin n → ℤ) (q : Fin n → Bool) :
+    edgeSelectedSum (List.ofFn f) (List.ofFn q) =
+      Finset.univ.sum (fun i : Fin n => if q i then f i else 0)
+theorem edgeSelectedSum_ordinal_ofFn (n : ℕ) (f : Fin n → ℤ)
+    (S : Finset (Fin n)) :
+    edgeSelectedSum (List.ofFn f) (edgeOrdinalChoices S) = S.sum f
+theorem edgeSelectedSum_ordinal (a : List ℤ) (S : Finset (Fin a.length)) :
+    edgeSelectedSum a (edgeOrdinalChoices S) = S.sum a.get
+```
+
+All C until exact push CI. Proof dependencies: List.ofFn_succ, edgeSelectedSum recursion, Fin.sum_univ_succ, Finset.sum_filter, edgeOrdinalChoices and List.ofFn_get; explicit BigOperators.Fin import. No distinct-weight or positivity premise is needed: with weights [1,1], selecting both indices must give 2, not 1 as a set of weight values would. The same index set is used for the weights and the choices, enforcing length alignment. Remaining: specialize to ordered carry weights, filtered zero-residue cardinality, real open-face geometry and group-ring coefficients. Existing edge count retains s>0. Re-read STATUS, Backlog, FORMALIZATION, root, manuscript triangle/cor:count and Entropy; screened IntegralComplement, AgreementBudget, PairedWindows, ThreeWindows, WindowCertificate, VisitPacking, HeightOperator for obvious admission tokens outside comments (none detected, not a semantic audit). Full corpus and analytic audit incomplete. No manuscript or main edits; discovery paused.
+
+
+### 18 December — zero-residue complement verified; ordinal encoding candidates
+
+Candidate source [480e5d01fd384a82a838b98fc198cae3e2fb6d29](https://github.com/h2ocoder/colored-carry-geometry/commit/480e5d01fd384a82a838b98fc198cae3e2fb6d29), exact push [job 155025195701](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50262748447/job/155025195701): queued when checked. Both ordinal encoding declarations remain C; check actual logs before further Lean edits. Diff: 38 added Lean lines, 18 added lines per audit document, no deletions. Latest V source remains 51952549320dbd82bed6e764c06b7251bda8f490 (2,105 declarations).
+
+
+Actual [job 154996605596](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50254194085/job/154996605596) logs confirm checkout `51952549320dbd82bed6e764c06b7251bda8f490`, 1,222 successful build jobs, and 2,105 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit prints for edgeSelectedSum_complement_dvd_iff and mem_edgeZeroResidueChoices_complement_iff list these three axioms; both are V at this exact commit, superseding C below. +5 includes auxiliaries. Lint skipped after check-lint failed; nanoda disabled (no independent replay). Starting head b74437dc27d3a905e502cde6485ae6a1e0743b34 is a documentation-only child with no push workflow run found. The existing equal-length and total-divisibility hypotheses are unchanged; the counterexample below remains valid.
+
+Candidate source in Entropy.lean, manuscript cor:count, ordinal encoding prerequisite:
+
+```lean
+def edgeOrdinalChoices {n : ℕ} (S : Finset (Fin n)) : List Bool :=
+  List.ofFn (fun i : Fin n => decide (i ∈ S))
+theorem edgeOrdinalChoices_injective (n : ℕ) :
+    Function.Injective (@edgeOrdinalChoices n)
+theorem exists_edgeOrdinalChoices_iff (n : ℕ) (t : List Bool) :
+    (∃ S : Finset (Fin n), edgeOrdinalChoices S = t) ↔ t.length = n
+```
+
+Both C until exact source CI. Proof uses List.ofFn_injective, List.ofFn_get, Finset.ext/mem_filter and Boolean case analysis; added explicit Mathlib.Data.List.OfFn import. Surjectivity witness is the subset of indices where the bit is true, not the set of distinct weight values. Repeated weights must not collapse indices. No positivity or nonzero modulus is required for this encoding alone. Still need weighted Finset sum correspondence, filtered zero-residue cardinality, real open-face interpretation and group-ring count; no claim those are verified. Re-read STATUS, Backlog, FORMALIZATION, root imports, manuscript cor:count, Entropy and IntegralComplement. Screened EvenCharge, DropSum, DualSum, QuarterShift, OrderedSums, EndpointDefect, InverseLift for obvious admissions outside comments; none detected (limited scan, not a semantic audit). Local Lean/lake absent and direct GitHub DNS failed. Full corpus and analytic audit incomplete. Main and manuscript untouched; discovery paused.
+
+
+### 18 December — complementary weight identities verified; zero-residue complement candidates
+
+Candidate source [51952549320dbd82bed6e764c06b7251bda8f490](https://github.com/h2ocoder/colored-carry-geometry/commit/51952549320dbd82bed6e764c06b7251bda8f490), exact push [job 154996605596](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50254194085/job/154996605596): in progress when checked; both new declarations remain C. Recheck this exact source job before any further Lean edits. Latest verified source is a89bc749ffee7cce6e79eafa643b1a28cef7086a (2,100 audited declarations).
+
+Actual [job 154969837607](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50246047287/job/154969837607) logs confirm checkout `a89bc749ffee7cce6e79eafa643b1a28cef7086a`, 1,222 successful build jobs, and 2,100 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit prints: edgeMaskWeights_sum [propext, Quot.sound]; edgeSelectedSum_complement [all three permitted axioms]. These two statements below are V at that exact commit, superseding their pending status. Nanoda replay skipped; this is not an independent replay or full semantic audit. Starting head `b436feba4290f0b0076f2dab318f14ad02cee0f9` is a documentation-only child with no push run found.
+
+Candidate finite consequences of manuscript cor:count:
+
+```lean
+theorem edgeSelectedSum_complement_dvd_iff (a : List ℤ) (t : List Bool)
+    (d : ℤ) (h : t.length = a.length) (hd : d ∣ a.sum) :
+    d ∣ edgeSelectedSum a (t.map fun q => !q) ↔
+      d ∣ edgeSelectedSum a t
+theorem mem_edgeZeroResidueChoices_complement_iff (v : List CarryColor)
+    (t : List Bool) (hd : |colorDenom v| ∣ colorWeightSum v) :
+    (t.map fun q => !q) ∈ edgeZeroResidueChoices v ↔
+      t ∈ edgeZeroResidueChoices v
+```
+
+Status C pending exact source CI. First proof uses edgeSelectedSum_complement, subtraction and dvd_sub; second uses edgeMaskWeights_sum at zero, edgeMaskWeights_length, mem_edgeZeroResidueChoices_iff_abs_weighted and List.length_map. The total-divisibility premise is essential (d=2, a=[1], t=[false]: selected sum 0, complement 1). Length premise retained in generic lemma and derived from membership in the specialization. No claim of indexed subset bijection, geometric face correspondence, or new discovery. Existing cardinality theorem and positive odd-count hypothesis unchanged.
+
+Re-read STATUS, Backlog, FORMALIZATION, manuscript cor:count and root imports, Entropy. Screened Transition, ResonantClosure, PrefixGap, TraceRatio, RotationGap, OrbitFingerprint, MergedEndpoint, RuleQueries for obvious source admission tokens outside comments; none detected in this limited scan, not a semantic proof audit. Full manuscript/corpus audit, analytic formalization, ordinal-index bijection and real geometry remain incomplete. Main and manuscript unchanged; discovery paused.
+
+### 18 December — signed modulus repair verified; complementary weight identities candidate
+
+Candidate source [a89bc749ffee7cce6e79eafa643b1a28cef7086a](https://github.com/h2ocoder/colored-carry-geometry/commit/a89bc749ffee7cce6e79eafa643b1a28cef7086a), exact push [job 154969837607](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50246047287/job/154969837607): in progress, raw logs returned 404 BlobNotFound. Comparison against the verified repair shows 34 appended Lean lines, 20 additions in each audit document, zero deletions. Both new declarations remain C; recheck the exact source job before further Lean edits. Latest verified source remains 349278b22ee0657ef1ab126b51304f66498b3d8e (2,096 audited declarations).
+
+Actual [job 154940720137](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50237138584/job/154940720137) logs confirm checkout `349278b22ee0657ef1ab126b51304f66498b3d8e`, 1,222 successful build jobs, 2,096 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit axiom prints: colorDenom_abs_dvd_iff [propext, Quot.sound]; mem_edgeZeroResidueChoices_iff_abs_weighted and integralThreeEdgePoints_card_abs [all three permitted axioms]. These three are V at that exact commit, superseding the failed/candidate entries below. The original conditional cardinality and positive odd-count hypothesis remain unchanged. The preceding failure is retained in the log. Lint and tests were skipped, nanoda disabled; no independent local kernel replay.
+
+Candidate finite identities from manuscript cor:count (namespace ColoredCarry):
+
+```lean
+theorem edgeMaskWeights_sum (v : List CarryColor) (j : ℕ) :
+    (edgeMaskWeights j (colorBinaryMask v)).sum =
+      (2 : ℤ)^j * colorWeightSum v
+theorem edgeSelectedSum_complement (a : List ℤ) (t : List Bool)
+    (h : t.length = a.length) :
+    edgeSelectedSum a t + edgeSelectedSum a (t.map fun q => !q) =
+      a.sum
+```
+
+Status C pending exact source CI. First proof uses induction on the colored word, colorMaskCount_binary, colorScale_eq, and the definitions of edgeMaskWeights and colorWeightSum; second uses induction on the weight list and Boolean cases, edgeSelectedSum and integer addition. At j=0 the first identifies H with the sum of the manuscript's ordered weights. The second explicitly justifies complementary subset sums with the necessary length premise: for a=[1], t=[], both selected sums are zero, not 1. These are finite arithmetic identities, not the ordinal-index bijection, group-ring coefficient formula, or real face correspondence. No new discovery or analytic claim.
+
+Re-read STATUS, Backlog, FORMALIZATION, manuscript triangle theorem and cor:count, root imports and Entropy. Screened Overlap, Shear, PrimeCuts, CarryFrequency, WindowDivisors, MixedDigits, ShellCrossing, TraceRecovery for obvious source admissions; none detected by this limited scan, not a semantic proof audit. Local lean/lake absent; direct GitHub DNS failed. The full manuscript and corpus audit remain incomplete. Main and manuscript unchanged; discovery paused.
+
+### 18 December — signed-modulus CI failure and isolated repair candidate
+
+Actual [job 154915584182](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50229401162/job/154915584182) checked out `83c5d5181079eb06e14616e982cf0cd9380818b9` and failed on Entropy.lean:2515:6: rewrite motive not type correct (the conditional's decidability depends on the proposition). Axiom print for colorDenom_abs_dvd_iff: [propext, Quot.sound]; mem_edgeZeroResidueChoices_iff_abs_weighted: [propext, Classical.choice, Quot.sound]; integralThreeEdgePoints_card_abs: [propext, sorryAx, Classical.choice, Quot.sound] due to failed elaboration, not an explicit source admission. No successful full build/audit at that commit. All three remain C under the exact-commit gate. Last V source remains `ce55663d5d68f0d7b8e527cfc359796f35328dae`: actual [job 154904339841](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50225940949/job/154904339841) re-read, 1,222 build jobs, 2,093 declarations, standard allowlist only. Starting head `501dbe63874e9ac0290d7644001f59d9a07b7703` is a docs-only child of the failed commit, no push run found.
+
+Repair candidate: same exact statement of integralThreeEdgePoints_card_abs as below, including positive odd count. Replace dependent rewrite with cases on signed divisibility, transport each truth value via colorDenom_abs_dvd_iff, simplify the two conditionals using if_pos/if_neg, and reuse integralThreeEdgePoints_card. No other theorem changes, no new hypotheses or axioms. Await actual CI for this repair commit before other Lean edits. Re-read inventory, backlog, root imports, Entropy and manuscript cor:count. Screened ValleyTrace, ResidueOperator, VisitPacking, HeightOperator, PairedWindows, ThreeWindows, WindowCertificate, AgreementBudget for obvious admission tokens; none detected, not a semantic audit. Indexed subset bijection, real geometry, analytic arguments and corpus audit still outstanding; discovery paused. Main and manuscript untouched.
+
+Candidate source [83c5d5181079eb06e14616e982cf0cd9380818b9](https://github.com/h2ocoder/colored-carry-geometry/commit/83c5d5181079eb06e14616e982cf0cd9380818b9), exact push [job 154915584182](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50229401162/job/154915584182): in progress, raw logs returned 404 BlobNotFound. All three signed-modulus bridge theorems remain C. Commit diff shows 36 appended Entropy lines and documentation additions only. Recheck this exact job before further Lean edits; latest V source remains ce55663d5d68f0d7b8e527cfc359796f35328dae (2,093 audited declarations).
+
+### 17 December — exhaustive arithmetic support verified; signed modulus bridge candidate
+
+Actual [job 154904339841](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50225940949/job/154904339841) logs confirm checkout `ce55663d5d68f0d7b8e527cfc359796f35328dae`, 1,222 successful build jobs, 2,093 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit axiom print for `mem_integralThreeEdgePoints_iff` lists precisely those three. Status V at that exact commit; supersedes the C entries below. Starting head `247ca9cc491f4325d0df7b13df3741d4b9c97e3c` is its direct child and changes only the two audit documents; no push run was found for that head. Lint skipped after check-lint failed; nanoda disabled; no local replay.
+
+New candidate bridge to manuscript cor:count, M = |D|:
+```lean
+theorem colorDenom_abs_dvd_iff (v : List CarryColor) (a : ℤ) :
+    |colorDenom v| ∣ a ↔ colorDenom v ∣ a
+theorem mem_edgeZeroResidueChoices_iff_abs_weighted
+    (v : List CarryColor) (t : List Bool) :
+    t ∈ edgeZeroResidueChoices v ↔
+      t.length = colorMaskCount (colorBinaryMask v) ∧
+        |colorDenom v| ∣ edgeSelectedSum (edgeMaskWeights 0 (colorBinaryMask v)) t
+theorem integralThreeEdgePoints_card_abs (v : List CarryColor)
+    (hs : 0 < colorMaskCount (colorBinaryMask v)) :
+    (integralThreeEdgePoints v).card =
+      if |colorDenom v| ∣ colorWeightSum v then
+        3 * ((edgeZeroResidueChoices v).card - 2) else 0
+```
+Status C until exact source CI. First proof splits on sign and negates the divisibility witness; latter two use previously verified weighted membership and three-edge cardinality. No positivity assumption on D, no new axioms. D=0 is allowed for the divisibility equivalence only; nonempty mask with positive odd count excludes the degenerate denominator in the counting interpretation by colorDenom_ne_zero. The original positive odd-count premise is unchanged. Divisibility by |D| is the zero residue condition for positive M, but this is not yet an ordinal-index subset bijection or a real open-face equivalence. Empty choice words cannot justify a subtraction-of-two formula without nondegeneracy.
+
+Re-read status, backlog, inventory, root imports, Entropy, manuscript cor:count. Screened DenominatorClock, TotientBound, CompanionBound, Sparsity, Precision, Contraction, Period, Valley for obvious admissions; two comment-only mentions, no apparent source admissions in this limited scan. Full semantic corpus audit and analytic/real geometric claims remain incomplete. Local Lean/lake absent; git DNS failed. Main and manuscript untouched; discovery paused.
+
+Candidate source [ce55663d5d68f0d7b8e527cfc359796f35328dae](https://github.com/h2ocoder/colored-carry-geometry/commit/ce55663d5d68f0d7b8e527cfc359796f35328dae), exact push [job 154904339841](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50225940949/job/154904339841): in progress, raw logs returned 404 BlobNotFound. Membership theorem remains C. Comparison to starting head confirms 45 appended Entropy lines and documentation additions only, zero deletions. Check this job before further Lean edits. Latest V source c27429c60897a25d67692f12df86642e57366abc (2,092 audited declarations).
+
+### 17 December — concrete three-edge union verified; exhaustive support candidate
+
+Actual [job 154870041266](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50215477999/job/154870041266) logs confirm checkout `c27429c60897a25d67692f12df86642e57366abc`, 1,222 successful build jobs and 2,092 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. Explicit axiom print for integralThreeEdgePoints_card lists all three. V at that exact source commit; supersedes C below. +4 includes auxiliaries. Starting head 9373b87deb46f4d9033a001f641e36673221dd50 differs only in the two audit documents; no push run for that head. Lint was skipped after check-lint failed; nanoda disabled. No independent local replay.
+
+New candidate `mem_integralThreeEdgePoints_iff` identifies the union exactly with integral returning points admitting a word with the fixed binary mask and precisely two of the three nonzero colors. Uses the verified relabeled point membership theorem and evaluation of the three concrete permutations; no new assumptions, and no positive odd-count premise needed for membership (empty or one-color words cannot satisfy it). The cardinality theorem still requires positive odd count. This is not a real open-edge or indexed-subset/modulus equivalence; these are outstanding.
+
+Exact statement (namespace ColoredCarry; proof source manuscript cor:count and preceding concrete union):
+```lean
+theorem mem_integralThreeEdgePoints_iff (v : List CarryColor) (x : Point) :
+    x ∈ integralThreeEdgePoints v ↔
+      ∃ w : List CarryColor, colorBinaryMask w = colorBinaryMask v ∧
+        coloredFollows w x x ∧
+        ((CarryColor.omegaSq ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omega ∈ w) ∨
+         (CarryColor.omega ∉ w ∧ CarryColor.one ∈ w ∧ CarryColor.omegaSq ∈ w) ∨
+         (CarryColor.one ∉ w ∧ CarryColor.omegaSq ∈ w ∧ CarryColor.omega ∈ w))
+```
+Status C pending exact source build and audit. Dependencies: integralThreeEdgePoints, mem_integralRelabeledEdgePoints_iff, Finset.mem_union, concrete equivalence evaluation. The zero color may appear anywhere consistent with the mask; no primitive-cycle interpretation is claimed. Re-read status, backlog, inventory, root imports, Entropy and manuscript cor:count. Screened Symbolic, ParityCoding, IntegralComplement, GlobalClock, FiniteHeight, SuccessorCapacity, Rational and Parity for obvious admissions; only a comment mentioning the prohibition was flagged. Full corpus semantic audit, real geometry, signed modulus/indexed subset correspondence and analytic formalization remain incomplete. Local Lean/lake absent and GitHub DNS failed. Main and manuscript untouched; discovery paused.
+
+Candidate source [c27429c60897a25d67692f12df86642e57366abc](https://github.com/h2ocoder/colored-carry-geometry/commit/c27429c60897a25d67692f12df86642e57366abc), exact push [job 154870041266](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50215477999/job/154870041266): queued; raw log request returned 404 BlobNotFound. New union cardinality declaration remains C. Comparison to starting head reports 49 added Entropy lines and documentation additions only, zero deletions. Check this exact job before additional Lean edits. Last verified source remains 8f390c1f81b4437d2fc15059ae8ae49247dff7da (2,088 audited declarations).
+
+### 17 December — relabeled point counts verified; concrete union candidate
+
+Actual [job 154840670451](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50206656297/job/154840670451) raw logs confirm exact checkout `8f390c1f81b4437d2fc15059ae8ae49247dff7da`, 1,222 successful build jobs and 2,088 audited ColoredCarry declarations, all within [propext, Classical.choice, Quot.sound]. V at that source commit: mem_integralRelabeledEdgePoints_iff, integralRelabeledEdgePoints_card, integralRelabeledEdgePoints_card_zeroResidue, integralRelabeledEdgePoints_disjoint (each explicitly printed with all three allowed axioms). This supersedes the queued/C checkpoint below; +6 includes auxiliaries. The documentation-only head `cd29da88818dd803809449e82908005f0409e322` adds no Lean changes. Main was merged independently by explicit user request (PR #2, merge db7fecdd04d941baf1a4aeeff6754779a1d2ae84); no main edits in this run. No combined-main build is claimed here.
+
+Candidate: concrete three-edge union uses identity, swap(omegaSq, omega), swap(omegaSq, one), with missing colors omegaSq, omega, one respectively. Each fixes zero. Pairwise disjointness follows from the verified incompatible-support lemma; the finite union cardinality is the sum of three equal counts. This is not yet an exhaustive characterization of all exactly-two-color returning points or the real open-edge correspondence. Positive odd count remains essential for subtracting distinct endpoints. The next proof must show that every word with exactly two nonzero colors is in one of these three supports, and conversely; indexed subset bijection and signed modulus bridge remain separate.
+
+Re-read status, backlog, inventory, root imports, Entropy and manuscript cor:count. Screened Valley, ValleyTrace, ResidueOperator, VisitPacking, PairedWindows, ThreeWindows, WindowCertificate and AgreementBudget for obvious admission tokens; none found by this limited screening. Local lean/lake absent; direct GitHub DNS fails. Full corpus semantic audit, independent replay, real geometry and analytic formalization remain outstanding. Discovery paused. New source is C until exact CI logs pass.
+
+| Exact statement (namespace ColoredCarry) | Proof source / dependencies | Status |
+|---|---|---|
+| `0 < colorMaskCount (colorBinaryMask v) → (integralThreeEdgePoints v).card = if colorDenom v ∣ colorWeightSum v then 3 * ((edgeZeroResidueChoices v).card - 2) else 0` | cor:count; three explicit zero-fixing permutations, integralRelabeledEdgePoints_disjoint, integralRelabeledEdgePoints_card_zeroResidue, finite union cardinality | C: integralThreeEdgePoints_card |
+
 Candidate source [8f390c1f81b4437d2fc15059ae8ae49247dff7da](https://github.com/h2ocoder/colored-carry-geometry/commit/8f390c1f81b4437d2fc15059ae8ae49247dff7da), exact push [job 154840670451](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50206656297/job/154840670451): queued; actual raw log request returned 404 BlobNotFound. Four new theorems remain C. Comparison reports 89 added Entropy lines and audit additions only, no deletions. Check exact job before further source edits. Prior V baseline 2,082 audited declarations at e95a7738768a4bf1cde5d931b04b6877c066e5a0.
 
 ### 17 December — edge relabeling verified; distinct relabeled edge points candidate
