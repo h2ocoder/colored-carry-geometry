@@ -1,5 +1,27 @@
 # Formalization and proof-audit sprint
 
+### 21 December UTC / 20 December local — even-ball repair verified; odd-ball residue and branches candidate
+
+Actual [job 156506751283](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50719031974/job/156506751283) raw logs confirm exact checkout `bc61c02047b16215cd1d9c10c6834192ccc4327b`, **2468 main build jobs**, six auxiliary audit jobs and **2463 declarations audited** (+2, generated-inclusive, not theorem count). Full audit succeeded at 2026-12-21 03:10:31 UTC, allowlist [propext, Classical.choice, Quot.sound]. Both padic_even_div_two_unitBall and padic_even_three_div_two_unitBall individually print only those axioms and are **V at that exact SHA**, superseding failed/C entries below. Starting head b9f44d41f84ffcdbe177d35ed54d3631e70b6165 differed from the audited commit only in STATUS and FORMALIZATION (comparison confirmed). Independent nanoda replay skipped and lake check-lint failed, so lint skipped.
+
+New [candidate ea4c9f2](https://github.com/h2ocoder/colored-carry-geometry/commit/ea4c9f20bcf3ef15088b55eb507fe80362b85832), +39/-0 lines in Rational.lean only (comparison confirmed), adds import Mathlib.NumberTheory.Padics.RingHoms and these declarations **C, not V** (not locally elaborated):
+```lean
+theorem padic_odd_sub_one_even (x : ℚ_[2]) (hx : ‖x‖ ≤ 1)
+    (ho : ¬ ‖x‖ < 1) : ‖x - 1‖ < 1
+theorem padic_odd_three_sub_one_div_two_unitBall (x : ℚ_[2])
+    (hx : ‖x‖ ≤ 1) (ho : ¬ ‖x‖ < 1) : ‖(3*x-1)/2‖ ≤ 1
+theorem padic_odd_three_add_one_div_two_unitBall (x : ℚ_[2])
+    (hx : ‖x‖ ≤ 1) (ho : ¬ ‖x‖ < 1) : ‖(3*x+1)/2‖ ≤ 1
+```
+Proof source: manuscript eq:pair and its extension to E_2. Pinned Mathlib c55e6e786f49471c72fbddbec5415808896aec1e [RingHoms.lean](https://github.com/leanprover-community/mathlib4/blob/c55e6e786f49471c72fbddbec5415808896aec1e/Mathlib/NumberTheory/Padics/RingHoms.lean) confirms zmodRepr_eq_zero_iff_dvd, zmodRepr_lt_p and norm_sub_zmodRepr_lt_one. First lemma lifts x to PadicInt; non-evenness rules out residue zero, residue <2 gives one. Second uses norm_mul, verified odd_denominator_padic_norm at 3, the residue lemma, and verified even division. Third uses the second on -x and norm_neg. Both hypotheses essential: x=0 has norm below one and ±1/2 has norm 2; x=1/2 satisfies the non-even condition but lies outside the unit ball and (3x±1)/2 has norm 4. No new axioms, admissions or weakened hypotheses. Full pair/scalar closure and infinite coding not yet established.
+
+Candidate [run 50725960242](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50725960242) status in_progress, conclusion none. [Job 156528737126](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50725960242/job/156528737126). Raw log retrieval failed: NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version="1.0" encoding="utf-8"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.
+RequestId:5c99f6fe-601e-007b-7a01-910f71000000
+Time:2026-12-21T04:09:27.0551108Z</Message></Error> Recheck actual logs for exact candidate SHA before further Lean edits. Last verified count 2463.
+
+Focused review retrieved STATUS, Backlog, FORMALIZATION, root imports, Rational, Entropy, Symbolic, CompanionBound, Parity, ParityCoding, and manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9 (eq:pair, thm:fiberdim, thm:subcritical, thm:product). Not a complete semantic audit. Hausdorff dimension still needs coding/cylinder geometry and measure; independent replay and lint outstanding. Main and manuscript unchanged by this run; discovery paused.
+
+
 ### 21 December UTC / 20 December local — second even-ball coercion repair
 
 Actual [job 156485855076](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50712471498/job/156485855076) checked out `33fa0560c0a09b7e51d344aac3e4e93a75c764c3` and failed at Rational.lean:596:4 at 02:12:53 UTC. The previous simp addition did not eliminate the cast mismatch (RHS ↑2 * ↑v versus 2 * ↑v). Both even-ball declarations printed sorryAx due to failed elaboration; full audit skipped. No mathematical counterexample was found. They remain C/failed build, not V.
