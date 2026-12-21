@@ -1,5 +1,25 @@
 # Formalization and proof-audit sprint
 
+### 21 December UTC / 20 December local — complementary scalar product verified; general even-coordinate closure candidate
+
+Actual [job 156443420532](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50699042810/job/156443420532) raw logs confirm exact checkout `c26abd6b524ccd56c0fb775ecc9e417434f90123`, **2468 main build jobs**, six auxiliary audit jobs, and **2461 declarations audited** (+15 generated-inclusive, not theorem count), audit completed 2026-12-21 00:12:57 UTC. Full audit succeeded with allowlist [propext, Classical.choice, Quot.sound]. All six individually printed declarations padicScalarStep, padicScalarStep_numerator, padicScalarOrbit, padicScalarOrbit_numerator, padicScalarOrbit_numerator_even_iff and padicRational_complementary_both_periodic are **V at that exact SHA**; statements, dependencies and limitations in the preceding C entry unchanged. Comparison to starting head 3ea0b1cbcc5fca063876470d1e130d307c306e41 showed only audit-document modifications. Independent nanoda replay disabled/skipped; lake check-lint failed and lint skipped.
+
+Semantic cross-check of manuscript blob 6a5dda3983e111a7a380df35ef5b1765ce3db3e9: thm:product requires two rational 2-adic integral scalar points and complementary parity at every time, not merely a finite prefix. The Lean theorem has exactly these premises and returns repeat witnesses for both orbits; deterministic iteration gives eventual periodicity. Neither existence of a rational complement nor absence of nontrivial cycles follows. The separate thm:fiberdim still requires an actual coding isometry/cylinder count and probability measure; the verified lower growth periodicity theorem is not itself a Hausdorff dimension theorem. The thm:subcritical geometric conclusion remains paper-only until the dimension bridge is established.
+
+New [candidate bc0e536](https://github.com/h2ocoder/colored-carry-geometry/commit/bc0e536e3139f39e243c41d8b465df6055629005), +29/-0 lines in lean/ColoredCarry/Rational.lean only (comparison confirmed). Two declarations **C, not V**, no local elaboration:
+```lean
+theorem padic_even_div_two_unitBall (x : ℚ_[2]) (hx : ‖x‖ < 1) :
+    ‖x / 2‖ ≤ 1
+theorem padic_even_three_div_two_unitBall (x : ℚ_[2]) (hx : ‖x‖ < 1) :
+    ‖3*x / 2‖ ≤ 1
+```
+Proof source: manuscript eq:pair and the premise that the residue-selected map is well-defined on the entire 2-adic integral plane, not just rational points. First lemma lifts x into PadicInt and uses Mathlib PadicInt.norm_lt_one_iff_dvd to obtain a witness for divisibility by 2, then casts back into the field and uses the witness's norm bound. Second uses norm_mul and the already verified odd_denominator_padic_norm at 3. Public Mathlib PadicIntegers API documentation consulted; pinned revision c55e6e786f49471c72fbddbec5415808896aec1e must actually elaborate these proofs. Both lemmas require strict evenness; x=1 yields 1/2 or 3/2 of norm 2, disproving closure for an arbitrary odd coordinate without a correction. No rationality premise, no new axioms/admissions, no alteration of prior statements. Still need odd-coordinate corrected numerator parity (via residue mod 2), full branch and orbit closure, infinite coding/cylinder geometry and dimension.
+
+[Candidate job 156464663341](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50705724665/job/156464663341) in progress; actual log request returned 404 BlobNotFound at 2026-12-21 01:10:59 UTC. Recheck this exact SHA before further Lean changes. Last verified count 2461.
+
+Focused review fetched STATUS, Backlog, FORMALIZATION, root imports, Rational, Entropy, Symbolic, CompanionBound, Parity, ParityCoding, manuscript blob (eq:pair, thm:fiberdim, thm:subcritical, thm:product). Full semantic audit of every imported module and all manuscript claims is outstanding; no local replay, no lint. Main and manuscript unchanged; no discovery or conjecture attacks.
+
+
 ### 20 December UTC / 20 December local — arbitrary rational growth transport verified; complementary scalar product transport candidate
 
 Actual [job 156423983508](https://github.com/h2ocoder/colored-carry-geometry/actions/runs/50692885996/job/156423983508) raw logs confirm exact checkout `bc01695d411e1756668299705f67dacd6ab14557`, **2468 main build jobs** and six auxiliary audit jobs; **2446 declarations audited** (+2 generated-inclusive, not theorem count) at 23:12:07 UTC. Full axiom audit succeeded, all within [propext, Classical.choice, Quot.sound]. Both exists_padic_common_odd_denominator and padicRational_negative_liminf_eventuallyPeriodic are **V at that exact SHA**, superseding C below. Initial head de68ee2a41fc8f4ed7900f911137c993fbea6d5c differed only in the two audit documents (compare confirmed). Independent nanoda replay disabled/skipped; lake check-lint failed and lint skipped.
