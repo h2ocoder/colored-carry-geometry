@@ -172,6 +172,35 @@ a{color:var(--main);text-underline-offset:3px}
  .eyebrow,.part,.k{font-size:10px}
  .metric strong{font-size:30px}
 }
+#integer{scroll-margin-top:16px}
+#runForm{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:17px 0}
+#runForm input{cursor:text;color:var(--ink);font:14px var(--mono);padding:9px 10px;background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+#seed{width:152px}#stride{width:80px}
+#runForm button{background:var(--teal);color:var(--white);padding:9px 18px;font-weight:650}
+#orbitView{display:grid;grid-template-columns:1.2fr 1fr;gap:16px 26px;margin:8px 0 16px}
+#orbitView>div{min-width:0}
+#runTable{table-layout:fixed;margin-top:0}
+#runTable th:first-child{width:14%}
+#runTable th:nth-child(2){width:30%}
+#runTable th:nth-child(3){width:13%}
+#runTable th:last-child{width:13%}
+#runTable td{overflow-wrap:anywhere;font-family:var(--mono)}
+#runTable .miss{color:var(--rust)}
+#runTable .bit{display:inline-block;margin-right:1px;padding:2px .21em;border-radius:2px;background:var(--ghost)}
+#runTable .on{background:var(--main);color:var(--white)}
+.reading{border-left:1px solid var(--rule);padding:13px 0 0 24px;min-width:0}
+#gap{font-size:17px;line-height:1.45;margin:7px 0 11px;overflow-wrap:anywhere;color:var(--ink)}
+.reading p+p{margin-top:12px}#oddFactor{overflow-wrap:anywhere}
+#integer h3{font-family:inherit;font-weight:650}
+#defects{margin-bottom:12px}
+#defectCounts{gap:10px}
+#defectCounts>div{background:var(--tint);border-radius:8px;padding:12px 14px;font-size:14px}
+#defectCounts strong{display:block;margin:4px 0}
+#direct{font-size:14px;display:inline-block;margin-top:6px}
+@media(max-width:960px){#orbitView{grid-template-columns:1.45fr 1fr}#runTable th,#runTable td{padding:7px 4px}}
+@media(max-width:790px){#orbitView{grid-template-columns:1fr}.reading{padding:14px 0 0;border-top:1px solid var(--rule);border-left:none}}
+@media(max-width:560px){#runTable .bit{padding:1px .08em}#runTable th,#runTable td{padding-inline:2px}#runTable th:nth-child(2){width:32%}}
+@media(max-width:390px){#runTable th,#runTable td{font-size:10px}#runTable .bit{padding:1px 0}}
 @media(pointer:coarse){button,select{min-height:44px}}
 </style>
 </head>
@@ -184,7 +213,8 @@ a{color:var(--main);text-underline-offset:3px}
 </header>
 <div class="intro">
 <div><h1>Two sections of E<sub style="font-size:62%">8</sub></h1>
-<p id="subtitle">Explore eight shifts of a rational Collatz cycle. One Walsh coordinate is odd. The mask of the eight parities tells you where to find it.</p></div>
+<p id="subtitle">Explore eight shifts of a rational Collatz cycle. One Walsh coordinate is odd. The mask of the eight parities tells you where to find it.</p>
+<a href="#integer" id="direct">Test your own orbit ↓</a></div>
 <nav aria-label="Lattice construction">
 <button id="binary" aria-pressed="true">Eight states</button>
 <button id="ternary" aria-pressed="false">Three colorings</button>
@@ -268,7 +298,7 @@ a{color:var(--main);text-underline-offset:3px}
 <div class="equation">v = W(2x + q) / 8 &emsp; · &emsp; W<sub>ju</sub> = (−1)<sup>j·u</sup></div>
 <p>Here x contains the eight numerators and q is their common denominator. Write the input sign as σ times the character of S. With ⊕ for bitwise addition modulo two, one step gives</p>
 <div class="equation">2v′(j) = 2v(j) − σv(j ⊕ S) + q [j = 000].</div>
-<p>Reducing modulo two makes S the only odd entry. If index h is always zero, applying the equation there and at h ⊕ S forces h ⊕ S to stay zero. That index cannot be the next mask. For a constant parity pattern S = 000, the two zeros coincide. These conclusions require the grid identities and need not hold on eight consecutive integers.</p>
+<p>Reducing modulo two makes S the only odd entry. If index h is always zero, applying the equation there and at h ⊕ S forces h ⊕ S to stay zero. That index cannot be the next mask. For a constant parity pattern S = 000, the two zeros coincide. These conclusions require the grid identities and need not hold on eight consecutive iterates.</p>
 </details>
 </section>
 <section class="block">
@@ -289,6 +319,58 @@ a{color:var(--main);text-underline-offset:3px}
 <div class="metric"><small>Minimum order</small><small>Rational order 88</small></div></div>
 </div>
 </section>
+<section class="block" id="integer">
+<div class="lead">
+<div><span class="part">03 &nbsp; / &nbsp; One integer orbit</span><h2>Does the lattice predict a return?</h2></div>
+<label>Example <select id="fixture" aria-label="Example orbit">
+<option value="1171">1171 · long match</option><option value="715">715 · one step short</option>
+<option value="60">60 · isolated zero</option><option value="27">27 · certified cycle</option>
+<option value="custom">Custom</option>
+</select></label></div>
+<p>Start with any positive integer. At each step take eight states spaced d steps apart, then move the start by one. A row lies in E₈ after division by √2 exactly when its parities form an affine function on the binary cube.</p>
+<form id="runForm">
+<label>Start <input id="seed" type="text" value="1171" inputmode="numeric" pattern="[1-9][0-9]{0,119}" required maxlength="120" title="Enter a positive integer with up to 120 digits"></label>
+<label>Stride d <input id="stride" type="number" value="1" required min="1" max="512"></label>
+<label>Walsh label <select id="labelH">
+<option value="7">111</option><option value="6">110</option><option value="5">101</option><option value="4">100</option>
+</select></label><button type="submit">Test orbit</button>
+</form>
+<div id="runBody">
+<div class="forecast">
+<div class="lead"><div><span class="k">Two consecutive strides</span><h3 id="certificate"></h3></div>
+<button id="jumpRun">Visit first run</button></div>
+<p id="runs"></p>
+</div>
+<div class="bar"><label for="offset">Inspect from step <output id="stepOut"></output></label><small id="until"></small></div>
+<div class="slider"><button id="earlier" aria-label="Previous integer window">←</button>
+<input id="offset" type="range" value="0" min="0" max="4" aria-label="First step to inspect">
+<button id="later" aria-label="Next integer window">→</button></div>
+<div id="orbitView">
+<div>
+<table class="numT" id="runTable">
+<thead><tr><th>Step</th><th>Parities</th><th>E₈</th><th class="right" id="signedLabel">Sum</th><th class="right">v₂</th></tr></thead>
+<tbody id="gridRows"></tbody></table>
+<small>Each signed sum uses the original eight integers and the signs <span class="mono" id="signs"></span>. The last column counts factors of two.</small>
+</div>
+<div class="reading" aria-live="polite">
+<div class="k">Return gap</div><div id="gap" class="mono"></div>
+<p id="local"></p>
+<p id="simplex"></p><p id="oddFactor" hidden></p>
+</div></div>
+<details id="defects">
+<summary>Count failed rows from the original start</summary>
+<p>Keep the first 2d windows, starting at step zero. Each eight-bit row has a unique affine fit through corners 000, 001, 010 and 100. The four other corners can disagree with that fit. Each failed row supplies a nonzero block of the tensor.</p>
+<div id="defectCounts" class="costs"></div>
+<p id="sparseResult"></p>
+<p>For a finite test, add the two failure counts to get U. Let H be the bit length of the seed. If 2<sup>5U + 1</sup> times (H + 4) is at most 5d + H, a four-step return is guaranteed. The cost bounds use the full tensor. The lower bound selects a nonzero corner per failed row. The upper bound uses one simple term per error.</p>
+</details>
+</div>
+<details><summary>What is enough for a certificate?</summary>
+<p>Search each stride for 2d consecutive E₈ rows starting by step 4d. A run forces the first state of the run and the one 4d steps later to agree modulo 2<sup>5d</sup>. The height test is 3<sup>8d</sup> times (start + 1) at most 2<sup>13d</sup>. Under this test both states are smaller than the modulus, so they coincide.</p>
+<p>Two certified runs for consecutive strides give periods dividing 4d and 4(d + 1). Their greatest common divisor is four. The only positive integer states returning in four steps are 1 and 2. Existence of qualifying runs for every starting value is open.</p>
+<p>At a selected step let w count factors of two in the return gap. If w ≥ 3d is finite, the first odd sum occurs w − 3d steps later. Use the stream at sums i + j + k only through that step. Every completion modulo two needs w − 3d + 1 slices. A separate test with 4d + 1 sums divisible by four forces w ≥ 7d + 2 even without lattice membership.</p>
+</details>
+</section>
 </div>
 <section id="colorNotes" class="block" hidden>
 <span class="part">The ternary construction</span><h2>Which triples balance?</h2>
@@ -299,8 +381,8 @@ a{color:var(--main);text-underline-offset:3px}
 <p>The rank increase here is necessary when all three tests pass and the scalar test fails. It cannot decide closure on its own. In general the balance weights may be negative.</p>
 </details>
 </section>
-<footer><span>Exact rational examples · Both parts of the Collatz conjecture remain open.</span>
-<span class="row" id="sources"><a href="../research/E8-parity-cubes.md">Parity proof</a><a href="../research/Walsh-switches.md">Timing proof</a><a href="../research/Primitive-frequency.md">Differences</a><a href="../research/Split-pairs.md">Sums</a><a href="../research/Sums-of-delays.md">Wire costs</a><a href="../research/Dyadic-cycles.md">Powers of two</a><a href="../research/E8-carries.md">Color proof</a></span>
+<footer><span>Exact orbit examples · Both parts of the Collatz conjecture remain open.</span>
+<span class="row" id="sources"><a href="../research/E8-parity-cubes.md">Parity proof</a><a href="../research/Walsh-switches.md">Timing proof</a><a href="../research/Primitive-frequency.md">Differences</a><a href="../research/Split-pairs.md">Sums</a><a href="../research/Sums-of-delays.md">Wire costs</a><a href="../research/Dyadic-cycles.md">Powers of two</a><a href="../research/Walsh-windows.md">Integer windows</a><a href="../research/Window-defects.md">Failed rows</a><a href="../research/E8-carries.md">Color proof</a></span>
 </footer>
 </main>
 <script>
@@ -699,7 +781,7 @@ function mode(colored){
   document.body.classList.toggle("colors",colored);
   el("binary").setAttribute("aria-pressed",!colored);
   el("ternary").setAttribute("aria-pressed",colored);
-  el("stateNotes").hidden=el("statePanel").hidden=colored;
+  el("stateNotes").hidden=el("statePanel").hidden=el("direct").hidden=colored;
   el("colorNotes").hidden=el("colorPanel").hidden=!colored;
   el("subtitle").textContent=colored?
     "Compare three colorings of one itinerary. Each joint correction is one of 27 roots in the equal-charge section.":
@@ -727,7 +809,145 @@ for(const name of ["levelB","levelC"])el(name).onchange=state;
 for(const name of ["cycle","family"])el(name).onchange=chooseOrbit;
 el("prime").onchange=()=>cost(true);
 el("depth").oninput=()=>cost(false);
-if(location.protocol==="file:")for(const a of el("sources").querySelectorAll("a"))
+// Equally spaced windows of an ordinary integer trajectory. All state
+// values are BigInts. Small indices and valuation counts are Numbers.
+const affineCode=new Set(W.flatMap(row=>[1,-1].map(s=>row.map(x=>(1-s*x)/2).join(""))));
+const order2=x=>x===0n?Infinity:(x&-x).toString(2).length-1;
+const showOrder=n=>n===Infinity?"∞":String(n);
+const pattern=(bits,d,t)=>W[0].map((_,i)=>bits[t+i*d]).join("");
+const signedSum=(x,d,h,t)=>W[h].reduce((v,s,j)=>s>0?v+x[t+j*d]:v-x[t+j*d],0n);
+
+function traceRun(seed,d){
+  const x=[seed];
+  for(let j=0;j<15*d+7;j++)x.push((x[j]%2n?3n*x[j]+1n:x[j])/2n);
+  const bits=x.map(v=>Number(v%2n));
+  let streak=0,first=-1;
+  for(let i=0;i<6*d;i++){
+    streak=affineCode.has(pattern(bits,d,i))?streak+1:0;
+    if(streak===2*d){first=i+1-2*d;break}
+  }
+  const large=3n**BigInt(8*d)*(seed+1n)<=2n**BigInt(13*d);
+  if(first>=0){
+    const g=x[first]-x[first+4*d];
+    check(order2(g)>=5*d && (!large||g===0n),"Return precision failed.");
+  }
+  return {x,bits,d,first,large,certified:first>=0 && large};
+}
+let integerTrace;
+function inspectRows(){
+  const {x,bits,d}=integerTrace;
+  const a=+el("offset").value,h=+el("labelH").value;
+  const gap=x[a]-x[a+4*d],w=order2(gap);
+  el("earlier").disabled=a===0;
+  el("later").disabled=a===4*d;
+  el("stepOut").textContent=a;
+  el("until").textContent="Steps 0 to "+4*d;
+  el("signs").textContent=W[h].map(s=>s>0?"+":"−").join("");
+  el("signedLabel").textContent="Sum "+binary(h);
+  el("gridRows").innerHTML=range(7).map(i=>{
+    const t=a+i,p=pattern(bits,d,t),v=signedSum(x,d,h,t),inside=affineCode.has(p);
+    const squares=[...p].map(b=>'<span class="bit'+(b==="1"?" on":"")+'">'+b+"</span>").join("");
+    const order=order2(v);
+    if(w>=3*d+i)check(order===w-3*d-i,"Incorrect power of two in the signed sum.");
+    return "<tr><td>"+t+"</td><td>"+squares+"</td><td>"+(inside?"<strong>Yes</strong>":'<span class="miss">No</span>')+
+      '</td><td class="right">'+digit(v)+'</td><td class="right">'+showOrder(order)+"</td></tr>";
+  }).join("");
+  let count=0;
+  while(count<2*d && affineCode.has(pattern(bits,d,a+count)))count++;
+  let depth=0;
+  while(depth<=4*d && signedSum(x,d,h,a+depth)%4n===0n)depth++;
+  check((depth>4*d)===(w>=7*d+2),"The modulus-four test failed.");
+  el("gap").textContent=num(x[a])+" − "+num(x[a+4*d])+" = "+num(gap);
+  const match=count===2*d?"All "+2*d+" rows starting at step "+a+" lie in E₈.":
+    "First row outside E₈ at step "+(a+count)+", after "+count+" of "+2*d+" required matches.";
+  el("local").textContent=match+" "+
+    (depth>4*d?"All "+depth+" sums pass modulo four.":"The sum at step "+(a+depth)+" is the first to fail modulo four.");
+  el("simplex").textContent=w===Infinity?
+    "The two states agree exactly. All four upper sums stay zero from this step.":
+    "The states "+4*d+" steps apart match for "+w+" parity bits. "+
+    (w>=3*d?"The first odd sum is at step "+(a+w-3*d)+". Starting here, the tensor requires "+
+      (w-3*d+1)+(w===3*d?" slice":" slices")+" modulo two.":"This match is too short to predict the first odd sum.");
+  el("oddFactor").hidden=true;
+  if(w>=3*d && w!==Infinity){
+    const m=(gap<0n?-gap:gap)>>BigInt(w);
+    if(m>1n){
+      el("oddFactor").hidden=false;
+      el("oddFactor").textContent="The gap has odd part "+num(m)+". Every sum through step "+(a+w-3*d)+
+        " from this start is divisible by it. Modulo this factor the zero tensor fits.";
+    }else if(a===0 && x[0]===1171n && d===1){
+      el("oddFactor").hidden=false;
+      el("oddFactor").textContent="Move the slider to step 2 to compare the same five remaining sums modulo two and modulo nine.";
+    }
+  }
+}
+function countDefects({d,bits}){
+  let failed=0,entries=0;
+  for(let t=0;t<2*d;t++){
+    const a=pattern(bits,d,t);
+    let weight=0;
+    for(const j of [3,5,6,7])weight+=a[j]^a[j&1]^a[j&2]^a[j&4];
+    if(weight)failed++;
+    entries+=weight;
+    check(affineCode.has(a)===(weight===0),"Incorrect cube interpolation.");
+  }
+  return {d,failed,entries};
+}
+function defects(r,s){
+  const data=[countDefects(r),countDefects(s)];
+  el("defectCounts").innerHTML=data.map(({d,failed,entries})=>{
+    const cost=n=>(1.5*Math.log2(Math.max(1,n))).toFixed(2);
+    return '<div><span class="k">Stride '+d+'</span><strong>'+failed+' failed rows out of '+2*d+
+      "</strong>"+entries+(entries===1?" corner error":" corner errors")+
+      "<br>Wire cost bounds, rounded to "+cost(failed)+" and "+cost(entries)+" bits</div>";
+  }).join("");
+  const H=r.x[0].toString(2).length,U=data[0].failed+data[1].failed;
+  const success=2n**BigInt(5*U+1)*BigInt(H+4)<=BigInt(5*r.d+H);
+  el("sparseResult").textContent="U = "+U+" and H = "+H+". "+
+    (success?"The failed-row bound guarantees entry into 1 ↔ 2.":"The failed-row bound alone is inconclusive.");
+  if(success)check(r.x[5*r.d-4]<=2n,"Failed-row bound disagreed with the orbit.");
+}
+function computeInteger(){
+  if(!el("runForm").reportValidity())return;
+  const seed=BigInt(el("seed").value),d=+el("stride").value;
+  integerTrace=traceRun(seed,d);
+  const nextRun=traceRun(seed,d+1),{certified,first}=integerTrace;
+  defects(integerTrace,nextRun);
+  const both=certified && nextRun.certified;
+  if(both){
+    const v=integerTrace.x[4*(d+1)];
+    check(v===1n||v===2n,"The four-step test failed.");
+  }
+  const describe=r=>"Stride "+r.d+(r.first<0?" has no run starting by step "+4*r.d:
+      " has a run at step "+r.first)+(r.large?" and passes":" and fails")+" the size test.";
+  el("certificate").textContent=both?"Certified return to 1 ↔ 2":
+    (certified||nextRun.certified)?"One stride certifies periodicity":
+    (first>=0||nextRun.first>=0)?"Parity match without a size certificate":"No qualifying run";
+  el("runs").textContent=describe(integerTrace)+" "+describe(nextRun)+
+    (both?" By step "+4*(d+1)+" the orbit is in the known cycle.":"");
+  el("jumpRun").hidden=first<0;
+  el("jumpRun").textContent="Go to step "+first;
+  el("offset").max=4*d;
+  el("offset").value=certified?first:0;
+  el("runBody").hidden=false;
+  inspectRows();
+}
+el("runForm").onsubmit=event=>{event.preventDefault();computeInteger()};
+for(const id of ["seed","stride"])el(id).oninput=()=>{
+  el("fixture").value="custom";el("runBody").hidden=true;
+};
+el("labelH").onchange=()=>{if(!el("runBody").hidden)inspectRows()};
+el("fixture").onchange=()=>{
+  const v=el("fixture").value;
+  if(v==="custom"){el("seed").focus();el("seed").select();return}
+  el("seed").value=v;el("stride").value=v==="27"?18:1;el("labelH").value=v==="60"?5:7;
+  computeInteger();
+};
+el("offset").oninput=inspectRows;
+el("jumpRun").onclick=()=>{el("offset").value=integerTrace.first;inspectRows()};
+el("earlier").onclick=()=>{el("offset").stepDown();inspectRows()};
+el("later").onclick=()=>{el("offset").stepUp();inspectRows()};
+computeInteger();
+if(location.protocol==="file:")for(const a of el("sources").querySelectorAll('a[href^="../research/"]'))
   a.href="https://github.com/h2ocoder/colored-carry-geometry/blob/research/adelic-carry-tensors/"+a.getAttribute("href").slice(3);
 chooseOrbit();
 </script>

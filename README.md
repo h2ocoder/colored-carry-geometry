@@ -63,11 +63,15 @@ A second construction [adds the two delays](research/Sums-of-delays.md). Its exa
 
 A [short-sum argument](research/Block-sums.md) gives an upper bound on the number of independent shifts of the **block boundaries** when the carries lie in a short arithmetic progression. It strengthens the original [block clock](research/Block-clock.md) estimate for hypothetical integer cycles. [Lean](lean/ColoredCarry/BlockSums.lean) verifies the underlying count.
 
+**Can the lattice say anything before we know a cycle exists?** The [single-orbit test](research/Walsh-windows.md) takes eight samples spaced $d$ steps apart and moves the window by one. If $2d$ consecutive windows have affine parity, starting by step $4d$, the initial and final states of a $4d$-step segment agree modulo $2^{5d}$. When $3^{8d}(x_0+1)\le 2^{13d}$, they coincide. Two consecutive strides passing both tests certify entry into $1\leftrightarrow2$. [Lean](lean/ColoredCarry/LatticeRuns.lean) proves both directions of the unbounded-stride criterion. The unresolved step is forcing the runs for every positive start. [Try 27 at stride 18](experiments/e8_explorer.html#integer) or 1171 at stride one to see how a parity match can fall short.
+
+**How much failure can we allow?** Subtract the binary affine interpolation from each of the first $2d$ rows, making one $2\times2\times2$ tensor per row. The [direct sum of these tensors](research/Window-defects.md) links E8 to the planar comparison. At two neighboring strides, a [finite inequality in Lean](lean/ColoredCarry/WindowDefects.lean) bounds how many failed rows still guarantee the known cycle. A sufficient approximate target on arbitrarily large neighboring strides is cost at most $1.49\log_2\log_2 d$ and real error $o(\sqrt{\log_2 d})$ with the precision in the note. The [recovery calculation](research/Window-defects.md#5-how-much-of-the-orbit-the-tensors-retain) shows that the two tensors retain all but three bits of the observed word. Deriving that saving for each seed remains open.
+
 **What does the lattice predict?** At a [switch of parity masks](research/Walsh-switches.md), three Walsh coordinates vanish, leaving a $D_5$ section of E8. A fourth tells us exactly when the mask must leave the two directions and the constant mask. For $101\to110$ in the first example, that coordinate is $40\,595\,184=2^4\cdot2\,537\,199$. The next four masks starting at the switch are $110,110,101,101$, then $100$ appears. A [tensor of differences between paired corners](lean/ColoredCarry/SwitchTensor.lean) through this exit requires five slices modulo two even if all later sums are free. The same five differences vanish modulo nine. For the full cycle the [order at powers of two](research/Dyadic-cycles.md) jumps from 29 modulo four to 61 modulo eight.
 
 ![The same 240 E8 roots with the two Walsh zeros on the left and the synchronized correction triples on the right](media/e8-sections.svg)
 
-[Explore both E8 sections](experiments/e8_explorer.html) by opening the HTML file locally. Step through any of the eighteen period-120 cycles, change the cube corners, jump to the predicted exit and vary the modulus. Switch to **Three colorings** to inspect the joint correction roots.
+[Explore both E8 sections](experiments/e8_explorer.html) by opening the HTML file locally. Step through any of the eighteen period-120 cycles, change the cube corners, jump to the predicted exit and vary the modulus. Switch to **Three colorings** to inspect the joint correction roots. Choose **Test your own orbit** under **Eight states** to check the single-orbit test at any positive start of up to 120 digits.
 
 The eight steps of `11101010` have weight five, impossible for the binary code. A [second E8 construction](research/E8-carries.md) uses three colorings of *any* length. Their corrections are 27 roots in an E6 section. In the eight-step example all three close while the scalar carry fails. The rank goes from two to three when the scalar row is appended.
 
@@ -88,7 +92,7 @@ diff -u experiments/colored_carry_results.json reproduced.json
 
 The script exhaustively enumerates the stated cells, verifies every accepted word by direct iteration, and tests the finite two-color lift criterion. The recorded output was reproduced exactly during packaging.
 
-Use Python 3.9+ for the tensor and lattice calculations. The rank search also needs GCC or Clang with C++17 and unsigned 128-bit integers. Run `python3 experiments/verify_carry_tensors.py --cross-check` to compare all eleven new outputs and the original census. Append `--numerical` for the optional NumPy checks. The following commands run individual examples.
+Use Python 3.9+ for the tensor and lattice calculations. The rank search also needs GCC or Clang with C++17 and unsigned 128-bit integers. Run `python3 experiments/verify_carry_tensors.py --cross-check` to compare all thirteen new outputs and the original census. Append `--numerical` for the optional NumPy checks. The following commands run individual examples.
 
 ```bash
 python3 experiments/carry_window.py 3 --delay 6

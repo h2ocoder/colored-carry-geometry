@@ -5329,6 +5329,180 @@ The masks from the switch through the exit are $110,110,101,101,100$.
 The five differences vanish modulo nine but force five slices
 modulo two. This saving at three concerns the restricted tensor.
 
+\paragraph{A test on a single open trajectory.}
+The same lattice has a consequence without assuming a grid or a
+cycle. Consider the positive numerator orbit $2x_{t+1}=3^{a_t}x_t+qa_t$,
+where $q>0$ is odd and $a_t=x_t\bmod2$. Place the equally spaced
+samples $X_t=(x_{t+jd})_{0\le j<8}$ on the corners in binary order.
+For $d\ge1$ call the stride successful if, for some $0\le u\le4d$,
+\[
+                X_{u+t}/\sqrt2\in E_8 \qquad(0\le t<2d).
+\]
+This asks only for affine parity on each of the indicated rows.
+
+\begin{theorem}\label{thm:latticerun}
+If a successful stride satisfies
+$3^{8d}(x_0+q)\le2^{13d}$, then $x_u=x_{u+4d}$.
+The orbit repeats if and only if arbitrarily large strides
+are successful. For $q=1$ it reaches $\{1,2\}$ if and only if
+arbitrarily large pairs of consecutive strides are successful.
+\end{theorem}
+\begin{proof}
+Translate the observations to their first row. Write
+$y_t=x_t-x_{t+4d}$ and $F_t=\sum_{j=0}^3x_{t+jd}$ in the
+translated sequence. Affine parity is equivalent to $F_t$ even
+and $y_t,y_{t+d},y_{t+2d},y_{t+3d}$ of equal parity. For rows
+$0\le t\le T$ with $T\ge2d-1$ we have $y_t=F_t-F_{t+d}$ even
+for $0\le t\le T-d$. This includes a full set of residues modulo
+$d$, so equality of the four parities extends evenness through
+$T+3d$. The difference is multiplied by $1/2$ or $3/2$ on
+each common branch. At $T=2d-1$ we obtain
+$2^{5d}\mid x_u-x_{u+4d}$ in the original indexing.
+Since $x_i+q\le(3/2)^i(x_0+q)$, both positive values are below
+$2^{5d}$ by the size condition.
+
+This condition holds for all large $d$. Conversely any sufficiently
+large multiple of an eventual period gives constant rows on the
+tail. Two consecutive successes above the threshold give periods
+$4d$ and $4(d+1)$ from time $4(d+1)$ onward, hence a return
+after four steps. For $q=1$ splitting the sixteen four-step
+words gives only $1$ and $2$ among positive integral returns.
+Thereafter every row is constant or alternating, proving the converse.
+\end{proof}
+
+\paragraph{Precision in an upper Walsh coordinate.}
+Keep the translated indexing and let $\nu=v_2(y_0)$, with
+$v_2(0)=\infty$. At any binary index $h$ with high bit one put
+\[
+ B_t=(W X_t)_h=y_t+\sigma y_{t+d}+\tau y_{t+2d}+
+                   \sigma\tau y_{t+3d},\qquad
+ \sigma=W_{h1},\quad \tau=W_{h2}.
+\]
+If $t+3d\le\nu$ then $v_2(B_t)=\nu-t-3d$. Indeed for finite
+$\nu$ the difference at index $i\le\nu$ has valuation $\nu-i$,
+so the last summand has strictly smallest valuation. Thus under
+the lattice hypothesis through $T\ge2d-1$, even one zero in an
+upper coordinate forces exact return at lag $4d$.
+
+Without the lattice hypothesis, for $T\ge4d$ and $b\ge2$,
+\[
+     (\forall\,0\le t\le T,\ 2^b\mid B_t)
+             \ \Longleftrightarrow\ 2^{T+3d+b}\mid y_0 .
+\]
+Indeed write $E_t=y_t+y_{t+4d}=x_t-x_{t+8d}$. Then
+$B_t-\sigma B_{t+d}$ equals $2y_t-E_t$ for $\tau=1$ and
+$E_t-2y_{t+2d}$ for $\tau=-1$. Divisibility by four on the left
+first gives $E_t$ even through $3d$, hence divisible by four for
+$t<3d$ by the common branches. It follows that $3d$ consecutive
+$y_i$ are even starting at zero or $2d$. Evenness of $B_t$
+extends this interval backward to zero and forward through $T+3d$.
+The valuation formula gives both implications.
+
+For finite $\nu\ge3d$ put $e=\nu-3d$. The sums $B_t$ through
+$e$ are even except at $e$, and vanish modulo every odd divisor
+of $y_0$ since $2^iy_i$ is a multiple of $y_0$ for $i\le\nu$.
+The preceding simplex argument thus applies to these sums.
+For example at $q=d=1$ and $h=111$, begin with $1171$ and
+take step two as the new origin. The gap is
+$2636-1484=2^7\cdot9$, giving $e=4$. The five sums
+$720,504,-468,-378,405$ require five slices modulo two and
+vanish modulo nine. See \path{research/Walsh-windows.md} and
+the Lean modules \texttt{WalshWindow} and \texttt{LatticeRuns}.
+Forcing these long parity matches on every positive integer
+trajectory remains open.
+
+\paragraph{A cost target allowing failed rows.}
+Return to the original indexing. Let $U_d$ count failures of affine
+parity in the first $2d$ rows at stride $d$. View each row of bits
+as a $2\times2\times2$ array $z$. Subtract over $\mathbb F_2$ the
+affine interpolant through corners $0,1,2,4$ and take representatives
+in $\{0,1\}$. Form $Y_d$ as the direct sum of the $2d$ residual
+arrays, with separate row labels at all three sites. Exactly $U_d$
+blocks are nonzero.
+
+\begin{theorem}\label{thm:windowdefects}
+For a positive integer start $x_0$ with $q=1$, choose
+$H\in\mathbb N$ with $x_0+1\le2^H$. Then
+\[
+ 2^{5(U_d+U_{d+1})+1}(H+4)\le 5d+H
+       \quad\Longrightarrow\quad
+       x_t\in\{1,2\}\ \text{for some }0\le t\le5d-4 .
+\]
+Subject to the planar comparison of~\cite{arithtensor}, entry into
+this cycle is equivalent to the existence of arbitrarily large
+neighboring pairs of strides with the following property.
+At each stride $s$ of the pairs there is a model $Y_s=Z+G+E$
+with $Z\in2^{-b}\Z$ and $G\in2^Q\Z$ entrywise, for integers
+$b\ge0$, $Q\ge1$ satisfying
+\[
+ b=o(Q),\qquad \|E\|_F=o(\sqrt{\log_2 s}),\qquad
+ \mathcal C(Z)\le1.49\log_2\log_2 s .
+\]
+\end{theorem}
+\begin{proof}
+Let $m_p(N)$ count disagreements between $a_i$ and $a_{i+p}$ for
+$0\le i<N$. Each pair of rows at $t,t+d$ with $0\le t<d$
+accounts for five agreements at lag $4d$ if both pass, by
+the overlap argument. Thus $m_{4d}(5d)\le5U_d$.
+Compare $a_i$ and $a_{i+4k}$ via $a_{i+4(d+k)}$. This gives
+\[
+             m_{4k}(N)\le5(U_d+U_{d+k})\qquad (N+4k\le5d).
+\]
+Unless $x_t=x_{t+p}$, some disagreement must occur in
+$[t,2t+H+p)$ since both states are smaller than $2^{t+H+p}$.
+Abutting such intervals from zero gives endpoints
+$(2^j-1)(H+p)$. If there is no lag-$p$ equality through $N$,
+then $N+H+p<2^{m_p(N)+1}(H+p)$. Take $p=4$, $N=5d-4$
+and use the four-step calculation.
+
+For the second statement, choose one nonzero corner per active
+block. Keeping its corresponding bit at each site extracts the
+shared diagonal of size $U=U_s$ by integral coordinate restrictions.
+If $U\ge c\log_2 s$ along a subsequence for fixed $c>0$, the
+planar comparison on that diagonal gives
+\[
+  \mathcal C(Z)\ge w\log_2 U-
+       \frac{3\gamma\log_2 U+w\log_2 3}{1-\gamma},\qquad
+  \gamma=\log_2(1+3\|E\|_F/\sqrt U)+b/(b+Q)=o(1).
+\]
+Indeed the diagonal has $U^3$ entries and norm $\sqrt U$.
+This contradicts the cost bound. Thus $U_s=o(\log s)$, and
+the finite test applies eventually. Conversely, after entry
+only the initial transient can contribute failures. Each
+active block uses at most four simple terms, so $Y_s$ itself
+has bounded cost.
+\end{proof}
+
+For the example $208/35$ the word $00001111$ repeats. Even strides
+have no failures, odd strides have $U_d=d$, and $m_4(5d-4)=5d-4$.
+Thus the factor five cannot be reduced uniformly. The earlier
+uniform mismatch estimate in Section~\ref{sec:agreements} permits
+$O(\sqrt{\log_2 s})$ error in the second statement, as explained in
+\path{research/Window-defects.md}. The module \texttt{WindowDefects}
+checks the diagonal extraction, the mismatch count and the finite
+implication. No universal upper bound on the residual models is proved.
+
+\paragraph{How many bits do the two tensors lose?}
+For $d<e$, the binary linear map from the first $9e$ parity
+bits to $(Y_d,Y_e)$ has nullity $3\max(\gcd(d,e),e-2d)$.
+Indeed the kernel at one stride $s$ is given by even sums
+on four samples spaced $s$ apart for every start $0\le i<6s$,
+by the overlap argument and subtraction of successive faces.
+The check rows therefore span the multiples of
+$f_s=(1+z^s)^3$ of degree below $9s$ over $\mathbb F_2$,
+identifying row coefficients with polynomial coefficients.
+Their intersection consists of multiples of
+$\operatorname{lcm}(f_d,f_e)$ of degree below $9d$.
+The Euclidean algorithm gives $\gcd(f_d,f_e)=f_{\gcd(d,e)}$,
+so counting dimensions proves the formula.
+At neighboring strides the kernel is precisely the eight
+four-periodic words with even weight per four, by inclusion
+and dimension. The first three bits and both tensors recover
+the whole prefix. The counting argument in
+\path{research/Window-defects.md} illustrates why uniform parity
+estimates give little information about a fixed small seed.
+
+\paragraph{All phases of a cycle.}
 \begin{theorem}\label{thm:sumcycle}
 For any periodic integer vector sequence $x$ of period $n$,
 put $A_{(i,u),j}=x_{i+j,u}$, $T_{(i,u),j,l}=x_{i+j+l,u}$ with

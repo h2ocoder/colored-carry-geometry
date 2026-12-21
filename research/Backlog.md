@@ -265,6 +265,7 @@ The [binary carry test](Carry-window-tensors.md) and [tensor cost estimates](Rec
 6. In the [opposite-sum test](Opposite-points.md#verified-scope), divisibility by $bc$ is formalized even if one axis is even. Review the argument for $2bc$ when both are odd. Does the even-axis case also force any extra divisibility?
 7. The [switch test](Walsh-switches.md#3-an-exact-cost-at-two-different-primes) does not use a factor of the denominator. Can one assemble many of its time intervals into a single upper bound at three with small real error? The lower bound at two restricts such a construction. Account for all entries outside the observed simplices and the cost of specifying different pairs. Compare with the [full dyadic orders](Dyadic-cycles.md) at period $8pr$.
 8. The [block samples](Block-sums.md) have an upper rank bound when the normalized carry span is small. Seek cuts with small discrepancy and a large common spacing. An upper bound for decimated samples by itself need not restrict the rank at every time. The [squared denominator argument](Squared-denominators.md) gives a way to test how much a construction depends on the precision.
+9. For the [equally spaced windows](Walsh-windows.md), look for a bound on the [defect tensor](Window-defects.md) at two neighboring strides. Binary affine interpolation is local. Low total cost requires many rows to pass. The positive rational example $208/35$ shows that all even strides alone are insufficient.
 
 ### Earlier questions about the observation tensor
 

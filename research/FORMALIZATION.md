@@ -2,7 +2,7 @@
 
 ## 21 December 2026 · Carry and shift lemmas
 
-Local build on the tensor research branch based on `d299461`, using the pinned Lean `v4.35.0-rc3`. The build completed 2,497 jobs and the project audit checked **3,605 declarations** against `[propext, Classical.choice, Quot.sound]`. The twenty-two modules below account for 1,144 declarations including generated definitions. These numbers describe a local build. They are separate from the historical CI checkpoints below.
+Local build on the tensor research branch based on `d299461`, using the pinned Lean `v4.35.0-rc3`. The build completed 2,500 jobs and the project audit checked **3,922 declarations** against `[propext, Classical.choice, Quot.sound]`. The twenty-five modules below account for 1,461 declarations including generated definitions. These numbers describe a local build. They are separate from the historical CI checkpoints below.
 
 ```bash
 cd lean
@@ -23,6 +23,8 @@ lake env lean Audit.lean
 | [CubeParity](../lean/ColoredCarry/CubeParity.lean), [WalshStep](../lean/ColoredCarry/WalshStep.lean), [SignedPowers](../lean/ColoredCarry/SignedPowers.lean) | Local counts, the [eight-state update](E8-parity-cubes.md), `odd_coordinate`, `second_zero`, `across_constants` and `scaled_rigid`. |
 | [E8Section](../lean/ColoredCarry/E8Section.lean) | `equivalence` and `norm_eq` identify the parity and doubled Walsh presentations of the lattice. `zero_section` verifies the integer section. |
 | [ParityGrid](../lean/ColoredCarry/ParityGrid.lean), [WalshSwitch](../lean/ColoredCarry/WalshSwitch.lean) | `Table.trajectory` extracts the profiles on a two-by-many-by-many positive grid with vanishing mixed differences at every time. `after_switch` gives the [exact wait](Walsh-switches.md) for any nonzero missing index with profiles. |
+| [WalshWindow](../lean/ColoredCarry/WalshWindow.lean), [LatticeRuns](../lean/ColoredCarry/LatticeRuns.lean) | [Equally spaced orbit windows](Walsh-windows.md). `overlap`, `lattice_return`, `precision`, `tensor` and `odd_divisor` cover parity, exact returns and two moduli. `period`, `repeat_iff` and `known_iff` cover the size test and both unbounded-stride criteria. |
+| [WindowDefects](../lean/ColoredCarry/WindowDefects.lean) | [Defect tensors](Window-defects.md). `active` and `diagonal` extract a diagonal from nonzero blocks, `compare` bounds parity mismatches by failures and `sparse_known` proves the finite test with failed rows. |
 | [SwitchTensor](../lean/ColoredCarry/SwitchTensor.lean) | `tensor_at_switch` gives the [full slice lower bound](Walsh-switches.md#3-an-exact-cost-at-two-different-primes) modulo two on every completion and divisibility by three on the observed simplex. |
 | [OppositePoints](../lean/ColoredCarry/OppositePoints.lean), [OppositeFrequency](../lean/ColoredCarry/OppositeFrequency.lean) | [Adding opposite points](Opposite-points.md#verified-scope). `sync`, `split_counts`, `count_divisible` and `sum_frequency` prove the $bc$ test on cycles of length $2bcg$ with coprime $b,c\ge3$. |
 
