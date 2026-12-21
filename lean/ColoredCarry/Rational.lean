@@ -584,6 +584,35 @@ theorem padicRational_complementary_both_periodic (x y : ℚ)
 #print axioms padicScalarOrbit_numerator_even_iff
 #print axioms padicRational_complementary_both_periodic
 
+/-- Division by two preserves 2-adic integrality on the even ball,
+without a rationality or denominator assumption. -/
+theorem padic_even_div_two_unitBall (x : ℚ_[2]) (hx : ‖x‖ < 1) :
+    ‖x / 2‖ ≤ 1 := by
+  let u : ℤ_[2] := ⟨x, hx.le⟩
+  have hu : ‖u‖ < 1 := hx
+  obtain ⟨v,hv⟩ := (PadicInt.norm_lt_one_iff_dvd u).mp hu
+  have he := congrArg (fun t : ℤ_[2] => (t : ℚ_[2])) hv
+  have he' : x = (2 : ℚ_[2]) * (v : ℚ_[2]) := by
+    simpa [u] using he
+  have hdiv : x / 2 = (v : ℚ_[2]) := by
+    apply (div_eq_iff (by norm_num : (2 : ℚ_[2]) ≠ 0)).2
+    simpa [mul_comm] using he'
+  rw [hdiv]
+  exact v.property
+
+/-- The homogeneous odd multiplier also preserves integrality after
+division by two when the coordinate being multiplied is even. -/
+theorem padic_even_three_div_two_unitBall (x : ℚ_[2]) (hx : ‖x‖ < 1) :
+    ‖3*x / 2‖ ≤ 1 := by
+  apply padic_even_div_two_unitBall
+  have h3 : ‖(3 : ℚ_[2])‖ = 1 := by
+    simpa using (odd_denominator_padic_norm (q := 3) (by decide))
+  rw [norm_mul, h3, one_mul]
+  exact hx
+
+#print axioms padic_even_div_two_unitBall
+#print axioms padic_even_three_div_two_unitBall
+
 end PadicRepresentation
 
 /-! Rational coordinate closing candidates (manuscript thm:triangle).
