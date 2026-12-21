@@ -1,0 +1,1653 @@
+{
+  "checks": {
+    "adders": 8190,
+    "all_field_certificates": 3556,
+    "axis_comparisons": 16,
+    "certificates_with_multiple_minors": 1318,
+    "colored_high_parts": 40274,
+    "colored_steps": 4225,
+    "defective_profiles": 114,
+    "expanding_full_ranks": 64,
+    "field_output_pairs": 3328,
+    "halving_controls": 19,
+    "high_parts": 98304,
+    "lag_cost_tests": 1536,
+    "left_inverse_entries": 162,
+    "modular_ranks": 14336,
+    "rank_profiles": 3584,
+    "terminal_overflows": 15,
+    "unique_field_updates": 80,
+    "weighted_class_tests": 264,
+    "width_padding_checks": 512
+  },
+  "colored_cycle": {
+    "bits_per_coordinate": 5,
+    "delay": 8,
+    "first_repeat": [
+      0,
+      8
+    ],
+    "ordinary": {
+      "bit_rows": 20,
+      "columns": 9,
+      "cycle_by": 8,
+      "full_minor_abs": {},
+      "lag": 0,
+      "minimum_steps": 44,
+      "minors_certify_all_fields": false,
+      "ranks": {
+        "2": 8,
+        "3": 8,
+        "5": 8,
+        "7": 8,
+        "Q": 8
+      },
+      "return_certified": true,
+      "tensor_cost": {
+        "2": {
+          "approx_bits": [
+            4.653332,
+            4.653332
+          ],
+          "class_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "3": {
+          "approx_bits": [
+            4.653332,
+            4.653332
+          ],
+          "class_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "5": {
+          "approx_bits": [
+            4.653332,
+            4.653332
+          ],
+          "class_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "7": {
+          "approx_bits": [
+            4.653332,
+            4.653332
+          ],
+          "class_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "Q": {
+          "approx_bits": [
+            4.653332,
+            4.653332
+          ],
+          "class_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        }
+      },
+      "time_origins": 37
+    },
+    "seed": [
+      5,
+      2
+    ],
+    "steps": 44
+  },
+  "expanding_line": {
+    "bits_per_coordinate": 27,
+    "delay": 8,
+    "first_repeat": null,
+    "ordinary": {
+      "bit_rows": 108,
+      "columns": 9,
+      "cycle_by": null,
+      "full_minor_abs": {
+        "2": 5,
+        "3": 5,
+        "5": 6,
+        "7": 6,
+        "Q": 6
+      },
+      "lag": 0,
+      "minimum_steps": 44,
+      "minors_certify_all_fields": true,
+      "ranks": {
+        "2": 9,
+        "3": 9,
+        "5": 9,
+        "7": 9,
+        "Q": 9
+      },
+      "return_certified": false,
+      "tensor_cost": {
+        "2": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "3": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "5": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "7": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "Q": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        }
+      },
+      "time_origins": 37
+    },
+    "seed": [
+      1,
+      -2
+    ],
+    "steps": 44
+  },
+  "seed_1": {
+    "bits": 2,
+    "delay": 3,
+    "first_one": 0,
+    "lag_two": {
+      "bit_rows": 4,
+      "columns": 4,
+      "cycle_by": 3,
+      "full_minor_abs": {},
+      "lag": 2,
+      "minimum_steps": 20,
+      "minors_certify_all_fields": false,
+      "ranks": {
+        "2": 0,
+        "3": 0,
+        "5": 0,
+        "7": 0,
+        "Q": 0
+      },
+      "return_certified": true,
+      "tensor_cost": {
+        "2": {
+          "approx_bits": [
+            0.0,
+            0.0
+          ],
+          "class_sizes": [],
+          "exact": true,
+          "flag_sizes": [],
+          "independent_sizes": [],
+          "zero_columns": 4
+        },
+        "3": {
+          "approx_bits": [
+            0.0,
+            0.0
+          ],
+          "class_sizes": [],
+          "exact": true,
+          "flag_sizes": [],
+          "independent_sizes": [],
+          "zero_columns": 4
+        },
+        "5": {
+          "approx_bits": [
+            0.0,
+            0.0
+          ],
+          "class_sizes": [],
+          "exact": true,
+          "flag_sizes": [],
+          "independent_sizes": [],
+          "zero_columns": 4
+        },
+        "7": {
+          "approx_bits": [
+            0.0,
+            0.0
+          ],
+          "class_sizes": [],
+          "exact": true,
+          "flag_sizes": [],
+          "independent_sizes": [],
+          "zero_columns": 4
+        },
+        "Q": {
+          "approx_bits": [
+            0.0,
+            0.0
+          ],
+          "class_sizes": [],
+          "exact": true,
+          "flag_sizes": [],
+          "independent_sizes": [],
+          "zero_columns": 4
+        }
+      },
+      "time_origins": 16
+    },
+    "ordinary": {
+      "bit_rows": 4,
+      "columns": 4,
+      "cycle_by": 3,
+      "full_minor_abs": {},
+      "lag": 0,
+      "minimum_steps": 9,
+      "minors_certify_all_fields": false,
+      "ranks": {
+        "2": 2,
+        "3": 2,
+        "5": 2,
+        "7": 2,
+        "Q": 2
+      },
+      "return_certified": true,
+      "tensor_cost": {
+        "2": {
+          "approx_bits": [
+            2.5,
+            2.5
+          ],
+          "class_sizes": [
+            2,
+            2
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            2
+          ],
+          "independent_sizes": [
+            2,
+            2
+          ],
+          "zero_columns": 0
+        },
+        "3": {
+          "approx_bits": [
+            2.5,
+            2.5
+          ],
+          "class_sizes": [
+            2,
+            2
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            2
+          ],
+          "independent_sizes": [
+            2,
+            2
+          ],
+          "zero_columns": 0
+        },
+        "5": {
+          "approx_bits": [
+            2.5,
+            2.5
+          ],
+          "class_sizes": [
+            2,
+            2
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            2
+          ],
+          "independent_sizes": [
+            2,
+            2
+          ],
+          "zero_columns": 0
+        },
+        "7": {
+          "approx_bits": [
+            2.5,
+            2.5
+          ],
+          "class_sizes": [
+            2,
+            2
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            2
+          ],
+          "independent_sizes": [
+            2,
+            2
+          ],
+          "zero_columns": 0
+        },
+        "Q": {
+          "approx_bits": [
+            2.5,
+            2.5
+          ],
+          "class_sizes": [
+            2,
+            2
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            2
+          ],
+          "independent_sizes": [
+            2,
+            2
+          ],
+          "zero_columns": 0
+        }
+      },
+      "time_origins": 18
+    },
+    "seed": 1,
+    "steps": 20
+  },
+  "seed_27": {
+    "bits": 13,
+    "delay": 8,
+    "first_one": null,
+    "lag_two": {
+      "bit_rows": 26,
+      "columns": 9,
+      "cycle_by": null,
+      "full_minor_abs": {
+        "11": 2,
+        "2": 5,
+        "3": 2,
+        "5": 2,
+        "7": 2,
+        "Q": 2
+      },
+      "lag": 2,
+      "minimum_steps": 65,
+      "minors_certify_all_fields": true,
+      "ranks": {
+        "11": 9,
+        "2": 9,
+        "3": 9,
+        "5": 9,
+        "7": 9,
+        "Q": 9
+      },
+      "return_certified": false,
+      "tensor_cost": {
+        "11": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "2": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "3": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "5": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "7": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "Q": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        }
+      },
+      "time_origins": 56
+    },
+    "ordinary": {
+      "bit_rows": 26,
+      "columns": 9,
+      "cycle_by": null,
+      "full_minor_abs": {
+        "11": 2,
+        "2": 11,
+        "3": 11,
+        "5": 11,
+        "7": 11,
+        "Q": 11
+      },
+      "lag": 0,
+      "minimum_steps": 44,
+      "minors_certify_all_fields": true,
+      "ranks": {
+        "11": 9,
+        "2": 9,
+        "3": 9,
+        "5": 9,
+        "7": 9,
+        "Q": 9
+      },
+      "return_certified": false,
+      "tensor_cost": {
+        "11": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "2": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "3": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "5": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "7": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "Q": {
+          "approx_bits": [
+            4.754888,
+            4.754888
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        }
+      },
+      "time_origins": 58
+    },
+    "seed": 27,
+    "steps": 65
+  },
+  "seed_27_inverses": {
+    "0": {
+      "bezout": [
+        1,
+        -5
+      ],
+      "determinants": [
+        11,
+        2
+      ],
+      "largest_inverse_entry": 48,
+      "rows": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ]
+      ]
+    },
+    "2": {
+      "bezout": [
+        2,
+        -1
+      ],
+      "determinants": [
+        -2,
+        -5
+      ],
+      "largest_inverse_entry": 33,
+      "rows": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          5,
+          7,
+          8
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          5,
+          9,
+          8
+        ]
+      ]
+    }
+  },
+  "seed_3": {
+    "bits": 4,
+    "delay": 6,
+    "first_one": 5,
+    "lag_two": {
+      "bit_rows": 8,
+      "columns": 7,
+      "cycle_by": 6,
+      "full_minor_abs": {},
+      "lag": 2,
+      "minimum_steps": 44,
+      "minors_certify_all_fields": false,
+      "ranks": {
+        "2": 4,
+        "3": 4,
+        "5": 4,
+        "7": 4,
+        "Q": 4
+      },
+      "return_certified": true,
+      "tensor_cost": {
+        "2": {
+          "approx_bits": [
+            3.0,
+            3.0
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 3
+        },
+        "3": {
+          "approx_bits": [
+            3.0,
+            3.0
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 3
+        },
+        "5": {
+          "approx_bits": [
+            3.0,
+            3.0
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 3
+        },
+        "7": {
+          "approx_bits": [
+            3.0,
+            3.0
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 3
+        },
+        "Q": {
+          "approx_bits": [
+            3.0,
+            3.0
+          ],
+          "class_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 3
+        }
+      },
+      "time_origins": 37
+    },
+    "ordinary": {
+      "bit_rows": 8,
+      "columns": 7,
+      "cycle_by": 6,
+      "full_minor_abs": {},
+      "lag": 0,
+      "minimum_steps": 27,
+      "minors_certify_all_fields": false,
+      "ranks": {
+        "2": 6,
+        "3": 6,
+        "5": 6,
+        "7": 6,
+        "Q": 6
+      },
+      "return_certified": true,
+      "tensor_cost": {
+        "2": {
+          "approx_bits": [
+            4.079564,
+            4.079564
+          ],
+          "class_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "3": {
+          "approx_bits": [
+            4.079564,
+            4.079564
+          ],
+          "class_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "5": {
+          "approx_bits": [
+            4.079564,
+            4.079564
+          ],
+          "class_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "7": {
+          "approx_bits": [
+            4.079564,
+            4.079564
+          ],
+          "class_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        },
+        "Q": {
+          "approx_bits": [
+            4.079564,
+            4.079564
+          ],
+          "class_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact": true,
+          "flag_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "independent_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "zero_columns": 0
+        }
+      },
+      "time_origins": 39
+    },
+    "seed": 3,
+    "steps": 44
+  }
+}

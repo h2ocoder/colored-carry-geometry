@@ -1,0 +1,380 @@
+{
+  "primitive_words": {
+    "6 blocks of length 2": 54,
+    "5 blocks of length 3": 240,
+    "4 blocks of length 4": 1500,
+    "3 blocks of length 5": 2100
+  },
+  "axes": [
+    {
+      "length": 3,
+      "eta": -1,
+      "distinct_denominators": [
+        193
+      ],
+      "sums": 192,
+      "lower": 90,
+      "enumerated_sums": 192
+    },
+    {
+      "length": 3,
+      "eta": 1,
+      "distinct_denominators": [
+        481
+      ],
+      "sums": 192,
+      "lower": 90,
+      "enumerated_sums": 192
+    },
+    {
+      "length": 5,
+      "eta": -1,
+      "distinct_denominators": [
+        44305
+      ],
+      "sums": 12080,
+      "lower": 5637,
+      "enumerated_sums": 36240
+    },
+    {
+      "length": 5,
+      "eta": 1,
+      "distinct_denominators": [
+        141361
+      ],
+      "sums": 12080,
+      "lower": 5637,
+      "enumerated_sums": 36240
+    },
+    {
+      "length": 7,
+      "eta": -1,
+      "distinct_denominators": [
+        10928737
+      ],
+      "sums": 353248,
+      "lower": 164849,
+      "enumerated_sums": 0
+    },
+    {
+      "length": 7,
+      "eta": 1,
+      "distinct_denominators": [
+        37664641
+      ],
+      "sums": 353248,
+      "lower": 164849,
+      "enumerated_sums": 0
+    },
+    {
+      "length": 11,
+      "eta": -1,
+      "distinct_denominators": [
+        704942684161
+      ],
+      "sums": 70564912,
+      "lower": 32930292,
+      "enumerated_sums": 0
+    },
+    {
+      "length": 11,
+      "eta": 1,
+      "distinct_denominators": [
+        109073322887,
+        2508686426401
+      ],
+      "sums": 70564912,
+      "lower": 32930292,
+      "enumerated_sums": 0
+    }
+  ],
+  "max_blocks": [
+    6,
+    6,
+    12,
+    12,
+    30,
+    30,
+    60,
+    60,
+    120,
+    120,
+    210
+  ],
+  "partitions": {
+    "2": [
+      4648,
+      1178
+    ],
+    "3": [
+      2448,
+      1965
+    ],
+    "4": [
+      2240,
+      1944
+    ],
+    "5": [
+      31500,
+      29530
+    ],
+    "7": [
+      1716,
+      1715
+    ]
+  },
+  "examples": [
+    {
+      "first": "100",
+      "second": "10000",
+      "eta": -1,
+      "period": 120,
+      "q": 213771625,
+      "primitive_factors": [
+        193,
+        44305
+      ],
+      "at_q": [
+        23,
+        30
+      ],
+      "at_square": [
+        24,
+        32,
+        88,
+        88
+      ]
+    },
+    {
+      "first": "100",
+      "second": "10000",
+      "eta": 1,
+      "period": 120,
+      "q": 3729373375,
+      "primitive_factors": [
+        481,
+        44305
+      ],
+      "at_q": [
+        23,
+        32
+      ],
+      "at_square": [
+        25,
+        32,
+        88,
+        88
+      ]
+    },
+    {
+      "first": "10000",
+      "second": "100",
+      "eta": 1,
+      "period": 120,
+      "q": 4774467775,
+      "primitive_factors": [
+        141361,
+        193
+      ],
+      "at_q": [
+        23,
+        32
+      ],
+      "at_square": [
+        25,
+        32,
+        88,
+        88
+      ]
+    },
+    {
+      "first": "100",
+      "second": "1101000",
+      "eta": -1,
+      "period": 168,
+      "q": 52731156025,
+      "primitive_factors": [
+        193,
+        10928737
+      ],
+      "at_q": [
+        30,
+        38
+      ],
+      "at_square": [
+        38,
+        48,
+        120,
+        120
+      ]
+    },
+    {
+      "first": "100",
+      "second": "1101000",
+      "eta": 1,
+      "period": 168,
+      "q": 919926436975,
+      "primitive_factors": [
+        481,
+        10928737
+      ],
+      "at_q": [
+        30,
+        40
+      ],
+      "at_square": [
+        40,
+        48,
+        120,
+        120
+      ]
+    },
+    {
+      "first": "1101000",
+      "second": "100",
+      "eta": 1,
+      "period": 168,
+      "q": 1272123249775,
+      "primitive_factors": [
+        37664641,
+        193
+      ],
+      "at_q": [
+        31,
+        40
+      ],
+      "at_square": [
+        40,
+        48,
+        120,
+        120
+      ]
+    },
+    {
+      "first": "101",
+      "second": "10000000000",
+      "eta": -1,
+      "period": 264,
+      "q": 136053938043073,
+      "primitive_factors": [
+        193,
+        704942684161
+      ],
+      "at_q": [
+        46,
+        54
+      ],
+      "at_square": [
+        67,
+        80,
+        184,
+        184
+      ]
+    },
+    {
+      "first": "101",
+      "second": "10000000000",
+      "eta": 1,
+      "period": 264,
+      "q": 59338550439252175,
+      "primitive_factors": [
+        481,
+        704942684161
+      ],
+      "at_q": [
+        46,
+        56
+      ],
+      "at_square": [
+        69,
+        80,
+        184,
+        184
+      ]
+    },
+    {
+      "first": "10000000000",
+      "second": "101",
+      "eta": 1,
+      "period": 264,
+      "q": 84730884051693775,
+      "primitive_factors": [
+        2508686426401,
+        193
+      ],
+      "at_q": [
+        46,
+        56
+      ],
+      "at_square": [
+        69,
+        80,
+        184,
+        184
+      ]
+    },
+    {
+      "first": "11000",
+      "second": "1101000",
+      "eta": -1,
+      "period": 280,
+      "q": 12104942319625,
+      "primitive_factors": [
+        44305,
+        10928737
+      ],
+      "at_q": [
+        38,
+        46
+      ],
+      "at_square": [
+        79,
+        96,
+        184,
+        184
+      ]
+    },
+    {
+      "first": "11000",
+      "second": "1101000",
+      "eta": 1,
+      "period": 280,
+      "q": 270357008434975,
+      "primitive_factors": [
+        141361,
+        10928737
+      ],
+      "at_q": [
+        38,
+        48
+      ],
+      "at_square": [
+        81,
+        96,
+        184,
+        184
+      ]
+    },
+    {
+      "first": "1101000",
+      "second": "11000",
+      "eta": 1,
+      "period": 280,
+      "q": 292028085913375,
+      "primitive_factors": [
+        37664641,
+        44305
+      ],
+      "at_q": [
+        38,
+        48
+      ],
+      "at_square": [
+        81,
+        96,
+        184,
+        184
+      ]
+    }
+  ]
+}

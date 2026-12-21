@@ -1,0 +1,176 @@
+{
+  "checks": {
+    "certified_returns": 110,
+    "closing_layers": 4059,
+    "dense_modular_restrictions": 1271,
+    "direct_minimal_orders": 54,
+    "expanding_line_steps": 16384,
+    "full_period_order_losses": 412,
+    "layers_against_minor_gcds": 1296,
+    "leibniz_minors": 1966,
+    "line_box_inputs": 69888,
+    "mixed_shift_pairs": 292280,
+    "nonsingular_cyclic_matrices": 2047,
+    "prefixes": 9635,
+    "primitive_cycles_through_14": 2046,
+    "root_bound_hits": 110,
+    "rotation_carries": 26261,
+    "seed_bound_hits": 55,
+    "simultaneous_minor_budgets": 26261,
+    "small_matrices": 108,
+    "split_fourier_profiles": 2046,
+    "three_site_fourier_entries": 29927,
+    "valuation_hits": 110
+  },
+  "expander": {
+    "bounding_width": 106,
+    "box": 38983756824567055830993401467178,
+    "certified_order": 100,
+    "columns": 100,
+    "digits": 459,
+    "direct_bound": 95,
+    "rank": 100,
+    "rows": 360,
+    "seed": 1
+  },
+  "fractional_control": {
+    "columns": 2,
+    "determinant": 4096,
+    "first_dependence": 1,
+    "fitted_steps": 12,
+    "q": 1,
+    "rank": 1,
+    "required_power": 12,
+    "return_certified": false,
+    "root_bound": false,
+    "rows": 12,
+    "seed": 4096,
+    "seed_bound": false,
+    "steps": 12,
+    "valuation_certificate": false
+  },
+  "near_miss": {
+    "D": 274834860223,
+    "layers": [
+      {
+        "depth": 1,
+        "order": 38,
+        "period": 38,
+        "prime": 7
+      },
+      {
+        "depth": 1,
+        "order": 37,
+        "period": 38,
+        "prime": 11
+      },
+      {
+        "depth": 1,
+        "order": 38,
+        "period": 38,
+        "prime": 48259
+      },
+      {
+        "depth": 1,
+        "order": 38,
+        "period": 38,
+        "prime": 73961
+      }
+    ],
+    "numerators": [
+      1,
+      40,
+      20,
+      10,
+      5,
+      46,
+      23,
+      73,
+      148,
+      74,
+      37,
+      94,
+      47,
+      109,
+      202,
+      101,
+      190,
+      95,
+      181,
+      310,
+      155,
+      271,
+      445,
+      706,
+      353,
+      568,
+      284,
+      142,
+      71,
+      145,
+      256,
+      128,
+      64,
+      32,
+      16,
+      8,
+      4,
+      2
+    ],
+    "order": 38,
+    "q": 77,
+    "word": "10001011001011010110111010001100000000"
+  },
+  "pass_example": {
+    "columns": 7,
+    "determinant": 243,
+    "first_dependence": 6,
+    "fitted_steps": 27,
+    "q": 1,
+    "rank": 6,
+    "required_power": 17,
+    "return_certified": true,
+    "root_bound": true,
+    "rows": 22,
+    "seed": 3,
+    "seed_bound": false,
+    "steps": 27,
+    "valuation_certificate": true
+  },
+  "rational_example": {
+    "D": 175,
+    "layers": [
+      {
+        "depth": 1,
+        "order": 6,
+        "period": 8,
+        "prime": 5
+      },
+      {
+        "depth": 2,
+        "order": 6,
+        "period": 8,
+        "prime": 5
+      },
+      {
+        "depth": 1,
+        "order": 7,
+        "period": 8,
+        "prime": 7
+      }
+    ],
+    "numerators": [
+      68,
+      34,
+      17,
+      38,
+      19,
+      41,
+      74,
+      37
+    ],
+    "order": 8,
+    "q": 25,
+    "word": "00101101"
+  }
+}

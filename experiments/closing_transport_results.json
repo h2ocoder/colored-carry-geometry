@@ -1,0 +1,76 @@
+{
+  "checks": {
+    "binary_words": 1623,
+    "integral_colorings": 12,
+    "marked_colorings": 5133,
+    "prime_depth_transitions": 2611,
+    "rank_splits": 14749
+  },
+  "word_11101010": {
+    "corrections": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -1,
+        -1
+      ]
+    ],
+    "denominator": 13,
+    "numerator_at_origin": [
+      65,
+      26
+    ],
+    "origin": [
+      5,
+      2
+    ],
+    "original_row": [
+      9,
+      6,
+      4,
+      7,
+      1,
+      5,
+      10,
+      11
+    ],
+    "pivot": 4,
+    "row": [
+      9,
+      6,
+      4,
+      7,
+      1,
+      5,
+      10,
+      11
+    ],
+    "scalar_carry": 283
+  }
+}

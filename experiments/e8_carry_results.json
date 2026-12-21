@@ -1,0 +1,202 @@
+{
+  "balances": {
+    "groups": [
+      {
+        "count": 36,
+        "marginal": 1,
+        "positive": true,
+        "size": 3
+      },
+      {
+        "count": 1026,
+        "marginal": 1,
+        "positive": false,
+        "size": 5
+      },
+      {
+        "count": 54,
+        "marginal": 2,
+        "positive": true,
+        "size": 5
+      },
+      {
+        "count": 2592,
+        "marginal": 1,
+        "positive": false,
+        "size": 6
+      },
+      {
+        "count": 648,
+        "marginal": 2,
+        "positive": false,
+        "size": 6
+      },
+      {
+        "count": 432,
+        "marginal": 2,
+        "positive": true,
+        "size": 6
+      },
+      {
+        "count": 17901,
+        "marginal": 1,
+        "positive": false,
+        "size": 7
+      },
+      {
+        "count": 6264,
+        "marginal": 2,
+        "positive": false,
+        "size": 7
+      },
+      {
+        "count": 648,
+        "marginal": 3,
+        "positive": false,
+        "size": 7
+      },
+      {
+        "count": 648,
+        "marginal": 3,
+        "positive": true,
+        "size": 7
+      },
+      {
+        "count": 216,
+        "marginal": 4,
+        "positive": true,
+        "size": 7
+      }
+    ],
+    "max_abs_coefficient": 3,
+    "minimal_sets": 30465,
+    "positive_sets": 1386
+  },
+  "controls": {
+    "colorings": [
+      "01102",
+      "02201",
+      "10012",
+      "12210",
+      "20021",
+      "21120"
+    ],
+    "local_signed_example": {
+      "colors": [
+        "00012",
+        "00012",
+        "01200"
+      ],
+      "denominator": 1805,
+      "exact_kernel_lift": [
+        -4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "full_closure_test": false,
+      "modulus": 5,
+      "scalar_carry": 1687,
+      "scalar_passes": false,
+      "support_certificate": {
+        "augmented_rank": 5,
+        "constant_form": null,
+        "each_marginal": 1,
+        "root_rank": 4,
+        "signed_weights": {
+          "000": -1,
+          "001": 1,
+          "002": 1,
+          "110": 1,
+          "220": 1
+        },
+        "support": [
+          "000",
+          "001",
+          "002",
+          "110",
+          "220"
+        ],
+        "total_weight": 3
+      },
+      "triple_carry": [
+        -745,
+        -640,
+        -745,
+        -640,
+        1345,
+        -90
+      ],
+      "triple_passes": true,
+      "word": "11001001001"
+    },
+    "ordered_triples": 216,
+    "synchronized_steps": 1728
+  },
+  "cube": {
+    "compatible_steps": 352,
+    "integral_profiles": 3584,
+    "masks": 14
+  },
+  "fourth_slot": {
+    "abs_determinant": 135,
+    "carries": [
+      6185,
+      -150,
+      8510,
+      1845,
+      13685,
+      -1170,
+      4220,
+      -435
+    ],
+    "colors": [
+      "02122210",
+      "12121100",
+      "02001200",
+      "11021220"
+    ],
+    "denominator": 58975,
+    "labels": [
+      "0101",
+      "2221",
+      "1100",
+      "2202",
+      "2111",
+      "2122",
+      "1002",
+      "0000"
+    ],
+    "layers": [
+      7,
+      8
+    ],
+    "modulus": 5,
+    "scalar_carry": 18617,
+    "word": "1110111000100100"
+  },
+  "minors": {
+    "indicator_abs": {
+      "0": 127141,
+      "1": 92561,
+      "2": 10024,
+      "3": 420,
+      "4": 84
+    },
+    "root_abs": {
+      "0": 33950,
+      "9": 29448,
+      "18": 2304,
+      "27": 78
+    }
+  },
+  "roots": {
+    "D6": 60,
+    "D7": 84,
+    "E6": 72,
+    "E8": 240,
+    "active_triples": 27,
+    "binary_ternary_gram_determinant": 1
+  }
+}
