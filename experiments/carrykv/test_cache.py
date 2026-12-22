@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from cache import Codec, Cache, lattice
+from cache import Codec, Cache, lattice, candidate_grid
 from residues import words, residue_sites
 from stories import parallel_attention, Model, DEFAULT
 
@@ -86,6 +86,55 @@ class Tests(unittest.TestCase):
                         full.step(q, k.repeat(3, 0), v.repeat(3, 0)),
                         atol=2e-6,
                     )
+
+    def test_eight_site_search(self):
+        # Include cell boundaries, both signed axes, and the edge of
+        # the fine lookup box. The table builder also checks every cell.
+        rng = np.random.default_rng(32)
+        a = np.arange(-18.0, 18.125, 0.125, dtype="f")
+        points = np.vstack(
+            [
+                rng.uniform(-18, 18, (16000, 2)),
+                rng.normal(size=(16000, 2)),
+                np.stack([a, a * 0], 1),
+                np.stack([a, a * 0 - 4], 1),
+                np.stack([a * 0 + 4, a], 1),
+            ]
+        ).astype("f")
+        fine = (abs(points) < 4).all(1)
+        fx, fy = np.clip((points * 8 + 32).astype(int), 0, 63).T
+        ox, oy = np.clip((points * 4 + 72).astype(int), 0, 143).T
+        cell = np.where(fine, fy * 64 + fx, 4096 + oy * 144 + ox)
+        for mode in ("carry", "residue4"):
+            codec = Codec(64, mode)
+            grid = candidate_grid(mode)
+            self.assertEqual(grid.nbytes, 198656)
+            subset = codec.book[grid[cell]].astype("d")
+            d = np.linalg.norm(subset - points[:, None, :], axis=-1).min(1)
+            np.testing.assert_allclose(d, codec.tree.query(points)[0], atol=1e-12)
+
+    def test_chunk_and_grouped_attention(self):
+        rng = np.random.default_rng(57)
+        for d, g in [(64, 3), (64, 4), (128, 3), (128, 4)]:
+            q = rng.standard_normal((71, 2 * g, d), dtype="f")
+            k, v = rng.standard_normal((2, 71, 2, d), dtype="f")
+            for mode in (None, "carry", "residue4"):
+                codec = Codec(d, mode) if mode else None
+                c = Cache(71, 2, d, codec, native=True)
+                y = np.concatenate(
+                    [c.chunk(q[:17], k[:17], v[:17]), c.chunk(q[17:], k[17:], v[17:])]
+                )
+                ref = parallel_attention(q, k, v, codec)
+                np.testing.assert_allclose(y, ref, atol=3e-6)
+                if codec:
+                    x = (
+                        (np.stack([k, v], axis=1) @ codec.rotation)
+                        .astype("e")
+                        .astype("f")
+                    )
+                    codes, scales = codec.encode(x[4:-16])
+                    np.testing.assert_array_equal(codes, c.codes)
+                    np.testing.assert_array_equal(scales, c.scales)
 
     def test_bad_inputs(self):
         with self.assertRaises(ValueError):

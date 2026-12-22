@@ -4,13 +4,14 @@ import torch
 import triton
 import triton.language as tl
 
-from cache import Codec
+from cache import Codec, candidate_grid
 
 
 @triton.jit(do_not_specialize=["slot", "pos"])
 def _encode(
     Hot,
     Book,
+    Grid,
     Codes,
     Scales,
     slot,
@@ -19,31 +20,81 @@ def _encode(
     D: tl.constexpr,
     HOT: tl.constexpr,
     CAP: tl.constexpr,
+    Incoming=None,
+    Position=None,
+    SINKS: tl.constexpr = 4,
+    RECENT: tl.constexpr = 16,
 ):
-    # One program per K or V head. One exact 256-point search per pair.
+    # One program per K or V head. Search eight candidates per pair.
     h = tl.program_id(0)
     token = tl.program_id(1)
-    slot += token
-    pos += token
+    if Position is not None:
+        step = tl.load(Position).to(tl.int32)
+        slot = tl.where(step < SINKS, step, SINKS + (step - SINKS) % RECENT)
+        pos = step - HOT
+    else:
+        slot += token
+        pos += token
     r = tl.arange(0, D // 2)
     base = (h * HOT + slot) * D
-    x = tl.load(Hot + base + 2 * r).to(tl.float32)
-    y = tl.load(Hot + base + 2 * r + 1).to(tl.float32)
+    x = tl.load(Hot + base + 2 * r, mask=pos >= 0, other=0.0).to(tl.float32)
+    y = tl.load(Hot + base + 2 * r + 1, mask=pos >= 0, other=0.0).to(tl.float32)
+    if Incoming is not None:
+        tl.debug_barrier()
+        tl.store(Hot + base + 2 * r, tl.load(Incoming + h * D + 2 * r))
+        tl.store(Hot + base + 2 * r + 1, tl.load(Incoming + h * D + 2 * r + 1))
     rms = tl.sqrt(tl.sum(x * x + y * y, axis=0) / D)
     scale = tl.maximum(rms, 5.960464477539063e-8).to(tl.float16)
-    tl.store(Scales + h * CAP + pos, scale)
+    tl.store(Scales + h * CAP + pos, scale, mask=pos >= 0)
     x = x / scale.to(tl.float32)
     y = y / scale.to(tl.float32)
-    j = tl.arange(0, 256)
-    a = tl.load(Book + 2 * j)
-    b = tl.load(Book + 2 * j + 1)
-    dx = x[:, None] - a[None, :]
-    dy = y[:, None] - b[None, :]
-    idx = tl.argmin(dx * dx + dy * dy, axis=1)
-    tl.store(Codes + (h * CAP + pos) * (D // 2) + r, idx.to(tl.uint8))
+    # Narrow the search using the certified Voronoi candidate grid.
+    # Clamp the integer indices to guard against roundoff at cell edges.
+    fine = (tl.abs(x) < 4.0) & (tl.abs(y) < 4.0)
+    ix = tl.minimum(63, tl.maximum(0, (x * 8.0 + 32.0).to(tl.int32)))
+    iy = tl.minimum(63, tl.maximum(0, (y * 8.0 + 32.0).to(tl.int32)))
+    ox = tl.minimum(143, tl.maximum(0, (x * 4.0 + 72.0).to(tl.int32)))
+    oy = tl.minimum(143, tl.maximum(0, (y * 4.0 + 72.0).to(tl.int32)))
+    cell = tl.where(fine, iy * 64 + ix, 4096 + oy * 144 + ox)
+    offsets = cell[:, None] * 8 + tl.arange(0, 8)[None, :]
+    ids = tl.load(Grid + offsets).to(tl.int32)
+    dx = x[:, None] - tl.load(Book + 2 * ids)
+    dy = y[:, None] - tl.load(Book + 2 * ids + 1)
+    best = tl.argmin(dx * dx + dy * dy, axis=1)
+    idx = tl.load(Grid + cell * 8 + best)
+    tl.store(Codes + (h * CAP + pos) * (D // 2) + r, idx.to(tl.uint8), mask=pos >= 0)
 
 
-@triton.jit(do_not_specialize=["n", "cold"])
+@triton.jit
+def _pairs(
+    Hot,
+    Book,
+    Codes,
+    Scales,
+    head,
+    t,
+    r,
+    n,
+    cold,
+    D: tl.constexpr,
+    HOT: tl.constexpr,
+    CAP: tl.constexpr,
+):
+    ci = head * CAP + t
+    code = tl.load(
+        Codes + ci[:, None] * (D // 2) + r[None, :], mask=t[:, None] < cold, other=0
+    ).to(tl.int32)
+    scale = tl.load(Scales + ci, mask=t < cold, other=0.0).to(tl.float32)
+    x = tl.load(Book + 2 * code) * scale[:, None]
+    y = tl.load(Book + 2 * code + 1) * scale[:, None]
+    addr = Hot + (head * HOT + t[:, None] - cold) * D + 2 * r[None, :]
+    mask = (t[:, None] >= cold) & (t[:, None] < n)
+    x += tl.load(addr, mask=mask, other=0.0).to(tl.float32)
+    y += tl.load(addr + 1, mask=mask, other=0.0).to(tl.float32)
+    return x, y
+
+
+@triton.jit(do_not_specialize=["position"])
 def _partial(
     Q,
     Hot,
@@ -51,8 +102,7 @@ def _partial(
     Codes,
     Scales,
     Tmp,
-    n,
-    cold,
+    position,
     H: tl.constexpr,
     G: tl.constexpr,
     D: tl.constexpr,
@@ -60,41 +110,38 @@ def _partial(
     CAP: tl.constexpr,
     BLOCK: tl.constexpr,
     STRIDE: tl.constexpr,
+    SHARE: tl.constexpr,
+    DEVICE: tl.constexpr,
 ):
-    j = tl.program_id(0)
+    # One program owns a KV tile and SHARE adjacent query heads.
+    first = tl.program_id(0) * SHARE
     block = tl.program_id(1)
-    h = j // G
+    h = first // G
+    if DEVICE:
+        n = tl.load(position).to(tl.int32) + 1
+    else:
+        n = position + 1
+    cold = tl.maximum(n - HOT, 0)
     t = block * BLOCK + tl.arange(0, BLOCK)
     r = tl.arange(0, D // 2)
-    qx = tl.load(Q + j * D + 2 * r).to(tl.float32)
-    qy = tl.load(Q + j * D + 2 * r + 1).to(tl.float32)
-    for which in tl.static_range(2):
-        head = h + which * H
-        ci = head * CAP + t
-        code = tl.load(
-            Codes + ci[:, None] * (D // 2) + r[None, :], mask=t[:, None] < cold, other=0
-        ).to(tl.int32)
-        s = tl.load(Scales + ci, mask=t < cold, other=0.0).to(tl.float32)
-        x = tl.load(Book + 2 * code) * s[:, None]
-        y = tl.load(Book + 2 * code + 1) * s[:, None]
-        # Hot slots follow the packed prefix in this logical traversal.
-        addr = Hot + (head * HOT + t[:, None] - cold) * D + 2 * r[None, :]
-        mask = (t[:, None] >= cold) & (t[:, None] < n)
-        x += tl.load(addr, mask=mask, other=0.0).to(tl.float32)
-        y += tl.load(addr + 1, mask=mask, other=0.0).to(tl.float32)
-        if which == 0:
-            scores = tl.sum(x * qx[None, :] + y * qy[None, :], axis=1) * (
-                1.0 / tl.sqrt(float(D))
-            )
-            scores = tl.where(t < n, scores, -float("inf"))
-            mx = tl.max(scores, axis=0)
-            weights = tl.exp(scores - mx)
-            base = Tmp + (j * STRIDE + block) * (D + 2)
-            tl.store(base + D, mx)
-            tl.store(base + D + 1, tl.sum(weights, axis=0))
-        else:
-            tl.store(base + 2 * r, tl.sum(weights[:, None] * x, axis=0))
-            tl.store(base + 2 * r + 1, tl.sum(weights[:, None] * y, axis=0))
+    kx, ky = _pairs(Hot, Book, Codes, Scales, h, t, r, n, cold, D, HOT, CAP)
+    vx, vy = _pairs(Hot, Book, Codes, Scales, h + H, t, r, n, cold, D, HOT, CAP)
+    for offset in tl.static_range(SHARE):
+        j = first + offset
+        qx = tl.load(Q + j * D + 2 * r).to(tl.float32)
+        qy = tl.load(Q + j * D + 2 * r + 1).to(tl.float32)
+        scores = tl.sum(kx * qx[None, :] + ky * qy[None, :], axis=1) * (
+            1.0 / tl.sqrt(float(D))
+        )
+        scores = tl.where(t < n, scores, -float("inf"))
+        mx = tl.max(scores, axis=0)
+        # Fixed grids in graph mode include blocks beyond the current position.
+        weights = tl.exp(scores - tl.where(block * BLOCK < n, mx, 0.0))
+        base = Tmp + (j * STRIDE + block) * (D + 2)
+        tl.store(base + D, mx)
+        tl.store(base + D + 1, tl.sum(weights, axis=0))
+        tl.store(base + 2 * r, tl.sum(weights[:, None] * vx, axis=0))
+        tl.store(base + 2 * r + 1, tl.sum(weights[:, None] * vy, axis=0))
 
 
 @triton.jit(do_not_specialize=["blocks"])
@@ -131,6 +178,7 @@ class GPUCodec:
             raise ValueError("expected D=64 or 128 and carry or residue4")
         codec = Codec(d, mode)
         self.book = torch.tensor(codec.book, device=device)
+        self.grid = torch.tensor(candidate_grid(mode), device=device)
         self.rotation = torch.tensor(codec.rotation, device=device)
         self.d = d
         self.device = self.book.device
@@ -157,6 +205,7 @@ class GPUCache:
         self.codec = codec
         self.sinks, self.recent = sinks, recent
         self.n = 0
+        self.device_position = None
         self.a = min(capacity, sinks + recent)
         self.b = capacity - self.a
         self.stride = triton.cdiv(capacity, self.block)
@@ -217,6 +266,7 @@ class GPUCache:
             _encode[(2 * self.h, cold)](
                 x,
                 self.codec.book,
+                self.codec.grid,
                 self.codes,
                 self.scales,
                 self.sinks,
@@ -225,6 +275,7 @@ class GPUCache:
                 self.d,
                 n,
                 self.b,
+                num_warps=1 if self.d == 64 else 2,
             )
             self.hot[:, :, : self.sinks].copy_(x[:, :, : self.sinks])
             # The oldest live vector occupies the next eviction slot.
@@ -246,10 +297,12 @@ class GPUCache:
             raise ValueError("unexpected device or shape")
         t = self.n
         slot = t if t < self.sinks else self.sinks + (t - self.sinks) % self.recent
-        if t >= self.a:
+        rotated = torch.cat([q, k, v]).float() @ self.codec.rotation
+        if t >= self.a or self.device_position is not None:
             _encode[(2 * self.h,)](
                 self.hot,
                 self.codec.book,
+                self.codec.grid,
                 self.codes,
                 self.scales,
                 slot,
@@ -258,30 +311,39 @@ class GPUCache:
                 self.d,
                 self.a,
                 self.b,
+                rotated[self.qh :],
+                self.device_position,
+                self.sinks,
+                self.recent,
+                num_warps=self.d // 64,
             )
-        rotated = torch.cat([q, k, v]).float() @ self.codec.rotation
-        self.hot[:, :, slot, :].copy_(rotated[self.qh :].view(2, self.h, self.d))
+        else:
+            self.hot[:, :, slot, :].copy_(rotated[self.qh :].view(2, self.h, self.d))
         self.n += 1
         return self.attend(rotated[: self.qh]).to(q.dtype)
 
     def attend(self, rotated_query):
-        blocks = triton.cdiv(self.n, self.block)
-        _partial[(self.qh, blocks)](
+        device = self.device_position is not None
+        blocks = self.stride if device else triton.cdiv(self.n, self.block)
+        group = self.qh // self.h
+        share = group if group in (2, 3, 4) else 1
+        _partial[(self.qh // share, blocks)](
             rotated_query,
             self.hot,
             self.codec.book,
             self.codes,
             self.scales,
             self.tmp,
-            self.n,
-            max(0, self.n - self.a),
+            self.device_position if device else self.n - 1,
             self.h,
-            self.qh // self.h,
+            group,
             self.d,
             self.a,
             self.b,
             self.block,
             self.stride,
+            share,
+            device,
             num_warps=8 if self.d == 128 else 4,
         )
         padded = triton.next_power_of_2(blocks)

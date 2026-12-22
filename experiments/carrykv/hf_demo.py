@@ -5,7 +5,6 @@ import os
 from contextlib import contextmanager
 from pathlib import Path
 
-import numpy as np
 import torch
 from tokenizers import Tokenizer
 from transformers import AttentionInterface, DynamicCache, LlamaForCausalLM
@@ -83,10 +82,12 @@ def packed_attention(
             layer.prefill(key[0], value[0])
             return y.transpose(1, 2), None
         q, k, v = [x[0].transpose(0, 1) for x in (query, key, value)]
+        if len(q) == 1:
+            return layer.step(q[0], k[0], v[0])[None, None], None
         y = torch.stack([layer.step(*inputs) for inputs in zip(q, k, v)])
         return y.unsqueeze(0), None
     q, k, v = [x[0].transpose(0, 1).float().numpy() for x in (query, key, value)]
-    y = np.stack([layer.step(*inputs) for inputs in zip(q, k, v)])
+    y = layer.chunk(q, k, v)
     return torch.from_numpy(y).to(query.dtype).unsqueeze(0), None
 
 

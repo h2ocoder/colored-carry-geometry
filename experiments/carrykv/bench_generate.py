@@ -111,7 +111,7 @@ def trial(model, ids, count, mode):
     ), tokens
 
 
-def benchmark(model, ids, count, repeats, mode, tokenizer):
+def benchmark(model, ids, count, repeats, mode, tokenizer, graph=False):
     if repeats < 1:
         raise ValueError("repeats must be positive")
     variants = {"fp16": None, mode: mode}
@@ -146,6 +146,10 @@ def benchmark(model, ids, count, repeats, mode, tokenizer):
     a, b = [record["runs"][name]["medians"] for name in variants]
     record["decode_speedup"] = b["decode_tps"] / a["decode_tps"]
     record["kv_ratio"] = a["kv_bytes"] / b["kv_bytes"]
+    record["kv_reduction_percent"] = 100 * (1 - b["kv_bytes"] / a["kv_bytes"])
+    print(
+        f"KV storage reduction {record['kv_reduction_percent']:.2f}% (payload and scales, excludes scratch and model weights)"
+    )
     record["matching_prefix"] = next(
         (
             i
@@ -158,6 +162,23 @@ def benchmark(model, ids, count, repeats, mode, tokenizer):
         f"Decode speedup {record['decode_speedup']:.2f}x, KV ratio {record['kv_ratio']:.2f}x, "
         f"identical prefix {record['matching_prefix']}/{count} generated tokens"
     )
+    if graph:
+        from graph_decode import measure_replay
+
+        print(
+            "Checking fixed-position replay against the packed continuation", flush=True
+        )
+        result = measure_replay(
+            model, ids, count, repeats, mode, outputs[mode][0], tokenizer
+        )
+        speed = result["medians"]["decode_tps"]
+        result["speedup_vs_eager_packed"] = speed / b["decode_tps"]
+        result["speedup_vs_fp16"] = speed / a["decode_tps"]
+        print(
+            f"Replay {speed:.2f} tokens/s, {result['speedup_vs_eager_packed']:.2f}x vs eager packed, "
+            f"{result['speedup_vs_fp16']:.2f}x vs FP16. Setup and warm-up {result['setup_and_warmup_ms']:.0f} ms."
+        )
+        record["replay"] = result
     return record
 
 
@@ -166,6 +187,11 @@ if __name__ == "__main__":
     p.add_argument("--folder", type=Path, default=DEFAULT / "smol")
     p.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
     p.add_argument("--mode", choices=["carry", "residue4"], default="carry")
+    p.add_argument(
+        "--graph",
+        action="store_true",
+        help="Also time CUDA Graph replay and verify the continuation",
+    )
     p.add_argument("--tokens", type=int, default=64)
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument(
@@ -183,6 +209,8 @@ if __name__ == "__main__":
         p.error(
             "CUDA unavailable. For CPU build kernel.so with make and pass --device cpu."
         )
+    if args.graph and args.device != "cuda":
+        p.error("--graph needs CUDA")
     if args.tokens < 2 or args.repeats < 1:
         p.error("use at least two generated tokens and one trial")
     if not (args.folder / "model.safetensors").is_file():
@@ -199,7 +227,9 @@ if __name__ == "__main__":
         .eval()
     )
     ids = torch.tensor([prompt_ids(tok, args.prompt, args.context)], device=args.device)
-    report = benchmark(model, ids, args.tokens, args.repeats, args.mode, tok)
+    report = benchmark(
+        model, ids, args.tokens, args.repeats, args.mode, tok, args.graph
+    )
     report.update(
         device=torch.cuda.get_device_name() if model.device.type == "cuda" else "cpu",
         model=args.folder.name,

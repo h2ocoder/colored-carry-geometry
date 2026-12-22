@@ -64,7 +64,7 @@ def bench(n, h, qh, codec, repeats):
 
     fp16_bytes = keys.nbytes + values.nbytes
     work = c.tmp.nbytes + c.out.nbytes
-    shared = codec.rotation.nbytes + codec.book.nbytes
+    shared = codec.rotation.nbytes + codec.book.nbytes + codec.grid.nbytes
     stats = dict(
         tokens=n,
         fp16_kv=fp16_bytes,
@@ -72,6 +72,7 @@ def bench(n, h, qh, codec, repeats):
         scratch_shared_across_sequential_layers=work,
         shared_tables=shared,
         kv_ratio=fp16_bytes / c.nbytes,
+        kv_reduction_percent=100 * (1 - c.nbytes / fp16_bytes),
         ratio_with_buffers=fp16_bytes / (c.nbytes + work + shared),
     )
     # SDPA backend selection is PyTorch's default. Report transient allocator
@@ -115,7 +116,7 @@ if __name__ == "__main__":
         stats = bench(n, args.heads, args.queries, codec, args.repeats)
         report["results"].append(stats)
         print(
-            f"{n:5d} tokens | KV {stats['kv_ratio']:.2f}x | with buffers {stats['ratio_with_buffers']:.2f}x | "
+            f"{n:5d} tokens | KV {stats['kv_ratio']:.2f}x ({stats['kv_reduction_percent']:.1f}% less) | with buffers {stats['ratio_with_buffers']:.2f}x | "
             f"FP16 {stats['fp16']['median_us']:.1f} us | packed {stats['packed']['median_us']:.1f} us | "
             f"speedup {stats['speedup']:.2f}x",
             flush=True,

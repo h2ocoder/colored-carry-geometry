@@ -48,6 +48,33 @@ def basis(d):
     return (q * np.sign(r.diagonal())).astype("f")
 
 
+@lru_cache(maxsize=2)
+def candidate_grid(mode):
+    """Eight candidates per cell, certified against the ninth closest point.
+
+    At most sqrt(D) before rounding the RMS. Rounding the denominator to
+    FP16 can increase this by at most 1.5x even for subnormals. Thus +/-18
+    covers finite FP16 inputs up to D=128. Use finer cells near the origin.
+    """
+    codec = Codec(64, mode)
+    tables = []
+    for width, step in [(64, 0.125), (144, 0.25)]:
+        axis = (np.arange(width) + 0.5 - width / 2) * step
+        centers = np.stack(np.meshgrid(axis, axis), axis=-1).reshape(-1, 2)
+        dist, codes = codec.tree.query(centers, k=9)
+        active = (
+            np.ones(len(centers), bool)
+            if width == 64
+            else np.max(abs(centers), axis=1) >= 3.875  # include boundary cells
+        )
+        # Triangle inequality: a possible winner at any point of this
+        # square is at most two cell radii beyond the center's best site.
+        if np.any(dist[active, 8] <= dist[active, 0] + np.sqrt(2) * step + 1e-5):
+            raise ValueError("eight sites do not cover this codebook")
+        tables.append(np.sort(codes[:, :8], axis=1).astype("B"))
+    return np.concatenate(tables)
+
+
 class Codec:
     def __init__(self, d, mode="carry"):
         if d <= 0 or d % 2:
@@ -154,6 +181,14 @@ def native_kernel():
     return fn
 
 
+@lru_cache(None)
+def native_stream():
+    fn = ct.CDLL(str(Path(__file__).with_name("kernel.so"))).stream
+    fn.argtypes = [ct.c_int] * 8 + [ct.c_void_p] * 9
+    fn.restype = ct.c_int
+    return fn
+
+
 class Cache:
     """Preallocated cache for one layer. Current token counts toward recent."""
 
@@ -176,12 +211,75 @@ class Cache:
         ).transpose(2, 0, 1, 3)
         self.scales = np.empty((2, heads, cold), "e").transpose(2, 0, 1)
         self.fn = native_kernel() if native else None
+        self.fused = (
+            native
+            and d in (64, 128)
+            and (codec is None or codec.mode in ("carry", "uniform", "residue4"))
+        )
+
         if native and codec:
             codec.enable_grid()
 
     @property
     def nbytes(self):
         return self.hot.nbytes + self.codes.nbytes + self.scales.nbytes
+
+    def chunk(self, q, k, v):
+        """Process [tokens,heads,dimension] with the same eviction rule as step."""
+        if (
+            q.ndim != 3
+            or not len(q)
+            or q.shape[1] == 0
+            or q.shape[1] % self.h
+            or q.shape[2] != self.d
+            or k.shape != (len(q), self.h, self.d)
+            or v.shape != k.shape
+        ):
+            raise ValueError("incompatible sequence or head dimensions")
+        if len(q) > self.capacity - self.n:
+            raise IndexError("cache full")
+        if not self.fused:
+            return np.stack([self.step(*xs) for xs in zip(q, k, v)])
+        q = np.ascontiguousarray(q, dtype="f")
+        kv = np.ascontiguousarray(np.stack([k, v], axis=1), dtype="f")
+        if self.codec:
+            q = q @ self.codec.rotation
+            kv = kv @ self.codec.rotation
+        return self._stream(q, kv)
+
+    def _stream(self, q, kv):
+        count, nq, _ = q.shape
+        out = np.empty_like(q)
+        book = self.codec.book if self.codec else q
+        grid = self.codec.grid if self.codec else self.codes
+        status = native_stream()(
+            self.n,
+            count,
+            self.sinks,
+            len(self.hot),
+            len(self.codes),
+            self.h,
+            nq,
+            self.d,
+            *(
+                x.ctypes.data
+                for x in (
+                    q,
+                    kv,
+                    self.hot,
+                    self.codes,
+                    self.scales,
+                    book,
+                    grid,
+                    out,
+                    self._work(nq // self.h),
+                )
+            ),
+        )
+        if status:
+            raise ValueError("invalid stream or nonfinite scale")
+        self.n += count
+        return out @ self.codec.rotation.T if self.codec else out
 
     def step(self, q, k, v):
         """Append K,V and attend. Q heads may be a multiple of KV heads."""
@@ -202,6 +300,8 @@ class Cache:
         if self.codec:
             kv = kv @ self.codec.rotation
             q = q @ self.codec.rotation
+        if self.fused:
+            return self._stream(q[None], kv[None])[0]
         slot = t if t < self.sinks else self.sinks + (t - self.sinks) % self.recent
         if t >= len(self.hot):
             j = t - len(self.hot)
@@ -233,7 +333,7 @@ class Cache:
                         self.scales,
                         book,
                         out,
-                        self._work(),
+                        self._work(len(q) // self.h),
                     )
                 ),
             )
@@ -249,7 +349,10 @@ class Cache:
             out = np.einsum("hgt,thd->hgd", w, x[:, 1]).reshape(q.shape)
         return out @ self.codec.rotation.T if self.codec else out
 
-    def _work(self):
-        if not hasattr(self, "scratch"):
-            self.scratch = np.empty(self.capacity, "f")
+    def _work(self, group):
+        needed = self.capacity * (
+            group if group in (3, 4) and self.d in (64, 128) and self.codec else 1
+        )
+        if not hasattr(self, "scratch") or self.scratch.size < needed:
+            self.scratch = np.empty(needed, "f")
         return self.scratch
