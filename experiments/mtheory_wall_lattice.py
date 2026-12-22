@@ -74,12 +74,39 @@ def connected(roots):
                 seen.add(j); todo.append(j)
     return len(seen) == len(roots)
 
+def det(M):
+    M = [[Fr(x) for x in row] for row in M]; d = Fr(1)
+    for c in range(len(M)):
+        piv = next((i for i in range(c, len(M)) if M[i][c]), None)
+        if piv is None: return Fr(0)
+        if piv != c: M[c], M[piv] = M[piv], M[c]; d = -d
+        d *= M[c][c]
+        for i in range(c + 1, len(M)):
+            f = M[i][c] / M[c][c]
+            M[i] = [x - f*y for x, y in zip(M[i], M[c])]
+    return d
+
+def simple_roots(roots):
+    """Indecomposable positive roots, for a functional vanishing on no root."""
+    def f(x): return sum(5**i * c for i, c in enumerate(c for z in x for c in z))
+    assert all(f(x) for x in roots)
+    pos = {x for x in roots if f(x) > 0}
+    def sub(x, y): return tuple((z[0]-w[0], z[1]-w[1]) for z, w in zip(x, y))
+    return sorted(x for x in pos if not any(sub(x, p) in pos for p in pos))
+
 def root_system(code):
     roots = short_vectors(code, 3)             # B(x,x) = 2
     prods = {Bv(x, y) for x in roots for y in roots}
     assert prods <= {Fr(k) for k in range(-2, 3)}
     assert all(Bv(x, x) == 2 for x in roots)
-    return roots, {'roots': len(roots), 'rank': rank(roots), 'irreducible': connected(roots)}
+    simple = simple_roots(roots)
+    gram = det([[Bv(x, y) for y in simple] for x in simple])
+    # E^n has determinant 3^-n and the charge-code lattice has index 3^n/|code| in it.
+    # Equality with the Gram determinant of the simple roots means the roots generate it.
+    n = len(code[0])
+    assert gram == Fr(1, 3)**n * Fr(3**n, len(code))**2
+    return roots, {'roots': len(roots), 'rank': rank(roots), 'irreducible': connected(roots),
+                   'simple_roots': len(simple), 'determinant': str(gram)}
 
 # ---------------------------------------------------------------- 1. dictionary
 def test_dictionary():
@@ -102,23 +129,34 @@ def test_dictionary():
                  for j in range(3)] for i in range(3)]
     comm = mm(mm(D, S), mm(Dinv, Sinv))
     assert comm == [[W if i == j else zero for j in range(3)] for i in range(3)]
+    # ... which is exp(2 pi i Q): every eigenvalue of Q is 1/3 modulo one.  (A.27)
+    assert all((x - Fr(1, 3)) % 1 == 0 for x in weight(Q))
     # The shift conjugates the clock by a cyclic permutation of the three colours.
     assert mm(mm(S, D), Sinv) == [[COLOURS[(i-1) % 3] if i == j else zero
                                    for j in range(3)] for i in range(3)]
-    # B modulo one is the discriminant pairing 2xy/3 on charges; B(z,z) is 2c^2/3 mod 2.
+    # B is the Euclidean form on weights, with B(z,z) = 2N/3.  B modulo one is the
+    # discriminant pairing 2xy/3 on charges; B(z,z) is 2c^2/3 mod 2.  Multiplication by
+    # omega permutes the three weight coordinates cyclically.  Charge 0 = multiples of 1-omega.
+    assert det([[B(ONE, ONE), B(ONE, W)], [B(W, ONE), B(W, W)]]) == Fr(1, 3)
+    multiples = {mul((1, -1), y) for y in product(range(-8, 9), repeat=2)}
     tests = 0
     for z in product(range(-6, 7), repeat=2):
+        assert B(z, z) == Fr(2*norm(z), 3)
         assert (B(z, z) - Fr(2*charge(z)**2, 3)) % 2 == 0
         assert charge(mul(z, W)) == charge(z) and norm(mul(z, W)) == norm(z)
+        assert weight(mul(z, W)) == weight(z)[2:] + weight(z)[:2]
+        assert (z in multiples) == (charge(z) == 0)
         for w in product(range(-6, 7), repeat=2):
+            assert B(z, w) == sum(x*y for x, y in zip(weight(z), weight(w)))
             assert (B(z, w) - Fr(2*charge(z)*charge(w), 3)) % 1 == 0
             tests += 1
     return {'wilson_generator_Q': list(Q), 'Tr3_Q_squared': str(B(Q, Q)),
-            'clock_shift_commutator': 'omega', 'discriminant_pairing_checks': tests}
+            'clock_shift_commutator_as_pair': list(comm[0][0]),
+            'discriminant_pairing_checks': tests}
 
 # ------------------------------------------------------------ 2. triality of F
 def test_triality(R=60, steps=400):
-    points = odd_steps = 0; periodic = set()
+    points = odd_steps = cut_off = 0; periodic = set()
     for a, b in product(range(-R, R+1), repeat=2):
         z = (a, b); orbit = [z]; had_odd = False; points += 1
         for _ in range(steps):
@@ -132,26 +170,35 @@ def test_triality(R=60, steps=400):
             if z == (a, b) and (a, b) != (0, 0): periodic.add((a, b))
             if z in orbit: break
             orbit.append(z)
-    assert all(norm(z) % 3 == 1 for z in periodic)
-    return {'box_radius': R, 'start_points': points, 'odd_steps_checked': odd_steps,
+        else: cut_off += 1                      # no repeat within `steps`
+    residues = sorted({str(B(z, z) % 2) for z in periodic})
+    assert residues == ['2/3'] and all(norm(z) % 3 == 1 for z in periodic)
+    return {'box_radius': R, 'max_steps': steps, 'start_points': points,
+            'starts_cut_off_at_max_steps': cut_off, 'odd_steps_checked': odd_steps,
             'nonzero_periodic_points_found': len(periodic),
-            'periodic_weight_norm_mod_2': '2/3'}
+            'periodic_weight_norm_mod_2': residues}
 
 # ------------------------------------------------- 3. E6 and E8 from the charge
 def test_lattices():
     c6 = span([(1, 1, 1)], 3)
     # Coordinate 0 is the magnetic SU(3)_m; coordinates 1..3 are SU(3)^3 in E6.
     tetra = span([(0, 1, 1, 1), (1, 1, 2, 0)], 4)
-    assert len(tetra) == 9 and all(sum(1 for x in w if x) in (0, 3) for w in tetra)
-    assert all(sum(x*y for x, y in zip(u, v)) % 3 == 0 for u in tetra for v in tetra)
+    assert len(tetra) == 9 and len(c6) == 3
+    for code in (c6, tetra):                   # self-orthogonal, weights divisible by 3
+        assert all(sum(1 for x in w if x) in (0, 3) for w in code)
+        assert all(sum(x*y for x, y in zip(u, v)) % 3 == 0 for u in code for v in code)
     r6, e6 = root_system(c6); r8, e8 = root_system(tetra)
-    assert e6 == {'roots': 72, 'rank': 6, 'irreducible': True}
-    assert e8 == {'roots': 240, 'rank': 8, 'irreducible': True}
+    assert e6 == {'roots': 72, 'rank': 6, 'irreducible': True, 'simple_roots': 6, 'determinant': '3'}
+    assert e8 == {'roots': 240, 'rank': 8, 'irreducible': True, 'simple_roots': 8, 'determinant': '1'}
+    # N >= (3/4) max(|a|,|b|)^2, so every element of norm <= 3 is strictly inside BOX.
+    assert all(max(map(abs, z)) <= 2 for pool in BY_CHARGE_NORM.values() for z in pool)
     # The 27: shortest vectors of the dual coset with charges (1,2,0),(2,0,1),(0,1,2),
     # i.e. the pieces (3,3bar,1),(3bar,1,3),(1,3,3bar) of the paper's (A.8).
     coset = [(1, 2, 0), (2, 0, 1), (0, 1, 2)]
     w27 = short_vectors(coset, 2)
-    assert len(w27) == 27 and all(Bv(x, x) == Fr(4, 3) for x in w27)
+    assert not short_vectors(coset, 0) and not short_vectors(coset, 1)
+    norms27 = sorted({str(Bv(x, x)) for x in w27})
+    assert len(w27) == 27 and norms27 == ['4/3']
     assert all(Bv(x, r) % 1 == 0 for x in w27 for r in r6)
     # Branching 248 = (8,1)+(1,78)+(3,27)+(3bar,27bar) on the nonzero weights.
     zero = (0, 0); parts = {}
@@ -161,6 +208,9 @@ def test_lattices():
     assert parts == {(0, False, True): 6, (0, True, False): 72,
                      (1, False, False): 81, (2, False, False): 81}
     assert {r[1:] for r in r8 if charge(r[0]) == 1} == set(w27)
+    # A root with nonzero magnetic charge: a unit there, two units and a zero in E6.
+    assert all(norm(r[0]) == 1 and sorted(norm(z) for z in r[1:]) == [0, 1, 1]
+               for r in r8 if charge(r[0]))
     assert {r[1:] for r in r8 if r[0] == zero} == set(r6)
     # Trace identity (F.7) on the E6 Cartan: Tr_248/30 = Tr_27/3 (= 2B) for a 6x6 table.
     basis = [tuple(u if i == j else zero for i in range(3)) for j in range(3) for u in (ONE, W)]
@@ -174,9 +224,12 @@ def test_lattices():
             row.append(str(t27 / 3))
         table.append(row)
     return {'E6': e6, 'E8': e8, 'tetracode_words': len(tetra),
-            'weights_of_27': len(w27), 'weight_norm_of_27': '4/3',
-            'E8_roots_by_branch': {'(8,1)': 6, '(1,78)': 72, '(3,27)': 81, '(3bar,27bar)': 81},
-            'trace_entries_checked': 36, 'normalized_trace_table': table}
+            'weights_of_27': len(w27), 'weight_norm_of_27': norms27,
+            'E8_roots_by_branch': {name: parts[key] for name, key in (
+                ('(8,1)', (0, False, True)), ('(1,78)', (0, True, False)),
+                ('(3,27)', (1, False, False)), ('(3bar,27bar)', (2, False, False)))},
+            'trace_entries_checked': sum(len(row) for row in table),
+            'normalized_trace_table': table}
 
 # ------------------------------------------------------- 4. flux quantisation
 def test_flux(c0=-8, span_thirds=300):
@@ -194,10 +247,13 @@ def test_flux(c0=-8, span_thirds=300):
     assert all((p - Fr(20, 3)) % 4 == 0 for p in first) and len(first) == 2*span_thirds//12
     assert all((p - Fr(20, 3)) % 8 == 0 for p in both) and len(both) == 2*span_thirds//24
     assert Fr(20, 3) in both
+    spacing = sorted({str(q - p) for p, q in zip(both, both[1:])})
+    assert spacing == ['8']
     return {'generic_wall_period_mod_1': str(generic - 1), 'small_cycle_period_mod_1': str(small[0] - 1),
             'p3_range_scanned': [str(Fr(-span_thirds, 3)), str(Fr(span_thirds, 3))],
             'solutions_first_condition': len(first), 'solutions_both_conditions': len(both),
-            'p3_solution_set': '20/3 + 8m'}
+            'p3_smallest_positive_solution': str(min(p for p in both if p > 0)),
+            'p3_solution_spacing': spacing}
 
 if __name__ == '__main__':
     print(json.dumps({'dictionary': test_dictionary(), 'triality_of_F': test_triality(),

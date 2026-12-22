@@ -5,30 +5,43 @@
       1
     ],
     "Tr3_Q_squared": "2/3",
-    "clock_shift_commutator": "omega",
+    "clock_shift_commutator_as_pair": [
+      0,
+      1
+    ],
     "discriminant_pairing_checks": 28561
   },
   "triality_of_F": {
     "box_radius": 60,
+    "max_steps": 400,
     "start_points": 14641,
+    "starts_cut_off_at_max_steps": 12688,
     "odd_steps_checked": 3902311,
     "nonzero_periodic_points_found": 418,
-    "periodic_weight_norm_mod_2": "2/3"
+    "periodic_weight_norm_mod_2": [
+      "2/3"
+    ]
   },
   "lattices": {
     "E6": {
       "roots": 72,
       "rank": 6,
-      "irreducible": true
+      "irreducible": true,
+      "simple_roots": 6,
+      "determinant": "3"
     },
     "E8": {
       "roots": 240,
       "rank": 8,
-      "irreducible": true
+      "irreducible": true,
+      "simple_roots": 8,
+      "determinant": "1"
     },
     "tetracode_words": 9,
     "weights_of_27": 27,
-    "weight_norm_of_27": "4/3",
+    "weight_norm_of_27": [
+      "4/3"
+    ],
     "E8_roots_by_branch": {
       "(8,1)": 6,
       "(1,78)": 72,
@@ -96,6 +109,9 @@
     ],
     "solutions_first_condition": 50,
     "solutions_both_conditions": 25,
-    "p3_solution_set": "20/3 + 8m"
+    "p3_smallest_positive_solution": "20/3",
+    "p3_solution_spacing": [
+      "8"
+    ]
   }
 }
