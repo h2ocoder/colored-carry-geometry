@@ -22,6 +22,9 @@ def _encode(
 ):
     # One program per K or V head. One exact 256-point search per pair.
     h = tl.program_id(0)
+    token = tl.program_id(1)
+    slot += token
+    pos += token
     r = tl.arange(0, D // 2)
     base = (h * HOT + slot) * D
     x = tl.load(Hot + base + 2 * r).to(tl.float32)
@@ -95,10 +98,18 @@ def _partial(
 
 
 @triton.jit(do_not_specialize=["blocks"])
-def _merge(Tmp, Out, blocks, D: tl.constexpr, STRIDE: tl.constexpr, B: tl.constexpr):
+def _merge(
+    Tmp,
+    Out,
+    blocks,
+    D: tl.constexpr,
+    STRIDE: tl.constexpr,
+    B: tl.constexpr,
+    TILE: tl.constexpr,
+):
     j = tl.program_id(0)
     t = tl.arange(0, B)
-    r = tl.arange(0, D)
+    r = tl.program_id(1) * TILE + tl.arange(0, TILE)
     base = Tmp + (j * STRIDE + t) * (D + 2)
     mx = tl.load(base + D, mask=t < blocks, other=-float("inf"))
     scale = tl.exp(mx - tl.max(mx, axis=0))
@@ -106,6 +117,12 @@ def _merge(Tmp, Out, blocks, D: tl.constexpr, STRIDE: tl.constexpr, B: tl.conste
     acc = tl.load(base[:, None] + r[None, :], mask=t[:, None] < blocks, other=0.0)
     out = tl.sum(acc * scale[:, None], axis=0) / tl.sum(scale * z, axis=0)
     tl.store(Out + j * D + r, out)
+
+
+def merge_tile(d, padded_blocks):
+    # Bound the per-program accumulator to 4096 floats at long contexts.
+    # A single [512,128] tile spills registers on sm_89.
+    return min(d, 4096 // padded_blocks)
 
 
 class GPUCodec:
@@ -124,7 +141,9 @@ class GPUCache:
 
     block = 64
 
-    def __init__(self, capacity, heads, query_heads, codec, sinks=4, recent=16):
+    def __init__(
+        self, capacity, heads, query_heads, codec, sinks=4, recent=16, workspace=None
+    ):
         if not (
             1 <= capacity <= 32768
             and heads > 0
@@ -148,14 +167,71 @@ class GPUCache:
         self.hot = alloc((2, heads, self.a, self.d), torch.float16)
         self.codes = alloc((2, heads, self.b, self.d // 2), torch.uint8)
         self.scales = alloc((2, heads, self.b), torch.float16)
-        self.tmp = alloc((query_heads, self.stride, self.d + 2), torch.float32)
-        self.out = alloc((query_heads, self.d), torch.float32)
+        # Consecutive layers on the same stream can reuse both buffers.
+        if workspace is None:
+            self.tmp = alloc((query_heads, self.stride, self.d + 2), torch.float32)
+            self.out = alloc((query_heads, self.d), torch.float32)
+        else:
+            self.tmp, self.out = workspace
+            for buf, shape in [
+                (self.tmp, (query_heads, self.stride, self.d + 2)),
+                (self.out, (query_heads, self.d)),
+            ]:
+                if (
+                    buf.shape != shape
+                    or buf.dtype != torch.float32
+                    or not buf.is_contiguous()
+                    or buf.device != codec.device
+                ):
+                    raise ValueError("invalid shared GPU workspace")
 
     @property
     def nbytes(self):
         return sum(
             x.numel() * x.element_size() for x in (self.hot, self.codes, self.scales)
         )
+
+    @torch.inference_mode()
+    def prefill(self, k, v):
+        """Import a fresh prompt in one launch. Inputs are [kv_heads, tokens, d]."""
+        if (
+            self.n
+            or k.ndim != 3
+            or k.shape != v.shape
+            or k.shape[0] != self.h
+            or not 1 <= k.shape[1] <= self.capacity
+            or k.shape[2] != self.d
+            or any(x.device != self.codec.device for x in (k, v))
+        ):
+            raise ValueError("expected an empty cache and one compatible prompt")
+        n = k.shape[1]
+        x = (
+            (torch.cat([k, v]).float() @ self.codec.rotation)
+            .half()
+            .view(2, self.h, n, self.d)
+        )
+        if n <= self.a:
+            self.hot[:, :, :n].copy_(x)
+        else:
+            cold = n - self.a
+            _encode[(2 * self.h, cold)](
+                x,
+                self.codec.book,
+                self.codes,
+                self.scales,
+                self.sinks,
+                0,
+                self.h,
+                self.d,
+                n,
+                self.b,
+            )
+            self.hot[:, :, : self.sinks].copy_(x[:, :, : self.sinks])
+            # The oldest live vector occupies the next eviction slot.
+            self.hot[:, :, self.sinks :].copy_(
+                torch.roll(x[:, :, -self.recent :], cold % self.recent, dims=2)
+            )
+        self.n = n
 
     @torch.inference_mode()
     def step(self, q, k, v):
@@ -206,13 +282,17 @@ class GPUCache:
             self.b,
             self.block,
             self.stride,
+            num_warps=8 if self.d == 128 else 4,
         )
-        _merge[(self.qh,)](
+        padded = triton.next_power_of_2(blocks)
+        tile = merge_tile(self.d, padded)
+        _merge[(self.qh, self.d // tile)](
             self.tmp,
             self.out,
             blocks,
             self.d,
             self.stride,
-            triton.next_power_of_2(blocks),
+            padded,
+            tile,
         )
         return self.out @ self.codec.rotation.T

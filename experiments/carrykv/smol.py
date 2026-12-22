@@ -36,7 +36,9 @@ class Smol(Model):
         self.final = weights["model.norm.weight"]
 
         def layers(name):
-            return [weights[f"model.layers.{i}.{name}.weight"] for i in range(self.layers)]
+            return [
+                weights[f"model.layers.{i}.{name}.weight"] for i in range(self.layers)
+            ]
 
         self.an, self.fn = layers("input_layernorm"), layers("post_attention_layernorm")
         self.wq, self.wk, self.wv, self.wo = [

@@ -36,7 +36,9 @@ python download.py smol
 python hf_demo.py --device cuda --tokens 64
 ```
 
-The adapter targets Transformers 4.53.3 LlamaForCausalLM, eval mode, one unpadded sequence, greedy decoding and a single device. It temporarily selects a custom attention function, so avoid concurrent calls on the same model. It walks prompt tokens sequentially to keep the streaming policy identical to decoding. Long prefills will be slow. No beam search, arbitrary masks, batched serving or sliding-window models. The CUDA path supports 64- and 128-wide heads, up to 32,768 cache slots and the two four-bit lattice modes. Respect the model's own context limit.
+The adapter targets Transformers 4.53.3 LlamaForCausalLM, eval mode, one unpadded sequence, greedy decoding and a single device. It temporarily selects a custom attention function, so avoid concurrent calls on the same model. On CUDA it uses full causal PyTorch SDPA for the prompt and packs the prompt's K and V together once per layer. The prompt temporarily needs dense K and V. Later tokens use packed attention. The CPU adapter streams the prompt token by token. No beam search, arbitrary masks, batched serving or sliding-window models. The CUDA path supports 64- and 128-wide heads, up to 32,768 cache slots and the two four-bit lattice modes. Respect the model's own context limit.
+
+For example, a hypothetical 32-layer model with 8 KV heads and dimension 128 at 8,192 tokens would reserve **1,024 MiB in FP16 or 265.86 MiB packed** for K and V. With 32 query heads the CUDA path also uses about 2.1 MiB of shared scratch and tables. These are storage calculations. Model weights, allocator overhead, attention backend and prompt activations also affect whether a run fits in VRAM.
 
 ## Method
 
@@ -46,7 +48,7 @@ The adapter targets Transformers 4.53.3 LlamaForCausalLM, eval mode, one unpadde
 4. The alternative `residue4` enumerates four-letter words over zero and the three colors. With s colored positions and carry C, the affine certificate gives the starting residue -C / 3^s modulo 16 in both lattice coordinates. These 256 residues are distinct. Choose the closest translated representative to a half-step center, then remap radii as above. The simpler carry sums alone can coincide across binary itineraries. See [residues.py](residues.py) and [geometry.py](geometry.py).
 5. The CUDA kernel reads packed indices and scales in 64-token blocks. It computes the softmax maximum, denominator and weighted value sum per block and merges them in FP32. The C++ CPU kernel streams scores and values with an optional AVX-512 path. Neither kernel materializes the full decoded history. The NumPy and PyTorch correctness oracles do.
 
-For T tokens, A = min(T,20), H KV heads and dimension D, the reserved KV storage per layer at capacity T is H × [4DA + (D + 4)(T − A)] bytes versus 4DHT for FP16. This includes scales. The CUDA benchmark separately reports work buffers and shared rotation/codebook storage. Cache savings do not equal whole-model VRAM savings. For small contexts overhead can outweigh savings.
+For T tokens, A = min(T,20), H KV heads and dimension D, the reserved KV storage per layer at capacity T is H × [4DA + (D + 4)(T − A)] bytes versus 4DHT for FP16. This includes scales. The CUDA benchmark separately reports work buffers and shared rotation/codebook storage. The demo shares the working buffers across sequential layers on one CUDA stream. Cache savings do not equal whole-model VRAM savings. For small contexts overhead can outweigh savings.
 
 ## Reproduce CPU experiments
 
@@ -62,6 +64,7 @@ python evaluate.py
 python evaluate.py --residues --out residue-quality.json
 python smol.py
 python bench.py
+python report.py
 # With PyTorch installed
 python verify_hf.py
 python hf_demo.py --device cpu

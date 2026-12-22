@@ -2,7 +2,7 @@
 
 import os
 import torch
-from gpu import GPUCache, GPUCodec
+from gpu import GPUCache, GPUCodec, _merge, merge_tile
 
 
 def reference(cache, q):
@@ -57,6 +57,42 @@ def check(device):
             q = rand(2)
             got = c.step(q, rand(1), rand(1))
             torch.testing.assert_close(got, reference(c, q), rtol=2e-4, atol=2e-5)
+        # Check nonzero KV head offsets, mixed precision and workspace reuse.
+        other = GPUCache(141, 2, 4, codec)
+        shared = GPUCache(141, 2, 4, codec, workspace=(other.tmp, other.out))
+        for layer in (other, shared, other):
+            layer.n = 139
+            layer.hot.normal_()
+            layer.codes.random_(0, 256)
+            layer.scales.fill_(1)
+            q = rand(4).half()
+            got = layer.step(q, rand(2).half(), rand(2).half())
+            torch.testing.assert_close(
+                got.float(), reference(layer, q), rtol=0.001, atol=0.0002
+            )
+        # Bulk prompt packing must agree with streaming, including a wrapped tail.
+        for n in (7, 20, 25, 39):
+            bulk = GPUCache(45, 1, 2, codec)
+            stream = GPUCache(45, 1, 2, codec)
+            kv = torch.randn(2, 1, n, d, device=device)
+            bulk.prefill(kv[0], kv[1])
+            for i in range(n):
+                stream.step(rand(2), kv[0, :, i], kv[1, :, i])
+            inputs = rand(2), rand(1), rand(1)
+            torch.testing.assert_close(
+                bulk.step(*inputs), stream.step(*inputs), rtol=2e-4, atol=2e-5
+            )
+        # Cover the largest tiled merge with the final block masked.
+        tmp = torch.randn(2, 512, d + 2, device=device)
+        tmp[:, :, d + 1].abs_().add_(1)
+        out = torch.empty(2, d, device=device)
+        tile = merge_tile(d, 512)
+        _merge[(2, d // tile)](tmp, out, 511, d, 512, 512, tile)
+        w = tmp[:, :511, d].softmax(-1)
+        expected = (tmp[:, :511, :d] * w[:, :, None]).sum(1) / (
+            tmp[:, :511, d + 1] * w
+        ).sum(1, keepdim=True)
+        torch.testing.assert_close(out, expected, atol=1e-6, rtol=1e-4)
         print(
             f"{device} {mode} D={d}: packed attention and nearest-site checks passed",
             flush=True,

@@ -1,6 +1,7 @@
 """Batch-one CPU or CUDA Llama greedy generation. Tested on transformers 4.53.3 only."""
 
 import argparse
+import os
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -19,19 +20,22 @@ class PackedPast(DynamicCache):
     def __init__(self, config, capacity, mode, device):
         super().__init__()
         d = config.hidden_size // config.num_attention_heads
-        if device.type == "cuda":
+        if device.type == "cuda" or (mode and os.getenv("TRITON_INTERPRET") == "1"):
             from gpu import GPUCache, GPUCodec
 
             codec = GPUCodec(d, device, mode)
-            self.packed = [
-                GPUCache(
+            self.packed = []
+            workspace = None
+            for _ in range(config.num_hidden_layers):
+                layer = GPUCache(
                     capacity,
                     config.num_key_value_heads,
                     config.num_attention_heads,
                     codec,
+                    workspace=workspace,
                 )
-                for _ in range(config.num_hidden_layers)
-            ]
+                workspace = layer.tmp, layer.out
+                self.packed.append(layer)
             return
         codec = Codec(d, mode) if mode else None
         self.packed = [
@@ -66,7 +70,18 @@ def packed_attention(
         or abs(scaling - layer.d**-0.5) > 1e-7
     ):
         raise ValueError("only unpadded, single-sequence Llama inference is supported")
-    if query.is_cuda:
+    if hasattr(layer, "prefill"):
+        if layer.n == 0 and query.shape[2] > 1:
+            # Full causal prompt attention, then compress once per layer.
+            y = torch.nn.functional.scaled_dot_product_attention(
+                query,
+                key,
+                value,
+                is_causal=True,
+                enable_gqa=query.shape[1] != key.shape[1],
+            )
+            layer.prefill(key[0], value[0])
+            return y.transpose(1, 2), None
         q, k, v = [x[0].transpose(0, 1) for x in (query, key, value)]
         y = torch.stack([layer.step(*inputs) for inputs in zip(q, k, v)])
         return y.unsqueeze(0), None

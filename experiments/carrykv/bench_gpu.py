@@ -69,7 +69,7 @@ def bench(n, h, qh, codec, repeats):
         tokens=n,
         fp16_kv=fp16_bytes,
         packed_kv=c.nbytes,
-        scratch_per_layer=work,
+        scratch_shared_across_sequential_layers=work,
         shared_tables=shared,
         kv_ratio=fp16_bytes / c.nbytes,
         ratio_with_buffers=fp16_bytes / (c.nbytes + work + shared),
