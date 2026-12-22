@@ -1,0 +1,82 @@
+{
+  "prompt_tokens": 23,
+  "new_tokens": 64,
+  "runs": {
+    "fp16": {
+      "medians": {
+        "first_ms": 148.47857300014766,
+        "decode_tps": 12.75348140466375,
+        "overall_tps": 12.584093586354447,
+        "kv_bytes": 1981440
+      },
+      "trials": [
+        {
+          "first_ms": 145.74305599990112,
+          "decode_tps": 12.75348140466375,
+          "overall_tps": 12.584093586354447,
+          "kv_bytes": 1981440,
+          "extra_peak_cuda_bytes": null
+        },
+        {
+          "first_ms": 209.50106199984475,
+          "decode_tps": 10.957761536478964,
+          "overall_tps": 10.739733089323604,
+          "kv_bytes": 1981440,
+          "extra_peak_cuda_bytes": null
+        },
+        {
+          "first_ms": 148.47857300014766,
+          "decode_tps": 14.116845237831601,
+          "overall_tps": 13.878666796002435,
+          "kv_bytes": 1981440,
+          "extra_peak_cuda_bytes": null
+        }
+      ],
+      "first_continuation": " the evaporation of water from the surface of the Earth. The water vapor then condenses into clouds and falls as rain or snow. The second stage is the condensation of water vapor into clouds and precipitation. The third stage is the precipitation of water vapor into clouds and precipitation. The fourth stage is the condensation of water vapor into",
+      "repeatable": true
+    },
+    "carry": {
+      "medians": {
+        "first_ms": 177.61282500009656,
+        "decode_tps": 12.743985106956464,
+        "overall_tps": 12.496884880514559,
+        "kv_bytes": 864720
+      },
+      "trials": [
+        {
+          "first_ms": 176.45058800007973,
+          "decode_tps": 12.539141814387094,
+          "overall_tps": 12.305658965567547,
+          "kv_bytes": 864720,
+          "extra_peak_cuda_bytes": null
+        },
+        {
+          "first_ms": 188.8207899999088,
+          "decode_tps": 13.534710147011046,
+          "overall_tps": 13.213038911952514,
+          "kv_bytes": 864720,
+          "extra_peak_cuda_bytes": null
+        },
+        {
+          "first_ms": 177.61282500009656,
+          "decode_tps": 12.743985106956464,
+          "overall_tps": 12.496884880514559,
+          "kv_bytes": 864720,
+          "extra_peak_cuda_bytes": null
+        }
+      ],
+      "first_continuation": " the evaporation of water from the surface of the Earth. The water vapor then condenses into clouds and falls as rain or snow. The second stage is the condensation of water vapor into clouds and precipitation. The third stage is the precipitation of water vapor into clouds and precipitation. The fourth stage is the condensation of water vapor into",
+      "repeatable": true
+    }
+  },
+  "decode_speedup": 0.999255395651903,
+  "kv_ratio": 2.2914238134887595,
+  "matching_prefix": 64,
+  "device": "cpu",
+  "model": "smol",
+  "dtype": "torch.float32",
+  "torch": "2.7.1+cpu",
+  "transformers": "4.53.3",
+  "cuda": null,
+  "threads": 1
+}

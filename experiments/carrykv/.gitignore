@@ -8,3 +8,4 @@ gpu-results*.json
 /residue-quality.json
 /timings.json
 /wiki.json
+generation-results*.json

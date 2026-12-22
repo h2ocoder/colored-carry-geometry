@@ -1,0 +1,82 @@
+{
+  "prompt_tokens": 512,
+  "new_tokens": 64,
+  "runs": {
+    "fp16": {
+      "medians": {
+        "first_ms": 2339.05959599997,
+        "decode_tps": 13.341347518906048,
+        "overall_tps": 9.06335778738057,
+        "kv_bytes": 13248000
+      },
+      "trials": [
+        {
+          "first_ms": 2127.1091940000133,
+          "decode_tps": 13.736215591822459,
+          "overall_tps": 9.529448013114559,
+          "kv_bytes": 13248000,
+          "extra_peak_cuda_bytes": null
+        },
+        {
+          "first_ms": 2339.05959599997,
+          "decode_tps": 13.341347518906048,
+          "overall_tps": 9.06335778738057,
+          "kv_bytes": 13248000,
+          "extra_peak_cuda_bytes": null
+        },
+        {
+          "first_ms": 2690.999439000052,
+          "decode_tps": 9.907299622641926,
+          "overall_tps": 7.071698956622685,
+          "kv_bytes": 13248000,
+          "extra_peak_cuda_bytes": null
+        }
+      ],
+      "first_continuation": " evaporation, which is the process of water vapor being released from the surface of the Earth. The second stage is condensation, which is the process of water vapor being condensed into liquid water. The third stage is precipitation, which is the process of water vapor being transformed into solid or liquid water. The fourth stage is storage,",
+      "repeatable": true
+    },
+    "carry": {
+      "medians": {
+        "first_ms": 3778.53395000011,
+        "decode_tps": 10.09941198443685,
+        "overall_tps": 6.389280861314109,
+        "kv_bytes": 3857400
+      },
+      "trials": [
+        {
+          "first_ms": 3665.764713000044,
+          "decode_tps": 10.796023748572974,
+          "overall_tps": 6.73577588511776,
+          "kv_bytes": 3857400,
+          "extra_peak_cuda_bytes": null
+        },
+        {
+          "first_ms": 3778.53395000011,
+          "decode_tps": 10.09941198443685,
+          "overall_tps": 6.389280861314109,
+          "kv_bytes": 3857400,
+          "extra_peak_cuda_bytes": null
+        },
+        {
+          "first_ms": 4380.804481000041,
+          "decode_tps": 7.917493389909345,
+          "overall_tps": 5.187117992041079,
+          "kv_bytes": 3857400,
+          "extra_peak_cuda_bytes": null
+        }
+      ],
+      "first_continuation": " evaporation, which is the process of water vapor being released from the surface of the Earth. The second stage is condensation, which is the process of water vapor being condensed into liquid water. The third stage is precipitation, which is the process of water vapor being condensed into solid water. The fourth stage is evaporation again, which",
+      "repeatable": true
+    }
+  },
+  "decode_speedup": 0.7570008929101768,
+  "kv_ratio": 3.4344377041530563,
+  "matching_prefix": 51,
+  "device": "cpu",
+  "model": "smol",
+  "dtype": "torch.float32",
+  "torch": "2.7.1+cpu",
+  "transformers": "4.53.3",
+  "cuda": null,
+  "threads": 1
+}

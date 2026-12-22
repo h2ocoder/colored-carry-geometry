@@ -2,6 +2,21 @@
 
 **Use it when KV memory is the constraint.** In this experiment four-bit pair encoding cut stored KV bytes by 67% at 256 tokens on stories15M and 72% at 1,024 tokens on SmolLM2. It also changed predictions. Ordinary four-bit scalar quantization saved the same number of bytes. The question for the colored geometry is how much prediction error it buys at that size.
 
+## Autoregressive token generation
+
+We ran SmolLM2-135M with a single CPU thread, FP32 weights and one unpadded prompt. Each run generated 64 greedy tokens with Hugging Face `generate()`, feeding its own predictions back. The default 23-token water-cycle prompt was also tested with a repeated text prefix to bring it to 512 input tokens. This is a timing check on two prompts. The longer input is synthetic.
+
+| Input tokens | KV format | First token (ms) | Decode tokens/s | Overall tokens/s | KV MiB |
+|---:|---|---:|---:|---:|---:|
+| 23 | fp16 | 148.5 | 12.75 | 12.58 | 1.89 |
+| 23 | carry | 177.6 | 12.74 | 12.50 | 0.82 |
+| 512 | fp16 | 2339.1 | 13.34 | 9.06 | 12.63 |
+| 512 | carry | 3778.5 | 10.10 | 6.39 | 3.68 |
+
+The first timed pair shared 64 of 64 consecutive generated IDs from the start on the short prompt and 51 on the longer prompt. Both variants streamed IDs to the host. Each metric is a median of three trials after a warm-up. Other jobs ran on this shared VM. The timings do not establish a reliable throughput advantage. The packed format saved memory. First-token latency includes packing the prompt, which the CPU implementation visits sequentially.
+
+See the raw [23-token](results/generation.json) and [512-token](results/generation512.json) runs. Reproduce with `python bench_generate.py --device cpu` and again with `--context 512`. For [RTX 4080 measurements](README.md#rtx-4080-quick-start), the GPU implementation uses full causal prompt attention and packs the prompt in bulk.
+
 ## Next-token quality
 
 Each row uses the same original tokens as the FP16 reference. Agreement is the percentage of positions at which the most probable next token matched. KL is the mean divergence from the reference next-token distribution in nats. Lower perplexity and KL are better. A top-token match rate cannot predict how many tokens two freely generated sequences will share after they diverge.

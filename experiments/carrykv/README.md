@@ -8,7 +8,7 @@ See [measurements and limitations](RESULTS.md) for next-token quality, CPU timin
 
 ## RTX 4080 quick start
 
-Use Linux or Ubuntu under WSL2, Python 3.12, and an NVIDIA driver supporting CUDA 12.6. Run from the repository root. The PyTorch Linux CUDA wheel installs Triton 3.3.1. The first run includes compilation. The benchmark needs no model download.
+Use Linux or Ubuntu under WSL2, Python 3.12, and an NVIDIA driver supporting CUDA 12.6. Run from the repository root. The PyTorch Linux CUDA wheel installs Triton 3.3.1. The first run includes compilation. For the model-free attention check, install only requirements.txt and follow the [single-layer benchmark](#single-layer-benchmark) instructions.
 
 ```bash
 cd experiments/carrykv
@@ -16,9 +16,37 @@ nvidia-smi
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu126
-python -m pip install -r requirements.txt
-python bench_gpu.py
+python -m pip install -r requirements-model.txt
+python download.py smol
+python bench_generate.py --device cuda --tokens 64
 ```
+
+## Measure token generation on the RTX 4080
+
+This demo uses [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M). The download is about 271 MB. The program prints both continuations and the length of their identical token prefix.
+
+The benchmark runs real greedy decoding with Hugging Face `generate()`. Each token becomes the next model input. It prints both continuations and saves **generation-results.json**, including per-run timings, KV bytes and peak CUDA allocations above the loaded model. The JSON includes generated text. Use a public prompt if you intend to share it.
+
+- **First-token latency** starts with token IDs already on the device. It includes cache setup and prompt processing through arrival of the first generated ID on the CPU.
+- **Decode tokens/s** divides the remaining token count by the time from first to last streamed ID. **Overall tokens/s** includes prompt processing and generation finalization. Neither includes model loading, initial tokenization or text rendering.
+- Each format gets one full warm-up and three timed trials, alternating execution order. The benchmark suppresses end-of-sequence until the requested count to keep work comparable. The matching prefix counts consecutive identical generated IDs from the first timed pair. The two outputs can diverge.
+- CUDA uses standard Transformers SDPA and its dynamic FP16 cache as the control. This measures the complete implementations, including allocation strategy and Python overhead. The CPU option uses FP32 weights and the native streaming FP16 cache as the control. Build `kernel.so` with `make` first for CPU.
+
+For longer history, a different prompt, or ordinary generation that can stop at EOS, run any of the following. The optional `--context` adds fixed text before the prompt to reach the requested input length. Use it for timing, since repetition affects the continuation. SmolLM2 allows 8,192 total positions.
+
+```bash
+python bench_generate.py --context 4096 --tokens 128 --out generation-results-4k.json
+python bench_generate.py --prompt "A robot walked into a library and" --mode residue4 --out generation-results-residue.json
+python hf_demo.py --device cuda --tokens 64
+```
+
+The adapter targets Transformers 4.53.3 LlamaForCausalLM, eval mode, one unpadded sequence, greedy decoding and a single device. It temporarily selects a custom attention function, so avoid concurrent calls on the same model. On CUDA it uses full causal PyTorch SDPA for the prompt and packs the prompt's K and V together once per layer. The prompt temporarily needs dense K and V. Later tokens use packed attention. The CPU adapter streams the prompt token by token. No beam search, arbitrary masks, batched serving or sliding-window models. The CUDA path supports 64- and 128-wide heads, up to 32,768 cache slots and the two four-bit lattice modes. Respect the model's own context limit.
+
+For example, a hypothetical 32-layer model with 8 KV heads and dimension 128 at 8,192 tokens would reserve **1,024 MiB in FP16 or 265.86 MiB packed** for K and V. With 32 query heads the CUDA path also uses about 2.1 MiB of shared scratch and tables. These are storage calculations. Model weights, allocator overhead, attention backend and prompt activations also affect whether a run fits in VRAM.
+
+## Single-layer benchmark
+
+Run `python bench_gpu.py` to isolate the cache and attention step without downloading weights.
 
 The benchmark first checks packed attention against explicit decompression on your device. It then writes **gpu-results.json** with the GPU, software versions, median and p95 latency, allocation peaks, and cache bytes. For a second run with a direct four-symbol residue codebook use
 
@@ -27,20 +55,6 @@ python bench_gpu.py --mode residue4 --out gpu-results-residue.json
 ```
 
 The default simulates a layer with 32 query heads, 8 KV heads and dimension 128 at lengths 256 through 32,768. Use `--heads 3 --queries 9 --dim 64 --lengths 256 1024 8192` for SmolLM2-135M shapes. A speedup above 1 means lower median latency than FP16 PyTorch SDPA. The measurement covers one append plus attention at fixed occupancy, including rotations, eviction and encoding. It excludes prefill, projections, MLPs and sampling. Synthetic histories differ between formats. Numerical tests use matched inputs.
-
-## Generate real text
-
-This demo uses [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M). The download is about 271 MB. The program prints the standard Hugging Face continuation, the packed-cache continuation and whether they match exactly.
-
-```bash
-python -m pip install -r requirements-model.txt
-python download.py smol
-python hf_demo.py --device cuda --tokens 64
-```
-
-The adapter targets Transformers 4.53.3 LlamaForCausalLM, eval mode, one unpadded sequence, greedy decoding and a single device. It temporarily selects a custom attention function, so avoid concurrent calls on the same model. On CUDA it uses full causal PyTorch SDPA for the prompt and packs the prompt's K and V together once per layer. The prompt temporarily needs dense K and V. Later tokens use packed attention. The CPU adapter streams the prompt token by token. No beam search, arbitrary masks, batched serving or sliding-window models. The CUDA path supports 64- and 128-wide heads, up to 32,768 cache slots and the two four-bit lattice modes. Respect the model's own context limit.
-
-For example, a hypothetical 32-layer model with 8 KV heads and dimension 128 at 8,192 tokens would reserve **1,024 MiB in FP16 or 265.86 MiB packed** for K and V. With 32 query heads the CUDA path also uses about 2.1 MiB of shared scratch and tables. These are storage calculations. Model weights, allocator overhead, attention backend and prompt activations also affect whether a run fits in VRAM.
 
 ## Method
 
@@ -69,6 +83,8 @@ python bench.py
 python report.py
 # With PyTorch installed
 python verify_hf.py
+python verify_generation.py
+python bench_generate.py --device cpu
 python hf_demo.py --device cpu
 ```
 
