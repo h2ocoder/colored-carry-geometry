@@ -1,0 +1,65 @@
+# What the prototype showed
+
+**Use it when KV memory is the constraint.** In this experiment four-bit pair encoding cut stored KV bytes by 67% at 256 tokens on stories15M and 72% at 1,024 tokens on SmolLM2. It also changed predictions. Ordinary four-bit scalar quantization saved the same number of bytes. The question for the colored geometry is how much prediction error it buys at that size.
+
+## Next-token quality
+
+Each row uses the same original tokens as the FP16 reference. Agreement is the percentage of positions at which the most probable next token matched. KL is the mean divergence from the reference next-token distribution in nats. Lower perplexity and KL are better. A top-token match rate cannot predict how many tokens two freely generated sequences will share after they diverge.
+
+### stories15M on TinyStories
+
+We skipped the initial partial story and used the first 200 validation stories with at least 65 tokens including BOS and EOS. Each was truncated to at most 257 tokens. We scored 34,441 next-token predictions after excluding the first 20 positions of each sequence. The full 256-slot KV allocation across six layers was 1,769,472 bytes in FP16, 580,032 at four bits and 478,080 at three bits.
+
+| Cache | Perplexity | Top choice agreement | KL |
+|---|---:|---:|---:|
+| FP16 | 2.73124 | 100% | 0 |
+| Uniform scalar INT4 | 2.73966 | 98.06% | 0.002841 |
+| Gaussian scalar 4-bit | 2.74010 | 97.92% | 0.003183 |
+| Uniform lattice | 2.73986 | 97.77% | 0.003347 |
+| Radial lattice, default | 2.73797 | 98.01% | 0.002825 |
+| Four-symbol residues | 2.73754 | 98.03% | 0.002831 |
+| Gaussian scalar 3-bit | 2.76325 | 95.91% | 0.012187 |
+| Three-symbol residues | 2.76308 | 96.04% | 0.011519 |
+
+The default and uniform INT4 were close. The paired 95% interval for the difference in mean negative log likelihood, default minus INT4, was [−0.00185, +0.00061] nats. The default also had slightly lower KL than the Gaussian scalar control. The uniform lattice alone gave the highest KL among four-bit variants.
+
+### SmolLM2-135M on WikiText-2
+
+We joined raw test rows with two newlines, then took the first 24 successive 1,024-token input blocks with context reset between blocks. We scored the final 256 predictions per block, or 6,144 total. The 30-layer allocation was 22.5 MiB in FP16 and 6.30 MiB packed.
+
+| Cache | Perplexity | Top choice agreement | KL |
+|---|---:|---:|---:|
+| FP16 | 15.14422 | 100.00% | 0.000000 |
+| Uniform scalar INT4 | 15.27351 | 93.95% | 0.011382 |
+| Gaussian scalar 4-bit | 15.33656 | 95.31% | 0.009213 |
+| Radial lattice, default | 15.25043 | 94.81% | 0.008235 |
+
+The radial lattice kept the distribution closer to FP16 than both scalar controls on average. The paired KL difference interval was [-0.00420, -0.00221] nats against INT4 and [-0.00166, -0.00030] against the Gaussian scalar control. The difference in next-token negative log likelihood against INT4 was less conclusive, with an interval of [-0.00839, +0.00506] nats. This is a small sample of one model on one corpus.
+
+### How to interpret the measurements
+
+The FP16 reference stores unrotated KV in half precision and computes attention in FP32. The other formats share the same seed-713 rotation, first four tokens, rolling 16-token window and one FP16 scale per vector. INT4 uses 16 uniform levels spanning the vector's maximum absolute value. Gaussian scalar uses Lloyd-Max levels for a standard normal. Both lattice variants and Gaussian scalar use RMS scaling. These are isolated controls, with no comparison to an optimized serving library.
+
+Both experiments run all model layers on CPU with a vectorized causal implementation that switches each token to the compressed version at its eviction time. The validation code intentionally constructs dense intermediates. The memory figures refer to streaming storage and exclude model weights, workspace, and Python overhead. The CUDA demo uses full SDPA during prompt processing, so quality there may differ. [Aggregate results](results/quality.json) include 5,000 paired bootstrap resamples of stories or blocks with seed 23. Adjacent WikiText blocks can be correlated. Treat the intervals as descriptive. There is no long-range retrieval test here.
+
+## Why use a radial codebook?
+
+[The geometry experiment](results/geometry.json) compared separate codebooks on RMS-normalized Gaussian vectors of width 64. Each codebook got a global scale search on 512 vectors and a separate test on 8,192 vectors. Literal four-letter carry sums gave 250 distinct sites and mean squared error 0.01466 per coordinate. The residue construction recovered all 256 sites and gave 0.00832. The radial lattice gave 0.00820, compared with 0.00914 for Gaussian scalar and 0.00969 for uniform lattice. This synthetic comparison explains the design choice. It does not establish a language-model advantage.
+
+## CPU timing
+
+The one-thread test ran in a shared cloud VM reporting an Intel Xeon Platinum 8573C with AVX-512. A separate validation process ran concurrently. At every length we measured four synthetic layers with eight query and KV heads each, width 128, and batch one. Each entry is the median per layer of 17 measurements after three warm-ups, alternating method order. Each step appends one token and attends to the full history. See [raw timing samples](results/cpu.json).
+
+| Tokens | FP16 µs | Default µs | FP16 time / packed time |
+|---:|---:|---:|---:|
+| 256 | 97 | 248 | 0.39× |
+| 2,048 | 716 | 1,097 | 0.65× |
+| 8,192 | 4,325 | 4,014 | 1.08× |
+| 32,768 | 17,650 | 15,166 | 1.16× |
+| 65,536 | 36,765 | 32,326 | 1.14× |
+
+The short-context penalty matters. Replaying 256 tokens through the full stories15M model one at a time, including the output projection, gave **260 FP16 versus 230 packed tokens/s** across seven timed trials. The synthetic long-context result covers only the cache and attention step.
+
+## RTX 4080 verification status
+
+No CUDA device was available here. Triton 3.3.1 compiled the encode, block attention and tiled merge kernels offline for sm_89. The CPU interpreter passed comparisons to explicit PyTorch decompression at D=64 and D=128, including grouped heads, bulk loading, ring rollover, partial blocks, and a 511-block merge. The interpreter also ran the actual SmolLM2 generation adapter for four new tokens. This leaves CUDA execution, performance, driver compatibility and hardware numerical checks open. [Run the benchmark](README.md#rtx-4080-quick-start) to measure those on the card.

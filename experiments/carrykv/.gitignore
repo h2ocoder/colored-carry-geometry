@@ -4,3 +4,7 @@ weights
 gpu-results*.json
 .venv/
 .ruff_cache/
+/quality.json
+/residue-quality.json
+/timings.json
+/wiki.json

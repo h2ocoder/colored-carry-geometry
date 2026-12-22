@@ -113,7 +113,15 @@ class Codec:
                 codes.ctypes.data,
             )
         else:
-            codes = self.tree.query(z.reshape(-1, 2))[1].astype("B")
+            # cKDTree may choose either side of a Voronoi boundary. Use the
+            # smallest code on ties, as in the native and Triton searches.
+            pairs = z.reshape(-1, 2)
+            distances, indices = self.tree.query(pairs, k=2)
+            codes = indices[:, 0].astype("B")
+            for i in np.flatnonzero(distances[:, 0] == distances[:, 1]):
+                codes[i] = np.argmin(
+                    np.sum((self.book.astype("d") - pairs[i]) ** 2, axis=1)
+                )
         if self.bits == 3:
             a, b, c, d = codes.reshape(-1, 4).T
             codes = np.stack(

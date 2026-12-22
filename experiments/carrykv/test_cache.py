@@ -1,6 +1,7 @@
 import unittest
 import numpy as np
 from cache import Codec, Cache, lattice
+from residues import words, residue_sites
 from stories import parallel_attention, Model, DEFAULT
 
 
@@ -10,6 +11,23 @@ class Tests(unittest.TestCase):
             p = lattice(warp)
             self.assertEqual(len(np.unique(p, axis=0)), 256)
             np.testing.assert_array_equal(p[:128], -p[128:])
+
+    def test_word_residues(self):
+        # Independent forward iteration of each of the four symbols. The
+        # first symbol is the least significant base-four digit in words().
+        colors = ((0, 0), (1, 0), (0, 1), (-1, -1))
+        for bits in (3, 4):
+            modulus = 2**bits
+            self.assertEqual(len(np.unique(residue_sites(bits), axis=0)), 4**bits)
+            for label, (a, b, s) in enumerate(words(bits)):
+                inv = pow(3 ** int(s), -1, modulus)
+                x, y = -int(a) * inv % modulus, -int(b) * inv % modulus
+                for i in range(bits):
+                    u, v = colors[(label >> (2 * i)) & 3]
+                    self.assertEqual((x % 2, y % 2), (u % 2, v % 2))
+                    m = 3 if (u or v) else 1
+                    x, y = (m * x + u) // 2, (m * y + v) // 2
+        self.assertEqual(len(np.unique(words(4)[:, :2], axis=0)), 250)
 
     def test_encoding(self):
         x = np.random.default_rng(7).normal(size=(100, 48)).astype("f")
@@ -30,7 +48,7 @@ class Tests(unittest.TestCase):
         x = np.random.default_rng(34).normal(size=(2000, 128)).astype("f")
         x[0] = 0
         x[1, 1:] = 0  # exercises far-outside-grid fallback
-        for name in ("carry", "uniform"):
+        for name in ("carry", "uniform", "residue4", "residue3"):
             c = Codec(128, name)
             a = c.encode(x)
             c.enable_grid()
@@ -68,6 +86,14 @@ class Tests(unittest.TestCase):
                         full.step(q, k.repeat(3, 0), v.repeat(3, 0)),
                         atol=2e-6,
                     )
+
+    def test_bad_inputs(self):
+        with self.assertRaises(ValueError):
+            Codec(10, "residue3")
+        c = Cache(8, 2, 64, Codec(64))
+        with self.assertRaises(ValueError):
+            c.step(np.zeros((3, 64)), np.zeros((2, 64)), np.zeros((2, 64)))
+        self.assertEqual(c.n, 0)
 
     def test_size(self):
         self.assertEqual(Cache(256, 6, 48, Codec(48)).nbytes, 6 * (20 * 192 + 236 * 52))

@@ -4,6 +4,8 @@ Can the three directions in the [colored carry manuscript](../../paper/colored_c
 
 This is a lossy, batch-one research implementation. It changes neither model weights nor the paper. The arithmetic results motivate the geometry. Model quality and throughput are empirical questions.
 
+See [measurements and limitations](RESULTS.md) for next-token quality, CPU timings and the status of hardware validation.
+
 ## RTX 4080 quick start
 
 Use Linux or Ubuntu under WSL2, Python 3.12, and an NVIDIA driver supporting CUDA 12.6. Run from the repository root. The PyTorch Linux CUDA wheel installs Triton 3.3.1. The first run includes compilation. The benchmark needs no model download.
