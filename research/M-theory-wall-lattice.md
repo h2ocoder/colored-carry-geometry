@@ -10,7 +10,7 @@ Paper: G. B. De Luca, E. Silverstein, G. Torroba, *A Frontier de Sitter model in
 
 The paper constructs a metastable de Sitter vacuum by effective field theory. Its 121 pages are almost entirely physics estimates, and none of them touch the subject of this repository: there is no iteration of a map, no 2-adic coding, no cycle denominator 2^k-3^s, no carry sum.
 
-The exception is the gauge bundle on the Horava-Witten wall (Sec. 2.4, App. A, App. F). It is built from SU(3)^3/Z3 inside E6 inside E8 with omega = exp(2 pi i/3), and its Chern-Simons period -1/3 mod 1 fixes a flux coefficient. The lattice underneath that bundle is the A2 weight lattice, which is the Eisenstein lattice Z[omega] of the colored map read as in [A2 weight lattices](SU3-weight-lattice.md). Both projects use this lattice, its Z/3 and its quadratic form. The identification is ours: the paper works with the groups and never names a lattice.
+The exception is the gauge bundle on the Horava-Witten wall (Sec. 2.4, App. A, App. F). It is built from SU(3)^3/Z3 inside E6 inside E8 with omega = exp(2 pi i/3), and its Chern-Simons period -1/3 mod 1 fixes a flux coefficient. The lattice underneath that bundle is the A2 weight lattice, which is the Eisenstein lattice Z[omega] of the colored map read as in [A2 weight lattices](SU3-weight-lattice.md). Both projects use this lattice, its Z/3 and its quadratic form. The identification is ours: the paper works with the groups and never names the weight lattice.
 
 This is a shared classical object, not a bridge. Nothing in the paper constrains Collatz-type dynamics, and nothing here bears on the paper's physics.
 

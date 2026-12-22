@@ -139,8 +139,14 @@ def test_dictionary():
     # omega permutes the three weight coordinates cyclically.  Charge 0 = multiples of 1-omega.
     assert det([[B(ONE, ONE), B(ONE, W)], [B(W, ONE), B(W, W)]]) == Fr(1, 3)
     multiples = {mul((1, -1), y) for y in product(range(-8, 9), repeat=2)}
+    # Z/3 carries exactly two nondegenerate forms q(x) = k x^2/3 mod 2: k = 2 (A2), k = 4 (E6).
+    forms = [Fr(k, 3) for k in range(6) if Fr(k, 3) % 1 != 0 and all(
+        (Fr(k*x*x, 3) - Fr(k*(x % 3)**2, 3)) % 2 == 0 for x in range(-6, 7))]
+    assert forms == [Fr(2, 3), Fr(4, 3)]
     tests = 0
     for z in product(range(-6, 7), repeat=2):
+        a, b = z
+        assert norm(z) == (a + b)**2 - 3*a*b
         assert B(z, z) == Fr(2*norm(z), 3)
         assert (B(z, z) - Fr(2*charge(z)**2, 3)) % 2 == 0
         assert charge(mul(z, W)) == charge(z) and norm(mul(z, W)) == norm(z)
@@ -149,6 +155,7 @@ def test_dictionary():
         for w in product(range(-6, 7), repeat=2):
             assert B(z, w) == sum(x*y for x, y in zip(weight(z), weight(w)))
             assert (B(z, w) - Fr(2*charge(z)*charge(w), 3)) % 1 == 0
+            assert (3*B(z, w) + (a + b)*(w[0] + w[1])) % 3 == 0
             tests += 1
     return {'wilson_generator_Q': list(Q), 'Tr3_Q_squared': str(B(Q, Q)),
             'clock_shift_commutator_as_pair': list(comm[0][0]),
@@ -190,8 +197,11 @@ def test_lattices():
     r6, e6 = root_system(c6); r8, e8 = root_system(tetra)
     assert e6 == {'roots': 72, 'rank': 6, 'irreducible': True, 'simple_roots': 6, 'determinant': '3'}
     assert e8 == {'roots': 240, 'rank': 8, 'irreducible': True, 'simple_roots': 8, 'determinant': '1'}
-    # N >= (3/4) max(|a|,|b|)^2, so every element of norm <= 3 is strictly inside BOX.
-    assert all(max(map(abs, z)) <= 2 for pool in BY_CHARGE_NORM.values() for z in pool)
+    # 4N - 3a^2 = (a-2b)^2 and 4N - 3b^2 = (2a-b)^2, so N >= (3/4) max(|a|,|b|)^2 and
+    # every element of norm <= 3 has |a|,|b| <= 2: BOX (radius 3) misses none of them.
+    assert all(4*norm((a, b)) - 3*a*a == (a - 2*b)**2 and 4*norm((a, b)) - 3*b*b == (2*a - b)**2
+               for a, b in product(range(-12, 13), repeat=2))
+    assert 3*3*3 > 4*3 and max(max(map(abs, z)) for z in BOX) == 3
     # The 27: shortest vectors of the dual coset with charges (1,2,0),(2,0,1),(0,1,2),
     # i.e. the pieces (3,3bar,1),(3bar,1,3),(1,3,3bar) of the paper's (A.8).
     coset = [(1, 2, 0), (2, 0, 1), (0, 1, 2)]
