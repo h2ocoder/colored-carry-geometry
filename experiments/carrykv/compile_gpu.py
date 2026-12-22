@@ -48,13 +48,13 @@ if __name__ == "__main__":
                 src, target=GPUTarget("cuda", 89, 32), options={"num_warps": d // 64}
             )
             print("encode", d, incoming, pos, len(mod.asm["cubin"]))
-        for group in [1, 3, 4]:
+        for group, share in [(1, 1), (2, 2), (3, 3), (4, 4), (3, 1), (4, 1)]:
             for device in [False, True]:
                 build(
                     _partial,
                     "*fp32 *fp16 *fp32 *u8 *fp16 *fp32 "
                     + ("*i64" if device else "i32"),
-                    [8, group, d, 20, 32748, 64, 512, group, device],
+                    [8, group, d, 20, 32748, 64, 512, share, device],
                     warps=8 if d == 128 else 4,
                 )
         for b in [1, 16, 128, 512]:

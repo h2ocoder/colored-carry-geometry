@@ -295,6 +295,10 @@ class GPUCache:
             or any(x.device != self.codec.device for x in (q, k, v))
         ):
             raise ValueError("unexpected device or shape")
+        rotated_query = self._append(q, k, v)
+        return self.attend(rotated_query).to(q.dtype)
+
+    def _append(self, q, k, v):
         t = self.n
         slot = t if t < self.sinks else self.sinks + (t - self.sinks) % self.recent
         rotated = torch.cat([q, k, v]).float() @ self.codec.rotation
@@ -320,13 +324,13 @@ class GPUCache:
         else:
             self.hot[:, :, slot, :].copy_(rotated[self.qh :].view(2, self.h, self.d))
         self.n += 1
-        return self.attend(rotated[: self.qh]).to(q.dtype)
+        return rotated[: self.qh]
 
-    def attend(self, rotated_query):
+    def attend(self, rotated_query, share_heads=True):
         device = self.device_position is not None
         blocks = self.stride if device else triton.cdiv(self.n, self.block)
         group = self.qh // self.h
-        share = group if group in (2, 3, 4) else 1
+        share = group if share_heads and group in (2, 3, 4) else 1
         _partial[(self.qh // share, blocks)](
             rotated_query,
             self.hot,

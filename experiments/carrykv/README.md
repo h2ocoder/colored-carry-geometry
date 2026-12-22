@@ -10,6 +10,8 @@ See [measurements and limitations](RESULTS.md) for next-token quality, CPU timin
 
 **One byte represents two approximate coordinates.** For example, a key with 64 coordinates uses 128 bytes in FP16. The packed version uses 32 one-byte indices and a two-byte scale, or 34 bytes. Values use the same format with their own scales. Each index chooses one of 256 points in a shared two-dimensional table. Many possible input pairs round to the same point. The rotation and colored geometry affect approximation error. The byte count comes from four bits per coordinate, the same payload size as ordinary INT4.
 
+For a concrete example, take two coordinates after rotation and scaling, `(0.42, −1.37)`. The default table chooses index **180**. The cache stores that one byte, `10110100` in binary. Reading entry 180 returns approximately `(0.40555, −1.40488)` before multiplying by the head scale. There is no separate four-bit field for either coordinate. Both come from looking up the whole byte.
+
 | SmolLM2-135M workload | FP16 KV | Packed KV | Reduction |
 |---|---:|---:|---:|
 | 23 prompt + 64 generated | 1.89 MiB | 0.82 MiB | 56.36% |
@@ -42,7 +44,7 @@ python verify_replay.py
 python bench_generate.py --device cuda --context 4096 --tokens 128 --graph --out generation-results-4k-graph.json
 ```
 
-The optional `--graph` path captures one fixed-shape decode step with a device-resident position. It reuses that graph for subsequent tokens, with a CPU readback of every ID. The prompt still uses SDPA. The benchmark checks all generated IDs against the ordinary packed continuation before accepting the replay timing. It reports graph setup and warm-up separately. Include those costs when evaluating a one-off request. The graph uses a dedicated greedy loop, so its speedup includes reduced Transformers overhead. The FP16 control uses ordinary Hugging Face generation. No GPU speedup has been established on the development machine.
+The benchmark writes the eager results before attempting replay, so the ordinary comparison survives a capture error. The optional `--graph` path captures one fixed-shape decode step with a device-resident position. It reuses that graph for subsequent tokens, with a CPU readback of every ID. The prompt still uses SDPA. The benchmark checks all generated IDs against the ordinary packed continuation before accepting the replay timing. It reports graph setup and warm-up separately. Include those costs when evaluating a one-off request. The graph uses a dedicated greedy loop, so its speedup includes reduced Transformers overhead. The FP16 control uses ordinary Hugging Face generation. No GPU speedup has been established on the development machine.
 
 If the GPU cannot capture the graph, rerun without `--graph` for the ordinary optimized kernels. The default path already uses the smaller candidate search, combined eviction and insertion, and shared KV decoding for groups of two to four query heads.
 
@@ -79,6 +81,14 @@ The benchmark first checks packed attention against explicit decompression on yo
 python bench_gpu.py --mode residue4 --out gpu-results-residue.json
 ```
 
+To find out which part benefits on your card, run the same packed history with query sharing enabled and disabled.
+
+```bash
+python bench_gpu.py --breakdown --heads 3 --queries 9 --dim 64 --lengths 512 2048 4096 8192
+```
+
+The **append** time covers rotation, eviction, encoding and writing. The **read** times cover direct packed attention, softmax merge and inverse rotation. The benchmark checks that both read paths agree before timing them. A sharing speedup above 1 favors sharing. A result below 1 can happen if the GPU needs more independent blocks to stay busy. These separate microbenchmarks include launch overhead and need not sum to the full-step timing. Use `bench_generate.py` to judge tokens per second.
+
 The default simulates a layer with 32 query heads, 8 KV heads and dimension 128 at lengths 256 through 32,768. Use `--heads 3 --queries 9 --dim 64 --lengths 256 1024 8192` for SmolLM2-135M shapes. A speedup above 1 means lower median latency than FP16 PyTorch SDPA. The measurement covers one append plus attention at fixed occupancy, including rotations, eviction and encoding. It excludes prefill, projections, MLPs and sampling. Synthetic histories differ between formats. Numerical tests use matched inputs.
 
 ## Method
@@ -114,6 +124,6 @@ python bench_generate.py --device cpu
 python hf_demo.py --device cpu
 ```
 
-For kernel checks on a CPU machine with Triton 3.3.1 and PyTorch installed, run `python compile_gpu.py` and `TRITON_INTERPRET=1 python verify_gpu.py`. These check offline sm_89 compilation and arithmetic in the interpreter. Only real hardware can validate runtime behavior and throughput.
+For kernel checks on a CPU machine with Triton 3.3.1 and PyTorch installed, run `python compile_gpu.py` and `TRITON_INTERPRET=1 python verify_gpu.py`. With the model dependencies installed, also run `TRITON_INTERPRET=1 python verify_replay.py`. These check offline sm_89 compilation and arithmetic in the interpreter. Only real hardware can validate runtime behavior and throughput.
 
 Data and model sources are listed in [download.py](download.py) with SHA-256 checks. The optional CPU experiments also include matched scalar controls, a uniform lattice and a packed three-bit-per-coordinate residue variant. TinyStories uses the legacy llama2.c checkpoint and tokenizer. WikiText-2 uses the raw test split. No model or dataset is bundled.

@@ -2,7 +2,7 @@
 
 import os
 import torch
-from gpu import GPUCache, GPUCodec, _merge, merge_tile
+from gpu import GPUCache, GPUCodec, _encode, _merge, merge_tile
 
 
 def reference(cache, q):
@@ -20,11 +20,61 @@ def reference(cache, q):
     return torch.einsum("ht,htd->hd", scores.softmax(-1), v) @ cache.codec.rotation.T
 
 
+def check_encoder(codec):
+    """Exercise the outer grid, subnormals, ties and a dense sample of inner cells."""
+    device, d = codec.device, codec.d
+    n = 16 if device.type == "cpu" else 256
+    raw = torch.randn(2, 1, n, d, dtype=torch.float16, device=device)
+    raw[:, :, 0:4].zero_()
+    raw[:, :, 1, 0] = 65504
+    raw[:, :, 2, 1] = -1
+    raw[:, :, 3, 0] = 2**-24
+    codes = torch.empty(2, 1, n, d // 2, device=device, dtype=torch.uint8)
+    scales = torch.empty(2, 1, n, device=device, dtype=torch.float16)
+    _encode[(2, n)](
+        raw, codec.book, codec.grid, codes, scales, 0, 0, 1, d, n, n, num_warps=d // 64
+    )
+    expected = raw.float().square().mean(-1).sqrt().clamp_min(2**-24)
+    torch.testing.assert_close(scales.float(), expected, atol=2**-24, rtol=0.001)
+    pairs = (raw.float() / scales.float()[..., None]).reshape(-1, 1, 2)
+    # Bound the temporary size even on the 4080.
+    for part, labels in zip(pairs.split(2048), codes.flatten().split(2048)):
+        distances = (part - codec.book).square().sum(-1)
+        best = distances.amin(-1)
+        got = distances.gather(1, labels.long()[:, None])[:, 0]
+        torch.testing.assert_close(got, best, rtol=1e-5, atol=1e-6)
+
+
+def check_groups(device):
+    for d, h, g in ((64, 3, 3), (128, 8, 4)):
+        n = 135 if device == "cpu" else 4097
+        codec = GPUCodec(d, device, "carry")
+        layer = GPUCache(n + 65, h, g * h, codec)
+        layer.hot.normal_()
+        layer.codes.random_(0, 256)
+        layer.scales.uniform_(0.2, 1.2)
+        layer.n = n - 1
+        # The static replay grid has two unused tiles. Verify grouped
+        # reductions against a dense reference including nonzero KV offsets.
+        layer.device_position = torch.tensor([n - 1], device=device)
+        for _ in range(2):
+            q = torch.randn(g * h, d, device=device)
+            k, v = torch.randn(2, h, d, device=device)
+            got = layer.step(q, k, v)
+            torch.testing.assert_close(got, reference(layer, q), rtol=3e-4, atol=3e-5)
+            unshared = layer.attend(q @ codec.rotation, share_heads=False)
+            torch.testing.assert_close(got, unshared, rtol=3e-4, atol=3e-5)
+            layer.device_position.add_(1)
+        print(f"{device} {h} KV heads, {g * h} query heads, D={d} passed", flush=True)
+
+
 @torch.inference_mode()
 def check(device):
     torch.manual_seed(141)
+    check_groups(device)
     for d, mode in [(64, "carry"), (128, "residue4")]:
         codec = GPUCodec(d, device, mode)
+        check_encoder(codec)
         c = GPUCache(141, 1, 2, codec)
 
         def rand(h):

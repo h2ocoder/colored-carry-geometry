@@ -36,7 +36,7 @@ def measure(fn, repeats):
 
 
 @torch.inference_mode()
-def bench(n, h, qh, codec, repeats):
+def bench(n, h, qh, codec, repeats, breakdown=False):
     # Time a single append and attention at fixed occupancy. Payloads are
     # synthetic. Numerical comparisons use verify_gpu.py instead.
     d = codec.d
@@ -85,12 +85,49 @@ def bench(n, h, qh, codec, repeats):
         stats[name] = measure(fn, repeats)
         stats[name]["extra_peak_bytes"] = torch.cuda.max_memory_allocated() - before
     stats["speedup"] = stats["fp16"]["median_us"] / stats["packed"]["median_us"]
+    if breakdown:
+
+        def append():
+            c.n = n - 1
+            return c._append(q, k, v)
+
+        # All attention-only probes read exactly the same packed history.
+        # Test equality before timing either way of dispatching GQA.
+        update = measure(append, repeats)
+        qr = append()
+
+        def shared_read():
+            return c.attend(qr)
+
+        def separate_read():
+            return c.attend(qr, share_heads=False)
+
+        torch.testing.assert_close(shared_read(), separate_read(), rtol=2e-4, atol=2e-5)
+        shared_time = measure(shared_read, repeats)
+        separate_time = measure(separate_read, repeats)
+        ratio = separate_time["median_us"] / shared_time["median_us"]
+        stats["breakdown"] = dict(
+            rotate_and_append=update,
+            attention_shared=shared_time,
+            attention_separate=separate_time,
+            sharing_speedup=ratio,
+        )
+        print(
+            f"{n} tokens, append {update['median_us']:.1f} us, shared read {shared_time['median_us']:.1f} us, "
+            f"separate read {separate_time['median_us']:.1f} us, sharing speedup {ratio:.2f}x",
+            flush=True,
+        )
     return stats
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--lengths", type=int, nargs="+", default=[256, 2048, 8192, 32768])
+    p.add_argument(
+        "--breakdown",
+        action="store_true",
+        help="Time writes and packed reads separately, with and without query sharing",
+    )
     p.add_argument("--heads", type=int, default=8)
     p.add_argument("--queries", type=int, default=32)
     p.add_argument("--dim", type=int, choices=[64, 128], default=128)
@@ -113,7 +150,7 @@ if __name__ == "__main__":
         results=[],
     )
     for n in args.lengths:
-        stats = bench(n, args.heads, args.queries, codec, args.repeats)
+        stats = bench(n, args.heads, args.queries, codec, args.repeats, args.breakdown)
         report["results"].append(stats)
         print(
             f"{n:5d} tokens | KV {stats['kv_ratio']:.2f}x ({stats['kv_reduction_percent']:.1f}% less) | with buffers {stats['ratio_with_buffers']:.2f}x | "

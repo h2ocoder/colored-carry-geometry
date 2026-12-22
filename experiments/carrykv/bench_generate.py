@@ -111,7 +111,7 @@ def trial(model, ids, count, mode):
     ), tokens
 
 
-def benchmark(model, ids, count, repeats, mode, tokenizer, graph=False):
+def benchmark(model, ids, count, repeats, mode, tokenizer, graph=False, save=None):
     if repeats < 1:
         raise ValueError("repeats must be positive")
     variants = {"fp16": None, mode: mode}
@@ -163,6 +163,10 @@ def benchmark(model, ids, count, repeats, mode, tokenizer, graph=False):
         f"identical prefix {record['matching_prefix']}/{count} generated tokens"
     )
     if graph:
+        # Preserve the complete eager measurements even if the local CUDA
+        # driver cannot capture this graph or a continuation check fails.
+        if save:
+            save(record)
         from graph_decode import measure_replay
 
         print(
@@ -227,16 +231,23 @@ if __name__ == "__main__":
         .eval()
     )
     ids = torch.tensor([prompt_ids(tok, args.prompt, args.context)], device=args.device)
+
+    def save(record):
+        report = dict(record)
+        report.update(
+            device=torch.cuda.get_device_name()
+            if model.device.type == "cuda"
+            else "cpu",
+            model=args.folder.name,
+            dtype=str(model.dtype),
+            torch=torch.__version__,
+            transformers=transformers.__version__,
+            cuda=torch.version.cuda,
+            threads=torch.get_num_threads(),
+        )
+        args.out.write_text(json.dumps(report, indent=2) + "\n")
+
     report = benchmark(
-        model, ids, args.tokens, args.repeats, args.mode, tok, args.graph
+        model, ids, args.tokens, args.repeats, args.mode, tok, args.graph, save
     )
-    report.update(
-        device=torch.cuda.get_device_name() if model.device.type == "cuda" else "cpu",
-        model=args.folder.name,
-        dtype=str(model.dtype),
-        torch=torch.__version__,
-        transformers=transformers.__version__,
-        cuda=torch.version.cuda,
-        threads=torch.get_num_threads(),
-    )
-    args.out.write_text(json.dumps(report, indent=2) + "\n")
+    save(report)

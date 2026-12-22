@@ -9,3 +9,4 @@ gpu-results*.json
 /timings.json
 /wiki.json
 generation-results*.json
+/comparison*.json
