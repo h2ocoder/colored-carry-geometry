@@ -17,6 +17,8 @@ For a concrete example, take two coordinates after rotation and scaling, `(0.42,
 | 23 prompt + 64 generated | 1.89 MiB | 0.82 MiB | 56.36% |
 | 512 prompt + 64 generated | 12.63 MiB | 3.68 MiB | 70.88% |
 | 1,024 cached positions | 22.50 MiB | 6.30 MiB | 72.00% |
+| 2,048 prompt + 64 generated | 46.38 MiB | 12.64 MiB | 72.74% |
+| 4,096 prompt + 128 generated (calculated) | 92.79 MiB | 24.97 MiB | 73.09% |
 
 The last generated token has not been fed back yet, so the first two rows use 86 and 575 cached positions. The first four and latest sixteen positions stay in FP16. These are KV bytes with scales, excluding weights, shared tables, and temporary buffers. Both benchmarks print the reduction and write `kv_reduction_percent` in the JSON.
 

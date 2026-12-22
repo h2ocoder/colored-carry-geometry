@@ -1,0 +1,207 @@
+{
+  "512": {
+    "previous": [
+      {
+        "first_ms": 4408.490434000214,
+        "decode_tps": 11.58852129528465,
+        "overall_tps": 6.500568993026283,
+        "kv_bytes": 3857400,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 4832.927149999705,
+        "decode_tps": 8.858029720507202,
+        "overall_tps": 5.357754068800287,
+        "kv_bytes": 3857400,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 6519.55185199995,
+        "decode_tps": 7.638281426436897,
+        "overall_tps": 4.333768125414644,
+        "kv_bytes": 3857400,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 4711.45046599986,
+        "decode_tps": 8.801739303265368,
+        "overall_tps": 5.391989170436475,
+        "kv_bytes": 3857400,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 4753.563939999822,
+        "decode_tps": 10.229354304557932,
+        "overall_tps": 5.864785184687307,
+        "kv_bytes": 3857400,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 4385.003547999986,
+        "decode_tps": 11.740770113545299,
+        "overall_tps": 6.563364005243508,
+        "kv_bytes": 3857400,
+        "extra_peak_cuda_bytes": null
+      }
+    ],
+    "optimized": [
+      {
+        "first_ms": 1985.9746030001588,
+        "decode_tps": 13.00687366531035,
+        "overall_tps": 9.37069670840256,
+        "kv_bytes": 3857400,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 3350.177457999962,
+        "decode_tps": 8.260279478442724,
+        "overall_tps": 5.8302580412030105,
+        "kv_bytes": 3857400,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 2738.564570000108,
+        "decode_tps": 9.73759410548857,
+        "overall_tps": 6.950095083658982,
+        "kv_bytes": 3857400,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 1995.3385149997303,
+        "decode_tps": 13.160193513159138,
+        "overall_tps": 9.435807593218396,
+        "kv_bytes": 3857400,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 2198.9377810000406,
+        "decode_tps": 12.510419563567224,
+        "overall_tps": 8.84600236123376,
+        "kv_bytes": 3857400,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 1860.70651,
+        "decode_tps": 13.805928335051087,
+        "overall_tps": 9.96242284312872,
+        "kv_bytes": 3857400,
+        "extra_peak_cuda_bytes": null
+      }
+    ],
+    "fp16": [
+      {
+        "first_ms": 2298.0434369997056,
+        "decode_tps": 10.998289808530796,
+        "overall_tps": 7.973325209614742,
+        "kv_bytes": 13248000,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 2078.2480020002367,
+        "decode_tps": 9.649158774115923,
+        "overall_tps": 7.435275667404267,
+        "kv_bytes": 13248000,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 2236.765037999703,
+        "decode_tps": 12.96158286909228,
+        "overall_tps": 9.01720061789056,
+        "kv_bytes": 13248000,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 1861.512169999969,
+        "decode_tps": 13.63750779079733,
+        "overall_tps": 9.874514874804834,
+        "kv_bytes": 13248000,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 2419.248443000015,
+        "decode_tps": 11.233390230971763,
+        "overall_tps": 7.972400412783121,
+        "kv_bytes": 13248000,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 2151.716392000253,
+        "decode_tps": 11.214507407767021,
+        "overall_tps": 8.237223015441469,
+        "kv_bytes": 13248000,
+        "extra_peak_cuda_bytes": null
+      }
+    ]
+  },
+  "2048": {
+    "previous": [
+      {
+        "first_ms": 38077.8239350002,
+        "decode_tps": 9.312390791496329,
+        "overall_tps": 1.4271906325931834,
+        "kv_bytes": 13257720,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 37230.0416789999,
+        "decode_tps": 7.95583548623768,
+        "overall_tps": 1.4175211842307833,
+        "kv_bytes": 13257720,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 41842.495793000126,
+        "decode_tps": 8.178607058876993,
+        "overall_tps": 1.2917357072415332,
+        "kv_bytes": 13257720,
+        "extra_peak_cuda_bytes": null
+      }
+    ],
+    "optimized": [
+      {
+        "first_ms": 15850.020103000134,
+        "decode_tps": 6.157065763071873,
+        "overall_tps": 2.4537570047390913,
+        "kv_bytes": 13257720,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 21143.44184299989,
+        "decode_tps": 8.75782688204817,
+        "overall_tps": 2.2585086696287426,
+        "kv_bytes": 13257720,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 14820.690285999717,
+        "decode_tps": 11.365868313475241,
+        "overall_tps": 3.142820139152532,
+        "kv_bytes": 13257720,
+        "extra_peak_cuda_bytes": null
+      }
+    ],
+    "fp16": [
+      {
+        "first_ms": 19096.16533899998,
+        "decode_tps": 8.216316269024293,
+        "overall_tps": 2.3912676744304604,
+        "kv_bytes": 48637440,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 20437.814871999763,
+        "decode_tps": 7.973932959003373,
+        "overall_tps": 2.258388074807973,
+        "kv_bytes": 48637440,
+        "extra_peak_cuda_bytes": null
+      },
+      {
+        "first_ms": 19362.754387000223,
+        "decode_tps": 9.564110108799808,
+        "overall_tps": 2.4662701440431767,
+        "kv_bytes": 48637440,
+        "extra_peak_cuda_bytes": null
+      }
+    ]
+  }
+}
