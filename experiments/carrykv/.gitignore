@@ -1,0 +1,6 @@
+weights/
+*.so
+*.log
+gpu-results*.json
+.venv/
+.ruff_cache/

@@ -1,0 +1,218 @@
+"""Batch-one, single-token CUDA decode. Four bits per coordinate + FP16 scales."""
+
+import torch
+import triton
+import triton.language as tl
+
+from cache import Codec
+
+
+@triton.jit(do_not_specialize=["slot", "pos"])
+def _encode(
+    Hot,
+    Book,
+    Codes,
+    Scales,
+    slot,
+    pos,
+    H: tl.constexpr,
+    D: tl.constexpr,
+    HOT: tl.constexpr,
+    CAP: tl.constexpr,
+):
+    # One program per K or V head. One exact 256-point search per pair.
+    h = tl.program_id(0)
+    r = tl.arange(0, D // 2)
+    base = (h * HOT + slot) * D
+    x = tl.load(Hot + base + 2 * r).to(tl.float32)
+    y = tl.load(Hot + base + 2 * r + 1).to(tl.float32)
+    rms = tl.sqrt(tl.sum(x * x + y * y, axis=0) / D)
+    scale = tl.maximum(rms, 5.960464477539063e-8).to(tl.float16)
+    tl.store(Scales + h * CAP + pos, scale)
+    x = x / scale.to(tl.float32)
+    y = y / scale.to(tl.float32)
+    j = tl.arange(0, 256)
+    a = tl.load(Book + 2 * j)
+    b = tl.load(Book + 2 * j + 1)
+    dx = x[:, None] - a[None, :]
+    dy = y[:, None] - b[None, :]
+    idx = tl.argmin(dx * dx + dy * dy, axis=1)
+    tl.store(Codes + (h * CAP + pos) * (D // 2) + r, idx.to(tl.uint8))
+
+
+@triton.jit(do_not_specialize=["n", "cold"])
+def _partial(
+    Q,
+    Hot,
+    Book,
+    Codes,
+    Scales,
+    Tmp,
+    n,
+    cold,
+    H: tl.constexpr,
+    G: tl.constexpr,
+    D: tl.constexpr,
+    HOT: tl.constexpr,
+    CAP: tl.constexpr,
+    BLOCK: tl.constexpr,
+    STRIDE: tl.constexpr,
+):
+    j = tl.program_id(0)
+    block = tl.program_id(1)
+    h = j // G
+    t = block * BLOCK + tl.arange(0, BLOCK)
+    r = tl.arange(0, D // 2)
+    qx = tl.load(Q + j * D + 2 * r).to(tl.float32)
+    qy = tl.load(Q + j * D + 2 * r + 1).to(tl.float32)
+    for which in tl.static_range(2):
+        head = h + which * H
+        ci = head * CAP + t
+        code = tl.load(
+            Codes + ci[:, None] * (D // 2) + r[None, :], mask=t[:, None] < cold, other=0
+        ).to(tl.int32)
+        s = tl.load(Scales + ci, mask=t < cold, other=0.0).to(tl.float32)
+        x = tl.load(Book + 2 * code) * s[:, None]
+        y = tl.load(Book + 2 * code + 1) * s[:, None]
+        # Hot slots follow the packed prefix in this logical traversal.
+        addr = Hot + (head * HOT + t[:, None] - cold) * D + 2 * r[None, :]
+        mask = (t[:, None] >= cold) & (t[:, None] < n)
+        x += tl.load(addr, mask=mask, other=0.0).to(tl.float32)
+        y += tl.load(addr + 1, mask=mask, other=0.0).to(tl.float32)
+        if which == 0:
+            scores = tl.sum(x * qx[None, :] + y * qy[None, :], axis=1) * (
+                1.0 / tl.sqrt(float(D))
+            )
+            scores = tl.where(t < n, scores, -float("inf"))
+            mx = tl.max(scores, axis=0)
+            weights = tl.exp(scores - mx)
+            base = Tmp + (j * STRIDE + block) * (D + 2)
+            tl.store(base + D, mx)
+            tl.store(base + D + 1, tl.sum(weights, axis=0))
+        else:
+            tl.store(base + 2 * r, tl.sum(weights[:, None] * x, axis=0))
+            tl.store(base + 2 * r + 1, tl.sum(weights[:, None] * y, axis=0))
+
+
+@triton.jit(do_not_specialize=["blocks"])
+def _merge(Tmp, Out, blocks, D: tl.constexpr, STRIDE: tl.constexpr, B: tl.constexpr):
+    j = tl.program_id(0)
+    t = tl.arange(0, B)
+    r = tl.arange(0, D)
+    base = Tmp + (j * STRIDE + t) * (D + 2)
+    mx = tl.load(base + D, mask=t < blocks, other=-float("inf"))
+    scale = tl.exp(mx - tl.max(mx, axis=0))
+    z = tl.load(base + D + 1, mask=t < blocks, other=0.0)
+    acc = tl.load(base[:, None] + r[None, :], mask=t[:, None] < blocks, other=0.0)
+    out = tl.sum(acc * scale[:, None], axis=0) / tl.sum(scale * z, axis=0)
+    tl.store(Out + j * D + r, out)
+
+
+class GPUCodec:
+    def __init__(self, d, device="cuda", mode="carry"):
+        if d not in (64, 128) or mode not in ("carry", "residue4"):
+            raise ValueError("expected D=64 or 128 and carry or residue4")
+        codec = Codec(d, mode)
+        self.book = torch.tensor(codec.book, device=device)
+        self.rotation = torch.tensor(codec.rotation, device=device)
+        self.d = d
+        self.device = self.book.device
+
+
+class GPUCache:
+    """Use a shared codec across layers. K is already position-encoded."""
+
+    block = 64
+
+    def __init__(self, capacity, heads, query_heads, codec, sinks=4, recent=16):
+        if not (
+            1 <= capacity <= 32768
+            and heads > 0
+            and query_heads > 0
+            and query_heads % heads == 0
+            and sinks >= 0
+            and recent >= 1
+        ):
+            raise ValueError("invalid capacity, window or heads")
+        self.capacity, self.h, self.qh, self.d = capacity, heads, query_heads, codec.d
+        self.codec = codec
+        self.sinks, self.recent = sinks, recent
+        self.n = 0
+        self.a = min(capacity, sinks + recent)
+        self.b = capacity - self.a
+        self.stride = triton.cdiv(capacity, self.block)
+
+        def alloc(shape, dtype):
+            return torch.empty(shape, device=codec.device, dtype=dtype)
+
+        self.hot = alloc((2, heads, self.a, self.d), torch.float16)
+        self.codes = alloc((2, heads, self.b, self.d // 2), torch.uint8)
+        self.scales = alloc((2, heads, self.b), torch.float16)
+        self.tmp = alloc((query_heads, self.stride, self.d + 2), torch.float32)
+        self.out = alloc((query_heads, self.d), torch.float32)
+
+    @property
+    def nbytes(self):
+        return sum(
+            x.numel() * x.element_size() for x in (self.hot, self.codes, self.scales)
+        )
+
+    @torch.inference_mode()
+    def step(self, q, k, v):
+        if self.n >= self.capacity:
+            raise IndexError("cache full")
+        if (
+            q.shape != (self.qh, self.d)
+            or k.shape != (self.h, self.d)
+            or v.shape != k.shape
+            or any(x.device != self.codec.device for x in (q, k, v))
+        ):
+            raise ValueError("unexpected device or shape")
+        t = self.n
+        slot = t if t < self.sinks else self.sinks + (t - self.sinks) % self.recent
+        if t >= self.a:
+            _encode[(2 * self.h,)](
+                self.hot,
+                self.codec.book,
+                self.codes,
+                self.scales,
+                slot,
+                t - self.a,
+                self.h,
+                self.d,
+                self.a,
+                self.b,
+            )
+        rotated = torch.cat([q, k, v]).float() @ self.codec.rotation
+        self.hot[:, :, slot, :].copy_(rotated[self.qh :].view(2, self.h, self.d))
+        self.n += 1
+        return self.attend(rotated[: self.qh]).to(q.dtype)
+
+    def attend(self, rotated_query):
+        blocks = triton.cdiv(self.n, self.block)
+        _partial[(self.qh, blocks)](
+            rotated_query,
+            self.hot,
+            self.codec.book,
+            self.codes,
+            self.scales,
+            self.tmp,
+            self.n,
+            max(0, self.n - self.a),
+            self.h,
+            self.qh // self.h,
+            self.d,
+            self.a,
+            self.b,
+            self.block,
+            self.stride,
+        )
+        _merge[(self.qh,)](
+            self.tmp,
+            self.out,
+            blocks,
+            self.d,
+            self.stride,
+            triton.next_power_of_2(blocks),
+        )
+        return self.out @ self.codec.rotation.T
