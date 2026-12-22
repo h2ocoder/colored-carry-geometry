@@ -4,6 +4,12 @@ Base commit `8f52c41` on research/su3-weight-lattice. Hourly snapshot a478bee wa
 when written. The symbolic question in §6 of the entropy note is now
 settled for global letter permutations. No literature priority claimed.
 
+## After the M-theory wall-bundle comparison (21 December 2026)
+
+1. [M-theory wall lattice](M-theory-wall-lattice.md) compares arXiv:2612.30255 with this project. Verdict: unrelated except for the A2 weight lattice in the paper's SU(3)^3/Z3 wall bundle. Charge dynamics c -> 2c (even), c -> 2 (odd) gives weight norm 2/3 mod 2 after the first odd step; E6 and E8 are rebuilt from Eisenstein coordinates glued on the charge. Exact finite checks only, no Lean.
+2. Do not read the shared residue 2/3 = -1/3 mod 1 as a link between the dynamics and the physics: it is the A2 discriminant form in both places. The triality statement passes the mirror test and excludes no cycle.
+3. Untested idea, no evidence: ternary codes on the charge words of several orbits. The single-orbit charge word is determined by the binary itinerary. Manuscript and Lean checkpoint unchanged.
+
 ## After affine closing clocks (16 December 2026)
 
 1. [Affine closing clocks](Affine-closing-clocks.md) identifies the entire reduced denominator as the affine/multiplicative order ratio at every D-adic precision and gives complete prime-power spectra. This is equivalent to exact closure, not an independent filter.

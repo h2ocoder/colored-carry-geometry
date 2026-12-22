@@ -1,0 +1,101 @@
+{
+  "dictionary": {
+    "wilson_generator_Q": [
+      1,
+      1
+    ],
+    "Tr3_Q_squared": "2/3",
+    "clock_shift_commutator": "omega",
+    "discriminant_pairing_checks": 28561
+  },
+  "triality_of_F": {
+    "box_radius": 60,
+    "start_points": 14641,
+    "odd_steps_checked": 3902311,
+    "nonzero_periodic_points_found": 418,
+    "periodic_weight_norm_mod_2": "2/3"
+  },
+  "lattices": {
+    "E6": {
+      "roots": 72,
+      "rank": 6,
+      "irreducible": true
+    },
+    "E8": {
+      "roots": 240,
+      "rank": 8,
+      "irreducible": true
+    },
+    "tetracode_words": 9,
+    "weights_of_27": 27,
+    "weight_norm_of_27": "4/3",
+    "E8_roots_by_branch": {
+      "(8,1)": 6,
+      "(1,78)": 72,
+      "(3,27)": 81,
+      "(3bar,27bar)": 81
+    },
+    "trace_entries_checked": 36,
+    "normalized_trace_table": [
+      [
+        "4/3",
+        "-2/3",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "-2/3",
+        "4/3",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "4/3",
+        "-2/3",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-2/3",
+        "4/3",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "4/3",
+        "-2/3"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "-2/3",
+        "4/3"
+      ]
+    ]
+  },
+  "flux": {
+    "generic_wall_period_mod_1": "-1/3",
+    "small_cycle_period_mod_1": "-1/6",
+    "p3_range_scanned": [
+      "-100",
+      "100"
+    ],
+    "solutions_first_condition": 50,
+    "solutions_both_conditions": 25,
+    "p3_solution_set": "20/3 + 8m"
+  }
+}
